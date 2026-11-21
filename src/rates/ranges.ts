@@ -40,6 +40,7 @@ import { outlinesAt, padAround, pointsAcross, shapesHolding } from "./shapes.js"
 import { agreedByType, sameBreakdown, sumByType, traceOutline, type Breakdown, type RatePart, type RatesByType, type Trace } from "./types.js";
 import { marginOf, type LocatedPoint, type Locate } from "../geocoding/types.js";
 import { PARAMS } from "../params.js";
+import { stateLookup } from "./state-lookups.js";
 
 export interface SstRate {
   rate: number;
@@ -217,7 +218,8 @@ export async function sstRateAt(input: Lookup, date: string): Promise<SstRate> {
         // than decline the address, where the range holds this very house: not
         // a house between listed ones or a street read under another spelling,
         // whose range is a guess.
-        if (byMap && byMap.rate !== byStreet.rate && PARAMS.streetOverMap && !found?.note)
+        const lookupSettles = PARAMS.lookupSettlesConflict && stateLookup(input.state) !== null;
+        if (byMap && byMap.rate !== byStreet.rate && PARAMS.streetOverMap && !found?.note && !lookupSettles)
           notes.push(`the street range, over the map point's ${+(byMap.rate * 100).toFixed(4)}%`);
         else if (byMap && byMap.rate !== byStreet.rate)
           throw await refusal(

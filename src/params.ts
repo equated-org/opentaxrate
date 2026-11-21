@@ -101,6 +101,13 @@ export interface Params {
    *  baselines. Five of those answers are the state's address database where
    *  its map says otherwise, counted right as the database is official. */
   streetOverMap: boolean;
+  /** Where a state's own lookup is on (STATE_LOOKUPS), a street range that
+   *  disagrees with the map point declines locally instead, so the lookup
+   *  settles the address (rates/ranges.ts); streetOverMap still holds in
+   *  states without one. On 2026-11-21 (data-2026-11-17, STATE_LOOKUPS=MO):
+   *  r5-dev 965 → 966 right, 3 → 2 wrong, 4 declined; dev, history and
+   *  boundary unchanged (5,301 / 4 / 12; 1,054 / 0 / 18; 2,582 / 7 / 247). */
+  lookupSettlesConflict: boolean;
   /** A point in a range state's tax zone for a town that the ZIP's file
    *  doesn't list and that levies nothing of its own takes the county's
    *  town-less area (rates/range-polygons.ts). */
@@ -275,6 +282,7 @@ const DEFAULTS: Params = {
   zipAreaGapSquareMetres: 1_000,
   preciseMetres: 0,
   streetOverMap: true,
+  lookupSettlesConflict: true,
   zoneBeyondZip: true,
   outlinesOverZip4: false,
   vendorOnlyTaxes: ["WY:69"],
