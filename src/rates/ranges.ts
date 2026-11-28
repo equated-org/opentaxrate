@@ -218,7 +218,14 @@ export async function sstRateAt(input: Lookup, date: string): Promise<SstRate> {
         // than decline the address, where the range holds this very house: not
         // a house between listed ones or a street read under another spelling,
         // whose range is a guess.
-        const lookupSettles = PARAMS.lookupSettlesConflict && stateLookup(input.state) !== null;
+        // Left to the state's lookup only where it will be asked: the
+        // dispatcher (rates/index.ts) asks at the located point when it is
+        // within lookupMaxMarginMetres, or at a sharper one it asks for
+        // (lookupSharpen). The same memoized locator is asked the same
+        // question here. A lookup that then fails leaves it refused.
+        const lookupSettles =
+          byMap && byMap.rate !== byStreet.rate && PARAMS.lookupSettlesConflict && stateLookup(input.state) !== null &&
+          (await lookupWillBeAsked(point!, input.locate));
         if (byMap && byMap.rate !== byStreet.rate && PARAMS.streetOverMap && !found?.note && !lookupSettles)
           notes.push(`the street range, over the map point's ${+(byMap.rate * 100).toFixed(4)}%`);
         else if (byMap && byMap.rate !== byStreet.rate)
@@ -722,3 +729,13 @@ const titleCase = (s: string) =>
   s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
 
 const round = (n: number) => Math.round(n * 1e6) / 1e6;
+
+/** Whether the dispatcher's state lookup will be asked for this address:
+ *  at its located point, or at the sharper one it asks for when that point
+ *  is too vague (rates/index.ts, official). */
+async function lookupWillBeAsked(point: LocatedPoint, locate: Locate): Promise<boolean> {
+  if (marginOf(point) <= PARAMS.lookupMaxMarginMetres) return true;
+  if (!PARAMS.lookupSharpen) return false;
+  const sharper = await locate({ marginUnder: marginOf(point) });
+  return Boolean(sharper && marginOf(sharper) < marginOf(point) && marginOf(sharper) <= PARAMS.lookupMaxMarginMetres);
+}

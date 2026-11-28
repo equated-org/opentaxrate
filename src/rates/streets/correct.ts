@@ -89,13 +89,38 @@ export function bySpelling(typed: StreetParts, streets: string[]): Correction | 
 export function keepsTyped(typed: StreetParts, filed: StreetParts | null): boolean {
   if (!filed) return false;
   if (/^\d+$/.test(typed.streetKey) && filed.streetKey !== typed.streetKey) return false;
-  // A road number's letter is part of its name: 963P is another road than
-  // 963 (rural Missouri numbers its roads so). Ordinals (5TH) aren't letters.
-  if (/^\d+[A-Z]$/i.test(typed.streetKey) && filed.streetKey.toUpperCase() !== typed.streetKey.toUpperCase()) return false;
+  // A road numbered with letters is that road: 963P isn't 963 (rural
+  // Missouri numbers its roads so), US 50A isn't US 50, Highway K18 isn't
+  // K19. Its route word is not part of it: 50A Hwy is HIGHWAY 50A, Highway
+  // 50A is MO HIGHWAY 50A, Highway K18 is K18 HWY. Ordinals parse as
+  // numbers. Letter-only routes (Route K) aren't told from names (Crow,
+  // Cruz) by their key.
+  const road = roadOf(typed);
+  if (road && roadOf(filed) !== road) return false;
   const typedWays = [typed.preDirectional, typed.postDirectional].filter(Boolean);
   const filedWays = [filed.preDirectional, filed.postDirectional].filter(Boolean);
   if (typedWays.length && filedWays.length && !typedWays.some((way) => filedWays.includes(way))) return false;
   return !typedWays.includes(filed.streetKey);
+}
+
+/** A numbered road's identity: its number with any letters (50A, K18,
+ *  963P), without the route word the parser keys it with (HWY50A, MOHWY50A,
+ *  CR963P) or gives as its type (K18 HWY). Null for a named street, an
+ *  ordinal or a number without letters (5TH ST, 963 RD, HWY 18). */
+const ROAD_ID = /^[A-Z]{0,2}\d+[A-Z]{0,2}$/;
+function roadOf(street: StreetParts): string | null {
+  const id = roadId(street);
+  // Only a lettered number: a plain one (Highway 18) keeps the candidates
+  // it always had, as narrowing them moved a dev-measured answer.
+  return id && /[A-Z]/.test(id) ? id : null;
+}
+function roadId(street: StreetParts): string | null {
+  const key = street.streetKey.toUpperCase();
+  const routed = /^(?:[A-Z]{2}(?=HWY))?(?:HWY|CR|RTE|FM|I(?=\d))(.+)$/.exec(key)?.[1];
+  if (routed && ROAD_ID.test(routed)) return routed;
+  if (!ROAD_ID.test(key)) return null;
+  if (street.suffix?.toUpperCase() === "HWY") return key;
+  return /^\d+[A-Z]{1,2}$/.test(key) || /^[A-Z]{1,2}\d+/.test(key) ? key : null;
 }
 
 const nameOf = (p: StreetParts | null) =>

@@ -101,10 +101,12 @@ export interface Params {
    *  baselines. Five of those answers are the state's address database where
    *  its map says otherwise, counted right as the database is official. */
   streetOverMap: boolean;
-  /** Where a state's own lookup is on (STATE_LOOKUPS), a street range that
-   *  disagrees with the map point declines locally instead, so the lookup
-   *  settles the address (rates/ranges.ts); streetOverMap still holds in
-   *  states without one. On 2026-11-21 (data-2026-11-17, STATE_LOOKUPS=MO):
+  /** Where a state's own lookup is on (STATE_LOOKUPS) and will be asked (a
+   *  point within lookupMaxMarginMetres, as located or sharpened by
+   *  lookupSharpen), a street range that disagrees with
+   *  the map point declines locally instead, so the lookup answers at the
+   *  point; if the lookup then fails or gives two rates, the address stays
+   *  refused (rates/ranges.ts). streetOverMap still holds elsewhere. On 2026-11-21 (data-2026-11-17, STATE_LOOKUPS=MO):
    *  r5-dev 965 → 966 right, 3 → 2 wrong, 4 declined; dev, history and
    *  boundary unchanged (5,301 / 4 / 12; 1,054 / 0 / 18; 2,582 / 7 / 247). */
   lookupSettlesConflict: boolean;

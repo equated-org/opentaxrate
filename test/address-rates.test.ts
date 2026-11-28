@@ -27,6 +27,14 @@ import {
   zipStreetNames,
 } from "../src/db/schema.js";
 import { PARAMS } from "../src/params.js";
+
+// States whose own lookup a test turns on (STATE_LOOKUPS), with a stub that
+// never answers: the range engine only needs to know one would be asked.
+const lookupOn = vi.hoisted(() => new Set<string>());
+vi.mock("../src/rates/state-lookups.js", async (original) => {
+  const real = await original<typeof import("../src/rates/state-lookups.js")>();
+  return { ...real, stateLookup: (state: string) => (lookupOn.has(state) ? { name: "stub", atPoint: async () => null } : real.stateLookup(state)) };
+});
 import { addressRates } from "../src/rates/index.js";
 import { geoRateAt } from "../src/rates/map.js";
 import { geometryOf } from "../src/ingest/geometry.js";
@@ -237,6 +245,44 @@ describe("a Streamlined state's address", () => {
     );
     expect(found).toMatchObject({ rate: 0.07, match: "street" });
     expect(found.source).toContain("the street range, over the map point's 5%");
+  });
+
+  it("leaves that disagreement to the state's own lookup where it is on and will be asked", async () => {
+    lookupOn.add("WY");
+    const limit = PARAMS.lookupMaxMarginMetres;
+    try {
+      const lookup = (metres: number) =>
+        addressRates.at(
+          { state: "WY", street: "150 Main St", city: "Cheyenne", zip: "82001", locate: async () => ({ ...at(-104.2), metres }) },
+          ON,
+        );
+      // Refused locally, so the dispatcher's lookup settles it at the point.
+      await expect(lookup(15)).rejects.toThrow(/disagree/);
+      // A point too vague for the lookup to be asked keeps the street range.
+      const wide = PARAMS.lookupMaxMarginMetres + 500;
+      expect(await lookup(wide)).toMatchObject({ rate: 0.07, match: "street" });
+      // It is the lookup's limit that decides: raised, the same point is left to it.
+      PARAMS.lookupMaxMarginMetres = wide + 1;
+      await expect(lookup(wide)).rejects.toThrow(/disagree/);
+      PARAMS.lookupMaxMarginMetres = limit;
+      // A wide point that sharpens within the limit is left to it, as the
+      // dispatcher asks at the sharper point; without sharpening it isn't.
+      const sharpens = (need?: { marginUnder: number }) => ({ ...at(-104.2), metres: need ? 15 : wide });
+      const sharpened = () =>
+        addressRates.at({ state: "WY", street: "150 Main St", city: "Cheyenne", zip: "82001", locate: async (need) => sharpens(need) }, ON);
+      await expect(sharpened()).rejects.toThrow(/disagree/);
+      PARAMS.lookupSharpen = false;
+      expect(await sharpened()).toMatchObject({ rate: 0.07, match: "street" });
+      PARAMS.lookupSharpen = true;
+      // Off, the street range answers as before.
+      PARAMS.lookupSettlesConflict = false;
+      expect(await lookup(15)).toMatchObject({ rate: 0.07, match: "street" });
+    } finally {
+      lookupOn.delete("WY");
+      PARAMS.lookupSettlesConflict = true;
+      PARAMS.lookupMaxMarginMetres = limit;
+      PARAMS.lookupSharpen = true;
+    }
   });
 
   it("with preciseMetres, takes the map over its street range when two datasets place it clear of the line", async () => {
