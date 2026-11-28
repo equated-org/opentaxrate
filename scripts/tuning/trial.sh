@@ -13,6 +13,7 @@
 #   TUNE_DIR   working folder (default: artifacts/tuning, git-ignored)
 #   KEYS_ENV   an extra env file with geocoder keys, read after .env
 #   DROP       variables to unset, e.g. DROP=MAPBOX_ACCESS_TOKEN
+#   TRIAL_STATE_LOOKUPS  states whose own lookup is on (default MO, as production)
 #   EXTRA      variables to set, e.g. EXTRA=CENSUS_DISABLED=true
 #   DATABASE_URL  (default: the local Docker database on port 5433)
 set -u
@@ -36,7 +37,7 @@ for split in $SPLITS; do
     [ -n "${EXTRA:-}" ] && export ${EXTRA}
     # A replayed answer mustn't count against today's cap; a live call over
     # the provider's own quota just fails, and a failure isn't kept.
-    export STATE_LOOKUPS=MO OTR_PARAMS="$PARAMS_JSON" DATABASE_URL="$DB" GEOCODIO_DAILY_CAP=1000000 NOMINATIM_DISABLED=true
+    export STATE_LOOKUPS=${TRIAL_STATE_LOOKUPS:-MO} OTR_PARAMS="$PARAMS_JSON" DATABASE_URL="$DB" GEOCODIO_DAILY_CAP=1000000 NOMINATIM_DISABLED=true
     # One replay file per split: they're rewritten as new answers arrive.
     export BENCH_GEOCODE_REPLAY=$TUNE_DIR/replay-$split.json BENCH_LOOKUP_REPLAY=$TUNE_DIR/lookups-$split.json
     export BENCH_CASES=$POOL/sets/$split BENCH_ANSWERS=$dir

@@ -89,6 +89,9 @@ export function bySpelling(typed: StreetParts, streets: string[]): Correction | 
 export function keepsTyped(typed: StreetParts, filed: StreetParts | null): boolean {
   if (!filed) return false;
   if (/^\d+$/.test(typed.streetKey) && filed.streetKey !== typed.streetKey) return false;
+  // A road number's letter is part of its name: 963P is another road than
+  // 963 (rural Missouri numbers its roads so). Ordinals (5TH) aren't letters.
+  if (/^\d+[A-Z]$/i.test(typed.streetKey) && filed.streetKey.toUpperCase() !== typed.streetKey.toUpperCase()) return false;
   const typedWays = [typed.preDirectional, typed.postDirectional].filter(Boolean);
   const filedWays = [filed.preDirectional, filed.postDirectional].filter(Boolean);
   if (typedWays.length && filedWays.length && !typedWays.some((way) => filedWays.includes(way))) return false;

@@ -15,6 +15,14 @@ describe("reading a typed street as one the ZIP's file has", () => {
     expect(keepsTyped(fifth, filed("5TH ST N"))).toBe(true);
   });
 
+  it("keeps a road number's letter", () => {
+    // Clinton, MO 64735: SE 963P Rd isn't SE 963 Rd, which is in another district.
+    const lettered = typed("Southeast 963p Road");
+    expect(keepsTyped(lettered, filed("SE 963 RD"))).toBe(false);
+    expect(keepsTyped(lettered, filed("SE 963P RD"))).toBe(true);
+    expect(keepsTyped(typed("5th St"), filed("5TH ST"))).toBe(true);
+  });
+
   it("lets the file add or leave out a direction, but not turn it or make it the name", () => {
     expect(keepsTyped(typed("Hihg St"), filed("N HIGH ST"))).toBe(true);
     expect(keepsTyped(typed("N Hihg St"), filed("HIGH ST"))).toBe(true);
