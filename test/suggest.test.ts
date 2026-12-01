@@ -90,6 +90,18 @@ describe("suggestFromEnv with country", () => {
     expect(u.searchParams.get("lang")).toBe("en");
   });
 
+  it("drops Pelias's attribution link, so the private host never reaches the caller", async () => {
+    const body = { geocoding: { version: "0.2", attribution: "http://pelias.internal:4000/attribution", query: { text: "queen" } },
+      type: "FeatureCollection", features: [{ properties: { label: "100 Queen St W, Toronto, ON, Canada" } }] };
+    const { impl } = recording(body);
+    const r = await app(BOTH, impl).request("/v1/suggest?q=queen&country=ca");
+    const text = await r.text();
+    expect(text).not.toContain(new URL(BOTH.PELIAS_URL).host);
+    expect(text).not.toContain("pelias.internal");
+    const { attribution: _, ...rest } = body.geocoding;
+    expect(JSON.parse(text)).toEqual({ ...body, geocoding: rest });
+  });
+
   it("maps house and street layers, drops the rest, and turns bbox into boundary.rect", async () => {
     const { asked, impl } = recording();
     await app(BOTH, impl).request("/v1/suggest?q=queen&country=ca&layer=street&layer=house&layer=city&lang=fr&bbox=-80,43,-79,44");

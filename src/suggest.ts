@@ -12,6 +12,9 @@
  * size=limit, lang (left off for "default"), bbox as boundary.rect.*, and
  * layers=address. Of Photon's layer names only house (Pelias's address) and
  * street carry over; any others are dropped, and none left means address.
+ * Pelias's body is relayed as it is except geocoding.attribution, which is
+ * dropped: it is a link to the Pelias itself, so it would name the private
+ * host to the public.
  *
  * Off unless one of the two URLs is set. A request for the one that isn't
  * set is a 404, as the whole route is when both are unset.
@@ -33,12 +36,12 @@ const query = z.object({
 
 const baseUrl = (url: string | undefined) => url?.trim().replace(/\/+$/, "") || undefined;
 
-async function relay(c: Context, url: string) {
+async function relay(c: Context, url: string, clean: (body: any) => unknown = (body) => body) {
   try {
     const response = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!response.ok) return c.json({ error: "The suggestion service failed.", code: "UPSTREAM_UNAVAILABLE" }, 502);
     c.header("Cache-Control", "public, max-age=300");
-    return c.json(await response.json());
+    return c.json(clean(await response.json()) as any);
   } catch {
     return c.json({ error: "The suggestion service didn't answer.", code: "UPSTREAM_TIMEOUT" }, 504);
   }
@@ -67,7 +70,10 @@ export function suggestFromEnv(env: NodeJS.ProcessEnv = process.env): Handler | 
         params.set("boundary.rect.max_lon", maxLon);
         params.set("boundary.rect.max_lat", maxLat);
       }
-      return relay(c, `${pelias}/v1/autocomplete?${params}`);
+      return relay(c, `${pelias}/v1/autocomplete?${params}`, (body) => {
+        if (body?.geocoding && typeof body.geocoding === "object") delete body.geocoding.attribution;
+        return body;
+      });
     }
 
     if (!photon) return c.notFound();
