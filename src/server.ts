@@ -30,8 +30,8 @@
  * OPENTAXRATE_CORS_ORIGINS, a per-IP limit on /v1/rate
  * (OPENTAXRATE_PUBLIC_LIMIT, limits.ts) for the public tier, a cache of
  * public answers (OPENTAXRATE_CACHE_HOURS, cache.ts), and suggestions
- * relayed to a Photon (OPENTAXRATE_PHOTON_URL, with
- * OPENTAXRATE_SUGGEST_LIMIT).
+ * relayed to a Photon (OPENTAXRATE_PHOTON_URL) or, for country=ca, to Pelias
+ * (PELIAS_URL), with OPENTAXRATE_SUGGEST_LIMIT.
  */
 import type { Context } from "hono";
 import { createRoute, OpenAPIHono } from "@hono/zod-openapi";

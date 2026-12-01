@@ -183,8 +183,8 @@
 </tr>
 <tr>
 <td><code>GET /v1/suggest</code></td>
-<td>only with <code>OPENTAXRATE_PHOTON_URL</code>: <code>q</code> (1–200 chars), <code>limit</code> (1–10, default 5), <code>lang</code>, <code>bbox</code>, and repeated <code>layer</code> (only Photon's known layers pass) relayed to <code>&lt;url&gt;/api</code>; Photon's GeoJSON returned unchanged with <code>Cache-Control: public, max-age=300</code></td>
-<td>200, 400, 429, 502, 504</td>
+<td>only with <code>OPENTAXRATE_PHOTON_URL</code> or <code>PELIAS_URL</code>: <code>q</code> (1–200 chars), <code>limit</code> (1–10, default 5), <code>lang</code>, <code>bbox</code>, repeated <code>layer</code>, and <code>country</code> (<code>ca</code> or <code>us</code>, case-insensitive, optional). No <code>country</code> or <code>us</code>: relayed to the Photon's <code>&lt;url&gt;/api</code> (only Photon's known layers pass). <code>ca</code>: relayed to Pelias's <code>&lt;PELIAS_URL&gt;/v1/autocomplete</code> with <code>text</code>, <code>size</code>=limit, <code>boundary.country=CA</code>, <code>lang</code> (left off for <code>default</code>), <code>bbox</code> as <code>boundary.rect.*</code>, and <code>layers</code>: <code>house</code>→<code>address</code>, <code>street</code>→<code>street</code>, others dropped, <code>address</code> when none are left. Either geocoder's GeoJSON returned unchanged with <code>Cache-Control: public, max-age=300</code>; a 404 when the geocoder asked for isn't configured</td>
+<td>200, 400, 404, 429, 502, 504</td>
 </tr>
 <tr>
 <td><code>GET /v1/coverage</code></td>
@@ -547,7 +547,7 @@
 </tr>
 <tr>
 <td><code>OPENTAXRATE_PHOTON_URL</code></td>
-<td>unset (<code>/v1/suggest</code> off)</td>
+<td>unset (<code>/v1/suggest</code> without <code>country=ca</code> is a 404; the route is off if <code>PELIAS_URL</code> is unset too)</td>
 <td><code>suggest.ts</code>, via <code>server.ts</code></td>
 </tr>
 <tr>
