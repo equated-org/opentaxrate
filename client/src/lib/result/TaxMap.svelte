@@ -16,7 +16,7 @@
 	import { clearTrace, drawTrace, MAP_COLORS } from '$lib/map/layers';
 	import { blankStyle, labelFont, mutedStyle, type MapTheme } from '$lib/map/style';
 	import Inset from '$lib/map/Inset.svelte';
-	import PixelPin from '$lib/pixel/PixelPin.svelte';
+	import MapPin from './MapPin.svelte';
 	import { outlineFor, outlineName, pct } from './format';
 
 	interface Props {
@@ -128,7 +128,7 @@
 		if (!map) return;
 		const el = document.createElement('div');
 		el.className = 'otr-pin';
-		const component = mount(PixelPin, { target: el, props: { cell: 3 } });
+		const component = mount(MapPin, { target: el, props: { size: 28 } });
 		if (label) {
 			const tag = document.createElement('span');
 			tag.className = 'otr-pin-label';
@@ -293,6 +293,7 @@
 		white-space: nowrap;
 	}
 	:global(.dark .otr-pin) {
-		--pin-ink: #f5f5f5;
+		--pin-ink: #ebe7de;
+		--pin-paper: #1f1e1d;
 	}
 </style>

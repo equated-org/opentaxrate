@@ -162,7 +162,7 @@ src/lib/search/                AddressSearch (combobox), suggest() over photon/g
 src/lib/api.ts                 /v1/rate call → LookupResult (rate | refusal | limited | failed)
 src/lib/result/                RateList, Refusal, Limited, format.ts, TaxMap (lazy)
 src/lib/map/                   muted OpenFreeMap style, trace layers, circle, inset
-src/lib/pixel/                 the pixel art: wordmark, magnifier, pin, bar, progress, hourglass
+src/lib/pixel/                 the pixel art: wordmark, magnifier, bar, progress, hourglass
 static/fonts/                  Departure Mono for the wordmark (SIL OFL 1.1, license alongside)
 static/hero.webp               the hero line drawing (charcoal ink; .line-art inverts it in dark mode)
 static/showcase-map*.webp      saved map of the showcase's single address (light, dark)

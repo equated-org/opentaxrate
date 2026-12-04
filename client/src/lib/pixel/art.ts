@@ -17,22 +17,6 @@ export const MAGNIFIER = [
 	'.......##'
 ];
 
-/** Map pin: `#` outline, `o` fill, `w` the hole. */
-export const PIN = [
-	'...#####...',
-	'..#ooooo#..',
-	'.#ooooooo#.',
-	'#ooowwwooo#',
-	'#oowwwwwoo#',
-	'#oowwwwwoo#',
-	'#ooowwwooo#',
-	'.#ooooooo#.',
-	'..#ooooo#..',
-	'...#ooo#...',
-	'....#o#....',
-	'.....#.....'
-];
-
 /** Hourglass for "too many lookups". `s` is sand. */
 export const HOURGLASS = [
 	'#########',
