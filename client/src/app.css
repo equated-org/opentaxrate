@@ -91,6 +91,12 @@ body {
 	outline-offset: 2px;
 }
 
+/* Line drawings: charcoal ink on a transparent ground. In dark mode the ink
+   turns light and the hue rotation returns the blue accent to blue. */
+.dark .line-art {
+	filter: invert(1) hue-rotate(180deg) brightness(0.95);
+}
+
 /* Pixel art is drawn as SVG rects; keep the edges hard at any scale. */
 .pixelated {
 	image-rendering: pixelated;

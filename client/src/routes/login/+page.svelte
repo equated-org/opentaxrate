@@ -52,7 +52,7 @@
 
 	<main class="grid flex-1 place-items-center px-5 py-16">
 		<div class="w-full max-w-[360px]">
-			<img class="mx-auto mb-6 h-auto w-[168px]" src="/signin.webp" alt="" width="1234" height="1186" />
+			<img class="line-art mx-auto mb-6 h-auto w-[120px]" src="/signin.webp" alt="" width="521" height="600" />
 			{#if step === 'email'}
 				<form onsubmit={send}>
 					<h1 class="text-[24px] font-semibold tracking-tight">Sign in</h1>

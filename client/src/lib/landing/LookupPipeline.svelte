@@ -1,26 +1,26 @@
 <section class="lookup-pipeline" aria-label="From a street address to a sales tax rate">
 	<div class="pipeline">
 		<figure class="step address">
-			<img class="scene" src="/benchmarks/address.webp" width="1254" height="1254" alt="A house and an address envelope on a tiled platform" />
+			<img class="scene line-art" src="/benchmarks/address.webp" width="800" height="756" alt="A house with a letter in its mailbox" />
 			<figcaption>
 				<p class="label">Address in</p>
 				<p class="detail">90 W Broad St, Columbus, OH</p>
 			</figcaption>
 		</figure>
 
-		<img class="connector" src="/benchmarks/plus.webp" width="1254" height="1254" alt="" aria-hidden="true" />
+		<span class="connector" aria-hidden="true"></span>
 
 		<figure class="step lookup">
-			<img class="scene" src="/benchmarks/lookup.webp" width="1448" height="1086" alt="A map pin, neighborhood boundaries, and calculator locate the address and calculate its tax rate" />
+			<img class="scene line-art" src="/benchmarks/lookup.webp" width="981" height="918" alt="A robot arm places a map pin on a block beside a tax boundary, next to a calculator" />
 			<figcaption>
 				<p class="label">Geocode → map → calculate</p>
 			</figcaption>
 		</figure>
 
-		<img class="connector" src="/benchmarks/plus.webp" width="1254" height="1254" alt="" aria-hidden="true" />
+		<span class="connector" aria-hidden="true"></span>
 
 		<figure class="step rate">
-			<img class="scene" src="/benchmarks/rate.webp" width="1254" height="1254" alt="An example sales tax rate of 8.00% printed on a receipt" />
+			<img class="scene line-art" src="/benchmarks/rate.webp" width="719" height="800" alt="A receipt printer prints an example sales tax rate of 8.00%" />
 			<figcaption>
 				<p class="label">Sales tax rate out</p>
 			</figcaption>
@@ -76,6 +76,9 @@
 		width: 3.25rem;
 		max-width: none;
 		height: 3.25rem;
+		background:
+			linear-gradient(var(--text-muted), var(--text-muted)) center / 1.5rem 1.5px no-repeat,
+			linear-gradient(var(--text-muted), var(--text-muted)) center / 1.5px 1.5rem no-repeat;
 		align-self: start;
 		justify-self: center;
 		margin-top: clamp(6rem, 14vw, 9rem);

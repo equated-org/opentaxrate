@@ -1,26 +1,17 @@
 <script lang="ts">
-	import Pixels from '$lib/pixel/Pixels.svelte';
-	import { PIN, RATE_UPDATE, UNCERTAINTY } from '$lib/pixel/art';
-
-	/** Muted sprites use the same pixel grid as the site's other illustrations. */
-	const palette = {
-		'#': 'var(--text-muted)',
-		o: 'color-mix(in srgb, var(--clay) 45%, var(--bg))',
-		w: 'var(--bg)'
-	};
 	const ITEMS = [
 		{
-			icon: PIN,
+			icon: '/features/icon-address.webp',
 			title: 'Resolved by street address',
 			text: 'One ZIP can cross several tax boundaries. We use state address ranges and geographic boundaries to resolve your street address.'
 		},
 		{
-			icon: RATE_UPDATE,
+			icon: '/features/icon-sources.webp',
 			title: 'Sources you can check',
 			text: 'Each answer names the published data used. Rates carry effective dates; historical coverage varies by state.'
 		},
 		{
-			icon: UNCERTAINTY,
+			icon: '/features/icon-uncertain.webp',
 			title: 'Clear when it’s uncertain',
 			text: 'When the evidence cannot settle one rate, we explicitly decline the lookup. Missing data is never treated as zero.'
 		}
@@ -31,7 +22,7 @@
 	{#each ITEMS as item (item.title)}
 		<li>
 			<div class="mb-5 flex h-12 w-12 items-center justify-center">
-				<Pixels rows={item.icon} cell={3} {palette} />
+				<img class="line-art max-h-12 max-w-12" src={item.icon} alt="" />
 			</div>
 			<h2 class="text-[16px] font-semibold text-[var(--text)]">{item.title}</h2>
 			<p class="mt-3 max-w-[32rem] text-[14.5px] leading-[1.8] text-[var(--text-muted)]">{item.text}</p>

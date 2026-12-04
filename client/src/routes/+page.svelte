@@ -267,12 +267,12 @@
 		<main class="flex flex-1 flex-col">
 			<section class="flex flex-col items-center px-5 pt-[4vh] pb-20 sm:pb-24">
 				<img
-					src="/hero-pin.webp"
+					src="/hero.webp"
 					alt=""
-					width="880"
-					height="714"
+					width="1000"
+					height="523"
 					fetchpriority="high"
-					class="h-auto w-[min(72vw,330px)] select-none"
+					class="line-art h-auto w-[min(84vw,440px)] select-none"
 				/>
 				<h1 class="mt-4 text-center text-[36px] leading-[1.1] font-semibold tracking-[-0.025em] text-balance sm:text-[48px]">
 					Sales tax by street address.
