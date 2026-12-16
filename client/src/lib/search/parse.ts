@@ -47,7 +47,7 @@ export function postalCode(text: string): string | null {
 	return `${c.slice(0, 3)} ${c.slice(3)}`;
 }
 
-const clean = (s: string) => s.replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '');
+const clean = (s: string) => s.replace(/\s+/g, ' ').replace(/^[\s,]+/g, '').replace(/[\s,]+$/g, '');
 
 export function parseAddress(text: string): ParseResult {
 	// Tokens keep a trailing-comma flag, so commas can split street and city.

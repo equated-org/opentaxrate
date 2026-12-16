@@ -467,8 +467,8 @@ maintain() {
   dir=artifacts/maintenance/$run
   day=$(date -u +%F)
   mkdir -p "$dir"
-  base=$(grep -s '^DATABASE_URL=' .env | cut -d= -f2- || true)
-  url=$(echo "${base:-postgres://opentaxrate:opentaxrate@localhost:5433/opentaxrate}" | sed "s|/[^/?]*\(?.*\)\{0,1\}$|/$db|")
+  base=${DATABASE_URL:-$(grep -s '^DATABASE_URL=' .env | cut -d= -f2- || true)}
+  url=$(echo "${base:?DATABASE_URL must be set in .env or environment}" | sed "s|/[^/?]*\(?.*\)\{0,1\}$|/$db|")
   note() { echo "$(date -u +%FT%TZ) $step: $*" | tee -a "$dir/log.txt" >&2; }
   made() { [ "$(psql_server -c "select count(*) from pg_database where datname = '$db'")" = 1 ]; }
   need() { made || die "No database $db: run 'scripts/rates maintain prepare' first."; }

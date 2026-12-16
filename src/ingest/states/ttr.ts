@@ -189,7 +189,7 @@ async function fetchState(service: Service, dir?: string): Promise<GeoStateData>
     // were first read, and where one differs between two of those days, the
     // day it changed is found by halving the span (a Lochbuie annexation
     // between 2024-07-01 and 2025-01-01).
-    const snapshots = [...new Set(dates)].sort();
+    const snapshots = [...new Set(dates)].sort((a, b) => a.localeCompare(b));
     for (const date of snapshots) await readOutlines(ids, date);
     const hashOn = (id: number, date: string) => drawnOn.get(String(id))?.get(date) ?? null;
     const bisect = async (changed: number[], from: string, to: string): Promise<void> => {

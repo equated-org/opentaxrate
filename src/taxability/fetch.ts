@@ -19,6 +19,7 @@ import tls from "node:tls";
 import { copiesByUrl, downloadedBytes, sourcesRoot } from "../ingest/archive.js";
 import { readRuleFiles, RULE_FILE, RULES_DIR } from "./rules/index.js";
 
+const SAFE_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin";
 export const WATCH_FILE = path.join(RULES_DIR, "watch.json");
 const INTERMEDIATES_FILE = path.join(RULES_DIR, "intermediates.pem");
 
@@ -143,7 +144,7 @@ const NAMED: Record<string, string> = {
 const decodeEntities = (text: string) =>
   text.replace(/&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi, (whole, ref: string) => {
     if (ref[0] !== "#") return NAMED[ref] ?? whole;
-    const code = ref[1] === "x" || ref[1] === "X" ? parseInt(ref.slice(2), 16) : parseInt(ref.slice(1), 10);
+    const code = ref[1] === "x" || ref[1] === "X" ? Number.parseInt(ref.slice(2), 16) : Number.parseInt(ref.slice(1), 10);
     if (code >= 0x80 && code <= 0x9f) return WINDOWS_1252.decode(new Uint8Array([code])); // as browsers read &#146; (HTML's rule)
     return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : whole;
   });
@@ -236,7 +237,7 @@ const installed = new Map<string, boolean>();
 function has(command: string) {
   if (!installed.has(command)) {
     try {
-      execFileSync("which", [command], { stdio: "ignore" });
+      execFileSync("which", [command], { env: { ...process.env, PATH: SAFE_PATH }, stdio: "ignore" });
       installed.set(command, true);
     } catch {
       installed.set(command, false);
@@ -257,7 +258,7 @@ export function wordText(bytes: Uint8Array): string {
     const dir = mkdtempSync(path.join(tmpdir(), "otr-doc-"));
     try {
       writeFileSync(path.join(dir, "doc.doc"), bytes);
-      const out = execFileSync(command, [...args, path.join(dir, "doc.doc")], { maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
+      const out = execFileSync(command, [...args, path.join(dir, "doc.doc")], { env: { ...process.env, PATH: SAFE_PATH }, maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
       if (out.trim()) return out;
     } catch {
       // Not a Word file this tool reads: try the next, then the fallback.
@@ -274,7 +275,7 @@ export function wordText(bytes: Uint8Array): string {
     while (j < bytes.length && text8(bytes[j])) j++;
     // Four bytes or more, with a word in them (not the file's 0xFF filler).
     const run = j - i >= 4 ? WINDOWS_1252.decode(bytes.subarray(i, j)) : "";
-    if (/[A-Za-z0-9]{3}/.test(run)) runs.push(run.replace(/[\r\v\x07]/g, "\n"));
+    if (/[A-Za-z0-9]{3}/.test(run)) runs.push(run.replaceAll(String.fromCharCode(13), "\n").replaceAll(String.fromCharCode(11), "\n").replaceAll(String.fromCharCode(7), "\n"));
     i = j + 1;
   }
   // UTF-16LE text: Latin letters and Word's curly quotes and dashes, two
@@ -321,7 +322,7 @@ export function pageText(bytes: Uint8Array, options: { ignoreColumns?: string[] 
       writeFileSync(path.join(dir, "page.pdf"), bytes);
       // Reading order, not the page's layout: a two-column page laid out
       // side by side splits every sentence across its columns.
-      return execFileSync("pdftotext", [path.join(dir, "page.pdf"), "-"], { maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
+      return execFileSync("pdftotext", [path.join(dir, "page.pdf"), "-"], { env: { ...process.env, PATH: SAFE_PATH }, maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
     } catch {
       return null;
     } finally {
@@ -509,7 +510,7 @@ export async function fetchTaxabilitySources(options: { dir?: string; watchFile?
     for (const c of r.citations)
       quotes.set(c.url, [...(quotes.get(c.url) ?? []), ...(c.quote && (!r.to || r.to >= today) ? [{ rule: `${r.file} ${r.tax} ${r.code} ${r.from}`, quote: c.quote }] : [])]);
   const watched = new Set(watch.map((w) => w.url));
-  const urls = [...new Set([...watched, ...quotes.keys()])].sort();
+  const urls = [...new Set([...watched, ...quotes.keys()])].sort((a, b) => a.localeCompare(b));
   const copies = copiesByUrl();
   const root = sourcesRoot();
   const lastAsked = new Map<string, number>();
@@ -611,7 +612,7 @@ export function verifyChangedRules(ref: string, dir = RULES_DIR): { changed: str
   const before = new Map<string, string>();
   // A ref that can't be read is an error, not "every rule is new": that
   // would pass with no removal reported.
-  const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "pipe"] });
+  const git = (...args: string[]) => execFileSync("git", args, { env: { ...process.env, PATH: SAFE_PATH }, encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "pipe"] });
   try {
     git("rev-parse", "--verify", "--quiet", `${ref}^{commit}`);
   } catch {

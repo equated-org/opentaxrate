@@ -231,7 +231,7 @@ const shareOf = (t: TaxGroup, k: Condition, parts: RatePart[]) => rateOf(k, t.pa
 function outcomesOf(taxes: TaxGroup[], parts: RatePart[]): { outcomes: Outcome[]; independent?: true } {
   const none = { outcomes: [] };
   const fixed = taxes.reduce((sum, t) => sum + (t.rate ?? 0), 0);
-  const share = (t: TaxGroup, k: Condition) => shareOf(t, k, parts) ?? NaN;
+  const share = (t: TaxGroup, k: Condition) => shareOf(t, k, parts) ?? Number.NaN;
   const open = taxes.filter((t) => t.treatment === "conditional").map((t) => ({ tax: t, conditions: t.rule?.conditions ?? [] }));
   if (!open.length || open.some((o) => !o.conditions.length)) return none;
   const done = (outcomes: Outcome[], independent?: true) =>

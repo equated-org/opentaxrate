@@ -152,7 +152,7 @@ export const scoreTaxability = (rules: RuleSet, dir?: string) => loadCases(dir).
 
 export function printScore(scored: Scored[], options: { list?: boolean } = {}) {
   const count = (rows: Scored[]) => Object.fromEntries(OUTCOMES.map((o) => [o, rows.filter((r) => r.outcome === o).length]));
-  const places = [...new Set(scored.map((s) => s.case.place))].sort();
+  const places = [...new Set(scored.map((s) => s.case.place))].sort((a, b) => a.localeCompare(b));
   const row = (label: string, rows: Scored[]) => {
     const n = count(rows);
     return `${label.padEnd(6)} ${String(rows.length).padStart(5)} ${OUTCOMES.map((o) => String(n[o]).padStart(o.length + 2)).join("")}`;

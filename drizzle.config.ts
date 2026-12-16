@@ -5,6 +5,6 @@ export default defineConfig({
   out: "./migrations",
   dialect: "postgresql",
   dbCredentials: {
-    url: process.env.DATABASE_URL || "postgres://opentaxrate:opentaxrate@localhost:5432/opentaxrate",
+    url: process.env.DATABASE_URL ?? (() => { throw new Error("DATABASE_URL must be set"); })(),
   },
 });

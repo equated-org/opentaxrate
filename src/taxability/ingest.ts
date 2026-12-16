@@ -31,7 +31,7 @@ export async function archiveEvidence(urls: string[], options: { fetch?: boolean
   const missing: Array<{ url: string; reason: string }> = [];
   const lastAsked = new Map<string, number>();
   const refused = new Set<string>();
-  for (const url of [...new Set(urls)].sort()) {
+  for (const url of [...new Set(urls)].sort((a, b) => a.localeCompare(b))) {
     if (archived.has(url)) continue;
     const host = new URL(url).host;
     if (options.fetch === false || refused.has(host)) {

@@ -303,7 +303,7 @@ if (publicCheck) {
 }
 
 let failed = 0;
-for (const c of checks.sort((a, b) => parseInt(a.name) - parseInt(b.name))) {
+for (const c of checks.sort((a, b) => Number.parseInt(a.name) - Number.parseInt(b.name))) {
   const ok = c.failures.length === 0;
   if (!ok) failed++;
   console.log(`${ok ? "PASS" : "FAIL"}  ${c.name}: ${c.checked} checked${ok ? "" : `, ${c.failures.length} failing`}`);

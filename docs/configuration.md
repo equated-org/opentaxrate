@@ -7,7 +7,8 @@ Copy [.env.example](../.env.example) to `.env` for local use. Production setting
 ## Basic settings
 
 - `PORT`: API port, default `8080`.
-- `DATABASE_URL`: Postgres connection for local commands. Docker supplies its own connection; the database is exposed locally on `DB_PORT` (default `5433`).
+- `DATABASE_URL`: Postgres connection for local commands. Set it to a URL using the same unique password as `POSTGRES_PASSWORD`; Docker Compose builds its internal connection URL from that password. The database is exposed locally on `DB_PORT` (default `5433`).
+- `POSTGRES_PASSWORD`: required password for the local Compose database. Generate a unique value and keep it in the ignored `.env`; do not commit it.
 - `OPENTAXRATE_USER_AGENT`: identify your app and include a contact for source downloads.
 - `OPENTAXRATE_HISTORY_FROM`: earliest SST/Missouri history to load, default `2020-01-01`.
 

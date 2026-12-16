@@ -378,7 +378,7 @@ function ruleRows(
 ): LocalRate[] {
   const days = [
     ...new Set([...codes.values()].flatMap((c) => c.periods.flatMap((p) => [p.from, p.to ? shiftDay(p.to, 1) : null])).filter(Boolean) as string[]),
-  ].sort();
+  ].sort((a, b) => a.localeCompare(b));
   /** The codes' summed rate on a day, or null when none is in effect. */
   const rateOn = (list: string[], day: string) => {
     const live = list.flatMap((code) => (codes.get(code)?.periods ?? []).filter((p) => p.from <= day && (!p.to || p.to >= day)));
@@ -447,7 +447,7 @@ function sumByCode(rows: LocalRate[]): LocalRate[] {
       out.push(group[0]);
       continue;
     }
-    const days = [...new Set(group.flatMap((r) => [r.from, r.to ? next(r.to) : null]).filter(Boolean) as string[])].sort();
+    const days = [...new Set(group.flatMap((r) => [r.from, r.to ? next(r.to) : null]).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b));
     days.forEach((day, i) => {
       const live = group.filter((r) => r.from <= day && (!r.to || r.to >= day));
       if (!live.length) return;

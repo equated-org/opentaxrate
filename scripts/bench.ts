@@ -388,13 +388,13 @@ async function pipeline(c: Case, replayFile?: string, publicProviders?: string):
 }
 
 const notAboutAddress = (a: Answer): a is { refused: string } =>
-  "refused" in a && /^(error:|40[13] |429 |5\d\d )|isn’t active|not active|not collecting/i.test(a.refused);
+  "refused" in a && /^(?:(?:error:|40[13] |429 |5\d\d )|isn’t active|not active|not collecting)/i.test(a.refused);
 
 // ---------------------------------------------------------------------------
 
 function loadCases(): Case[] {
   const cases = new Map<string, Case>();
-  for (const file of fs.readdirSync(CASES).filter((f) => f.endsWith(".csv")).sort()) {
+  for (const file of fs.readdirSync(CASES).filter((f) => f.endsWith(".csv")).sort((a, b) => a.localeCompare(b))) {
     const [header, ...lines] = fs.readFileSync(path.join(CASES, file), "utf8").trim().split(/\r?\n/);
     const at = Object.fromEntries(header.split(",").map((h, i) => [h.trim(), i]));
     for (const line of lines) {
@@ -540,7 +540,7 @@ function report() {
         rows.set(key, row);
       }
     }
-  const keys = [...rows.keys()].filter((k) => k !== "All").sort().concat("All");
+  const keys = [...rows.keys()].filter((k) => k !== "All").sort((a, b) => a.localeCompare(b)).concat("All");
   const table = keys.map((k) => ({
     row: k,
     cells: Object.fromEntries(

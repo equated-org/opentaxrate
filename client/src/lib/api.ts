@@ -4,6 +4,12 @@
  */
 import type { Geometry, MultiPolygon, Polygon } from 'geojson';
 
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end--;
+  return value.slice(0, end);
+}
+
 export type RateKind = 'state' | 'county' | 'city' | 'district';
 export type Match = 'statewide' | 'street' | 'zip4' | 'zip5' | 'map' | 'zip_area' | 'authority';
 export type Accuracy = 'rooftop' | 'parcel' | 'point' | 'interpolated';
@@ -265,7 +271,7 @@ export type FixtureName = (typeof FIXTURES)[number];
 /** PUBLIC_API_URL; empty means this page's own origin (the dev proxy). */
 export function apiBase(): string {
 	const configured = import.meta.env.PUBLIC_API_URL;
-	return (configured === undefined ? 'http://localhost:8080' : configured).replace(/\/+$/, '');
+	return trimTrailingSlashes((configured === undefined ? 'http://localhost:8080' : configured));
 }
 
 export function rateUrl(q: RateQuery, trace: boolean): string {

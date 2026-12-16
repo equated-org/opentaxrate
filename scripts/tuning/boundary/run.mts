@@ -13,6 +13,7 @@
 // alternatives} or {id, refused}.
 import fs from "node:fs";
 import path from "node:path";
+import { csv } from "../stats.js";
 
 const [name, ...states] = process.argv.slice(2);
 if (!name || !states.length) {
@@ -29,9 +30,7 @@ const { addressRates } = await import("../../../src/rates/index.ts");
 const { client } = await import("../../../src/db/client.ts");
 
 for (const state of states) {
-  const lines = fs.readFileSync(path.join(ROOT, state, "points.csv"), "utf8").trim().split("\n");
-  const head = lines[0].split(",");
-  const points = lines.slice(1).map((l) => Object.fromEntries(l.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map((v, i) => [head[i], v])));
+  const points = csv(fs.readFileSync(path.join(ROOT, state, "points.csv"), "utf8"));
   const out: string[] = [];
   let next = 0;
   const worker = async () => {

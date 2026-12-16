@@ -320,7 +320,7 @@ function spans(quarters: Map<string, Line[]>, typeOf: Map<string, string>): GeoR
     }
     byQuarter.set(start, rates);
   }
-  const starts = [...byQuarter.keys()].sort();
+  const starts = [...byQuarter.keys()].sort((a, b) => a.localeCompare(b));
   const keys = new Set([...byQuarter.values()].flatMap((q) => [...q.keys()]));
   const rows: GeoRateRow[] = [];
   for (const key of keys) {

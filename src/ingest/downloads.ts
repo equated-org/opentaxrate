@@ -204,7 +204,7 @@ async function tigerYear(local: Array<{ name: string }>) {
   const years = local
     .map((l) => /^tl_(\d{4})_us_county\.zip$/.exec(l.name)?.[1])
     .filter(Boolean) as string[];
-  if (years.length) return years.sort().at(-1)!;
+  if (years.length) return years.sort((a, b) => a.localeCompare(b)).at(-1)!;
   for (let year = new Date().getFullYear(); year > 2020; year--) {
     const head = await fetch(`${TIGER}/TIGER${year}/COUNTY/tl_${year}_us_county.zip`, { method: "HEAD" });
     if (head.ok) return String(year);

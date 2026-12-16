@@ -21,6 +21,8 @@ import path from "node:path";
 import { sourcesRoot } from "./ingest/archive.js";
 import { pageText } from "./taxability/fetch.js";
 
+const SAFE_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin";
+
 export interface PdfText {
   sha256: string;
   /** Each page's text, form feeds removed; empty strings for pages with no text layer.
@@ -90,7 +92,7 @@ let version: string | undefined;
 const pdftotextVersion = () => {
   if (version === undefined) {
     try {
-      version = execFileSync("pdftotext", ["-v"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim().split("\n")[0] || "pdftotext";
+      version = execFileSync("pdftotext", ["-v"], { env: { ...process.env, PATH: SAFE_PATH }, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim().split("\n")[0] || "pdftotext";
     } catch (error) {
       // pdftotext -v prints to stderr on some versions.
       version = String((error as { stderr?: Buffer }).stderr ?? "pdftotext").trim().split("\n")[0] || "pdftotext";
@@ -107,7 +109,7 @@ export function pdfPages(bytes: Uint8Array, options: { layout?: boolean } = {}):
   try {
     writeFileSync(path.join(dir, "doc.pdf"), bytes);
     const args = ["-enc", "UTF-8", ...(options.layout ? ["-layout"] : []), path.join(dir, "doc.pdf"), "-"];
-    const out = execFileSync("pdftotext", args, { maxBuffer: 256 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
+    const out = execFileSync("pdftotext", args, { env: { ...process.env, PATH: SAFE_PATH }, maxBuffer: 256 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
     const pages = out.split("\f");
     if (pages.length > 1 && !pages.at(-1)!.trim()) pages.pop();
     return pages.map((p) => p.replace(/\s+$/, ""));

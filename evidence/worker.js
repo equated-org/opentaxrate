@@ -297,7 +297,13 @@ function mainPart(html) {
 		const end = lower.lastIndexOf('</main>');
 		return html.slice(main, end > main ? end + 7 : html.length);
 	}
-	const marked = lower.search(/<[a-z]+[^>]*(role="main"|id="main-?content")[^>]*>/);
+	let marked = -1;
+	for (const tag of lower.matchAll(/<[^>]*>/g)) {
+		if (/^<[a-z]/.test(tag[0]) && /(?:\srole="main"|\sid="main-?content")/.test(tag[0])) {
+			marked = tag.index;
+			break;
+		}
+	}
 	if (marked < 0) return html;
 	const footer = lower.indexOf('<footer', marked);
 	return html.slice(marked, footer > marked ? footer : html.length);
@@ -394,7 +400,10 @@ function markdown(md) {
 		if (t.endsWith('|') && !t.endsWith('\\|')) t = t.slice(0, -1);
 		return t.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'));
 	};
-	const rule = (line) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(line);
+	const rule = (line) => {
+		const cells = line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|');
+		return cells.length > 0 && cells.every((cell) => /^:?-{2,}:?$/.test(cell.trim()));
+	};
 	const lines = String(md).replace(/\r\n?/g, '\n').split('\n');
 	const out = [];
 	for (let i = 0; i < lines.length; ) {
@@ -403,9 +412,10 @@ function markdown(md) {
 			i++;
 			continue;
 		}
-		const heading = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line);
+		const heading = /^( {0,3})(#{1,6})\s+(.+)$/.exec(line);
 		if (heading) {
-			out.push(`<h${Math.min(heading[1].length + 2, 5)}>${inline(heading[2])}</h${Math.min(heading[1].length + 2, 5)}>`);
+			const content = heading[3].replace(/[\t ]+#+[\t ]*$/, '').trimEnd();
+			out.push(`<h${Math.min(heading[2].length + 2, 5)}>${inline(content)}</h${Math.min(heading[2].length + 2, 5)}>`);
 			i++;
 			continue;
 		}
@@ -490,7 +500,7 @@ function renderText(text, marks, mode) {
 	}
 	// Breaks: each run of whitespace with a line break in it.
 	const breaks = [];
-	for (const b of text.matchAll(/\s*\n\s*/g)) {
+	for (const b of text.matchAll(/[\t \r]*(?:\n[\t \r]*)+/g)) {
 		const newlines = b[0].split('\n').length - 1;
 		breaks.push({ start: b.index, end: b.index + b[0].length, kind: mode === 'lines' ? 'line' : newlines >= 2 ? 'para' : 'join' });
 	}

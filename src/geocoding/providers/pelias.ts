@@ -2,8 +2,14 @@ import { matchesAddress } from "./match.js";
 import { geocoderJson, GeocoderError, metresBetween, validPoint, type AddressToLocate, type SourcedPoint } from "../types.js";
 import { PARAMS } from "../../params.js";
 
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end--;
+  return value.slice(0, end);
+}
+
 export async function peliasPoint(a: AddressToLocate, signal: AbortSignal): Promise<SourcedPoint | null> {
-  const url = new URL(`${process.env.PELIAS_URL!.replace(/\/+$/, "")}/v1/search`);
+  const url = new URL(`${trimTrailingSlashes(process.env.PELIAS_URL!)}/v1/search`);
   url.search = new URLSearchParams({ text: `${a.street}, ${a.city}, ${a.state} ${a.zip ?? ""}`,
     "boundary.country": "USA", layers: "address", size: "5" }).toString();
   const body = await geocoderJson(url, signal);

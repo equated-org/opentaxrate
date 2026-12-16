@@ -34,12 +34,14 @@
 //   npx tsx scripts/check-links.mts --self-test   tests the merge and the
 //   error classes offline (no build, no network) and exits.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { X509Certificate } from "node:crypto";
 import tls from "node:tls";
 import { trustListedIntermediates } from "../src/taxability/fetch.js";
 
+const SAFE_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const BUILD = path.join(ROOT, "client/build");
 const EVIDENCE = "https://evidence.opentaxrate.com";
@@ -51,7 +53,7 @@ const OFFLINE_FILE = path.join(ROOT, "client/src/lib/offline-originals.json");
 
 const args = process.argv.slice(2);
 const opt = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
-const OUT = opt("--out") ?? "/tmp/otr-links";
+const OUT = opt("--out") ?? mkdtempSync(path.join(tmpdir(), "otr-links-"));
 const DB = opt("--db");
 
 type Class = "ok" | "redirect" | "broken" | "blocked" | "timeout" | "unreachable" | "skipped";
@@ -177,13 +179,18 @@ const walk = (dir: string, keep: (f: string) => boolean, out: string[] = []) => 
 /** A bare URL in prose, as GitHub links it: trailing punctuation and an
  *  unbalanced closing parenthesis are the sentence's, not the URL's. */
 function bare(url: string) {
-  for (;;) {
-    const trimmed = url.replace(/[.,;:!?*_]+$/, "");
-    const opens = (trimmed.match(/\(/g) ?? []).length, closes = (trimmed.match(/\)/g) ?? []).length;
-    const next = trimmed.endsWith(")") && closes > opens ? trimmed.slice(0, -1) : trimmed;
-    if (next === url) return url;
-    url = next;
+  const trailingPunctuation = new Set([".", ",", ";", ":", "!", "?", "*", "_"]);
+  while (url.length && trailingPunctuation.has(url.at(-1)!)) url = url.slice(0, -1);
+  let opens = 0, closes = 0;
+  for (const character of url) {
+    if (character === "(") opens++;
+    else if (character === ")") closes++;
   }
+  while (url.endsWith(")") && closes > opens) {
+    url = url.slice(0, -1);
+    closes--;
+  }
+  return url;
 }
 const rel = (f: string) => path.relative(ROOT, f);
 const hrefs = (html: string) => [...html.matchAll(/<a\b[^>]*?\shref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => m[1] ?? m[2]);
@@ -200,7 +207,7 @@ for (const f of walk(BUILD, (f) => f.endsWith("__data.json"))) {
 for (const f of walk(path.join(BUILD, "_app"), (f) => f.endsWith(".js"))) {
   for (const m of readFileSync(f, "utf8").matchAll(/(?:href=\\?"|["'`])(https?:\/\/[^"'`\\\s<>{}$]+)/g)) {
     const u = m[1];
-    if (/^https?:\/\/(www\.w3\.org|localhost|127\.)|\.invalid\//.test(u) || NOT_LINKS.has(u) || /tiles\.|openfreemap|photon\.komoot|geoapify\.com\/v1|\/v1\/|svelte\.dev\/e\//.test(u)) continue;
+    if (/^(?:https?:\/\/(?:www\.w3\.org|localhost|127\.)|\.invalid\/)/.test(u) || NOT_LINKS.has(u) || /tiles\.|openfreemap|photon\.komoot|geoapify\.com\/v1|\/v1\/|svelte\.dev\/e\//.test(u)) continue;
     add(u, `site JS ${rel(f).replace(/-[A-Za-z0-9_-]{8}\.js$/, ".js")}`);
   }
 }
@@ -214,13 +221,35 @@ function siteLink(h: string, from: string, where: string) {
 }
 
 // The docs and README.
+function withoutMarkdownCode(source: string): string {
+  const output: string[] = [];
+  let fenced = false;
+  for (const line of source.split("\n")) {
+    if (line.trimStart().startsWith("```")) {
+      fenced = !fenced;
+      continue;
+    }
+    if (fenced) continue;
+    let clean = "", index = 0;
+    while (index < line.length) {
+      const open = line.indexOf("`", index);
+      if (open < 0) { clean += line.slice(index); break; }
+      clean += line.slice(index, open);
+      const close = line.indexOf("`", open + 1);
+      if (close < 0) { clean += line.slice(open); break; }
+      index = close + 1;
+    }
+    output.push(clean);
+  }
+  return output.join("\n");
+}
 const docs = [path.join(ROOT, "README.md"), ...walk(path.join(ROOT, "docs"), (f) => /\.(html|md)$/.test(f))];
 for (const f of docs) {
   let text = readFileSync(f, "utf8");
   const found: string[] = [];
   if (f.endsWith(".html")) found.push(...hrefs(text));
   else {
-    text = text.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
+    text = withoutMarkdownCode(text);
     for (const m of text.matchAll(/\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g)) found.push(m[1]);
     for (const m of text.matchAll(/^\s*\[[^\]^][^\]]*\]:\s*(\S+)/gm)) found.push(m[1]);
     for (const m of text.matchAll(/<(https?:\/\/[^>\s]+)>/g)) found.push(m[1]);
@@ -252,7 +281,7 @@ for (const f of readdirSync(rulesDir).filter((f) => /^(us|ca)-.*\.json$/.test(f)
 // The API's citations (archived links included), from a release database.
 const pinnedHashes = new Set<string>();
 if (DB) {
-  const rows = execFileSync("psql", [DB, "-Atc", "select c::text from taxability_rules, jsonb_array_elements(citations) c"], { encoding: "utf8", maxBuffer: 1 << 28 }).trim().split("\n");
+  const rows = execFileSync("psql", [DB, "-Atc", "select c::text from taxability_rules, jsonb_array_elements(citations) c"], { env: { ...process.env, PATH: SAFE_PATH }, encoding: "utf8", maxBuffer: 1 << 28 }).trim().split("\n");
   const today = new Date().toISOString().slice(0, 10).replaceAll("-", "");
   for (const row of rows.filter(Boolean)) {
     const c = JSON.parse(row) as { url: string; archived?: string };
@@ -319,7 +348,7 @@ async function attempt(url: string, method: "HEAD" | "GET") {
   return { status: r.status, final: r.url, headers: r.headers, body };
 }
 async function check(url: string): Promise<Omit<Result, "where">> {
-  if (/^https?:\/\/(localhost|127\.|0\.0\.0\.0|example\.(com|org))|[{}<>]|\$\{|\/YOUR|\.\.\.$/.test(url) || /^https?:\/\/[^/]*\.invalid\b/.test(url) || /^https?:\/\/[^/]*\.(local|internal|test)\b/.test(url)) return { url, class: "skipped", note: "placeholder or local address" };
+  if (/^(?:https?:\/\/(?:localhost|127\.|0\.0\.0\.0|example\.(?:com|org))|[{}<>]|\$\{|\/YOUR|\.\.\.$)/.test(url) || /^https?:\/\/[^/]*\.invalid\b/.test(url) || /^https?:\/\/[^/]*\.(local|internal|test)\b/.test(url)) return { url, class: "skipped", note: "placeholder or local address" };
   // HEAD first; GET when HEAD fails or errs (many servers mishandle HEAD),
   // and GET once more after a pause for a dropped connection or a 5xx.
   let r: Awaited<ReturnType<typeof attempt>> | undefined;
@@ -341,7 +370,10 @@ async function check(url: string): Promise<Omit<Result, "where">> {
     const cause = (err as { cause?: { code?: string; message?: string } }).cause;
     return errorResult(url, String(cause?.code ?? (err as Error).name), cause?.message);
   }
-  const redirected = r.final.replace(/\/$/, "") !== url.replace(/#.*$/, "").replace(/\/$/, "");
+  const withoutFinalSlash = (value: string) => value.endsWith("/") ? value.slice(0, -1) : value;
+  const fragment = url.indexOf("#");
+  const withoutFragment = fragment < 0 ? url : url.slice(0, fragment);
+  const redirected = withoutFinalSlash(r.final) !== withoutFinalSlash(withoutFragment);
   if (challenge(r.status, r.headers, r.body)) return { url, class: "blocked", status: r.status, note: "bot challenge or access-denied page", ...(redirected ? { final: r.final } : {}) };
   if (r.status === 403 || r.status === 429 || r.status === 401) return { url, class: "blocked", status: r.status, ...(redirected ? { final: r.final } : {}) };
   if (r.status >= 400) return { url, class: "broken", status: r.status, ...(redirected ? { final: r.final } : {}) };
@@ -367,7 +399,7 @@ async function runHost([host, urls]: [string, string[]]) {
   for (const url of urls) {
     const t = Date.now();
     const r = host === "invalid" ? { url, class: "broken" as const, note: "not a valid URL" } : await check(url);
-    results.push({ ...r, where: [...links.get(url)!].sort(), ...(cited.has(url) ? { cited: true } : {}) });
+    results.push({ ...r, where: [...links.get(url)!].sort((a, b) => a.localeCompare(b)), ...(cited.has(url) ? { cited: true } : {}) });
     if (++done % 100 === 0) console.error(`${done}/${total}`);
     await sleep(Math.max(0, 1000 - (Date.now() - t)));
   }
@@ -403,7 +435,8 @@ for (const [key, where] of internal) {
 }
 
 // ---------- report ----------
-mkdirSync(OUT, { recursive: true });
+mkdirSync(OUT, { recursive: true, mode: 0o700 });
+if ((statSync(OUT).mode & 0o022) !== 0) throw new Error(`Output directory is writable by other users: ${OUT}`);
 results.sort((a, b) => a.url.localeCompare(b.url));
 writeFileSync(path.join(OUT, "results.json"), JSON.stringify(results, null, 1));
 const count = (c: Class) => results.filter((r) => r.class === c).length;

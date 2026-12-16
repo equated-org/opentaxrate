@@ -1,3 +1,9 @@
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end--;
+  return value.slice(0, end);
+}
+
 /**
  * Address suggestions as the visitor types, relayed to a geocoder over a
  * private network, so the geocoder itself never has to be public. The answer
@@ -34,7 +40,7 @@ const query = z.object({
   country: z.preprocess((v) => (typeof v === "string" ? v.trim().toLowerCase() || undefined : v), z.enum(["ca", "us"]).optional()),
 });
 
-const baseUrl = (url: string | undefined) => url?.trim().replace(/\/+$/, "") || undefined;
+const baseUrl = (url: string | undefined) => trimTrailingSlashes(url?.trim() ?? "") || undefined;
 
 async function relay(c: Context, url: string, clean: (body: any) => unknown = (body) => body) {
   try {

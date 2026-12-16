@@ -126,7 +126,7 @@ export const ADDRESS_RATE_STATES = [...new Set([
   ...MAP_STATES,
   "CA",
   ...Object.keys(PROVINCES),
-])].sort();
+])].sort((a, b) => a.localeCompare(b));
 
 /** California's state rate, the part every address shares. */
 const CA_STATE_RATE = 0.0725;

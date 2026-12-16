@@ -50,7 +50,7 @@ export async function refreshAddressRates({ states = [], dir, force = false, log
   const loaded = new Map(
     (await db.select().from(salesTaxDataReleases)).map((r) => [`${r.state}:${r.kind}`, r.file]),
   );
-  for (const state of [...new Set(files.map((f) => f.state))].sort()) {
+  for (const state of [...new Set(files.map((f) => f.state))].sort((a, b) => a.localeCompare(b))) {
     if (!wanted(state)) continue;
     const rates = files.find((f) => f.state === state && f.kind === "rates");
     const boundaries = files.find((f) => f.state === state && f.kind === "boundaries");

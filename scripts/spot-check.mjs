@@ -1,3 +1,9 @@
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end--;
+  return value.slice(0, end);
+}
+
 #!/usr/bin/env node
 // A quick, reproducible accuracy check that needs nothing but Node 22 and a
 // network: it samples addresses from the public benchmark dataset (the
@@ -20,7 +26,7 @@ const args = Object.fromEntries(
 );
 const n = Number(args.n ?? 30);
 const seed = Number(args.seed ?? Date.now() % 100000);
-const api = (args.api ?? "https://api.opentaxrate.com").replace(/\/+$/, "");
+const api = trimTrailingSlashes(args.api ?? "https://api.opentaxrate.com");
 const key = process.env.OPENTAXRATE_API_KEY;
 const hosted = api === "https://api.opentaxrate.com";
 // The public tier's per-minute limit, with room to spare.
@@ -42,7 +48,7 @@ async function cases(file) {
 // mulberry32: a small seeded generator, so a sample can be repeated.
 function random(a) {
   return () => {
-    a = (a + 0x6d2b79f5) | 0;
+    a = Math.trunc((a + 0x6d2b79f5) % 0x100000000);
     let t = Math.imul(a ^ (a >>> 15), 1 | a);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -58,7 +64,11 @@ for (let i = all.length - 1; i > 0; i--) {
 const sample = all.slice(0, n);
 console.log(`Dataset v${config.version}: ${all.length} labelled addresses; asking ${api} about ${sample.length} (seed ${seed}).\n`);
 
-const pct = (r) => `${(r * 100).toFixed(3).replace(/\.?0+$/, "")}%`;
+const pct = (r) => {
+  const fixed = (r * 100).toFixed(3);
+  const trimmed = fixed.replace(/0+$/, "").replace(/\.$/, "");
+  return `${trimmed}%`;
+};
 const tally = { right: 0, wrong: 0, declined: 0, unanswered: 0 };
 for (const [i, c] of sample.entries()) {
   if (i > 0 && pause) await new Promise((resolve) => setTimeout(resolve, pause));

@@ -54,7 +54,7 @@ export interface Breakdown {
 
 /** Two breakdowns name the same jurisdictions at the same rates. */
 export const sameBreakdown = (a: { parts: RatePart[] }, b: { parts: RatePart[] }) => {
-  const key = (x: { parts: RatePart[] }) => x.parts.map((p) => `${p.code}=${p.rate}`).sort().join(" ");
+  const key = (x: { parts: RatePart[] }) => x.parts.map((p) => `${p.code}=${p.rate}`).sort((a, b) => a.localeCompare(b)).join(" ");
   return key(a) === key(b);
 };
 

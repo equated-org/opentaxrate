@@ -40,7 +40,7 @@ export function parseColor(value: string): Rgba | null {
 	if (m) {
 		let hex = m[1];
 		if (hex.length === 3 || hex.length === 4) hex = [...hex].map((c) => c + c).join('');
-		const n = (i: number) => parseInt(hex.slice(i, i + 2), 16) / 255;
+		const n = (i: number) => Number.parseInt(hex.slice(i, i + 2), 16) / 255;
 		return [n(0), n(2), n(4), hex.length === 8 ? n(6) : 1];
 	}
 	m = v.match(/^rgba?\(([^)]+)\)$/);
@@ -51,7 +51,7 @@ export function parseColor(value: string): Rgba | null {
 	m = v.match(/^hsla?\(([^)]+)\)$/);
 	if (m) {
 		const [h, s, l, a = '1'] = m[1].split(/[\s,/]+/).filter(Boolean);
-		const [r, g, b] = hslToRgb(parseFloat(h), parseFloat(s) / 100, parseFloat(l) / 100);
+		const [r, g, b] = hslToRgb(Number.parseFloat(h), Number.parseFloat(s) / 100, Number.parseFloat(l) / 100);
 		return [r, g, b, Number(a)];
 	}
 	return null;

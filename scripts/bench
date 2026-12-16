@@ -30,7 +30,7 @@ set -eu
 cd "$(dirname "$0")/.."
 # Every set reads the same database: the given one, else the stack's (.env).
 DATABASE_URL=${DATABASE_URL:-$(grep -s '^DATABASE_URL=' .env | cut -d= -f2-)}
-export DATABASE_URL=${DATABASE_URL:-postgres://opentaxrate:opentaxrate@localhost:5433/opentaxrate}
+export DATABASE_URL=${DATABASE_URL:?Set DATABASE_URL in .env or environment}
 # Which splits are dev and eval, and the dataset version: bench/benchmark.json.
 config() { node -p "require('./bench/benchmark.json')$1"; }
 DEV=$(config ".dev.join(' ')")

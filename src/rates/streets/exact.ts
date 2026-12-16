@@ -162,7 +162,7 @@ export function bestRows(
   // a direction only one side states ("E Jackson Ave" filed as "E Jackson
   // Ave N") is silence, not a clash.
   const directions = (pre: string, post: string) =>
-    [pre, post].filter(Boolean).sort().join(" ");
+    [pre, post].filter(Boolean).sort((a, b) => a.localeCompare(b)).join(" ");
   const wanted = directions(street.preDirectional, street.postDirectional);
   const within = (a: string, b: string) =>
     a.split(" ").filter(Boolean).every((d) => b.split(" ").includes(d));

@@ -10,7 +10,12 @@ import { writeFileSync } from 'node:fs';
 import { EXAMPLES, SAME_ZIP } from '../src/lib/examples.ts';
 import { clipRing, ringsOf, type Point } from '../src/lib/map/clip.ts';
 
-const api = (process.env.API ?? 'https://api.opentaxrate.com').replace(/\/+$/, '');
+const trimTrailingSlashes = (value: string) => {
+	let end = value.length;
+	while (end > 0 && value[end - 1] === '/') end--;
+	return value.slice(0, end);
+};
+const api = trimTrailingSlashes(process.env.API ?? 'https://api.opentaxrate.com');
 const checkOnly = process.argv.includes('--check');
 const pause = api.startsWith('https://api.opentaxrate.com') ? 6500 : 0;
 

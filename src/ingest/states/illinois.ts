@@ -121,7 +121,7 @@ export const illinois: GeoState = {
       }
       until = shiftDay(latestStart(locations) ?? editionStart, -1);
     }
-    const coverFrom = [...earliest.values()].sort().at(-1) ?? "9999-12-31";
+    const coverFrom = [...earliest.values()].sort((a, b) => a.localeCompare(b)).at(-1) ?? "9999-12-31";
 
     const shapes: GeoStateData["shapes"] = (await fetchLayer(POLYGONS)).flatMap((f) => {
       const code = String(f.attributes.CC_CODE ?? "").trim();

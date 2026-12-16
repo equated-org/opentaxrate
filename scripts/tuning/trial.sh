@@ -22,7 +22,8 @@ NAME=$1; PARAMS_JSON=${2:-}
 TUNE_DIR=${TUNE_DIR:-$ROOT/artifacts/tuning}
 POOL=$ROOT/artifacts/bench/pool
 SPLITS=${SPLITS:-batch1 batch-dev batch2 batch3 batch4 batch5 round2}
-DB=${DATABASE_URL:-postgres://opentaxrate:opentaxrate@localhost:5433/opentaxrate}
+DB=${DATABASE_URL:-$(grep -s '^DATABASE_URL=' "$ROOT/.env" | cut -d= -f2-)}
+: "${DB:?Set DATABASE_URL in .env or environment}"
 mkdir -p "$TUNE_DIR"
 # Trials share the replay files, which each rewrites as answers arrive: one
 # at a time.
@@ -32,9 +33,9 @@ n=0; finished=0
 for split in $SPLITS; do
   n=$((n + 1))
   dir=$TUNE_DIR/$NAME/$split; rm -rf "$dir"; mkdir -p "$dir"
-  ( cd "$ROOT"; set -a; [ -f .env ] && . ./.env; [ -n "${KEYS_ENV:-}" ] && . "$KEYS_ENV"; set +a
+  ( cd "$ROOT"; set -a; [[ -f .env ]] && . ./.env; [[ -n "${KEYS_ENV:-}" ]] && . "$KEYS_ENV"; set +a
     unset TX_CPA_CLIENT_ID TX_CPA_CLIENT_SECRET STRIPE_SECRET_KEY NOMINATIM_URL ${DROP:-}
-    [ -n "${EXTRA:-}" ] && export ${EXTRA}
+    [[ -n "${EXTRA:-}" ]] && export ${EXTRA}
     # A replayed answer mustn't count against today's cap; a live call over
     # the provider's own quota just fails, and a failure isn't kept.
     export STATE_LOOKUPS=${TRIAL_STATE_LOOKUPS-MO} OTR_PARAMS="$PARAMS_JSON" DATABASE_URL="$DB" GEOCODIO_DAILY_CAP=1000000 NOMINATIM_DISABLED=true
@@ -46,4 +47,4 @@ done
 wait
 for split in $SPLITS; do grep -q ' kept$' "$TUNE_DIR/$NAME/$split.log" && finished=$((finished + 1)); done
 echo "$NAME: $finished/$n splits finished"
-[ "$finished" = "$n" ]
+[[ "$finished" = "$n" ]]

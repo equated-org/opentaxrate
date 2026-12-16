@@ -218,7 +218,7 @@ export async function geoRateAt(
       other = rateOf(state, across, rates, addressKey);
     } catch (error) {
       if (!(error instanceof RateError)) throw error;
-      other = { rate: NaN, parts: [], locationCode: "" };
+      other = { rate: Number.NaN, parts: [], locationCode: "" };
     }
     const breakdownDiffers = other.rate === answer.rate && !sameBreakdown(other, answer);
     if (!breakdownOnly && (other.rate !== answer.rate || (breakdownDiffers && PARAMS.breakdownMustAgree))) {

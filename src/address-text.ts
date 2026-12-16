@@ -41,7 +41,7 @@ const NAMES = [...Object.entries(PLACES), ["QC", "Québec"]]
   .map(([code, name]) => [code, name.toLowerCase().split(" ")] as const)
   .sort((a, b) => b[1].length - a[1].length);
 
-const clean = (s: string) => s.replace(/\s+/g, " ").replace(/^[\s,]+|[\s,]+$/g, "");
+const clean = (s: string) => s.replace(/\s+/g, " ").replace(/^[\s,]+/g, "").replace(/[\s,]+$/g, "");
 
 export function parseAddress(text: string): ParseResult {
   // Tokens keep a trailing-comma flag, so commas can split street and city.

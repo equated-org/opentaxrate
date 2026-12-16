@@ -117,7 +117,7 @@ Cloudflare Pages.
 You can also deploy without git:
 
 ```sh
-cd client && pnpm build && npx wrangler pages deploy build --project-name opentaxrate
+cd client && pnpm build && pnpm exec wrangler pages deploy build --project-name opentaxrate
 ```
 
 ### Any other static host

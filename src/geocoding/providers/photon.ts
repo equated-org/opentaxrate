@@ -1,3 +1,9 @@
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end--;
+  return value.slice(0, end);
+}
+
 /**
  * A self-hosted Photon (PHOTON_URL), OpenStreetMap's house points. A search
  * suggestion is not a match: only a house whose returned address matches the
@@ -23,7 +29,7 @@ interface Feature {
 export async function photonPoint(a: AddressToLocate, signal: AbortSignal): Promise<SourcedPoint | null> {
   const requested = parseStreet(a.street);
   if (!requested || requested.streetKey === "POBOX") return null;
-  const url = new URL(`${process.env.PHOTON_URL!.trim().replace(/\/+$/, "")}/api`);
+  const url = new URL(`${trimTrailingSlashes(process.env.PHOTON_URL!.trim())}/api`);
   url.search = new URLSearchParams({
     q: [a.street, a.city, `${normalized(a.state)} ${a.zip ?? ""}`.trim()].join(", "),
     countrycode: "US",

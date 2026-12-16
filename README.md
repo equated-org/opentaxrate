@@ -111,7 +111,7 @@ Requires Node 22+ and pnpm.
 ```bash
 pnpm install
 cp .env.example .env # first setup only
-export DATABASE_URL=postgres://opentaxrate:opentaxrate@localhost:5433/opentaxrate
+# Fill POSTGRES_PASSWORD and DATABASE_URL in .env; use a unique password (e.g. openssl rand -hex 24) in both URLs
 docker compose up -d db
 pnpm migrate
 pnpm refresh OH

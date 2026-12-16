@@ -228,7 +228,10 @@ export function openRouterPicker(model: string, options: { timeoutMs?: number } 
       const reply = (await response.json()) as { choices?: Array<{ message?: { content?: string } }>; usage?: { cost?: number } };
       secondSpend.calls++;
       secondSpend.cost += reply.usage?.cost ?? 0;
-      const said = (reply.choices?.[0]?.message?.content ?? "").trim().replace(/^["'`*\s]+|["'`*.\s]+$/g, "");
+      let said = (reply.choices?.[0]?.message?.content ?? "").trim();
+      const trimChars = new Set(["\"", "'", "`", "*", ".", " ", "\t", "\n", "\r"]);
+      while (said.length && trimChars.has(said[0])) said = said.slice(1);
+      while (said.length && trimChars.has(said.at(-1)!)) said = said.slice(0, -1);
       return ids.includes(said) ? { choice: said, confidence: 1 } : null;
     } catch {
       return null;

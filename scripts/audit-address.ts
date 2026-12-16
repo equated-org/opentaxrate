@@ -45,7 +45,7 @@ const rows: Nad[] = fs.readFileSync(file, "utf8").split("\n").filter(Boolean).ma
 
 const clean = (v: unknown) => {
   const s = String(v ?? "").trim();
-  return /^(|NOT STATED|UNKNOWN|NULL|NONE)$/i.test(s) ? "" : s.replace(/\s+/g, " ");
+  return /^(NOT STATED|UNKNOWN|NULL|NONE)$/i.test(s) ? "" : s.replace(/\s+/g, " ");
 };
 const DIRECTIONS: Record<string, string> = {
   NORTH: "N", SOUTH: "S", EAST: "E", WEST: "W", NORTHEAST: "NE", NORTHWEST: "NW", SOUTHEAST: "SE", SOUTHWEST: "SW",

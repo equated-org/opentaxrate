@@ -23,6 +23,7 @@ import path from "node:path";
 import { onePagePdf, readPage, TRANSCRIBE_PROMPT, wordDiff, type MachinePage, type MachineTranscription } from "../src/pdf-machine.js";
 import { pdfFilesByHash, textDir, type PdfText } from "../src/pdf-text.js";
 
+const SAFE_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin";
 const PRIMARY = "google/gemini-3.1-flash-lite";
 const ALTERNATE = "google/gemini-2.5-flash-lite";
 /** A dense typed page is under 1,500 tokens; past this a model is looping. */
@@ -31,7 +32,17 @@ const MAX_TOKENS = 6_000;
 const WORST_CALL = (MAX_TOKENS * 1.5) / 1e6 + 0.002;
 
 /** A looping model's tail: a long run of dot leaders to the end. */
-const DOT_LOOP = /(?:[ \t]*\.){40,}\s*$/;
+const stripDotLoop = (text: string) => {
+  let index = text.length;
+  while (index > 0 && /\s/.test(text[index - 1])) index--;
+  let dots = 0;
+  while (index > 0 && text[index - 1] === ".") {
+    dots++;
+    index--;
+    while (index > 0 && (text[index - 1] === " " || text[index - 1] === "\t")) index--;
+  }
+  return dots >= 40 ? text.slice(0, index) : text;
+};
 
 const arg = (name: string) => {
   const i = process.argv.indexOf(name);
@@ -48,7 +59,7 @@ if (!key && !dryRun) {
 
 /** The pages (1-based) with an image on them, by pdfimages. */
 const imagePages = (file: string) => {
-  const out = execFileSync("pdfimages", ["-list", file], { encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] });
+  const out = execFileSync("pdfimages", ["-list", file], { env: { ...process.env, PATH: SAFE_PATH }, encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] });
   return new Set(out.split("\n").slice(2).map((line) => Number(line.trim().split(/\s+/)[0])).filter((n) => n > 0));
 };
 
@@ -56,7 +67,7 @@ const files = pdfFilesByHash();
 /** Each PDF with a scanned page and no transcription yet, and the pages to read. */
 const scans: Array<{ sha256: string; count: number; read: number[] }> = [];
 const missing: string[] = [];
-for (const name of readdirSync(textDir()).sort()) {
+for (const name of readdirSync(textDir()).sort((a, b) => a.localeCompare(b))) {
   const m = /^([0-9a-f]{64})\.json$/.exec(name);
   if (!m || existsSync(path.join(textDir(), `${m[1]}.machine.json`))) continue;
   const text = JSON.parse(readFileSync(path.join(textDir(), name), "utf8")) as PdfText;
@@ -99,7 +110,7 @@ for (const scan of scans.slice(0, limit)) {
         const cutOff = [a, b].filter((x) => x.finish === "length").map((x) => x.model);
         // A model that loops runs on to its cap in blank space, or in a
         // form's dot leaders: that tail is dropped, nothing else.
-        const [text, alternate] = [a, b].map((x) => x.text.replace(x.finish === "length" ? DOT_LOOP : /$^/, "").trimEnd());
+        const [text, alternate] = [a, b].map((x) => (x.finish === "length" ? stripDotLoop(x.text) : x.text).trimEnd());
         pages[page - 1] = { text, alternate, disagreements: wordDiff(text, alternate), ...(cutOff.length ? { cutOff } : {}) };
       } catch (error) {
         console.log(`${scan.sha256.slice(0, 12)} page ${page}: ${(error as Error).message}`);

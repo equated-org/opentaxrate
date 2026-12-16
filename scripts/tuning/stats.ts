@@ -29,8 +29,19 @@ export function csv(text: string): Array<Record<string, string>> {
   const [head, ...lines] = text.trim().split(/\r?\n/);
   const cols = head.split(",");
   return lines.map((line) => {
-    const cells = line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)!.slice(0, cols.length)
-      .map((v) => v.replace(/,$/, "").replace(/^"(.*)"$/s, "$1").replace(/""/g, '"'));
+    const cells: string[] = [];
+    let field = "", quoted = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (quoted) {
+        if (c === '"' && line[i + 1] === '"') { field += '"'; i++; }
+        else if (c === '"') quoted = false;
+        else field += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ",") { cells.push(field); field = ""; }
+      else field += c;
+    }
+    cells.push(field);
     return Object.fromEntries(cells.map((v, i) => [cols[i], v]));
   });
 }

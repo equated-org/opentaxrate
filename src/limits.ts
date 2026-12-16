@@ -43,8 +43,9 @@ export function parseLimits(spec: string): Window[] {
     .map((part) => part.trim())
     .filter(Boolean)
     .map((part) => {
-      const m = /^(\d+)\s*\/\s*(\d*)\s*([a-z]+?)s?$/i.exec(part);
-      const unit = m && UNITS[m[3].toLowerCase()];
+      const m = /^(\d+)\s*\/\s*(\d*)\s*([a-z]+)$/i.exec(part);
+      const rawUnit = m?.[3].toLowerCase();
+      const unit = rawUnit && (UNITS[rawUnit] ?? (rawUnit.endsWith("s") ? UNITS[rawUnit.slice(0, -1)] : undefined));
       if (!m || !unit || Number(m[1]) < 1)
         throw new Error(`OPENTAXRATE_PUBLIC_LIMIT: can't read "${part}"; write it like 10/min,200/day.`);
       return { limit: Number(m[1]), ms: unit * Number(m[2] || 1) };

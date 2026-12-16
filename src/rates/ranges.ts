@@ -312,7 +312,7 @@ export async function sstRateAt(input: Lookup, date: string): Promise<SstRate> {
     const rated = byDefault.length === 1 ? await rateAreas(input.state, fips, inZip, date).catch(() => []) : [];
     const levies = (a: (typeof rated)[number]) =>
       // By the publisher's type: a place filed as a district (WY's 69) is one.
-      a.parts.filter((p) => /^0[01]:/.test(p.code)).map((p) => p.code).sort().join();
+      a.parts.filter((p) => /^0[01]:/.test(p.code)).map((p) => p.code).sort((a, b) => a.localeCompare(b)).join();
     const base = rated.find((a) => a.areaId === byDefault[0]);
     // A whole-code area (Missouri's) files its city and county as one
     // code, so it can't show that only districts set it apart.
@@ -463,7 +463,7 @@ async function mapAreas(
 
   const rated = await rateAreas(state, RANGE_FIPS[state], areaIds, date);
   const totals = new Map(rated.map(a => [a.areaId, a.rate]));
-  const signature = (ids: number[]) => [...new Set(ids.map(id => totals.get(id)))].sort().join("|");
+  const signature = (ids: number[]) => [...new Set(ids.map(id => totals.get(id)))].sort((a, b) => (a ?? 0) - (b ?? 0)).join("|");
   const hereRate = signature(here);
   for (const shape of nearby)
     for (const beyond of pointsAcross(point, shape.foot, shape.edgeMetres, 2)) {

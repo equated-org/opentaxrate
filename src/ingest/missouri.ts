@@ -134,7 +134,7 @@ export async function missouriFiles(dir?: string): Promise<StateFiles> {
       // The file keeps only the rows in force on its quarter and after. A
       // quarter's file is out before it starts: today's lookups still read
       // it, as before.
-      firstListed: boundaryFrom ? [boundaryFrom, new Date().toISOString().slice(0, 10)].sort()[0] : undefined,
+      firstListed: boundaryFrom ? [boundaryFrom, new Date().toISOString().slice(0, 10)].sort((a, b) => a.localeCompare(b))[0] : undefined,
       lines: sstFileLines({
         state: "MO",
         kind: "boundaries",

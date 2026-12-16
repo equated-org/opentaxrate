@@ -113,7 +113,7 @@ export function parseBoundaryLine(line: string): BoundaryRow[] {
   const area: Area = {
     county: c[24] || null,
     place: c[25] || null,
-    districts: [...new Set(districts)].sort().join(" "),
+    districts: [...new Set(districts)].sort((a, b) => a.localeCompare(b)).join(" "),
     ids: c[21] ? { [SER]: c[21] } : {},
   };
 

@@ -97,7 +97,7 @@ export const markedText = (pages: string[], mark: Pick<TextMark, "page" | "start
   (mark.end > pages[mark.page - 1].length ? `${pages[mark.page - 1]}\n${pages[mark.page] ?? ""}` : pages[mark.page - 1]).slice(mark.start, mark.end);
 
 /** The quotes' key: what `marksFor` records. */
-const quotesKey = (quotes: string[]) => createHash("sha256").update([...new Set(quotes)].sort().join("\n")).digest("hex").slice(0, 16);
+const quotesKey = (quotes: string[]) => createHash("sha256").update([...new Set(quotes)].sort((a, b) => a.localeCompare(b)).join("\n")).digest("hex").slice(0, 16);
 
 /** A text with marks for exactly these quotes: each one found (findMark),
  *  in order of place; true when the marks changed. A scan has none. */
@@ -106,7 +106,7 @@ export function markQuotes(record: PdfText, quotes: string[]): boolean {
   if (record.marksFor === key && Array.isArray(record.marks)) return false;
   const finders: Finders = new Map();
   const marks: TextMark[] = [];
-  for (const quote of [...new Set(quotes)].sort()) {
+  for (const quote of [...new Set(quotes)].sort((a, b) => a.localeCompare(b))) {
     const at = record.scanned ? null : findMark(record.pages, quote, finders);
     if (at) marks.push({ id: quoteId(quote), quote, ...at });
   }

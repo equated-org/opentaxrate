@@ -100,7 +100,7 @@ export function combination(desired: Map<string, number>, rates: Map<string, num
     else if (type === "01") { if (place) return null; place = code; }
     else districts.push(key);
   }
-  return { county, place, districts: districts.sort().join(" ") };
+  return { county, place, districts: districts.sort((a, b) => a.localeCompare(b)).join(" ") };
 }
 
 const positiveParts = (parts: Array<{ code: string; rate: number }>) => new Map(parts.filter(p => p.rate > 0).map(p => [p.code, p.rate]));

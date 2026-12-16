@@ -145,7 +145,7 @@ export async function minnesotaSources(dir?: string): Promise<Array<PolygonSourc
   const quarters = (listing.services as Array<{ name: string }>)
     .map((s) => /^locgnrl_sales_usetax_areas_(\d{4}Q[1-4])$/.exec(s.name)?.[1])
     .filter((q): q is string => !!q && q >= from)
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
   if (!quarters.length) throw new Error("MN: no quarterly sales tax area layers listed");
   // Most services publish the areas as layer 0, not all (2025Q3's isn't).
   const sources = [];

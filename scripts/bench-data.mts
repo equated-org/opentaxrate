@@ -41,8 +41,21 @@ type Label = { rate?: number; refused?: string; asked: string; oracle: string; d
 function csv(file: string): Row[] {
   const [head, ...lines] = fs.readFileSync(file, "utf8").trim().split(/\r?\n/);
   const cols = head.split(",");
-  const split = (line: string) => line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)!.slice(0, cols.length)
-    .map((v) => v.replace(/,$/, "").replace(/^"(.*)"$/s, "$1").replace(/""/g, '"'));
+const split = (line: string) => {
+    const fields: string[] = [];
+    let field = "", quoted = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (quoted) {
+        if (c === '"' && line[i + 1] === '"') { field += '"'; i++; }
+        else if (c === '"') quoted = false;
+        else field += c;
+      } else if (c === '"') quoted = true;
+      else if (c === ",") { fields.push(field); field = ""; }
+      else field += c;
+    }
+    return [...fields, field].slice(0, cols.length);
+  };
   return lines.map((l) => Object.fromEntries(split(l).map((v, i) => [cols[i], v])));
 }
 const jsonl = (file: string) => fs.existsSync(file)

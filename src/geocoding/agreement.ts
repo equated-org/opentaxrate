@@ -38,5 +38,5 @@ export function placement(group: SourcedPoint[]): LocatedPoint {
     ? group : group.filter(p => p.accuracy !== "interpolated");
   const metres = Math.ceil(Math.max(marginOf(best), ...reach.map(p => metresBetween(best, p))));
   return { lon: best.lon, lat: best.lat, accuracy: best.accuracy, metres,
-    placedBy: group.map(p => `${p.provider} (${p.source})`).sort() };
+    placedBy: group.map(p => `${p.provider} (${p.source})`).sort((a, b) => a.localeCompare(b)) };
 }

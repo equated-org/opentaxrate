@@ -17,4 +17,4 @@ cd "$(dirname "$0")/../client"
 pnpm -s check
 PUBLIC_ACCOUNTS=on pnpm -s build
 cd cloudflare
-CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID:-abaa07da7aaf34fe8dd3d77361e33e46} npx wrangler deploy
+CLOUDFLARE_ACCOUNT_ID=${CLOUDFLARE_ACCOUNT_ID:-abaa07da7aaf34fe8dd3d77361e33e46} pnpm exec wrangler deploy

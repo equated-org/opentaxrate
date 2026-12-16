@@ -240,7 +240,7 @@ export function readRuleFiles(dir = RULES_DIR): { rules: RuleRow[]; files: Array
   const files: Array<{ file: string; rules: number; sha256: string }> = [];
   // One file per place (us-NY.json, ca-BC.json, ca-federal.json); watch.json
   // beside them is the monthly fetch's, not rules.
-  for (const file of readdirSync(dir).filter((f) => RULE_FILE.test(f)).sort()) {
+  for (const file of readdirSync(dir).filter((f) => RULE_FILE.test(f)).sort((a, b) => a.localeCompare(b))) {
     const text = readFileSync(path.join(dir, file), "utf8");
     const parsed = RuleFile.safeParse(JSON.parse(text));
     if (!parsed.success) {

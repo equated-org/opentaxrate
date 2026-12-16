@@ -109,14 +109,14 @@ function line(label: string, rows: Graded[]) {
 }
 
 const g4 = (v: number) => String(Number(v.toPrecision(4)));
-const list = (keys: Set<string>) => `[${[...keys].sort().map((k) => `'${k}'`).join(", ")}]`;
+const list = (keys: Set<string>) => `[${[...keys].sort((a, b) => a.localeCompare(b)).map((k) => `'${k}'`).join(", ")}]`;
 
 const args = process.argv.slice(2);
 const name = args.shift();
 if (!name) { console.error("usage: score.ts NAME [BASE] [STATE...]"); process.exit(1); }
 const base = args.length && !/^[A-Z]{2}$/.test(args[0]) ? args.shift() : undefined;
 const states = args.length ? args
-  : fs.readdirSync(DIR).filter((d) => fs.existsSync(path.join(DIR, d, "official.jsonl"))).sort();
+  : fs.readdirSync(DIR).filter((d) => fs.existsSync(path.join(DIR, d, "official.jsonl"))).sort((a, b) => a.localeCompare(b));
 const rows = run(name, states);
 console.log(`${name}: ${rows.length} labelled points and dates in ${states.join(", ")}`);
 line("all", rows);
@@ -126,7 +126,7 @@ console.log(" by distance to the nearest rated line");
 for (const b of [...BANDS.map(bandName), "control"]) line(b, rows.filter((r) => band(r.p) === b));
 console.log(" by date");
 line("today", rows.filter((r) => r.p.date === TODAY));
-for (const d of [...new Set(rows.map((r) => r.p.date))].filter((d) => d !== TODAY).sort()) line(d, rows.filter((r) => r.p.date === d));
+for (const d of [...new Set(rows.map((r) => r.p.date))].filter((d) => d !== TODAY).sort((a, b) => a.localeCompare(b))) line(d, rows.filter((r) => r.p.date === d));
 if (base) {
   const before = new Map(run(base, states).map((r) => [`${r.p.state}|${r.p.id}`, r]));
   console.log(` changed from ${base}`);

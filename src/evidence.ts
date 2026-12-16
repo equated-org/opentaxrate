@@ -166,7 +166,12 @@ export function knownBad(root: string): Map<string, string> {
   } catch {
     return bad;
   }
-  for (const m of text.matchAll(/^\|\s*`([0-9a-f]{64})`\s*\|[^|\n]*\|\s*([^|\n]+?)\s*\|/gm)) bad.set(m[1], m[2]);
+  for (const line of text.split(/\r?\n/)) {
+    const columns = line.split("|").map((column) => column.trim());
+    const hash = columns[1]?.replace(/^`|`$/g, "");
+    const reason = columns[3];
+    if (/^[0-9a-f]{64}$/.test(hash ?? "") && reason) bad.set(hash!, reason);
+  }
   return bad;
 }
 
@@ -315,6 +320,8 @@ export async function uploadEvidence(env: NodeJS.ProcessEnv = process.env): Prom
         const local = path.join(textDir(), name);
         if (!existsSync(local)) continue;
         const body = readFileSync(local);
+        // Cloudflare R2's ETag for these text objects is its MD5 checksum;
+        // this is a byte-for-byte change detector, not a security hash.
         if (haveText.get(`text/${name}`) === createHash("md5").update(body).digest("hex")) continue;
         for (let attempt = 0; ; attempt++) {
           // Not immutable: a text is made again when a view, mark or crop is added.

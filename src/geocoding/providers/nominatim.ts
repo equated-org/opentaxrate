@@ -1,3 +1,9 @@
+function trimTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") end--;
+  return value.slice(0, end);
+}
+
 /**
  * OpenStreetMap's Nominatim: your own when NOMINATIM_URL is set, else the
  * public server, whose usage policy allows one request a second and asks for
@@ -27,7 +33,7 @@ interface Result {
 }
 
 export async function nominatimPoint(a: AddressToLocate, signal: AbortSignal): Promise<SourcedPoint | null> {
-  const url = new URL(`${(process.env.NOMINATIM_URL?.trim() || PUBLIC_NOMINATIM).replace(/\/+$/, "")}/search`);
+  const url = new URL(`${trimTrailingSlashes(process.env.NOMINATIM_URL?.trim() || PUBLIC_NOMINATIM)}/search`);
   url.search = new URLSearchParams({
     street: a.street,
     city: a.city,

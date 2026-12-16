@@ -105,6 +105,6 @@ export async function resolve(
 	const best = near.find((s) => s.street.startsWith(number + ' ') && s.from !== 'street') ?? near[0];
 	return {
 		ok: true,
-		suggestion: { ...a, label: text.trim(), lon: best?.lon ?? NaN, lat: best?.lat ?? NaN, from: best?.from }
+		suggestion: { ...a, label: text.trim(), lon: best?.lon ?? Number.NaN, lat: best?.lat ?? Number.NaN, from: best?.from }
 	};
 }

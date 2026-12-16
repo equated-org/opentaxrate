@@ -44,7 +44,7 @@ export async function loadStreetNames(state: string, dir?: string, log: (line: s
       }
     }
   }));
-  const rows = [...streets.values()].map((s) => ({ state, ...s, directions: [...s.directions].sort(), file }));
+  const rows = [...streets.values()].map((s) => ({ state, ...s, directions: [...s.directions].sort((a, b) => a.localeCompare(b)), file }));
   await db.transaction(async (tx) => {
     await tx.delete(zipStreetNames).where(eq(zipStreetNames.state, state));
     for (let i = 0; i < rows.length; i += BATCH) await tx.insert(zipStreetNames).values(rows.slice(i, i + BATCH));

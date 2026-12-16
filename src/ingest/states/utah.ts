@@ -37,7 +37,7 @@ export const utahClasses: ClassRateSource = {
     // earlier one in the archive: each its own quarter's rows.
     const current = `${quarter[1]}q${quarter[2]}simple.xlsx`;
     const archived = readdirSync(path.join(sourcesRoot(), CHART_DIR), { withFileTypes: true }).flatMap((f) => (f.isFile() && CHART.test(f.name) ? [f.name] : []));
-    const names = [...new Set([current, ...archived])].filter((n) => n <= current).sort();
+    const names = [...new Set([current, ...archived])].filter((n) => n <= current).sort((a, b) => a.localeCompare(b));
     const rows: ClassRateRow[] = [];
     for (const name of names) rows.push(...chartRows(name, await fetchFile(`${CHARTS}/${name}`, dir), loaded));
     return { rows, file: `UT ${names.join(", ")} (Prepared Food (Restaurant))` };
@@ -78,7 +78,7 @@ function chartRows(name: string, bytes: Uint8Array, loaded: LoadedRates): ClassR
   // The county rows ("18-000 Salt Lake County"), numbered in name order.
   const countyNames = sheet.filter((r) => /^\d\d-000$/.test(r[2] ?? "") && /County$/.test(r[0])).map((r) => [Number(r[2].slice(0, 2)), r[0]] as const);
   const named = [...new Map(countyNames)].sort((a, b) => a[0] - b[0]).map(([, n]) => n);
-  if (named.join("|") !== [...named].sort().join("|")) throw new Error(`UT: ${name}'s county numbers aren't in name order`);
+  if (named.join("|") !== [...named].sort((a, b) => a.localeCompare(b)).join("|")) throw new Error(`UT: ${name}'s county numbers aren't in name order`);
   const restaurantTax = new Map<string, number>();
   for (const [county, found] of deltas) {
     // Utah numbers its counties alphabetically, as their FIPS codes run: 2n - 1.

@@ -131,8 +131,8 @@ const citationsOf = (rules: Rule[]) => [...new Map(rules.flatMap((r) => r.citati
 /** The dates every one of `rules` is in force together. */
 function windowOf(rules: Rule[]): Pick<Rule, "from" | "to" | "fromIs"> {
   return {
-    from: rules.map((r) => r.from).sort().at(-1)!,
-    ...(rules.some((r) => r.to) ? { to: rules.flatMap((r) => (r.to ? [r.to] : [])).sort()[0] } : {}),
+    from: rules.map((r) => r.from).sort((a, b) => a.localeCompare(b)).at(-1)!,
+    ...(rules.some((r) => r.to) ? { to: rules.flatMap((r) => (r.to ? [r.to] : [])).sort((a, b) => a.localeCompare(b))[0] } : {}),
     fromIs: rules.every((r) => r.fromIs === "effective") ? "effective" : "earliest_verified",
   };
 }
@@ -368,7 +368,7 @@ function compile(rules: RuleSet): CompiledRules {
           if (r.follows) queue.push(r.follows);
         }
     }
-    return [...starts].sort();
+    return [...starts].sort((a, b) => a.localeCompare(b));
   };
 
   const entry = (chain: string[], code: TaxCode) => {

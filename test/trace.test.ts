@@ -6,7 +6,7 @@
  * Needs a database with TX and OH loaded, and the Census and Nominatim
  * geocoders reachable, so it is skipped elsewhere (the *_test database the
  * rest of the suite runs on has neither):
- *   DATABASE_URL=postgres://opentaxrate:opentaxrate@localhost:5433/opentaxrate pnpm test test/trace.test.ts
+ *   DATABASE_URL=<your-postgres-connection-url> pnpm test test/trace.test.ts
  */
 import { describe, expect, it } from "vitest";
 import { inArray } from "drizzle-orm";

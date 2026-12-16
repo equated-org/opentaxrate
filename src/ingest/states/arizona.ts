@@ -147,7 +147,7 @@ function spansByRegion(rows: Iterable<TableRow>): Map<string, TableRow[]> {
  *  where `extra` isn't. Both lists are in date order and don't overlap. */
 function addSpans(base: TableRow[], extra: TableRow[]): TableRow[] {
   if (!extra.length) return base;
-  const days = [...new Set([...base, ...extra].flatMap((r) => [r.from, r.to >= "9999-12-31" ? null : shiftDay(r.to, 1)]).filter(Boolean) as string[])].sort();
+  const days = [...new Set([...base, ...extra].flatMap((r) => [r.from, r.to >= "9999-12-31" ? null : shiftDay(r.to, 1)]).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b));
   const on = (list: TableRow[], day: string) => list.find((r) => r.from <= day && day <= r.to);
   const out: TableRow[] = [];
   days.forEach((day, i) => {

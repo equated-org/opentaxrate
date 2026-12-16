@@ -19,6 +19,8 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
+const SAFE_PATH = "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin";
+
 export interface Disagreement {
   /** The primary model's words here ("" where it has none). */
   a: string;
@@ -82,7 +84,7 @@ export function onePagePdf(file: string, page: number): Buffer {
   const dir = mkdtempSync(path.join(tmpdir(), "otr-page-"));
   try {
     const out = path.join(dir, "page.pdf");
-    execFileSync("pdfseparate", ["-f", String(page), "-l", String(page), file, out], { stdio: ["ignore", "ignore", "ignore"] });
+    execFileSync("pdfseparate", ["-f", String(page), "-l", String(page), file, out], { env: { ...process.env, PATH: SAFE_PATH }, stdio: ["ignore", "ignore", "ignore"] });
     return readFileSync(out);
   } finally {
     rmSync(dir, { recursive: true, force: true });
