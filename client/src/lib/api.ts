@@ -100,6 +100,7 @@ export interface TaxabilityRule {
 
 /** How one kind of sale is taxed at the address on the date. */
 export interface Taxability {
+	matrix?: { reference: number; version: string; mark: 'taxable' | 'exempt' | 'unspecified'; url: string };
 	treatment: 'taxable' | 'partial' | 'not_taxed' | 'conditional' | 'not_researched';
 	/** The combined rate on this sale; null exactly when conditional or not
 	 *  researched. Never fall back to the general rate. */

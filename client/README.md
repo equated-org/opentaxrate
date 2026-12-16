@@ -14,11 +14,11 @@ The browser talks to three services directly:
 - OpenFreeMap's tiles, drawn with MapLibre after the first result.
 
 This app is standalone. It has its own `package.json` and lockfile, and the
-API's Docker build ignores it. It reads three things from `../src`, all at
+API's Docker build ignores it. It reads shared definitions from `../src`, all at
 build time, so the client must be built from a full checkout: the taxability
 rule files (`../src/taxability/rules/{us,ca}-*.json`), which `/sources`
 reduces to the pages they cite; the code list (`../src/taxability/codes.ts`)
-for `/docs/taxability`; and the `TaxCode` type, which `src/lib/codes.ts`
+for `/docs/taxability`, the shared Streamlined item labels in `matrix-products.ts` for the picker, and the `TaxCode` type, which `src/lib/codes.ts`
 checks its names against. `src/lib/offline-originals.json` lists the cited
 pages that are no longer online (written by `scripts/check-links.mts
 --write-offline`, see [data maintenance](../docs/data.md#links)): a lookup's
@@ -145,7 +145,7 @@ images are screenshots of the first slide's live result, light and dark.
 ## Public messaging
 
 The landing page leads with street-address lookup, published sources and explicit
-uncertainty, states what the service doesn't do (taxability, exemptions,
+uncertainty, states what the service doesn't do (buyer exemptions,
 sourcing, filing), and shows the development benchmark with correct, wrong and declined
 counts. `/sources` distinguishes tax boundaries from Census reference
 geography; `/benchmarks` separates the held-out provider comparison from the

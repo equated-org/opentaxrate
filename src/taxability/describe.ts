@@ -127,10 +127,10 @@ export const codeQuestion = (): Question => ({ instructions: CODE_INSTRUCTIONS, 
  *  is defined by the kind of thing it is, which the pick itself reads. */
 export const DEFINING: Partial<Record<TaxCode, string>> = {
   "food.grocery":
-    "It is food or a food ingredient sold as it came, for eating at home: not a meal or dish, and not an assortment arranged on a tray, ring or platter to serve as it is (thawed or not); and by its nature not candy, a sweetened drink, alcohol, a dietary supplement or tobacco: produce, meat, fish, dairy, eggs, bread, cereal, frozen vegetables, packaged staples.",
-  "food.candy": "It is candy or confectionery: sweets, chocolates, gum or a candy bar; not a baked good, a wafer or cookie, or anything else made with flour.",
+    "It is food or a food ingredient sold as it came, for eating at home: not a meal or dish, and not an assortment arranged on a tray, ring or platter to serve as it is (thawed or not); and by its nature not candy, a sweetened drink, alcohol, a dietary supplement or tobacco, packaged snacks, frozen desserts, retail tea, juice drinks or bottled water: produce, meat, fish, dairy, eggs, bread, cereal, frozen vegetables, packaged staples.",
+  "food.candy": "It is candy or confectionery: sweets, chocolates, gum or a candy bar; not refrigerated confectionery, sweetened dried fruit, a baked good, a wafer or cookie, or anything else made with flour.",
   "food.soft_drink":
-    "It is a non-alcoholic drink that contains natural or artificial sweeteners, as soda, other sweetened carbonated drinks, energy drinks and drinks the description calls sweetened do by definition; not milk, not more than half fruit or vegetable juice, not plain water.",
+    "It is a non-alcoholic drink that contains natural or artificial sweeteners, as soda, other sweetened carbonated drinks, energy drinks and drinks the description calls sweetened do by definition; not unheated retail tea, not milk, not more than half fruit or vegetable juice, not plain water.",
   "food.uncooked": "The seller assembled, combined or seasoned the food for the buyer to cook before eating: a take-and-bake pizza, a meal kit, kebabs, stuffed or marinated raw meat.",
   "food.prepared":
     "The food is sold ready to eat, and the seller heated or cooked it, mixed or combined it, made it to order, serves it, or provides eating utensils with it: a sandwich or meal made by the seller, a restaurant meal, a hot dish.",

@@ -343,8 +343,19 @@ async function rangeRate(query: AddressRateQuery, state: string, date: string): 
   };
 }
 
+// CDTFA's address and point APIs accept no sale date. Check both ends of
+// the live lookup in California time in case it crosses local midnight.
+const californiaDay = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" });
+function requireCaliforniaToday(date: string, at: Date) {
+  if (date !== californiaDay.format(at))
+    throw new RateError(
+      `No verified California tax area settles this address on ${date}. CDTFA's live lookup only covers today in California.`,
+      422,
+    );
+}
+
 /** California uses a verified dated polygon first. Its official live
- *  fallback knows today's rate; the source identifies that limitation. The lookup
+ *  fallback knows only today's rate in California. The lookup
  *  needs a ZIP; without one the address's map point is asked first, then
  *  the ZIP its standardized form gives. */
 async function california(query: AddressRateQuery, date: string): Promise<EngineRate> {
@@ -368,6 +379,7 @@ async function california(query: AddressRateQuery, date: string): Promise<Engine
       source: `CDTFA indexed tax area ${local.code}, ${local.file}, on ${date}` };
   }
 
+  requireCaliforniaToday(date, new Date());
   const byAddress = (zip: string) =>
     californiaSalesTaxService.lookup({ street: query.street, city: query.city, zip });
   // CDTFA's rate at the address's map point, and at the edges of that
@@ -405,7 +417,7 @@ async function california(query: AddressRateQuery, date: string): Promise<Engine
           );
         return byAddress(standard.zip5);
       })()));
-  const today = found.lookedUpAt.slice(0, 10);
+  requireCaliforniaToday(date, new Date(found.lookedUpAt));
   return {
     state: "CA",
     rate: found.rate,
@@ -419,7 +431,7 @@ async function california(query: AddressRateQuery, date: string): Promise<Engine
     match: "authority",
     locationCode: found.locationCode,
     locationIds: californiaLocationIds(found.locationCode),
-    source: `CDTFA lookup for tax area ${found.locationCode} on ${today}${date === today ? "" : `, today's rate, not dated to ${date}`}`,
+    source: `CDTFA lookup for tax area ${found.locationCode} on ${date}`,
   };
 }
 

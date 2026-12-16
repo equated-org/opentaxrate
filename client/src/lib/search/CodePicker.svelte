@@ -8,7 +8,7 @@
 	 * when a different code is picked.
 	 */
 	import { tick } from 'svelte';
-	import { CODE_GROUPS, codeName, depth } from '$lib/codes';
+	import { CODE_GROUPS, codeName, depth, matrixReference } from '$lib/codes';
 
 	interface Props {
 		value: string;
@@ -17,9 +17,18 @@
 	}
 	let { value = $bindable(), onchange, size = 'md' }: Props = $props();
 
-	const ANYTHING = 'Anything (general rate)';
+	const ANYTHING = 'General rate only';
 	/** Everyday words a buyer may type that the short name and code lack. */
 	const WORDS: Record<string, string> = {
+		'health.insulin': 'diabetes',
+		'health.insulin_rx': 'diabetes prescription',
+		'food.water': 'drinking water bottle',
+		'hygiene.child_diaper': 'baby infant nappies',
+		'hygiene.adult_diaper': 'incontinence',
+		'hygiene.menstrual': 'tampons sanitary pads period cup',
+		'digital.audio': 'song music mp3 audiobook',
+		'digital.video': 'movie film',
+		'goods.computer': 'laptop desktop pc notebook mac',
 		'food.grocery': 'grocery supermarket',
 		'food.uncooked': 'meal kit',
 		'food.candy': 'sweets chocolate confectionery',
@@ -37,7 +46,16 @@
 		'construction.real_property': 'contractor building',
 		'construction.real_property.repair': 'maintenance',
 		'delivery': 'shipping freight',
-		'nontaxable': 'fee deposit exempt'
+		'food.snack': 'chips popcorn pretzels',
+		'food.tea': 'iced tea sweet tea',
+		'food.refrigerated_confection': 'candy chocolate',
+		'fee.card': 'credit card processing surcharge',
+		'travel.lodging': 'motel hotel accommodation',
+		'travel.vehicle': 'vehicle rental',
+		'digital.book': 'ebooks e-books digital book',
+		'health.rx': 'medicine medication prescription drugs',
+		'health.otc': 'medicine medication aspirin over the counter',
+		'food.supplement': 'vitamins dietary supplements'
 	};
 
 	type Item = { code: string; name: string; group: string; indent: number };
@@ -45,12 +63,13 @@
 
 	const norm = (s: string) => s.toLowerCase().replace(/[._\-/(),]+/g, ' ').replace(/\s+/g, ' ').trim();
 
-	/** The groups and codes for a query, Anything always first. */
+	/** The groups and codes for a query, general rate only when the search is empty. */
 	function filter(query: string): Shown[] {
 		const words = norm(query).split(' ').filter(Boolean);
 		const raw = query.trim().toLowerCase();
+		if (raw && !words.length) return [];
 		const hit = (code: string, name: string) => {
-			const hay = `${norm(name)} ${norm(code)} ${norm(WORDS[code] ?? '')}`;
+			const hay = `${matrixReference(code) ?? ''} ${norm(name)} ${norm(code)} ${norm(WORDS[code] ?? '')}`;
 			return code.startsWith(raw) || words.every((w) => hay.includes(w));
 		};
 		const out: Shown[] = [];
@@ -83,12 +102,15 @@
 	let list: HTMLDivElement | undefined = $state();
 
 	const groups = $derived(filter(query));
-	const flat = $derived<Item[]>([{ code: '', name: ANYTHING, group: '', indent: 0 }, ...groups.flatMap((g) => g.items)]);
+	const flat = $derived<Item[]>([
+		...(query.trim() ? [] : [{ code: '', name: ANYTHING, group: '', indent: 0 }]),
+		...groups.flatMap((g) => g.items)
+	]);
 	const indexOf = $derived(new Map(flat.map((it, i) => [it.code, i])));
 	const label = $derived(value ? codeName(value) : ANYTHING);
 	const optionId = (i: number) => `${uid}-opt-${i}`;
 	const status = $derived(
-		open && query.trim() ? (flat.length > 1 ? `${flat.length - 1} match${flat.length === 2 ? '' : 'es'}.` : 'No matching codes.') : ''
+		open && query.trim() ? (flat.length ? `${flat.length} match${flat.length === 1 ? '' : 'es'}.` : 'No matching codes.') : ''
 	);
 
 	async function show() {
@@ -142,8 +164,8 @@
 	}
 
 	function oninput() {
-		// The first real match, not Anything, once something is typed.
-		active = query.trim() && flat.length > 1 ? 1 : 0;
+		// Select the first matching item when the query changes.
+		active = 0;
 		if (list) list.scrollTop = 0;
 	}
 
@@ -296,15 +318,15 @@
 						</div>
 					{/snippet}
 
-					{@render option(flat[0])}
-					{#each groups as g (g.group)}
-						<div role="group" aria-labelledby="{uid}-g-{g.group}">
-							<div class="heading" id="{uid}-g-{g.group}" role="presentation">{g.group}</div>
+					{#if !query.trim()}{@render option(flat[0])}{/if}
+					{#each groups as g, j (g.group)}
+						<div role="group" aria-labelledby="{uid}-g-{j}">
+							<div class="heading" id="{uid}-g-{j}" role="presentation">{g.group}</div>
 							{#each g.items as it (it.code)}{@render option(it)}{/each}
 						</div>
 					{/each}
 					{#if groups.length === 0}
-						<p class="empty">No code matches “{query.trim()}”. See <a href="/docs/taxability">the full list</a>.</p>
+						<p class="empty">No code matches “{query.trim()}”. Your selection is unchanged. See <a href="/docs/taxability">the full list</a>.</p>
 					{/if}
 				</div>
 			</div>
@@ -335,7 +357,7 @@
 		border: 1px solid var(--border-strong);
 		border-radius: 999px;
 		padding: 6px 12px 6px 14px;
-		max-width: 280px;
+		max-width: min(280px, calc(100vw - 145px));
 		cursor: pointer;
 		transition:
 			border-color 150ms,

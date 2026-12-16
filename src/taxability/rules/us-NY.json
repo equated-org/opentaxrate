@@ -1270,7 +1270,8 @@
         "quote": "Fur clothing: exempt"
       }
     ],
-    "notes": "TB-ST-122 (March 10, 2014) states the under-$110 exemption; TB-ST-530's chart (April 21, 2023) the costume and fur entries; 2023-04-21 is the earliest date read for the whole. The limit is per item or pair: an item at $110 or more is taxed on its whole price. Local taxes: NY:local. Sales-tax holidays: none current."
+    "notes": "TB-ST-122 (March 10, 2014) states the under-$110 exemption; TB-ST-530's chart (April 21, 2023) the costume and fur entries; 2023-04-21 is the earliest date read for the whole. The limit is per item or pair: an item at $110 or more is taxed on its whole price. Local taxes: NY:local. Sales-tax holidays: none current.",
+    "to": "2025-02-28"
   },
   {
     "tax": "NY:local",
@@ -1309,7 +1310,8 @@
         "quote": "The exemption also applies to the ⅜% Metropolitan Commuter Transportation District (MCTD) tax, but only within localities in the MCTD that have elected to provide the exemption."
       }
     ],
-    "notes": "The election is per locality and can change on March 1; the current list is Publication 718-C, not cited as a rule list here. The MCTD 3/8% follows the election of the locality it is collected in. Same dates as the NY clothing rule."
+    "notes": "The election is per locality and can change on March 1; the current list is Publication 718-C, not cited as a rule list here. The MCTD 3/8% follows the election of the locality it is collected in. Same dates as the NY clothing rule.",
+    "to": "2025-02-28"
   },
   {
     "tax": "NY",
@@ -1420,7 +1422,8 @@
         "quote": "The exemption does not apply to local sales and use taxes unless the county or city imposing the taxes elects to provide the exemption."
       }
     ],
-    "notes": "TB-ST-530 April 21, 2023; current locality list in downloaded Pub 718-C (2/25)."
+    "notes": "TB-ST-530 April 21, 2023; current locality list in downloaded Pub 718-C (2/25).",
+    "to": "2025-02-28"
   },
   {
     "tax": "NY",
@@ -1575,5 +1578,1160 @@
       }
     ],
     "notes": "TB-ST-740 update date. State and local sales taxes share this base. Resale services require separate exemption support."
+  },
+  {
+    "tax": "NY",
+    "code": "food.juice",
+    "from": "2019-04-08",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "New York exempts noncarbonated drinks with at least 70% natural fruit juice sold by food stores for off-premises consumption.",
+    "conditions": [
+      {
+        "when": "Carbonated, or less than 70% natural fruit juice",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Noncarbonated with 70% to 100% natural fruit juice",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, TB-ST-65 (April 8, 2019)",
+        "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/beverages_sold_by_food_stores.htm",
+        "quote": "fruit drinks, whether or not carbonated, that contain less than 70% natural fruit juice (for example, lemonade and cranberry juice cocktail);"
+      },
+      {
+        "title": "New York DTF, TB-ST-65 (April 8, 2019)",
+        "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/beverages_sold_by_food_stores.htm",
+        "quote": "carbonated drinks, including carbonated 70%-100% natural fruit juice (for example, sparkling apple cider, colas, flavored sodas, root beer, ginger ale, and alcohol free beer);"
+      },
+      {
+        "title": "New York DTF, TB-ST-65 (April 8, 2019)",
+        "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/beverages_sold_by_food_stores.htm",
+        "quote": "70%-100% non-carbonated natural fruit juice (including boxes, cartons, jugs, bottles, or frozen concentrate);"
+      }
+    ]
+  },
+  {
+    "tax": "NY",
+    "code": "food.tea",
+    "from": "2019-04-08",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New York exempts unheated packaged tea sold by food stores for off-premises consumption.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "New York DTF, TB-ST-65 (April 8, 2019)",
+        "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/beverages_sold_by_food_stores.htm",
+        "quote": "unheated tea and tea products (caffeinated, decaffeinated, bagged, powdered, concentrated liquid mixes sold in canisters or envelopes, flavored, herbal, iced, instant, loose, or leaves, and specialty teas sold in bottles or cans);"
+      }
+    ]
+  },
+  {
+    "tax": "NY",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Clothing and footwear sold for less than $110 per item or pair are exempt from New York's 4% state tax (and the MCTD tax where the locality elects); an item or pair at $110 or more, a costume and rented formal wear are taxable.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NY DTF, TB-ST-122 Clothing and Footwear (March 10, 2014)",
+        "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/clothing_and_footwear.htm",
+        "quote": "Clothing and footwear sold for less than $110 per item or pair and items used to make or repair this clothing are exempt from the New York State 4% sales and use taxes."
+      },
+      {
+        "title": "NY DTF, TB-ST-530 Taxable Status of Clothing, Footwear and Items Used to Make or Repair Clothing (April 21, 2023)",
+        "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/clothing_chart.htm",
+        "quote": "Costumes: taxable"
+      },
+      {
+        "title": "NY DTF, TB-ST-530 Taxable Status of Clothing, Footwear and Items Used to Make or Repair Clothing (April 21, 2023)",
+        "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/clothing_chart.htm",
+        "quote": "Fur clothing: exempt"
+      }
+    ],
+    "notes": "TB-ST-122 (March 10, 2014) states the under-$110 exemption; TB-ST-530's chart (April 21, 2023) the costume and fur entries; 2023-04-21 is the earliest date read for the whole. The limit is per item or pair: an item at $110 or more is taxed on its whole price. Local taxes: NY:local. Sales-tax holidays: none current."
+  },
+  {
+    "tax": "NY:local",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "taxable",
+    "summary": "This locality taxes clothing and footwear at its full local rate, including items under $110. The state exemption is separate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are subject to a local tax."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Part 2 – Jurisdictions that do not provide for the local exemption"
+      }
+    ],
+    "notes": "Publication 718-C Part 2 covers the remaining county and city codes. Each Part 1 jurisdiction has an override for eligible everyday clothing and sportswear. Norwich replaces Chenango County and taxes sales under $110."
+  },
+  {
+    "tax": "NY:local",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "taxable",
+    "summary": "This locality taxes clothing and footwear at its full local rate, including items under $110. The state exemption is separate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are subject to a local tax."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Part 2 – Jurisdictions that do not provide for the local exemption"
+      }
+    ],
+    "notes": "Publication 718-C Part 2 covers the remaining county and city codes. Each Part 1 jurisdiction has an override for eligible everyday clothing and sportswear. Norwich replaces Chenango County and taxes sales under $110."
+  },
+  {
+    "tax": "NY:local:00:005",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "New York City exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "New York City"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:005",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "New York City exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "New York City"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:047",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "New York City exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "New York City"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:047",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "New York City exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "New York City"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:061",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "New York City exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "New York City"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:061",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "New York City exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "New York City"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:081",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "New York City exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "New York City"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:081",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "New York City exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "New York City"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:085",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "New York City exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "New York City"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:085",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "New York City exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "New York City"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:013",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Chautauqua County exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Chautauqua County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:013",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Chautauqua County exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Chautauqua County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:017",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Chenango County (outside the city of Norwich) exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Chenango County (outside the city of Norwich)"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:017",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Chenango County (outside the city of Norwich) exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Chenango County (outside the city of Norwich)"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:021",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Columbia County exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Columbia County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:021",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Columbia County exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Columbia County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:025",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Delaware County exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Delaware County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:025",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Delaware County exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Delaware County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:027",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Dutchess County exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Dutchess County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:027",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Dutchess County exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Dutchess County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:039",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Greene County exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Greene County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:039",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Greene County exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Greene County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:041",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Hamilton County exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Hamilton County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:041",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Hamilton County exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Hamilton County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:055",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Monroe County exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Monroe County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:055",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Monroe County exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Monroe County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:079",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Putnam County exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Putnam County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:079",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Putnam County exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Putnam County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:107",
+    "code": "clothing.other",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Tioga County exempts eligible clothing and footwear under $110 per item or pair from local tax, including any MCTD tax.",
+    "conditions": [
+      {
+        "when": "An item of clothing or footwear sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "An item of clothing or footwear sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "A costume, or formal wear rented rather than sold, at any price",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Tioga County"
+      }
+    ]
+  },
+  {
+    "tax": "NY:local:00:107",
+    "code": "clothing.equipment",
+    "from": "2025-03-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Tioga County exempts qualifying sportswear, footwear and gloves under $110 per item or pair from local tax, including any MCTD tax. Other equipment remains taxable.",
+    "conditions": [
+      {
+        "when": "Sport footwear (cleated, ski, golf, bowling shoes; ski boots; waders), wet or dry suits, or batting, bicycle, golf, ski, tennis or work gloves, sold for less than $110 per item or pair",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Those items sold for $110 or more per item or pair",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Helmets, hard hats, protective glasses, masks, pads, skates, fielders' mitts and other gear",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Sales of eligible clothing and footwear costing less than $110 in the jurisdictions below are fully exempt from all state and local sales and use tax (including the MCTD tax)."
+      },
+      {
+        "title": "New York DTF, Publication 718-C (effective March 1, 2025)",
+        "url": "https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf",
+        "quote": "Tioga County"
+      }
+    ]
   }
 ]

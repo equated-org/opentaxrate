@@ -35,15 +35,16 @@ const RATES: Record<string, DatedRate[]> = {
   ME: [{ rate: 0.055, from: "2013-10-01" }],
   MD: [{ rate: 0.06, from: "2008-01-03" }],
   MA: [{ rate: 0.0625, from: "2009-08-01" }],
+  // DC OTR Notices 2013-05 and 2018-04 establish the 5.75% interval.
   // DC Office of Tax and Revenue, notice of Oct 1 2025 tax changes and its
   // site-wide notice (seen 2026-10-23): the rise to 7% has been postponed,
   // and the general rate "remains 6% through September 30, 2027". What
   // applies after isn't settled by OTR (the rise has moved before), so a
   // later sale is refused.
   DC: [{
-    rate: 0.06, from: "2013-10-01", until: "2027-09-30",
+    rate: 0.06, from: "2018-10-01", until: "2027-09-30",
     after: "DC's general rate is 6% through September 30, 2027; a rise to 7% has been postponed, and the Office of Tax and Revenue hasn't settled the rate after that. Confirm it with OTR.",
-  }],
+  }, { rate: 0.0575, from: "2013-10-01" }],
 };
 
 export const STATEWIDE_STATES = Object.keys(RATES);

@@ -151,9 +151,11 @@
 
 <h2 id="coverage">Coverage</h2>
 <p>
-	Rules are researched for every state, DC, and every Canadian province and territory. Each one is read from the state's or agency's own statutes, regulations and bulletins, and cites the pages it came from. No state
-	publishes taxability as data, so the rules are written down by hand from those pages and tested against the agencies' worked
-	examples.
+	Every state, DC and every Canadian province and territory has some researched rules. Coverage varies by product,
+	date and local tax. The picker also includes product definitions from the
+	<a class="link" href="https://sst.streamlinedsalestax.org/otm">Streamlined state matrices</a>.
+	When a rate is unknown, <code>matrix</code> can link to the state's published entry. Its mark may have
+	exceptions or require more facts. Use the item's <code>rate</code> only when it is a number.
 </p>
 <p>
 	Any code or date without a rule in a place answers <code>not_researched</code>. The general <code>rate</code> is

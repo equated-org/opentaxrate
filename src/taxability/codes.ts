@@ -16,7 +16,19 @@
  * of the listed kinds. It answers by the broad code's own rule, so a
  * caller who knows the sale is none of them gets a settled rate.
  */
+import { MATRIX_CODES } from "./matrix-products.js";
+
 export const TAX_CODES = {
+  ...MATRIX_CODES,
+  "food.snack": "Commercially packaged snack items such as chips, pretzels and popcorn. Excludes prepared food, candy and frozen desserts.",
+  "food.ice_cream": "Packaged ice cream, frozen yogurt and similar frozen novelties sold at retail, not scoops served by a restaurant.",
+  "food.tea": "Unheated tea sold by a retail store, sweetened or unsweetened. Excludes drinks prepared and served by the seller.",
+  "food.juice": "Packaged drinks with more than 50% fruit juice, carbonated or still.",
+  "food.refrigerated_confection": "Confectionery requiring refrigeration, packaged for retail and not prepared at the store.",
+  "fee.card": "A retailer's separately stated credit card processing charge to a customer on a taxable retail purchase.",
+  "travel.lodging": "Short-term overnight accommodation at a hotel or motel.",
+  "travel.vehicle": "A short-term rental of a passenger car without a driver.",
+  "travel.parking": "A charge to park a passenger vehicle in a commercial lot or garage.",
   "goods.general": "Tangible goods sold at retail that no narrower code here describes: furniture, tools, electronics, household goods. Not food, clothing or alcohol (each has its own codes), not a rental (rental), and not medicine or other goods a jurisdiction treats on their own.",
 
   clothing: "Clothing and footwear for people to wear, and the accessories and gear worn with them (the subcodes): shirts, trousers, dresses, coats, underwear, hats, gloves, shoes, uniforms, costumes, formal wear. Not diapers, fabric or sewing supplies, or a costume mask sold alone.",
@@ -28,10 +40,10 @@ export const TAX_CODES = {
   "alcohol.off_premises": "Alcoholic beverages sold in their containers to take away or have delivered: from a liquor, grocery or convenience store, a winery's or brewery's shop, or online.",
   "alcohol.on_premises": "Alcoholic beverages served for drinking at the seller's premises: a beer, glass of wine or mixed drink at a bar, restaurant or club.",
 
-  "food.grocery": "Food and food ingredients sold unprepared, for eating at home: produce, meat, dairy, bread, packaged staples. Not candy, soft drinks, alcoholic beverages (alcohol), dietary supplements or tobacco, and not food the seller prepared.",
+  "food.grocery": "Food and food ingredients sold unprepared, for eating at home: produce, meat, dairy, bread, packaged staples. Not candy, soft drinks, alcoholic beverages (alcohol), dietary supplements or tobacco. Excludes packaged snacks, frozen desserts, tea, juice drinks, bottled water, vending sales, refrigerated confectionery and food the seller prepared.",
   "food.uncooked": "Food the seller assembled or combined for the buyer to cook before eating: a take-and-bake pizza, kebabs, stuffed or marinated raw meat, a meal kit. Not groceries sold as they came, and not food sold ready to eat.",
-  "food.candy": "Candy and confectionery: sweets, chocolate, gum, candy bars; not baked goods or anything with flour.",
-  "food.soft_drink": "Non-alcoholic beverages with natural or artificial sweeteners: soda, sweetened tea, energy drinks; not milk, juice of more than half fruit or vegetable, or plain water.",
+  "food.candy": "Candy and confectionery: sweets, chocolate, gum, candy bars; not refrigerated confectionery, sweetened dried fruit, baked goods or anything with flour.",
+  "food.soft_drink": "Non-alcoholic beverages with natural or artificial sweeteners: soda and energy drinks. Excludes unheated retail tea, milk, juice of more than half fruit or vegetable, or plain water.",
 
   "food.prepared": "Food the seller sells ready to eat: sold heated, mixed or combined by the seller (sandwiches, salads, meals), or sold with eating utensils the seller provides; delivered meals included. Not catering at the customer's event.",
   "food.prepared.hot": "Prepared food sold heated, above the room's temperature, to go or to stay: a hot meal, a rotisserie chicken from the warmer, a hot sandwich, coffee.",
@@ -83,7 +95,7 @@ export const TAX_CODES = {
   "delivery.taxable_goods.other": "Delivery of taxable goods other than postage at cost or F.O.B.-origin carrier shipping: the seller's own vehicle, a courier, or shipping marked up or F.O.B. destination.",
   "delivery.exempt_goods": "A separately stated charge for delivering goods that are exempt at that sale, such as groceries.",
 
-  nontaxable: "An amount that isn't a sale of anything: card fees passed through, deposits held, reimbursements. The caller's assertion; no jurisdiction's rule is consulted.",
+  nontaxable: "Only a confirmed non-sale, never a way to claim an exemption or classify a fee. This bypasses all tax rules and returns zero.",
 } as const;
 
 export type TaxCode = keyof typeof TAX_CODES;

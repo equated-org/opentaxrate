@@ -26,7 +26,7 @@ configuration and results with self-hosted geocoders only.
 | History | about 1,070 labelled | addresses on past dates (2024–2025) |
 | Typos | 373 | addresses typed with mistakes |
 | Boundary points | 2,836 point-dates in TX, CO, AK, AZ, VA, SC | rates and jurisdiction breakdowns near lines, without geocoding |
-| Taxability | about 600 sales in every state, DC and every province | whether a kind of sale (the `code` parameter) is taxed, against the agencies' own worked examples |
+| Taxability | over 1,100 sales across every state, DC and every province | whether a kind of sale (the `code` parameter) is taxed, against the agencies' own worked examples |
 
 Addresses are sampled from the USDOT National Address Database,
 OpenStreetMap, Mississippi's parcels and OpenAddresses across all states.
@@ -79,7 +79,7 @@ answers mean an incomplete run. Run one trial at a time.
 | `pnpm bench boundary NAME [SETTINGS]` | boundary points; `MARGIN=15` metres by default |
 | `pnpm bench split batch-dev-typos NAME` | typo set, separate from `all` |
 | `pnpm bench eval NAME` | private held-out sets; once after tuning, when available |
-| `pnpm bench taxability [--list]` | the taxability rules against the taxability cases; no database or geocoder |
+| `pnpm bench taxability [--files] [--cases DIR] [--list or --gate]` | score imported rules or use --files to run offline |
 | `pnpm bench taxability --describe [--cases DIR] [--out FILE]` | the same cases with each one's `facts` sent as `describe=`, with and without its code |
 | `pnpm bench cost` | recorded geocoder spend |
 
@@ -128,6 +128,22 @@ is [boundary/score.ts](../scripts/tuning/boundary/score.ts). See
 [^replay]: `KEYS_ENV` names an optional local credentials file; never commit it. The trial runner uses enabled providers with `STATE_LOOKUPS=MO` and Nominatim disabled. Replays live in `artifacts/tuning` (`TUNE_DIR` overrides it); a maintainer with backup credentials can use `pnpm bench restore`. Changes inside geocoder adapters need fresh calls because replays store already-matched answers; use a new `TUNE_DIR`. See [tuning notes](../scripts/tuning/README.md).
 
 ## Taxability
+
+Run these from the repository root. The first two commands require the matching gitignored case directories.
+
+```sh
+pnpm bench taxability --files --cases artifacts/taxability/examples-2026-12
+pnpm bench taxability --files
+pnpm bench taxability --gate
+```
+
+The first command scores local product examples with citations. The second uses
+the private evals in the local artifacts directory with the same checked-in rules.
+The last tests the imported rules in the selected database and prints the case
+fingerprint and IDs of wrong answers. Compare it with the second command with
+`--gate` added. Keep the local examples separate so the private fingerprint
+stays comparable. Run `pnpm test test/product-matrix.test.ts` to assert the
+individual expected answers and refusals.
 
 `artifacts/taxability/evals/` holds one sale per case, taken from a tax
 agency's own worked example or statement, with the sentence that settles it

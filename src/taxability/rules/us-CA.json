@@ -1331,5 +1331,26 @@
       }
     ],
     "notes": "Covers production/customization such as engraving, embroidery and printing. Mere repair/reconditioning is service.goods.repair. Custom framing materials sold are separately goods; unusual conservation-only work requires review."
+  },
+  {
+    "tax": "CA",
+    "code": "digital.book",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "California generally exempts books delivered solely by internet download.",
+    "conditions": [
+      {
+        "when": "A printed or physical backup copy is included in the sale",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "CDTFA Publication 109, Electronic data products",
+        "url": "https://cdtfa.ca.gov/formspubs/pub109/nontaxable-sales.htm",
+        "quote": "digital books (eBooks), mobile applications, and digital images are generally not taxable when you transmit the data to your customer over the Internet."
+      }
+    ]
   }
 ]

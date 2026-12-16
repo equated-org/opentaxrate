@@ -92,6 +92,37 @@ export function parseRateLine(line: string): RateRow | null {
   };
 }
 
+/** Rows to load. Keep the raw parser above usable for comparing editions.
+ * Only repair the specific spans contradicted by the states' dated notices. */
+export function parseRateRows(state: string, line: string): RateRow[] {
+  const row = parseRateLine(line);
+  if (!row) return [];
+  if (row.type !== "01" || row.rate !== 0.01) return [row];
+
+  // SDR2027Q1DEC7 drops the July change that SDR2026Q3JUN02 records in
+  // all four columns. South Dakota confirms the change and current rate:
+  // https://dor.sd.gov/newsroom/south-shore-is-changing-its-general-sales-and-use-tax-rate-starting-july-1-2026/
+  // https://dor.sd.gov/businesses/taxes/municipal-tax/
+  if (state === "SD" && row.code === "59940" && row.startsOn === "2004-07-01" && row.endsOn === "9999-12-31"
+      && row.rateInterstate === 0.01 && row.foodDrugRate === 0.01 && row.foodDrugRateInterstate === 0.01) {
+    return [
+      { ...row, endsOn: "2026-06-30" },
+      { ...row, startsOn: "2026-07-01", rate: 0.02, rateInterstate: 0.02, foodDrugRate: 0.02, foodDrugRateInterstate: 0.02 },
+    ].filter((span) => span.endsOn >= HISTORY_FROM);
+  }
+
+  // NER2027Q1NOV20 includes Jan 1 in both spans for Eagle and Hay Springs.
+  // The 1.5% rows apply from that day, so close the 1% rows the day before.
+  // https://revenue.nebraska.gov/businesses/nebraska-sales-and-use-tax
+  if (state === "NE" && row.endsOn === "2027-01-01" && (
+    (row.code === "14100" && row.startsOn === "2006-10-01") ||
+    (row.code === "21730" && row.startsOn === "2008-04-01")
+  )) {
+    return HISTORY_FROM > "2026-12-31" ? [] : [{ ...row, endsOn: "2026-12-31" }];
+  }
+  return [row];
+}
+
 /** A rate column that may be blank, which is no rate rather than zero. */
 function optionalRate(cell: string | undefined) {
   if (!cell?.trim()) return null;

@@ -218,7 +218,7 @@
     "from": "2018-01-01",
     "fromIs": "earliest_verified",
     "treatment": "exempt",
-    "summary": "Food products for home consumption (unprepared groceries) are exempt from Texas state and local sales tax.",
+    "summary": "Unprepared groceries for home use are exempt in Texas. For packaged snacks, including chips, use food.snack because portion size matters.",
     "conditions": [],
     "citations": [
       {
@@ -1388,5 +1388,256 @@
       }
     ],
     "notes": "Publication revision January 2026 represented as January 1. The publication lists printing, calligraphy, embroidering and custom sewing as examples; separately billing fabrication labor does not change its character."
+  },
+  {
+    "tax": "TX",
+    "code": "food.snack",
+    "from": "2024-03-31",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Texas taxes individual snacks, snacks from vending machines and snacks sold with a meal. A retail multipack sold as one unit is generally exempt.",
+    "conditions": [
+      {
+        "when": "Sold from a vending machine or as part of a meal",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Sold separately in one portion under 2.5 ounces or labeled as one serving or less",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Sold separately in a larger package with more than one serving, or in a prepackaged multipack of individual portions",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Snack items are taxable when sold in an individual-sized portion or from a vending machine."
+      },
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "An individual-sized portion contains less than 2.5 ounces or is labeled as having not more than one serving."
+      },
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Snack items that are not individual-sized are not taxable, unless sold as a part of a meal."
+      },
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Snack items are not taxable when sold in prepackaged units containing more than one individual-sized package, such as a box of six prepackaged, individual-sized bags of chips."
+      },
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Chips, crackers, hard pretzels, pork rinds and corn nuts."
+      }
+    ]
+  },
+  {
+    "tax": "TX",
+    "code": "food.ice_cream",
+    "from": "2024-03-31",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Texas taxes individual snacks, snacks from vending machines and snacks sold with a meal. A retail multipack sold as one unit is generally exempt.",
+    "conditions": [
+      {
+        "when": "Sold from a vending machine or as part of a meal",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Sold separately in one portion under 2.5 ounces or labeled as one serving or less",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Sold separately in a larger package with more than one serving, or in a prepackaged multipack of individual portions",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Snack items are taxable when sold in an individual-sized portion or from a vending machine."
+      },
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "An individual-sized portion contains less than 2.5 ounces or is labeled as having not more than one serving."
+      },
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Snack items that are not individual-sized are not taxable, unless sold as a part of a meal."
+      },
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Snack items are not taxable when sold in prepackaged units containing more than one individual-sized package, such as a box of six prepackaged, individual-sized bags of chips."
+      },
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Ice cream, sherbet and frozen yogurt."
+      }
+    ]
+  },
+  {
+    "tax": "TX",
+    "code": "food.tea",
+    "from": "2024-03-31",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Texas taxes sweetened bottled or canned tea. Unsweetened packaged tea is generally exempt.",
+    "conditions": [
+      {
+        "when": "A bottle or can with a natural or artificial sweetener, or tea sold in a cup or glass or with a straw",
+        "treatment": "taxable"
+      },
+      {
+        "when": "Unsweetened tea in a bottle or can without a straw, or dry tea such as bags or loose leaves",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Coffee and tea are taxable when they are: bottled or canned and contain natural or artificial sweeteners; or sold in a heated state or in a cup or glass or with a straw."
+      },
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Nontaxable coffee and tea include: Bottled or canned coffee and tea (when not sweetened)."
+      },
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Tea bags and loose tea."
+      }
+    ]
+  },
+  {
+    "tax": "TX",
+    "code": "food.juice",
+    "from": "2024-03-31",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Texas exempts beverages with more than 50% fruit juice by volume.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Texas Comptroller, Grocery and Convenience Stores, Pub. 96-280 (03/2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Nontaxable beverages are: Beverages that contain milk; milk products; milk substitutes (almond, soy, rice, etc.); or juice with more than 50 percent vegetable or fruit juice by volume."
+      }
+    ]
+  },
+  {
+    "tax": "TX",
+    "code": "fee.card",
+    "from": "2024-07-31",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Texas includes the retailer’s separately stated card processing fee in the sales price of taxable items.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Texas Comptroller, Tax Policy News, July 2024, Credit Card Processing Fees",
+        "url": "https://comptroller.texas.gov/taxes/tax-policy-news/2024-july.php",
+        "quote": "When a retailer separately states a charge to its customers to recover that expense, the separately stated charge is part of the sales price of the retailer’s taxable items."
+      }
+    ]
+  },
+  {
+    "tax": "TX",
+    "code": "food.water",
+    "from": "2024-03-31",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Texas exempts plain bottled water, including mineral, spring and sparkling water.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Texas Comptroller, Pub. 96-280, Grocery and Convenience Stores (March 2024)",
+        "url": "https://comptroller.texas.gov/taxes/publications/96-280.php",
+        "quote": "Water, including unflavored water, mineral water; spring water and sparkling water."
+      }
+    ]
+  },
+  {
+    "tax": "TX",
+    "code": "food.supplement",
+    "from": "2020-05-31",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Texas exempts qualifying dietary supplements such as vitamins. Products containing CBD do not qualify for this exemption.",
+    "conditions": [
+      {
+        "when": "A qualifying supplement without CBD, including a product with an FDA-compliant Supplement Facts panel or one required to have that panel",
+        "treatment": "exempt"
+      },
+      {
+        "when": "A product containing CBD sold as a supplement with no other applicable exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Texas Comptroller, Pub. 94-155, Sales Tax Exemptions for Healthcare Items (May 2020)",
+        "url": "https://comptroller.texas.gov/taxes/publications/94-155.php",
+        "quote": "Dietary and nutritional supplements are exempt from sales tax and can be purchased tax free."
+      },
+      {
+        "title": "Texas Comptroller, Pub. 94-155, Sales Tax Exemptions for Healthcare Items (May 2020)",
+        "url": "https://comptroller.texas.gov/taxes/publications/94-155.php",
+        "quote": "A dietary or nutritional supplement is a product that: contains one or more vitamins, minerals, herbs, botanicals, amino acids or substances to increase calorie intake; is not represented as a food or the sole item of a meal or diet; and is labeled, or required to be labeled, “dietary supplement” or “supplement.”"
+      },
+      {
+        "title": "Texas Comptroller, Pub. 94-155, Sales Tax Exemptions for Healthcare Items (May 2020)",
+        "url": "https://comptroller.texas.gov/taxes/publications/94-155.php",
+        "quote": "A product that does not meet the previous three criteria will also be considered a dietary supplement if the product is labeled, or required to be labeled, with a Supplement Facts panel in accordance with FDA regulations."
+      },
+      {
+        "title": "Texas Comptroller, Pub. 94-155, Sales Tax Exemptions for Healthcare Items (May 2020)",
+        "url": "https://comptroller.texas.gov/taxes/publications/94-155.php",
+        "quote": "CBD or products containing CBD are not eligible for the dietary and nutritional supplement exemption from sales and use tax."
+      }
+    ]
+  },
+  {
+    "tax": "TX",
+    "code": "health.otc",
+    "from": "2020-05-31",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Texas exempts nonprescription medicines for people when the package carries a compliant Drug Facts panel or a physician dispenses the medicine.",
+    "conditions": [
+      {
+        "when": "The medicine has an FDA-compliant Drug Facts panel or a physician dispenses it",
+        "treatment": "exempt"
+      },
+      {
+        "when": "The medicine has no Drug Facts panel and no physician prescribes or dispenses it",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Texas Comptroller, Pub. 94-155, Sales Tax Exemptions for Healthcare Items (May 2020)",
+        "url": "https://comptroller.texas.gov/taxes/publications/94-155.php",
+        "quote": "OTC drugs and medicines labeled with a Drug Facts panel in accordance with the regulations of the federal Food and Drug Administration (FDA) are exempt from sales tax."
+      },
+      {
+        "title": "Texas Comptroller, Pub. 94-155, Sales Tax Exemptions for Healthcare Items (May 2020)",
+        "url": "https://comptroller.texas.gov/taxes/publications/94-155.php",
+        "quote": "If a product meets the definition of a drug or medicine, but does not have a Drug Facts label, a physician must prescribe or dispense the drug or medicine for it to be exempt."
+      }
+    ]
   }
 ]

@@ -118,7 +118,13 @@
 					{/if}
 				</div>
 			{/if}
-			{#if t.treatment === 'not_researched' && headline}
+			{#if t.matrix}
+				<p class="mt-2 text-sm text-[var(--text-2)]">
+					The <a class="underline" href={t.matrix.url}>state matrix (CSV, {t.matrix.version})</a>
+					{t.matrix.mark === 'unspecified' ? 'has no single mark for' : 'marks'} item {t.matrix.reference}{t.matrix.mark === 'unspecified' ? '' : ' as ' + t.matrix.mark}.
+					Exceptions or local rules remain unresolved. No combined item rate is available.
+				</p>
+			{:else if t.treatment === 'not_researched' && headline}
 				<p class="mt-1 text-sm text-[var(--text-2)]">
 					No rule for this here on {date} yet. The combined rate above is for a general sale; don't use it for this one.
 				</p>

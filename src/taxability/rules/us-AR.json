@@ -1460,5 +1460,278 @@
       }
     ],
     "notes": "Act 822 exemption effective October 1, 2019 per dated DFA presentation. Current §171-102 corroborates ancillary cleaning scope. Separate water-usage fee is not modeled. The 2021 clarification’s prior wording was not recovered; reviewer should check retroactive ancillary-service scope."
+  },
+  {
+    "tax": "AR",
+    "code": "hygiene.child_diaper",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Children's diapers — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix AR v2026.0, row 20011",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"20011\",\"A. Diapers - Childrens (may be excluded)\",\"X\",\"\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "AR",
+    "code": "hygiene.adult_diaper",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Adult diapers — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix AR v2026.0, row 20012",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"20012\",\"B. Diapers - Adults (may be excluded)\",\"X\",\"\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "AR",
+    "code": "digital.video",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Video download for permanent personal use — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix AR v2026.0, row 31040",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"31040\",\"Digital audio visual works sold to an end user with rights for permanent use\",\"X\",\"\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "AR",
+    "code": "digital.audio",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Music or audio download for permanent personal use — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix AR v2026.0, row 31070",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"31070\",\"Digital audio works sold to an end user with rights for permanent use\",\"X\",\"\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "AR",
+    "code": "digital.book",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "E-book download for permanent personal use — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix AR v2026.0, row 31100",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"31100\",\"Digital books sold to an end user with rights for permanent use\",\"X\",\"\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "AR",
+    "code": "food.supplement",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Packaged dietary supplements — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix AR v2026.0, row 40020",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"40020\",\"B. Dietary Supplements\",\"X\",\"\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "AR",
+    "code": "health.rx",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Non-OTC medicine for people, prescribed — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix AR v2026.0, row 51020",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"51020\",\"Drugs, other than over-the-counter drugs, for human use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "AR",
+    "code": "health.insulin",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Insulin for people, no prescription — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix AR v2026.0, row 51050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"51050\",\"Insulin for human use without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "AR",
+    "code": "health.insulin_rx",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Insulin for people, prescribed — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix AR v2026.0, row 51060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"51060\",\"Insulin for human use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "AR",
+    "code": "health.otc",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "OTC medicine except oral care for people, no prescription — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix AR v2026.0, row 51130",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"51130\",\"Over-the-counter drugs for human use without a prescription other than oral healthcare products for human use\",\"X\",\"\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "AR",
+    "code": "sst.51140",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "OTC medicine except oral care for people, prescribed — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix AR v2026.0, row 51140",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"51140\",\"Over-the-counter drugs for human use with a prescription other than oral healthcare products for human use\",\"X\",\"\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "AR",
+    "code": "hygiene.menstrual",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Menstrual collection products — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix AR v2026.0, row 51175",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"51175\",\"Menstrual discharge collection devices, also known as feminine hygiene products, except reference numbers 51176 and 51177.\",\"X\",\"\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "AR",
+    "code": "goods.computer",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "A computer bought at retail for personal use is taxable outside sales tax holidays.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "AR Library of Definitions, v2026.0, row 30100",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14932",
+        "quote": "\"30100\",\"Computer\",\"X\",\"\""
+      },
+      {
+        "title": "AR Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14931",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
   }
 ]

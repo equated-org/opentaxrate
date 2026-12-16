@@ -37,6 +37,26 @@ weighed against, not only what it cites.
 - Work in the run's database and `artifacts/maintenance/<run>/`. Rule
   changes reach `main` only past `maintain taxability-check` (step 4).
 
+## Product matrix replay
+
+For each [published state matrix](https://sst.streamlinedsalestax.org/otm),
+check the version, publication date, effective date and comments. Archive the
+Library of Definitions CSV and the corresponding Certificate of Compliance.
+Check question 302010 and any exceptions before extending a state rule to
+local taxes. An X alone cannot establish a numeric rate.
+
+Run `pnpm exec tsx scripts/check-taxability-matrices.mts` against the archive.
+It verifies the product references and reproduces the marks in
+`src/taxability/matrix-2026.ts`. Reference 32000 is state-specific free text.
+Eight related categories already have codes whose definitions may differ.
+The other references have their own entries in `matrix-products.ts`.
+When updating the snapshot, retain historical evidence and review the
+applicable dates in `matrix.ts`. Add cited examples under `artifacts/taxability/examples-2026-12`
+and score them with `pnpm bench taxability --files --cases artifacts/taxability/examples-2026-12`.
+The standard check runs the example tests before checking the private evals.
+`pnpm exec tsx scripts/check-evidence.mts` checks the archived source and
+quotation of each local example alongside the private case sources.
+
 ## One jurisdiction's own rules
 
 How a part picks its rule (the keys, most specific first) and how a class
@@ -79,6 +99,24 @@ Here, what to do:
   rates; a quarter with no chart filed has its local parts not researched
   for those codes, so check it is in the archive when the quarter's
   Streamlined files arrive ([sources](sources.md)).
+
+Check these product and location distinctions when maintaining the rules.
+
+- **Virginia** applies a reduced rate to disposable diapers and menstrual
+  products, including period underwear. Reusable cloth diapers keep the
+  general rate. The state portion ended on January 1, 2023. See Virginia
+  Tax Bulletins [19-8](https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8)
+  and [22-12](https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12).
+- **Illinois** applies its 1% state rate to qualifying medicines and medical
+  appliances. Keep local parts unresolved until the additional taxes
+  described by [IDOR Publication 113](https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/pubs/documents/pub-113.pdf)
+  are verified for the address. Grocery rates cannot settle those parts.
+- **Montana** uses `MT:state` for the state exemption. A verified resort
+  treatment needs its own local rule. Check the town or district schedule
+  when the state directory and the collector disagree.
+- **Idaho** keys the grocery exemption for Cascade to `01:13150` from
+  January 1, 2027 through December 31, 2031. Check [the city’s renewal
+  notice](https://cascadeid.us/localoptiontax/) before extending that period.
 
 Known local treatments not yet written as rules (research these next, by
 population):

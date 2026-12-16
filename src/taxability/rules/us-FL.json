@@ -245,7 +245,7 @@
     "from": "2018-01-01",
     "fromIs": "earliest_verified",
     "treatment": "exempt",
-    "summary": "Food products for human consumption (groceries) are exempt.",
+    "summary": "Florida exempts ordinary groceries. For ice cream use food.ice_cream because the container size and form matter.",
     "conditions": [],
     "citations": [
       {
@@ -1039,5 +1039,86 @@
       }
     ],
     "notes": "2025 statute edition normalized to January 1 for earliest verification, as existing FL statute-based rules normalize their edition year. This is the sale definition in §212.02(16)(c); customization is taxable processing rather than an exempt labor-only repair. County surtax follows the state base."
+  },
+  {
+    "tax": "FL",
+    "code": "food.ice_cream",
+    "from": "2025-12-01",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Florida exempts grocery tubs larger than one pint. Pints and frozen novelties are taxable, even in multipacks.",
+    "conditions": [
+      {
+        "when": "A tub larger than one pint, sold as a grocery item",
+        "treatment": "exempt"
+      },
+      {
+        "when": "A pint, small cup, cone, popsicle, frozen fruit bar or other novelty, individually or in a multipack",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Florida DOR, DR-46NT (effective December 2025), p. 3",
+        "url": "https://www.floridarevenue.com/Forms_library/current/dr46nt.pdf",
+        "quote": "Ice cream, frozen yogurt, sherbet, and similar frozen dairy or nondairy products sold in units larger than one pint"
+      },
+      {
+        "title": "Florida DOR, DR-46NT (effective December 2025), p. 3",
+        "url": "https://www.floridarevenue.com/Forms_library/current/dr46nt.pdf",
+        "quote": "Ice cream, frozen yogurt, and similar frozen dairy or nondairy products in cones, small cups, or pints, and popsicles, frozen fruit bars, or other novelty items, whether sold separately or in multiple units are TAXABLE."
+      }
+    ]
+  },
+  {
+    "tax": "FL",
+    "code": "food.snack",
+    "from": "2025-12-01",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Florida exempts packaged snack foods such as chips, pretzels and granola bars sold as groceries. Products labeled as candy fall under food.candy.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Florida DOR, DR-46NT (effective December 2025), p. 3",
+        "url": "https://www.floridarevenue.com/Forms_library/current/dr46nt.pdf",
+        "quote": "Snack foods, including chips, corn chips, potato chips, cheese puffs and curls, cereal bars, cracker jacks, granola bars, nuts and edible seeds, pork rinds, and pretzels, including those that are chocolate-coated, honey-coated, or candy-coated"
+      },
+      {
+        "title": "Florida DOR, DR-46NT (effective December 2025), p. 3",
+        "url": "https://www.floridarevenue.com/Forms_library/current/dr46nt.pdf",
+        "quote": "Candy and like items regarded and advertised as candy, as indicated on the label, are TAXABLE."
+      }
+    ]
+  },
+  {
+    "tax": "FL",
+    "code": "food.tea",
+    "from": "2025-12-01",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Florida exempts dry tea sold as groceries and taxes ready-to-drink tea in cans or similar containers.",
+    "conditions": [
+      {
+        "when": "Dry tea, including herbal tea",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Liquid tea in a can, bottle or similar container",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Florida DOR, DR-46NT (effective December 2025), p. 3",
+        "url": "https://www.floridarevenue.com/Forms_library/current/dr46nt.pdf",
+        "quote": "Tea (including herbal tea), unless sold in liquid form"
+      },
+      {
+        "title": "Fla. Stat. § 212.08 (current), specified exemptions",
+        "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0200-0299/0212/Sections/0212.08.html",
+        "quote": "Soft drinks, including, but not limited to, any nonalcoholic beverage, any preparation or beverage commonly referred to as a “soft drink,” or any noncarbonated drink made from milk derivatives or tea, if sold in cans or similar containers."
+      }
+    ]
   }
 ]

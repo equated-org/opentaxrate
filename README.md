@@ -26,7 +26,7 @@ Look up a street address and date to get the combined sales tax rate, jurisdicti
 
 General sales tax rates, with lookup methods for all 50 states and DC, and Canada's provinces and territories. See [coverage and limits](docs/state-coverage.html).
 
-**What it doesn't do:** OpenTaxRate gives the general rate at an address. It does not decide whether a product is taxable, apply exemptions or holidays, choose origin or destination sourcing, track nexus, or file returns. It is a rate lookup, not a replacement for a compliance service such as Avalara or Stripe Tax. See [tax-rule scope](docs/tax-rules.md).
+**Product coverage** varies by jurisdiction and date. Supply `code` for a researched item rate. A conditional or unresearched answer leaves that rate null. Buyer exemptions, holidays, sourcing, nexus and filing remain outside the lookup. See [tax-rule scope](docs/tax-rules.md).
 
 ## Why street addresses matter
 
@@ -98,7 +98,7 @@ See the [configuration guide](docs/configuration.md) for geocoders, limits, keys
 
 Uses published SST/state address ranges, PostGIS boundaries, and California’s live CDTFA lookup. Historical coverage varies by state; SST and Missouri generally go back to 2020.
 
-This is the general sales tax rate. Taxability, exemptions, item caps, sourcing rules, and tribal taxes are outside scope. Missing boundaries or conflicting placements can require confirmation. See [state coverage](docs/state-coverage.html) for specifics.
+This is the general sales tax rate. Use `code` for item treatment. Buyer exemptions, item caps, sourcing rules and tribal taxes are outside scope. Missing boundaries or conflicting placements can require confirmation. See [state coverage](docs/state-coverage.html) for specifics.
 
 ## Hosted API
 

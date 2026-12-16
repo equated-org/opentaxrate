@@ -220,7 +220,13 @@
 		void page.state;
 		const url = new URL(location.href);
 		const linked = url.searchParams.get('code') ?? '';
-		code = isCode(linked) ? linked : '';
+		if (linked && !isCode(linked)) {
+			reset();
+			code = '';
+			hint = 'This link has an unknown sale category. Choose what was sold before looking up the address.';
+			return;
+		}
+		code = linked;
 		const key = lookupKey(url);
 		if (key === activeQ) return;
 		const q = url.searchParams.get('q');
@@ -354,6 +360,9 @@
 			{/snippet}
 		</SiteNav>
 
+		<div class="mt-3 flex justify-center sm:hidden">
+			<CodePicker bind:value={code} onchange={pickCode} />
+		</div>
 		{#if hint}<p class="px-6 pt-3 text-center text-sm text-[var(--warn)]" role="alert">{hint}</p>{/if}
 
 		{#if pair}

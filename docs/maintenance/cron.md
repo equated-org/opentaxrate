@@ -17,6 +17,19 @@ the [refresh note](../context/refresh.html), `scripts/rates` (its
 `maintain` steps) and `artifacts/maintenance/` (earlier runs, and
 `accepted`: the last approved run's scores).
 
+## Check the scheduled Node environment
+
+From the checkout named in crontab, run
+`env -i HOME="$HOME" PATH=/usr/bin:/bin scripts/rates maintain cron --check`.
+It prints the Node, pnpm and npx paths without starting maintenance or
+creating a worktree. The scheduled command uses the same check before
+touching the worktree. It tries nvm installations under
+`${NVM_DIR:-$HOME/.nvm}/versions/node` newest first, then the user and
+system bins. An installation needs Node.js 22 or newer, npx and a pnpm
+that runs. If none works, enable pnpm for a supported Node installation
+and repeat the check. Each scheduled run records the result in
+`artifacts/maintenance/cron-YYYY-MM-DD.log`.
+
 ## Rules
 
 - Production is the human's. Never run `refresh`, `ingest`, `pull --prod` or

@@ -3,10 +3,11 @@
  * publish them (byte-order marks, CRLF endings, unpadded types, open-ended
  * dates) must come out as the rows the lookup indexes.
  *
- * Setup: none; each case is a line copied from a 2026 Q4 state file.
+ * Setup: none. Includes 2027 Q1 rate rows and the earlier South Dakota
+ * edition that first recorded South Shore's July change.
  */
 import { describe, expect, it } from "vitest";
-import { parseBoundaryLine, parseRateLine } from "../src/ingest/sst-files.js";
+import { parseBoundaryLine, parseRateLine, parseRateRows } from "../src/ingest/sst-files.js";
 
 describe("rate lines", () => {
   it("reads a rate across a state's padding, marks and open end date", () => {
@@ -41,6 +42,34 @@ describe("rate lines", () => {
       parseRateLine("39,00,001,.01000,.01000,.01000,.01000,19910601,20001231"),
     ).toBeNull();
   });
+});
+
+describe("dated municipal changes at ingest", () => {
+  it("restores South Shore's July 2026 change in all four columns without duplicating a corrected edition", () => {
+    const dropped = "46,01,59940,0.01000,0.01000,0.01000,0.01000,20040701,29991231";
+    const split = [
+      "46,01,59940,0.01000,0.01000,0.01000,0.01000,20040701,20260630",
+      "46,01,59940,0.02000,0.02000,0.02000,0.02000,20260701,29991231",
+    ];
+    expect(parseRateRows("SD", dropped)).toEqual(split.map(parseRateLine));
+    expect(split.flatMap((line) => parseRateRows("SD", line))).toEqual(split.map(parseRateLine));
+    const unrelated = dropped.replace("46,", "31,");
+    expect(parseRateRows("NE", unrelated)).toEqual([parseRateLine(unrelated)]);
+  });
+
+  it.each([["14100", "20061001"], ["21730", "20080401"]])(
+    "keeps exactly one rate for Nebraska municipality %s on January 1, 2027",
+    (code, start) => {
+      const rows = [
+        `31,01,${code},0.01,0.01,0.01,0.01,${start},20270101`,
+        `31,01,${code},0.015,0.015,0.015,0.015,20270101,29991231`,
+      ].flatMap((line) => parseRateRows("NE", line));
+      const rates = (day: string) => rows.filter((r) => r.startsOn <= day && r.endsOn >= day).map((r) => r.rate);
+      expect(rates("2026-12-31")).toEqual([0.01]);
+      expect(rates("2027-01-01")).toEqual([0.015]);
+      expect(rates("2027-01-02")).toEqual([0.015]);
+    },
+  );
 });
 
 describe("boundary lines", () => {

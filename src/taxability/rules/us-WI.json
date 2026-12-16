@@ -1095,5 +1095,288 @@
       }
     ],
     "notes": "Dated from Publication 201 (10/26), not an assertion of enactment. One WI rule covers state, county and city taxes because they share the base. Ordinary taxable goods; separately stated parts are goods. No labor exemption based on separately stating parts is stated. Engraving and embroidery are treated as processing/imprinting on the customer’s goods."
+  },
+  {
+    "tax": "WI",
+    "code": "hygiene.child_diaper",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Children's diapers — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WI v2026.0, row 20011",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"20011\",\"A. Diapers - Childrens (may be excluded)\",\"X\",\"\""
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WI",
+    "code": "hygiene.adult_diaper",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Adult diapers — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WI v2026.0, row 20012",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"20012\",\"B. Diapers - Adults (may be excluded)\",\"X\",\"\""
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WI",
+    "code": "digital.video",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Video download for permanent personal use — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WI v2026.0, row 31040",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"31040\",\"Digital audio visual works sold to an end user with rights for permanent use\",\"X\",\"\""
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WI",
+    "code": "digital.audio",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Music or audio download for permanent personal use — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WI v2026.0, row 31070",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"31070\",\"Digital audio works sold to an end user with rights for permanent use\",\"X\",\"\""
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WI",
+    "code": "digital.book",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "E-book download for permanent personal use — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WI v2026.0, row 31100",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"31100\",\"Digital books sold to an end user with rights for permanent use\",\"X\",\"\""
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WI",
+    "code": "food.supplement",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Packaged dietary supplements — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WI v2026.0, row 40020",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"40020\",\"B. Dietary Supplements\",\"X\",\"\""
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WI",
+    "code": "food.water",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Plain bottled water — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WI v2026.0, row 40060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"40060\",\"D. Bottled Water\",\"\",\"X\""
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WI",
+    "code": "health.rx",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Non-OTC medicine for people, prescribed — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WI v2026.0, row 51020",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"51020\",\"Drugs, other than over-the-counter drugs, for human use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WI",
+    "code": "health.insulin_rx",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Insulin for people, prescribed — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WI v2026.0, row 51060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"51060\",\"Insulin for human use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WI",
+    "code": "sst.51140",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "OTC medicine except oral care for people, prescribed — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WI v2026.0, row 51140",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"51140\",\"Over-the-counter drugs for human use with a prescription other than oral healthcare products for human use\",\"\",\"X\""
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WI",
+    "code": "hygiene.menstrual",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Menstrual collection products — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WI v2026.0, row 51175",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"51175\",\"Menstrual discharge collection devices, also known as feminine hygiene products, except reference numbers 51176 and 51177.\",\"X\",\"\""
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WI",
+    "code": "health.otc",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Nonprescription medicine is taxable for ordinary retail purchases. Who supplies or buys it may qualify the sale for exemption.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WI, row 51130",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"51130\",\"Over-the-counter drugs for human use without a prescription other than oral healthcare products for human use\",\"X\",\"\""
+      },
+      {
+        "title": "Streamlined matrix WI, row 51130 notes",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "*An exemption is provided based on who furnishes or purchases the drug."
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      },
+      {
+        "title": "Wisconsin Tax Bulletin 197, p. 12",
+        "url": "https://www.revenue.wi.gov/WisconsinTaxBulletin/197-04-17-combined.pdf",
+        "quote": "The sale of over-the-counter drugs (i.e., drugs that are not sold by prescription) continue to be subject to sales tax."
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WI",
+    "code": "goods.computer",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "A computer bought at retail for personal use is taxable outside sales tax holidays.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, v2026.0, row 30100",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30100\",\"Computer\",\"X\",\"\""
+      },
+      {
+        "title": "WI Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
   }
 ]

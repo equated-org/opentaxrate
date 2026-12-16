@@ -17,6 +17,13 @@
 	if it passes those checks. The API serves one release at a time. Each download comes with its SHA-256.
 </p>
 
+<h2 id="unreleased">Unreleased changes</h2>
+<ul>
+	<li>Added item rules for food, medicines, personal care and digital purchases. Where a state matrix leaves local treatment unresolved, the lookup can show its source without assigning a combined rate.</li>
+	<li>Limited Colorado meal rules and Montana exemptions to the taxes covered by their sources. Updated dated rates for DC and several local jurisdictions.</li>
+	<li>Added an offline taxability check and repaired the scheduled update’s Node and pnpm selection.</li>
+</ul>
+
 {#each releases as release (release.tag)}
 	<h2 id={release.tag}>{release.tag}</h2>
 	<p>

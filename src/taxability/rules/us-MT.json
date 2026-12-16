@@ -462,5 +462,27 @@
       }
     ],
     "notes": "2016-01-15 is the dated official memorandum; current DOR guidance confirms the continuing absence of a general sales tax. As in existing MT rules, this addresses the general state tax only. Independent local resort taxes and their ordinance-specific coverage are not resolved or modeled."
+  },
+  {
+    "tax": "MT:local:rt:WEST_YELLOWSTONE",
+    "code": "food.prepared.dine_in",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "West Yellowstone applies its resort tax to dine-in restaurant meals. Montana has no state sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Montana Department of Revenue, Local Resort Tax, What the Resort Tax Applies To",
+        "url": "https://revenue.mt.gov/taxes/miscellaneous/local-resort-tax",
+        "quote": "Restaurants, fast food stores, and other food service establishments;"
+      },
+      {
+        "title": "Town of West Yellowstone, Resort Tax Information",
+        "url": "https://www.townofwestyellowstone.com/resort-tax-information/",
+        "quote": "Thus, in West Yellowstone our current Resort Tax stands at 4%"
+      }
+    ],
+    "notes": "The collector sets the rate. The Department’s informational table is stale. The town code, chapter 3.12, also lists restaurants. Earlier meal treatment has not been verified."
   }
 ]
