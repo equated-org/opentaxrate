@@ -193,7 +193,7 @@
     "notes": "Before 2010-05-01 candy was exempt food (HB 10-1191); not modeled. Colorado's candy definition excludes preparations with flour and items requiring refrigeration. Local: per FYI Sales 4, localities that exempt food must use the state's criteria and RTD/CD tax food items subject to state tax, so candy is treated as taxable locally too; the local-option statute (C.R.S. 29-2-105(1)(d)(I)(C)) refers only to the 39-26-707(1)(e) food exemption, so a reviewer may want a newer DOR statement confirming local treatment of candy. Home-rule cities that collect their own sales tax (Denver, Aurora, Boulder, Colorado Springs and others) set their own bases and are not covered by Department of Revenue guidance; their treatment of this code was not researched, except where a city has a rule of its own (\"CO:local:<part code>\": Denver, Fort Collins and others). Keyed CO:administered: it decides the state part and the local taxes the Department administers, never a self-collected home-rule city's part (src/taxability/self-collected.ts, from DR 1002), which answers by its own rule where researched and is otherwise not researched."
   },
   {
-    "tax": "CO",
+    "tax": "CO:administered",
     "code": "food.catering",
     "from": "2018-01-01",
     "fromIs": "earliest_verified",
@@ -225,6 +225,11 @@
         "title": "Sales & Use Tax Topics: Dining Establishments (rev. Aug 2020)",
         "url": "https://tax.colorado.gov/sites/tax/files/SUTT%20Dining%20Establishments.pdf",
         "quote": "Tips and gratuities are not subject to sales tax if the total amount of the tip or gratuity is distributed to the person(s) who actually provided the service, such as a server or bartender."
+      },
+      {
+        "title": "Colorado DOR, Dining Establishments",
+        "url": "https://tax.colorado.gov/sales-use-tax-topics-dining-establishments",
+        "quote": "The information in this publication does not apply to any sales taxes that the Department does not administer for any home-rule cities."
       }
     ],
     "notes": "Separately stated charges for services or entertainment that are not food (e.g. a cover charge for entertainment only) may be excluded; the sources do not address equipment rental or setup charges on a catering bill specifically, so those are treated as part of the taxable catering charge. 2018-01-01 is the earliest dated regulation version read. Home-rule cities that collect their own sales tax (Denver, Aurora, Boulder, Colorado Springs and others) set their own bases and are not covered by Department of Revenue guidance; their treatment of this code was not researched, except where a city has a rule of its own (\"CO:local:<part code>\": Denver, Fort Collins and others)."
@@ -361,7 +366,7 @@
     "notes": "This rule is the state part; local parts are in the CO:local rule (the exempt branch depends on the local food option). Whether a given cut-fruit product counts as a 'fruit salad' is not settled by the sources. 2018-01-01 is the earliest dated regulation version read. Home-rule cities that collect their own sales tax (Denver, Aurora, Boulder, Colorado Springs and others) set their own bases and are not covered by Department of Revenue guidance; their treatment of this code was not researched, except where a city has a rule of its own (\"CO:local:<part code>\": Denver, Fort Collins and others)."
   },
   {
-    "tax": "CO",
+    "tax": "CO:administered",
     "code": "food.prepared.cold_restaurant",
     "from": "2018-01-01",
     "fromIs": "earliest_verified",
@@ -388,12 +393,17 @@
         "title": "Sales & Use Tax Topics: Dining Establishments (rev. Aug 2020)",
         "url": "https://tax.colorado.gov/sites/tax/files/SUTT%20Dining%20Establishments.pdf",
         "quote": "All sales of food or drink served or furnished in or by dining establishments in Colorado are subject to Colorado sales tax."
+      },
+      {
+        "title": "Colorado DOR, Dining Establishments",
+        "url": "https://tax.colorado.gov/sales-use-tax-topics-dining-establishments",
+        "quote": "The information in this publication does not apply to any sales taxes that the Department does not administer for any home-rule cities."
       }
     ],
     "notes": "Where a restaurant also runs a separate pastry, ice cream or grocery-type operation, sales from that operation follow the rules for those businesses (Rule 39-26-102(4.5)(3)(d)). 2018-01-01 is the earliest dated regulation version read. Home-rule cities that collect their own sales tax (Denver, Aurora, Boulder, Colorado Springs and others) set their own bases and are not covered by Department of Revenue guidance; their treatment of this code was not researched, except where a city has a rule of its own (\"CO:local:<part code>\": Denver, Fort Collins and others)."
   },
   {
-    "tax": "CO",
+    "tax": "CO:administered",
     "code": "food.prepared.dine_in",
     "from": "2018-01-01",
     "fromIs": "earliest_verified",
@@ -415,12 +425,17 @@
         "title": "C.R.S. 39-26-104(1)(e) (2024)",
         "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-39.pdf",
         "quote": "Upon the amount paid for food or drink served or furnished in or by restaurants, cafes, lunch counters, cafeterias, hotels, social clubs, nightclubs, cabarets, resorts, snack bars, caterers, carryout shops, and other like places of business at which prepared food or drink is regularly sold"
+      },
+      {
+        "title": "Colorado DOR, Dining Establishments",
+        "url": "https://tax.colorado.gov/sales-use-tax-topics-dining-establishments",
+        "quote": "The information in this publication does not apply to any sales taxes that the Department does not administer for any home-rule cities."
       }
     ],
     "notes": "2018-01-01 is the earliest dated regulation version read. Meals provided free or at reduced charge to a restaurant's own employees are exempt (C.R.S. 39-26-104(1)(e)). Home-rule cities that collect their own sales tax (Denver, Aurora, Boulder, Colorado Springs and others) set their own bases and are not covered by Department of Revenue guidance; their treatment of this code was not researched, except where a city has a rule of its own (\"CO:local:<part code>\": Denver, Fort Collins and others)."
   },
   {
-    "tax": "CO",
+    "tax": "CO:administered",
     "code": "food.prepared.hot",
     "from": "2018-01-01",
     "fromIs": "earliest_verified",
@@ -442,12 +457,17 @@
         "title": "FYI Sales 4 (01/12), food not exempt",
         "url": "https://tax.colorado.gov/sites/tax/files/Sales%204.pdf",
         "quote": "Food to be eaten in the store, hot foods ready to eat and food marketed to be heated in the store."
+      },
+      {
+        "title": "Colorado DOR, Dining Establishments",
+        "url": "https://tax.colorado.gov/sales-use-tax-topics-dining-establishments",
+        "quote": "The information in this publication does not apply to any sales taxes that the Department does not administer for any home-rule cities."
       }
     ],
     "notes": "2018-01-01 is the earliest dated regulation version read; the rule is older (FYI Sales 4 of 01/12 says the same). Local: hot food is not 'food for home consumption', so the local food option does not reach it; state-administered local taxes apply. Home-rule cities that collect their own sales tax (Denver, Aurora, Boulder, Colorado Springs and others) set their own bases and are not covered by Department of Revenue guidance; their treatment of this code was not researched, except where a city has a rule of its own (\"CO:local:<part code>\": Denver, Fort Collins and others)."
   },
   {
-    "tax": "CO",
+    "tax": "CO:administered",
     "code": "food.prepared.platter",
     "from": "2018-01-01",
     "fromIs": "earliest_verified",
@@ -469,12 +489,17 @@
         "title": "1 CCR 201-4, Rule 39-26-102(4.5)(1)(c)(7) (current)",
         "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12693&fileName=1%20CCR%20201-4",
         "quote": "Deli trays (e.g., meats, fish, cheeses, fruits or vegetables, etc., sold on trays prepared by or for the retailer);"
+      },
+      {
+        "title": "Colorado DOR, Dining Establishments",
+        "url": "https://tax.colorado.gov/sales-use-tax-topics-dining-establishments",
+        "quote": "The information in this publication does not apply to any sales taxes that the Department does not administer for any home-rule cities."
       }
     ],
     "notes": "Because deli trays are not 'food', the local food exemption does not reach them. 2018-01-01 is the earliest dated regulation version read. Home-rule cities that collect their own sales tax (Denver, Aurora, Boulder, Colorado Springs and others) set their own bases and are not covered by Department of Revenue guidance; their treatment of this code was not researched, except where a city has a rule of its own (\"CO:local:<part code>\": Denver, Fort Collins and others)."
   },
   {
-    "tax": "CO",
+    "tax": "CO:administered",
     "code": "food.prepared.sandwich",
     "from": "2018-01-01",
     "fromIs": "earliest_verified",
@@ -496,6 +521,11 @@
         "title": "1 CCR 201-4, Rule 39-26-102(4.5)(1)(c)(6) (current)",
         "url": "https://www.sos.state.co.us/CCR/GenerateRulePdf.do?ruleVersionId=12693&fileName=1%20CCR%20201-4",
         "quote": "Cold sandwiches other than frozen sandwiches;"
+      },
+      {
+        "title": "Colorado DOR, Dining Establishments",
+        "url": "https://tax.colorado.gov/sales-use-tax-topics-dining-establishments",
+        "quote": "The information in this publication does not apply to any sales taxes that the Department does not administer for any home-rule cities."
       }
     ],
     "notes": "Frozen sandwiches are food for home consumption and exempt (state). Sandwiches bought with SNAP/WIC benefits are exempt. Because cold sandwiches are not 'food', the local food exemption does not reach them. Home-rule cities that collect their own sales tax (Denver, Aurora, Boulder, Colorado Springs and others) set their own bases and are not covered by Department of Revenue guidance; their treatment of this code was not researched, except where a city has a rule of its own (\"CO:local:<part code>\": Denver, Fort Collins and others)."

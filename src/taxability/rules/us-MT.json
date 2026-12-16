@@ -1,6 +1,6 @@
 [
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "construction.real_property",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -24,10 +24,10 @@
         "quote": "Montana is currently one of five states with no general statewide tax."
       }
     ],
-    "notes": "Montana levies no general state sales tax; 2016-01-15 is only the earliest date checked (the DOR memo), and no change since has been found. Not modeled here: local resort taxes (up to 3%, 7-6-1503 MCA) in resort communities and areas designated by the Department of Commerce, administered locally, not by DOR; they apply to lodging, restaurants and other food service, bars, destination recreation and 'luxuries' as each community's ordinance defines them, so they vary by place. MT:local is left unresearched. Montana's 4% lodging sales tax and 4% rental vehicle tax are not general sales taxes and fall outside these codes."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "delivery",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -51,10 +51,10 @@
         "quote": "Montana is currently one of five states with no general statewide tax."
       }
     ],
-    "notes": "Montana levies no general state sales tax; 2016-01-15 is only the earliest date checked (the DOR memo), and no change since has been found. Not modeled here: local resort taxes (up to 3%, 7-6-1503 MCA) in resort communities and areas designated by the Department of Commerce, administered locally, not by DOR; they apply to lodging, restaurants and other food service, bars, destination recreation and 'luxuries' as each community's ordinance defines them, so they vary by place. MT:local is left unresearched. Montana's 4% lodging sales tax and 4% rental vehicle tax are not general sales taxes and fall outside these codes."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "food.candy",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -78,10 +78,10 @@
         "quote": "Montana is currently one of five states with no general statewide tax."
       }
     ],
-    "notes": "Montana levies no general state sales tax; 2016-01-15 is only the earliest date checked (the DOR memo), and no change since has been found. Not modeled here: local resort taxes (up to 3%, 7-6-1503 MCA) in resort communities and areas designated by the Department of Commerce, administered locally, not by DOR; they apply to lodging, restaurants and other food service, bars, destination recreation and 'luxuries' as each community's ordinance defines them, so they vary by place. MT:local is left unresearched. Montana's 4% lodging sales tax and 4% rental vehicle tax are not general sales taxes and fall outside these codes."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "food.catering",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -110,10 +110,10 @@
         "quote": "The resort tax also applies to luxuries sold in the resort area."
       }
     ],
-    "notes": "Montana levies no general state sales tax; 2016-01-15 is only the earliest date checked (the DOR memo), and no change since has been found. Not modeled here: local resort taxes (up to 3%, 7-6-1503 MCA) in resort communities and areas designated by the Department of Commerce, administered locally, not by DOR; they apply to lodging, restaurants and other food service, bars, destination recreation and 'luxuries' as each community's ordinance defines them, so they vary by place. MT:local is left unresearched. Montana's 4% lodging sales tax and 4% rental vehicle tax are not general sales taxes and fall outside these codes. In a designated resort area, a food service establishment's sales may be subject to the local resort tax."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "food.grocery",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -137,10 +137,10 @@
         "quote": "Montana is currently one of five states with no general statewide tax."
       }
     ],
-    "notes": "Montana levies no general state sales tax; 2016-01-15 is only the earliest date checked (the DOR memo), and no change since has been found. Not modeled here: local resort taxes (up to 3%, 7-6-1503 MCA) in resort communities and areas designated by the Department of Commerce, administered locally, not by DOR; they apply to lodging, restaurants and other food service, bars, destination recreation and 'luxuries' as each community's ordinance defines them, so they vary by place. MT:local is left unresearched. Montana's 4% lodging sales tax and 4% rental vehicle tax are not general sales taxes and fall outside these codes."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "food.prepared",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -169,10 +169,10 @@
         "quote": "The resort tax also applies to luxuries sold in the resort area."
       }
     ],
-    "notes": "Montana levies no general state sales tax; 2016-01-15 is only the earliest date checked (the DOR memo), and no change since has been found. Not modeled here: local resort taxes (up to 3%, 7-6-1503 MCA) in resort communities and areas designated by the Department of Commerce, administered locally, not by DOR; they apply to lodging, restaurants and other food service, bars, destination recreation and 'luxuries' as each community's ordinance defines them, so they vary by place. MT:local is left unresearched. Montana's 4% lodging sales tax and 4% rental vehicle tax are not general sales taxes and fall outside these codes. In a designated resort area, sales by restaurants, fast food stores and other food service establishments are subject to the local resort tax."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "food.soft_drink",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -196,10 +196,10 @@
         "quote": "Montana is currently one of five states with no general statewide tax."
       }
     ],
-    "notes": "Montana levies no general state sales tax; 2016-01-15 is only the earliest date checked (the DOR memo), and no change since has been found. Not modeled here: local resort taxes (up to 3%, 7-6-1503 MCA) in resort communities and areas designated by the Department of Commerce, administered locally, not by DOR; they apply to lodging, restaurants and other food service, bars, destination recreation and 'luxuries' as each community's ordinance defines them, so they vary by place. MT:local is left unresearched. Montana's 4% lodging sales tax and 4% rental vehicle tax are not general sales taxes and fall outside these codes."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "food.uncooked",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -223,10 +223,10 @@
         "quote": "Montana is currently one of five states with no general statewide tax."
       }
     ],
-    "notes": "Montana levies no general state sales tax; dates as MT's food.grocery rule. Local resort taxes (up to 3%) in designated resort areas apply to restaurant and food-service sales and 'luxuries' as each community defines them; whether they reach take-and-bake food was not checked, and MT:local is left unresearched."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "goods.general",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -255,10 +255,10 @@
         "quote": "The resort tax also applies to luxuries sold in the resort area."
       }
     ],
-    "notes": "Montana levies no general state sales tax; 2016-01-15 is only the earliest date checked (the DOR memo), and no change since has been found. Not modeled here: local resort taxes (up to 3%, 7-6-1503 MCA) in resort communities and areas designated by the Department of Commerce, administered locally, not by DOR; they apply to lodging, restaurants and other food service, bars, destination recreation and 'luxuries' as each community's ordinance defines them, so they vary by place. MT:local is left unresearched. Montana's 4% lodging sales tax and 4% rental vehicle tax are not general sales taxes and fall outside these codes. In a designated resort area, goods the community's ordinance defines as luxuries are subject to the local resort tax."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "service.professional",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -282,10 +282,10 @@
         "quote": "Montana is currently one of five states with no general statewide tax."
       }
     ],
-    "notes": "Montana levies no general state sales tax; 2016-01-15 is only the earliest date checked (the DOR memo), and no change since has been found. Not modeled here: local resort taxes (up to 3%, 7-6-1503 MCA) in resort communities and areas designated by the Department of Commerce, administered locally, not by DOR; they apply to lodging, restaurants and other food service, bars, destination recreation and 'luxuries' as each community's ordinance defines them, so they vary by place. MT:local is left unresearched. Montana's 4% lodging sales tax and 4% rental vehicle tax are not general sales taxes and fall outside these codes."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "software.custom",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -309,10 +309,10 @@
         "quote": "Montana is currently one of five states with no general statewide tax."
       }
     ],
-    "notes": "Montana levies no general state sales tax; 2016-01-15 is only the earliest date checked (the DOR memo), and no change since has been found. Not modeled here: local resort taxes (up to 3%, 7-6-1503 MCA) in resort communities and areas designated by the Department of Commerce, administered locally, not by DOR; they apply to lodging, restaurants and other food service, bars, destination recreation and 'luxuries' as each community's ordinance defines them, so they vary by place. MT:local is left unresearched. Montana's 4% lodging sales tax and 4% rental vehicle tax are not general sales taxes and fall outside these codes."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "software.prewritten",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -336,10 +336,10 @@
         "quote": "Montana is currently one of five states with no general statewide tax."
       }
     ],
-    "notes": "Montana levies no general state sales tax; 2016-01-15 is only the earliest date checked (the DOR memo), and no change since has been found. Not modeled here: local resort taxes (up to 3%, 7-6-1503 MCA) in resort communities and areas designated by the Department of Commerce, administered locally, not by DOR; they apply to lodging, restaurants and other food service, bars, destination recreation and 'luxuries' as each community's ordinance defines them, so they vary by place. MT:local is left unresearched. Montana's 4% lodging sales tax and 4% rental vehicle tax are not general sales taxes and fall outside these codes."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "software.saas",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -363,10 +363,10 @@
         "quote": "Montana is currently one of five states with no general statewide tax."
       }
     ],
-    "notes": "Montana levies no general state sales tax; 2016-01-15 is only the earliest date checked (the DOR memo), and no change since has been found. Not modeled here: local resort taxes (up to 3%, 7-6-1503 MCA) in resort communities and areas designated by the Department of Commerce, administered locally, not by DOR; they apply to lodging, restaurants and other food service, bars, destination recreation and 'luxuries' as each community's ordinance defines them, so they vary by place. MT:local is left unresearched. Montana's 4% lodging sales tax and 4% rental vehicle tax are not general sales taxes and fall outside these codes."
+    "notes": "The January 2016 DOR memorandum is the earliest evidence checked. A local resort tax requires separate evidence. Montana’s lodging and rental vehicle taxes are outside the general rate."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "clothing",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -393,7 +393,7 @@
     "notes": "Date is dated DOR memorandum; current DOR page confirms continuing absence of general sales tax. Like the MT goods.general rule, this leaves independent local resort taxes unresolved. Resort taxes reach bars and luxuries under local ordinances; no statewide local exemption is asserted. Separate alcoholic-beverage excises are not included."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "alcohol",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -420,7 +420,7 @@
     "notes": "Date is dated DOR memorandum; current DOR page confirms continuing absence of general sales tax. Like the MT goods.general rule, this leaves independent local resort taxes unresolved. Resort taxes reach bars and luxuries under local ordinances; no statewide local exemption is asserted. Separate alcoholic-beverage excises are not included."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "rental",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
@@ -442,7 +442,7 @@
     "notes": "2016-01-15 is the dated official memorandum; current DOR guidance confirms the continuing absence of a general sales tax. As in existing MT rules, this addresses the general state tax only. Independent local resort taxes and their ordinance-specific coverage are not resolved or modeled."
   },
   {
-    "tax": "MT",
+    "tax": "MT:state",
     "code": "service.goods",
     "from": "2016-01-15",
     "fromIs": "earliest_verified",
