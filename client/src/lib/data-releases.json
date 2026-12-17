@@ -1,5 +1,21 @@
 [
   {
+    "tag": "data-2026-12-17-coverage",
+    "published": "2026-12-17",
+    "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-17-coverage",
+    "dump": {
+      "name": "opentaxrate-2026-12-17.dump",
+      "bytes": 1434272166
+    },
+    "changes": [
+      "Product rules grow from 6,351 to 7,184, and local product levies from 102 to 138. The general rate tables, street and ZIP ranges, and outlines are unchanged.",
+      "Idaho, Montana, Alaska, Missouri, Virginia, Mississippi and the Colorado taxes the state administers gain statewide rules for everyday products: medicine, insulin, diapers, menstrual products, digital downloads, supplements, bottled water and computers.",
+      "Missing rules for single products, mostly bottled water, supplements and digital goods, are added in New York, Georgia, North Carolina, Washington, Tennessee, Oklahoma, Utah, Kansas, Arkansas and Connecticut.",
+      "Local lodging, meals and alcohol taxes are added for 13 Vermont towns, 10 Minnesota areas, and Mississippi cities and counties including Jackson, Hattiesburg, Southaven, Oxford and Tupelo.",
+      "Bottled water is added for the 557 Missouri jurisdictions that have their own food rate."
+    ]
+  },
+  {
     "tag": "data-2026-12-17-products",
     "published": "2026-12-17",
     "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-17-products",

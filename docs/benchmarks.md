@@ -199,6 +199,20 @@ A rule that taxes each part at its own class rate (`rateClass`) scores as
 *declined*: the cases name a state, not a location, and the rate it charges
 is the location's loaded one, which may be zero.
 
+A case may also carry `given`: the attributes a caller would send as
+`facts=`, grouped the same way (`{"sale":{"sellerProvidesUtensils":false}}`).
+Two sets are written for this, by separate authors who saw neither the rules
+nor each other's cases, with the attribute list in
+`artifacts/taxability/research/ATTRIBUTES.md`:
+
+- `artifacts/taxability/research/attributes-dev` is for development.
+- `artifacts/taxability/research/evals-attributes` is held out. Score it, but
+  never read it while writing rules or choosing attributes.
+
+Many cases are twins that differ in one attribute and have opposite answers.
+An attribute the API doesn't take yet is not sent, and the scorer counts it
+below the totals, so the score is what a caller would get today.
+
 `pnpm bench taxability --describe` sends each case's `facts` sentence as
 `describe=` (`src/taxability/describe-bench.ts`) and scores the answer the
 same way, twice: *code*, with the case's code, and *text*, with none, so the

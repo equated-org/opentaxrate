@@ -22,7 +22,8 @@ import { researchDir } from "../paths.js";
 import { isProvince, provinceParts } from "../rates/canada.js";
 import { STATEWIDE_STATES, statewideRate } from "../rates/statewide.js";
 import { RATE_CLASSES, type RatePart } from "../rates/types.js";
-import { isTaxCode, taxabilityOf, type RuleSet, type Taxability } from "./index.js";
+import { parseFacts, saleFacts, type SaleFacts } from "./facts.js";
+import { isTaxCode, taxabilityWithFacts, type RuleSet, type Taxability } from "./index.js";
 
 type Expected = "taxed" | "zero_rated" | "not_taxed";
 
@@ -36,6 +37,8 @@ export interface TaxabilityCase {
   date: string;
   code: string;
   facts: string;
+  /** What the caller sends as facts=, grouped as the API takes it. */
+  given?: Record<string, Record<string, unknown>>;
   expected: { sales?: Expected; state?: Expected; local?: Expected; federal?: Expected; provincial?: Expected; rate?: number };
   source?: { title: string; url: string; quote: string };
   sources?: Array<{ title: string; url: string; quote: string }>;
@@ -102,7 +105,21 @@ const WORST: Outcome[] = ["wrong", "kind", "not_researched", "declined", "right"
 export function scoreCase(c: TaxabilityCase, rules: RuleSet): Scored {
   if (!isTaxCode(c.code)) throw new Error(`${c.id}: unknown code ${c.code}`);
   const parts = c.parts ?? partsAt(c.place, c.date, c.localCode);
-  return scoreAnswer(c, parts, taxabilityOf({ state: c.place, parts }, c.code, c.date, rules));
+  return scoreAnswer(c, parts, taxabilityWithFacts({ state: c.place, parts }, c.code, c.date, rules, { facts: givenFacts(c).facts }).answer);
+}
+
+/** A case's attributes as the API reads them. A set can name attributes the
+ *  API doesn't take yet: those are listed, not sent, so the case scores as
+ *  a caller would fare today. A bad value for a known one still throws. */
+export function givenFacts(c: Pick<TaxabilityCase, "given">): { facts: SaleFacts; unsupported: string[] } {
+  const known: Record<string, unknown> = {};
+  const unsupported: string[] = [];
+  for (const [group, fields] of Object.entries(c.given ?? {}))
+    for (const [field, value] of Object.entries(fields)) {
+      if (field in saleFacts.shape) known[field] = value;
+      else unsupported.push(`${group}.${field}`);
+    }
+  return { facts: parseFacts(known), unsupported };
 }
 
 /** One answer for case `c`, on the parts it was asked at, scored. */
@@ -170,6 +187,10 @@ export function printScore(scored: Scored[], options: { list?: boolean } = {}) {
   console.log(`${"place".padEnd(6)} ${"cases".padStart(5)} ${OUTCOMES.map((o) => `  ${o}`).join("")}`);
   for (const p of places) console.log(row(p, scored.filter((s) => s.case.place === p)));
   console.log(row("all", scored));
+  const missing = new Map<string, number>();
+  for (const s of scored) for (const a of givenFacts(s.case).unsupported) missing.set(a, (missing.get(a) ?? 0) + 1);
+  if (missing.size)
+    console.log(`attributes the API doesn't take yet: ${[...missing].sort((a, b) => b[1] - a[1]).map(([a, n]) => `${a} ${n}`).join(", ")}`);
   for (const s of scored)
     if (s.outcome === "wrong" || s.outcome === "kind" || options.list)
       console.log(`  ${s.outcome.padEnd(14)} ${s.case.id.padEnd(7)} ${s.case.code.padEnd(27)} ${s.case.date}  expected ${JSON.stringify(s.case.expected)}, got ${s.got}`);
