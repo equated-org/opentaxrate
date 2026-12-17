@@ -1,0 +1,3 @@
+interface:
+  display_name: "OpenTaxRate maintenance"
+  short_description: "Maintain tax data and verify public citation highlights"

@@ -165,7 +165,9 @@ an explicit approval of this run.
 
 ```bash
 MAINT_APPROVED=yes pnpm rates maintain publish data-<run>   # or MAINT_AUTO_PUBLISH=yes, unattended
-pnpm rates maintain accept                                  # this run's scores become the next run's baseline
+pnpm exec tsx scripts/check-evidence.mts --public-citations
+# Only after verifying public citations
+pnpm rates maintain accept
 ```
 
 Publishing backs up every input first (`pnpm rates backup`: the raw sources,
@@ -181,6 +183,21 @@ push to `main`, then deploy the site, so `/docs/releases` and the docs show
 the release: `scripts/deploy-site.sh` (it stops if the client check fails).
 Keep the run's database until production serves the release, then
 `pnpm rates maintain drop` it.
+
+### Verify public citations
+
+After publication and before accepting the baseline, run
+`pnpm exec tsx scripts/check-evidence.mts --public-citations` from the
+checkout used for the upload. Also run it after a standalone evidence sync.
+Record checks 13 and 15 in the run report. Check 13 verifies the cited files
+are available. Check 15 opens each public text view and checks the highlight
+anchors, including new quotes on previously archived pages.
+
+If the public site still shows an older version, allow the five-minute
+catalog and page caches to expire and retry. If gaps persist, check the
+upload log and affected hashes. After correcting the cause, sync the
+evidence again and repeat the check. Report unresolved links and leave the
+baseline unchanged. The release already exists, so do not republish it.
 
 ### The evidence: references, PDF text and scans
 
@@ -218,7 +235,7 @@ npx tsx scripts/transcribe-scans.mts --budget 2    # new scanned pages: two-mode
 npx tsx scripts/format-tables.mts --budget 2       # new table pages: Markdown, kept only at >= 99% word recall
 npx tsx scripts/crop-pages.mts --budget 3          # new web pages: where their content starts and ends
 npx tsx src/cli.ts evidence                        # upload texts, marks and views
-npx tsx scripts/check-evidence.mts                 # every citation opens at its quote
+pnpm exec tsx scripts/check-evidence.mts --public-citations  # verify live copies and highlights
 ```
 
 Machine output is never evidence. Never use it to write or check a quote.

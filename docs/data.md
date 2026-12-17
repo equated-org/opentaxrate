@@ -97,8 +97,11 @@ answer is keyed by its whole request; every PDF has its text extracted and each 
 PDF is on one of its pages; no quote rests on a scan a person hasn't read
 (see [below](#pdfs-the-evidence-and-the-views-beside-it)); and every citation's quote has a mark on
 the copy its link opens, covering text that has the quote (check 14, see
-[below](#text-views-and-marks-where-each-link-opens)). `--public` also checks each copy is on
-evidence.opentaxrate.com. It exits 1 on any failure (the monthly gates run it).
+[below](#text-views-and-marks-where-each-link-opens)). After upload, use `--public-citations` to check each
+cited copy on evidence.opentaxrate.com and the highlight anchors in its
+rendered text (checks 13 and 15). Use `--public` to extend the file check
+to every archived copy. Any failure exits 1. See [the monthly verification
+step](maintenance/cron.md#verify-public-citations).
 
 `npx tsx src/cli.ts evidence` mirrors every file in `artifacts/sources/` (older
 versions included) to the public R2 bucket `opentaxrate-evidence`, unchanged,

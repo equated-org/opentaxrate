@@ -4,8 +4,10 @@
  * its count and each failure, and exits 1 if any check fails.
  *
  *   npx tsx scripts/check-evidence.mts            # local checks (artifacts/sources)
+ *   npx tsx scripts/check-evidence.mts --public-citations  # public cited copies and highlights
  *   npx tsx scripts/check-evidence.mts --public   # also: every copy is on evidence.opentaxrate.com
  *
+ * Check 15 verifies the public quote anchors with either public option.
  * Checks:
  *   1. every taxability citation has an archived copy
  *   2. every citation's quote is on one of its copies
@@ -44,7 +46,7 @@ import path from "node:path";
 import { copiesByUrl, holding, manifestEntries, sourceHashes, sourcesRoot } from "../src/ingest/archive.js";
 import { buildCatalog, catalogKey, requestBody, sidecarBody } from "../src/evidence.js";
 import { markedText, pinnedCopy, quoteId, updateEvidenceTexts } from "../src/evidence-text.js";
-import { pageText, quoteOnPage } from "../src/taxability/fetch.js";
+import { EVIDENCE, pageText, quoteOnPage } from "../src/taxability/fetch.js";
 import { readRuleFiles } from "../src/taxability/rules/index.js";
 import { pageOf, pdfText, textDir } from "../src/pdf-text.js";
 
@@ -267,6 +269,8 @@ for (const r of rules)
   }
 
 // 14: the marks citation links open at.
+const publicCitations = publicCheck || process.argv.includes("--public-citations");
+const anchors = new Map<string, Set<string>>();
 const marked = check("14. every citation's quote has a mark on its pinned copy (the copy its link opens), and the marked text has the quote");
 {
   const { catalog, files } = await buildCatalog();
@@ -284,6 +288,11 @@ const marked = check("14. every citation's quote has a mark on its pinned copy (
         marked.failures.push(`${where}: no copy to pin (${why})`);
         continue;
       }
+      if (publicCitations) {
+        const ids = anchors.get(copy.sha256) ?? new Set<string>();
+        ids.add(quoteId(c.quote));
+        anchors.set(copy.sha256, ids);
+      }
       const record = records.get(copy.sha256);
       const mark = record?.marks?.find((m) => m.id === quoteId(c.quote!));
       if (!record) marked.failures.push(`${where}: its copy ${copy.sha256.slice(0, 12)} has no text view`);
@@ -293,17 +302,42 @@ const marked = check("14. every citation's quote has a mark on its pinned copy (
 }
 
 // 13: the public archive.
-if (publicCheck) {
-  const pub = check("13. every copy is on evidence.opentaxrate.com");
-  const hashes = [...manifestHashes];
+if (publicCitations) {
+  const pub = check(publicCheck ? "13. every copy is on evidence.opentaxrate.com" : "13. every cited copy is on evidence.opentaxrate.com");
+  const hashes = publicCheck ? [...manifestHashes] : [...anchors.keys()];
   for (let i = 0; i < hashes.length; i += 16)
     await Promise.all(
       hashes.slice(i, i + 16).map(async (h) => {
         pub.checked++;
-        const r = await fetch(`https://evidence.opentaxrate.com/sha256/${h}/raw`, { method: "HEAD" }).catch(() => null);
+        const r = await fetch(`${EVIDENCE}/sha256/${h}/raw`, { method: "HEAD", signal: AbortSignal.timeout(30000) }).catch(() => null);
         if (!r || r.status !== 200) pub.failures.push(`${h} (${r?.status ?? "no answer"})`);
       }),
     );
+}
+
+if (publicCitations) {
+  const live = check("15. every distinct public citation link has its highlighted quote anchor");
+  const queue = [...anchors];
+  const worker = async () => {
+    for (let item = queue.pop(); item; item = queue.pop()) {
+      const [hash, ids] = item;
+      const url = `${EVIDENCE}/sha256/${hash}?view=text`;
+      live.checked += ids.size;
+      try {
+        const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const html = await response.text();
+        // Overlapping quotes share a mark, with extra anchors inside it.
+        for (const id of ids) {
+          if (!html.includes(`<mark class="q" id="${id}">`) && !html.includes(`<span class="q-at" id="${id}">`))
+            live.failures.push(`${url}#${id} missing highlight`);
+        }
+      } catch (error) {
+        live.failures.push(`${url} ${error}`);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 8 }, worker));
 }
 
 let failed = 0;
