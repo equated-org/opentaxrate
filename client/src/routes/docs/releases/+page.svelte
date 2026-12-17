@@ -23,6 +23,7 @@
 	<li>Added item rules for food, medicines, personal care and digital purchases. Where a state matrix leaves local treatment unresolved, the lookup can show its source without assigning a combined rate.</li>
 	<li>Limited Colorado meal rules and Montana exemptions to the taxes covered by their sources. Updated dated rates for DC and several local jurisdictions.</li>
 	<li>Added exemptions for specific medical products and software contracts, earlier coverage in six states and local food rules in Juneau, Fort Collins and Aurora.</li>
+	<li>Added checks for home medical equipment, eligible prescribers, business software purchases and support-only contracts.</li>
 	<li>Added an offline taxability check and repaired the scheduled update’s Node and pnpm selection.</li>
 </ul>
 

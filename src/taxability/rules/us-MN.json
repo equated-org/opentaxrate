@@ -4374,5 +4374,87 @@
         "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
       }
     ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is taxable in Minnesota however it is delivered (download, load and leave, or media).",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "MN Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "Minn. Stat. 297A.61, subd. 3(f)",
+        "url": "https://www.revisor.mn.gov/statutes/cite/297A.61",
+        "quote": "A sale and a purchase includes the transfer for a consideration of prewritten computer software whether delivered electronically, by load and leave, or otherwise."
+      },
+      {
+        "title": "Minn. Stat. 297A.61, subd. 10: tangible personal property includes prewritten software",
+        "url": "https://www.revisor.mn.gov/statutes/cite/297A.61",
+        "quote": "\"Tangible personal property\" includes, but is not limited to, electricity, water, gas, steam, and prewritten computer software."
+      },
+      {
+        "title": "Fact Sheet 134, Computer Software (rev. Sept. 2018)",
+        "url": "https://www.revenue.state.mn.us/sites/default/files/2023-01/FS134.pdf",
+        "quote": "The sale, lease or license to use a canned or prewritten computer software program is taxable."
+      },
+      {
+        "title": "Minnesota Revenue, Computer Software and Digital Products",
+        "url": "https://www.revenue.state.mn.us/guide/computer-software-and-digital-products",
+        "quote": "Prewritten computer software is taxable."
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is taxable in Minnesota however it is delivered (download, load and leave, or media).",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "MN Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "Minn. Stat. 297A.61, subd. 3(f)",
+        "url": "https://www.revisor.mn.gov/statutes/cite/297A.61",
+        "quote": "A sale and a purchase includes the transfer for a consideration of prewritten computer software whether delivered electronically, by load and leave, or otherwise."
+      },
+      {
+        "title": "Minn. Stat. 297A.61, subd. 10: tangible personal property includes prewritten software",
+        "url": "https://www.revisor.mn.gov/statutes/cite/297A.61",
+        "quote": "\"Tangible personal property\" includes, but is not limited to, electricity, water, gas, steam, and prewritten computer software."
+      },
+      {
+        "title": "Fact Sheet 134, Computer Software (rev. Sept. 2018)",
+        "url": "https://www.revenue.state.mn.us/sites/default/files/2023-01/FS134.pdf",
+        "quote": "The sale, lease or license to use a canned or prewritten computer software program is taxable."
+      },
+      {
+        "title": "Minnesota Revenue, Computer Software and Digital Products",
+        "url": "https://www.revenue.state.mn.us/guide/computer-software-and-digital-products",
+        "quote": "Prewritten computer software is taxable."
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
   }
 ]

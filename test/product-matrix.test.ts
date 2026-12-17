@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { scoreTaxability } from "../src/taxability/evaluate.js";
-import { ruleSet, taxabilityOf, type Rule } from "../src/taxability/index.js";
+import { ruleSet, taxabilityOf, type Rule, type TaxCode } from "../src/taxability/index.js";
 import { readRuleFiles } from "../src/taxability/rules/index.js";
 import { FORMS } from "../src/taxability/matrix-2026.js";
 import { PRODUCTS } from "../src/taxability/matrix-products.js";
@@ -47,7 +47,12 @@ describe("state product examples", () => {
         const mark = matrixEvidence(state, code, date)!;
         expect(mark.reference).toBe(Number(ref));
         const t = taxabilityOf({ state, parts: [{ kind: "state", code: state, rate: 0.06 }] }, code, date, rules);
-        if (t.rate !== null) expect(t.rate > 0 ? "taxable" : "exempt", state + " " + code).toBe(mark.mark);
+        // Ohio reports percentages for support alone. The administrative
+        // rule independently exempts it. Keep the checkbox evidence unset.
+        if (state === "OH" && code === "sst.30430") {
+          expect(mark.mark).toBe("unspecified");
+          expect(t.rate).toBe(0);
+        } else if (t.rate !== null) expect(t.rate > 0 ? "taxable" : "exempt", state + " " + code).toBe(mark.mark);
       }
     }
   });
@@ -59,5 +64,39 @@ describe("state product examples", () => {
       { kind: "city", code: "city", rate: 0.0075 },
     ] }, "digital.book", date, rules);
     expect(t.rate).toBe(0.095);
+  });
+});
+
+describe("qualifications in the state definitions", () => {
+  const lookup = (state: string, code: TaxCode, day = date) =>
+    taxabilityOf({ state, parts: [{ kind: "state", code: state, rate: 0.06 }] }, code, day, rules);
+
+  it("distinguishes equipment use, prescription and purchaser", () => {
+    expect(lookup("KY", "sst.52020").rate).toBe(0);
+    expect(lookup("KY", "sst.52020", "2026-12-15").rate).toBeNull();
+    expect(lookup("NJ", "sst.52020").rate).toBe(0.06);
+    expect(lookup("NJ", "sst.52020").taxes[0].rule?.conditions[0].treatment).toBe("exempt");
+    expect(lookup("NJ", "sst.52190").rate).toBe(0);
+    expect(lookup("RI", "sst.52010").rate).toBe(0.06);
+    expect(lookup("RI", "sst.52070").rate).toBe(0);
+  });
+
+  it("asks about the South Dakota prescriber even when the payer is known", () => {
+    for (const code of ["sst.52501", "sst.52507", "sst.52526"] as const) {
+      const t = lookup("SD", code);
+      expect(t.rate).toBeNull();
+      expect(t.taxes[0].rule?.conditions.map(c => c.treatment)).toEqual(["exempt", "taxable"]);
+    }
+  });
+
+  it("checks the license, delivery method and maintenance contract", () => {
+    expect(lookup("IA", "sst.30050").treatment).toBe("conditional");
+    expect(lookup("NJ", "sst.30050").treatment).toBe("conditional");
+    expect(lookup("NJ", "sst.30060").rate).toBe(0.06);
+    expect(lookup("WI", "sst.30390").rate).toBe(0);
+    expect(lookup("OH", "sst.30200").rate).toBe(0.06);
+    expect(lookup("OH", "sst.30300").rate).toBe(0.06);
+    expect(lookup("OH", "sst.30400").rate).toBeNull();
+    expect(lookup("OH", "sst.30430").rate).toBe(0);
   });
 });

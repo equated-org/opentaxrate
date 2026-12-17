@@ -3152,5 +3152,105 @@
         "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
       }
     ]
+  },
+  {
+    "tax": "IA",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Since 2019 prewritten software is taxable in Iowa however delivered, except when sold to a commercial enterprise for its exclusive use.",
+    "conditions": [
+      {
+        "when": "Sold to a commercial enterprise (business, profession, occupation, insurer, financial institution, public utility) for its exclusive use (noncommercial use no more than de minimis)",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Sold to anyone else, or used for more than de minimis noncommercial purposes",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "IA Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14956",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\",\"Iowa Code §§ 423.2, 423.3(104)\",\"                                            Exempt if purchased and used exclusively by a commercial enterprise as defined in Iowa Code § 423.3(104).\""
+      },
+      {
+        "title": "Iowa DOR, Taxation of Specified Digital Products, Software, and Related Services",
+        "url": "https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/taxation-specified-digital-products-software-and-related-services",
+        "quote": "Beginning January 1, 2019, prewritten computer software is subject to sales tax whether delivered or accessed in physical form (as tangible personal property) or electronically (as a specified digital product)."
+      },
+      {
+        "title": "Iowa Code 423.2 (2019 Code), effective-date note for 2018 Acts ch 1161",
+        "url": "https://www.legis.iowa.gov/docs/code/2019/423.2.pdf",
+        "quote": "Subsection 6, except for provisions relating to pay television, photography, and retouching, effective January 1, 2019; 2018 Acts, ch 1161,"
+      },
+      {
+        "title": "Iowa Code 423.3(104): commercial enterprise exemption",
+        "url": "https://www.legis.iowa.gov/docs/code/423.3.pdf",
+        "quote": "furnished, to a commercial enterprise for use exclusively by the commercial enterprise."
+      },
+      {
+        "title": "Iowa Admin. Code r. 701-225.7(1)",
+        "url": "https://www.legis.iowa.gov/docs/iac/chapter/701.225.pdf",
+        "quote": "furnished to a commercial enterprise for use exclusively by a commercial enterprise is exempt from tax."
+      },
+      {
+        "title": "IA Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14946",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "IA",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Since 2019 prewritten software is taxable in Iowa however delivered, except when sold to a commercial enterprise for its exclusive use.",
+    "conditions": [
+      {
+        "when": "Sold to a commercial enterprise (business, profession, occupation, insurer, financial institution, public utility) for its exclusive use (noncommercial use no more than de minimis)",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Sold to anyone else, or used for more than de minimis noncommercial purposes",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "IA Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14956",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\",\"Iowa Code §§ 423.2, 423.3(104)\",\"                                            Exempt if purchased and used exclusively by a commercial enterprise as defined in Iowa Code § 423.3(104).\""
+      },
+      {
+        "title": "Iowa DOR, Taxation of Specified Digital Products, Software, and Related Services",
+        "url": "https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/taxation-specified-digital-products-software-and-related-services",
+        "quote": "Beginning January 1, 2019, prewritten computer software is subject to sales tax whether delivered or accessed in physical form (as tangible personal property) or electronically (as a specified digital product)."
+      },
+      {
+        "title": "Iowa Code 423.2 (2019 Code), effective-date note for 2018 Acts ch 1161",
+        "url": "https://www.legis.iowa.gov/docs/code/2019/423.2.pdf",
+        "quote": "Subsection 6, except for provisions relating to pay television, photography, and retouching, effective January 1, 2019; 2018 Acts, ch 1161,"
+      },
+      {
+        "title": "Iowa Code 423.3(104): commercial enterprise exemption",
+        "url": "https://www.legis.iowa.gov/docs/code/423.3.pdf",
+        "quote": "furnished, to a commercial enterprise for use exclusively by the commercial enterprise."
+      },
+      {
+        "title": "Iowa Admin. Code r. 701-225.7(1)",
+        "url": "https://www.legis.iowa.gov/docs/iac/chapter/701.225.pdf",
+        "quote": "furnished to a commercial enterprise for use exclusively by a commercial enterprise is exempt from tax."
+      },
+      {
+        "title": "IA Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14946",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
   }
 ]

@@ -2583,5 +2583,67 @@
         "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
       }
     ]
+  },
+  {
+    "tax": "NE",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is taxable in Nebraska however it is delivered, on media or by download.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NE Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14914",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "Reg-1-088.01 (February 22, 2009)",
+        "url": "https://revenue.nebraska.gov/sites/default/files/doc/legal/regs/1-088.pdf",
+        "quote": "088.01 The gross receipts from furnishing software regardless of the manner in which it is conveyed are taxable."
+      },
+      {
+        "title": "Neb. Rev. Stat. 77-27,142(1)",
+        "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-27,142",
+        "quote": "upon the same transactions that are sourced under the provisions of sections 77-2703.01 to 77-2703.04 within such incorporated municipality on which the State of Nebraska is authorized to impose a tax pursuant to the Nebraska Revenue Act of 1967, as amended from time to time."
+      },
+      {
+        "title": "NE Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14906",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "NE",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is taxable in Nebraska however it is delivered, on media or by download.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NE Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14914",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "Reg-1-088.01 (February 22, 2009)",
+        "url": "https://revenue.nebraska.gov/sites/default/files/doc/legal/regs/1-088.pdf",
+        "quote": "088.01 The gross receipts from furnishing software regardless of the manner in which it is conveyed are taxable."
+      },
+      {
+        "title": "Neb. Rev. Stat. 77-27,142(1)",
+        "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=77-27,142",
+        "quote": "upon the same transactions that are sourced under the provisions of sections 77-2703.01 to 77-2703.04 within such incorporated municipality on which the State of Nebraska is authorized to impose a tax pursuant to the Nebraska Revenue Act of 1967, as amended from time to time."
+      },
+      {
+        "title": "NE Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14906",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
   }
 ]

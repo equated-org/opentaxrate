@@ -2265,5 +2265,866 @@
         "quote": "\"54300\",\"Dental prosthesis with a prescription reimbursed by Medicaid\",\"\",\"X\""
       }
     ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "New Jersey exempts electronic delivery only for direct, exclusive business use.",
+    "conditions": [
+      {
+        "when": "Used directly and exclusively in the conduct of the buyer’s business, trade or occupation",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Personal use or mixed business and personal use",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\",\"N.J.S.A. 54:32B-8.56, \nN.J.S.A. 54:32B-2(g), \nN.J.S.A. 54:32B-3(a)\",\"Exemption available for software exclusively for business use that is delivered solely electronically\""
+      },
+      {
+        "title": "NJ Division of Taxation TB-51(R), Taxability of Software (issued July 5, 2011)",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb51r.pdf",
+        "quote": "allowing an exemption for sales of electronically delivered prewritten software only when it is to be used directly and exclusively in the conduct of the purchaser’s business, trade, or occupation"
+      },
+      {
+        "title": "NJ Division of Taxation TB-51(R), Taxability of Software (issued July 5, 2011)",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb51r.pdf",
+        "quote": "“Tangible personal property” includes prewritten computer software including prewritten computer software delivered electronically."
+      },
+      {
+        "title": "NJ Division of Taxation S&U-4, New Jersey Sales Tax Guide (Rev. 07/22)",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/sales/su4.pdf",
+        "quote": "Used directly in the conduct of the"
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey treats installation from tangible media as taxable even when the installer removes the media.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\",\"N.J.S.A. 54:32B-2(g), \nN.J.S.A. 54:32B-3(a)\",\"Treated as tangible personal property\""
+      },
+      {
+        "title": "NJ Division of Taxation TB-51(R), Taxability of Software (issued July 5, 2011)",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb51r.pdf",
+        "quote": "allowing an exemption for sales of electronically delivered prewritten software only when it is to be used directly and exclusively in the conduct of the purchaser’s business, trade, or occupation"
+      },
+      {
+        "title": "NJ Division of Taxation TB-51(R), Taxability of Software (issued July 5, 2011)",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb51r.pdf",
+        "quote": "“Tangible personal property” includes prewritten computer software including prewritten computer software delivered electronically."
+      },
+      {
+        "title": "NJ Division of Taxation S&U-4, New Jersey Sales Tax Guide (Rev. 07/22)",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/sales/su4.pdf",
+        "quote": "Used directly in the conduct of the"
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.30025",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Software built exclusively for one buyer is exempt. A modified prewritten package does not qualify as entirely custom.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 30025",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"30025\",\"Non-prewritten (custom) computer software delivered electronically\",\"\",\"X\",\"N.J.A.C. 18:24-25.3\",\"Custom means designed for one user; custom software is rare, since most software is prewritten with modifications; purely custom software is not subject to tax, as it is not treated as tangible personal property\""
+      },
+      {
+        "title": "NJ Division of Taxation TB-51(R), Taxability of Software (issued July 5, 2011)",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb51r.pdf",
+        "quote": "That customer’s purchase of this entirely custom-made software is treated as a nontaxable professional service transaction and is not subject to Sales Tax."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.30035",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Software built exclusively for one buyer is exempt. A modified prewritten package does not qualify as entirely custom.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 30035",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"30035\",\"Non-prewritten (custom) computer software delivered via load and leave\",\"\",\"X\",\"N.J.A.C. 18:24-25.3\",\"Custom means designed for one user; custom software is rare, since most software is prewritten with modifications; purely custom software is not subject to tax, as it is not treated as tangible personal property\""
+      },
+      {
+        "title": "NJ Division of Taxation TB-51(R), Taxability of Software (issued July 5, 2011)",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb51r.pdf",
+        "quote": "That customer’s purchase of this entirely custom-made software is treated as a nontaxable professional service transaction and is not subject to Sales Tax."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52010",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52010\",\"Durable medical equipment, not for home use, without a prescription\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A.54:32B-8.1(a)(8)\n\",\"Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52020",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52020\",\"Durable medical equipment, not for home use, with a prescription\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a),  \nN.J.S.A.54:32B-8.1(a)(8)\",\"Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52040",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52040\",\"Durable medical equipment, not for home use, with a prescription reimbursed by Medicare\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A.54:32B-8.1(a)(8)\",\"Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52060\",\"Durable medical equipment, not for home use, with a prescription reimbursed by Medicaid\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A.54:32B-8.1(a)(8)\",\"Exempt only if for home use\n\n\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52130",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52130",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52130\",\"Oxygen delivery equipment, not for home use, without a prescription\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A. 54:32B-8.1(a)(8)\",\"DME-Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52140",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52140",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52140\",\"Oxygen delivery equipment, not for home use, with a prescription\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A. 54:32B-8.1(a)(8)\",\"DME-Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52160",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52160",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52160\",\"Oxygen delivery equipment, not for home use, with a prescription reimbursed by Medicare\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A. 54:32B-8.1(a)(8)\",\"DME-Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52180",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52180",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52180\",\"Oxygen delivery equipment, not for home use, with a prescription reimbursed by Medicaid\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A. 54:32B-8.1(a)(8)\",\"DME-Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52190",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New Jersey exempts equipment sold to an individual for home use. This includes a resident buying for personal use in a care facility.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52190",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52190\",\"Oxygen delivery equipment for home use without a prescription\",\"\",\"X\",\"N.J.S.A. 54:32B-8.1(a)(8)\",\"DME for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "equipment is sold to an individual for use at home, regardless of where the individual resides."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New Jersey exempts equipment sold to an individual for home use. This includes a resident buying for personal use in a care facility.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52200",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52200\",\"Oxygen delivery equipment for home use with a prescription\",\"\",\"X\",\"N.J.S.A. 54:32B-8.1(a)(8)\",\"DME for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "equipment is sold to an individual for use at home, regardless of where the individual resides."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New Jersey exempts equipment sold to an individual for home use. This includes a resident buying for personal use in a care facility.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52220",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52220\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\",\"N.J.S.A. 54:32B-8.1(a)(8)\",\"DME for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "equipment is sold to an individual for use at home, regardless of where the individual resides."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New Jersey exempts equipment sold to an individual for home use. This includes a resident buying for personal use in a care facility.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52240",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52240\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\",\"N.J.S.A. 54:32B-8.1(a)(8)\",\"DME for home use       \n\n\""
+      },
+      {
+        "title": "NJ TB-63(R), home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "equipment is sold to an individual for use at home, regardless of where the individual resides."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52250",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52250",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52250\",\"Kidney dialysis equipment, not for home use, without a prescription\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A. 54:32B-8.1(a)(8)\",\"DME-Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52260",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52260\",\"Kidney dialysis equipment, not for home use, with a prescription\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A. 54:32B-8.1(a)(8)\n\",\"DME-Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52280",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52280\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicare\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A. 54:32B-8.1(a)(8)\n\n\n\",\"DME-Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52300",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52300\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicaid\",\"X\",\"\",\"N.J.S.A. 54:32B-8.1(a)(8)\",\"DME-Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52310",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New Jersey exempts equipment sold to an individual for home use. This includes a resident buying for personal use in a care facility.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52310",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52310\",\"Kidney dialysis equipment for home use without a prescription\",\"\",\"X\",\"N.J.S.A. 54:32B-8.1(a)(8)\",\"DME for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "equipment is sold to an individual for use at home, regardless of where the individual resides."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52320",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New Jersey exempts equipment sold to an individual for home use. This includes a resident buying for personal use in a care facility.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52320",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52320\",\"Kidney dialysis equipment for home use with a prescription\",\"\",\"X\",\"N.J.S.A. 54:32B-8.1(a)(8)\",\"DME for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "equipment is sold to an individual for use at home, regardless of where the individual resides."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New Jersey exempts equipment sold to an individual for home use. This includes a resident buying for personal use in a care facility.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52340",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52340\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\",\"N.J.S.A. 54:32B-8.1(a)(8)\",\"DME for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "equipment is sold to an individual for use at home, regardless of where the individual resides."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New Jersey exempts equipment sold to an individual for home use. This includes a resident buying for personal use in a care facility.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52360",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52360\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\",\"N.J.S.A. 54:32B-8.1(a)(8)\",\"DME for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "equipment is sold to an individual for use at home, regardless of where the individual resides."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52370",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52370",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52370\",\"Enteral feeding systems, not for home use, without a prescription\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A. 54:32B-8.1(a)(8)\",\"DME-Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52380",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52380",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52380\",\"Enteral feeding systems, not for home use, with a prescription\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A. 54:32B-8.1(a)(8)\",\"DME-Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52400",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52400",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52400\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicare\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a), \nN.J.S.A. 54:32B-8.1(a)(8)\",\"DME-Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52420",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "New Jersey taxes non-home equipment purchases by ordinary buyers. A qualifying exempt organization can claim its own exemption.",
+    "conditions": [
+      {
+        "when": "Purchased by a qualifying exempt hospital or nursing home with proof of exempt status",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52420",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52420\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicaid\",\"X\",\"\",\"N.J.S.A. 54:32B-3(a)\",\"DME-Exempt only if for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), non-home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "These sales are taxable unless another exemption applies."
+      },
+      {
+        "title": "NJ TB-63(R), facility purchase",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "qualified nonprofit or State or local government-owned and operated hospitals and nursing homes may purchase durable medical equipment exempt because these purchasers are exempt under another provision of the law."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52430",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New Jersey exempts equipment sold to an individual for home use. This includes a resident buying for personal use in a care facility.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52430",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52430\",\"Enteral feeding systems for home use without a prescription\",\"\",\"X\",\"N.J.S.A. 54-32B-8.1(a)(8)\",\"DME for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "equipment is sold to an individual for use at home, regardless of where the individual resides."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52440",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New Jersey exempts equipment sold to an individual for home use. This includes a resident buying for personal use in a care facility.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52440",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52440\",\"Enteral feeding systems for home use with a prescription\",\"\",\"X\",\"N.J.S.A. 54-32B-8.1(a)(8)\",\"DME for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "equipment is sold to an individual for use at home, regardless of where the individual resides."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52460",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New Jersey exempts equipment sold to an individual for home use. This includes a resident buying for personal use in a care facility.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52460",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52460\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicare\",\"\",\"X\",\"N.J.S.A. 54-32B-8.1(a)(8)\",\"DME for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "equipment is sold to an individual for use at home, regardless of where the individual resides."
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52480",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "New Jersey exempts equipment sold to an individual for home use. This includes a resident buying for personal use in a care facility.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NJ Library of Definitions, row 52480",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52480\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicaid\",\"\",\"X\",\"N.J.S.A. 54:32B-8.1(a)(8)\",\"DME for home use\""
+      },
+      {
+        "title": "NJ TB-63(R), home use",
+        "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb63r.pdf",
+        "quote": "equipment is sold to an individual for use at home, regardless of where the individual resides."
+      }
+    ]
   }
 ]

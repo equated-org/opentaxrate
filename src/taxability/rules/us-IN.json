@@ -2605,5 +2605,77 @@
         "quote": "\"54300\",\"Dental prosthesis with a prescription reimbursed by Medicaid\",\"\",\"X\""
       }
     ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is taxable in Indiana whether delivered on media, by load-and-leave, or downloaded.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "IN Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\",\"                                            IC 6-2.5-1-24; IC 6-2.5-1-27; IC 6-2.5-4-1; Sales Tax Information Bulletin No. 8, available at https://www.in.gov/dor/files/sib08.pdf \",\"See also IC 6-2.5-4-16.7\""
+      },
+      {
+        "title": "Indiana DOR Sales Tax Information Bulletin #8, Computer Hardware, Software and Digital Goods (January 2023)",
+        "url": "https://www.in.gov/dor/files/sib08.pdf",
+        "quote": "Sales and use tax is also imposed on prewritten computer software transferred electronically."
+      },
+      {
+        "title": "Indiana DOR Sales Tax Information Bulletin #8, Computer Hardware, Software and Digital Goods (January 2023)",
+        "url": "https://www.in.gov/dor/files/sib08.pdf",
+        "quote": "Purchases of software stored in a tangible medium (on a disc or disk, a USB flash drive, etc.) are subject to sales tax."
+      },
+      {
+        "title": "Indiana Code 2026, Title 6",
+        "url": "https://iga.in.gov/ic/2026/Title_6.pdf",
+        "quote": "a person is a retail merchant making a retail transaction when the person sells, rents, leases, or licenses for consideration the right to use prewritten computer software delivered electronically."
+      },
+      {
+        "title": "Indiana DOR Information Bulletin #8 (December 2016)",
+        "url": "https://in.gov/dor/reference/files/sib08.pdf",
+        "quote": "Purchases of software stored in a tangible medium (on a disc or disk, a USB flash drive, etc.) are subject to sales tax."
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is taxable in Indiana whether delivered on media, by load-and-leave, or downloaded.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "IN Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\",\"                                            IC 6-2.5-1-27; IC 6-2.5-4-1; Sales Tax Information Bulletin No. 8, available at https://www.in.gov/dor/files/sib08.pdf  \",\"See also IC 6-2.5-4-16.7\""
+      },
+      {
+        "title": "Indiana DOR Sales Tax Information Bulletin #8, Computer Hardware, Software and Digital Goods (January 2023)",
+        "url": "https://www.in.gov/dor/files/sib08.pdf",
+        "quote": "Sales and use tax is also imposed on prewritten computer software transferred electronically."
+      },
+      {
+        "title": "Indiana DOR Sales Tax Information Bulletin #8, Computer Hardware, Software and Digital Goods (January 2023)",
+        "url": "https://www.in.gov/dor/files/sib08.pdf",
+        "quote": "Purchases of software stored in a tangible medium (on a disc or disk, a USB flash drive, etc.) are subject to sales tax."
+      },
+      {
+        "title": "Indiana Code 2026, Title 6",
+        "url": "https://iga.in.gov/ic/2026/Title_6.pdf",
+        "quote": "a person is a retail merchant making a retail transaction when the person sells, rents, leases, or licenses for consideration the right to use prewritten computer software delivered electronically."
+      },
+      {
+        "title": "Indiana DOR Information Bulletin #8 (December 2016)",
+        "url": "https://in.gov/dor/reference/files/sib08.pdf",
+        "quote": "Purchases of software stored in a tangible medium (on a disc or disk, a USB flash drive, etc.) are subject to sales tax."
+      }
+    ]
   }
 ]

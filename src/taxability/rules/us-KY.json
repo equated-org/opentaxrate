@@ -1877,5 +1877,550 @@
         "quote": "\"54240\",\"Hearing aids with a prescription reimbursed by Medicaid.\",\"\",\"X\""
       }
     ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is tangible personal property in Kentucky, taxable at 6% whether delivered on media or downloaded.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "KRS 139.010 (tangible personal property)",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58185",
+        "quote": "\"Tangible personal property\" means personal property which may be seen, weighed, measured, felt, or touched, or which is in any other manner perceptible to the senses and includes natural, artificial, and mixed gas, electricity, water, steam, and prewritten computer software;"
+      },
+      {
+        "title": "KRS 139.200(1)(a)",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186",
+        "quote": "Tangible personal property, regardless of the method of delivery, made within this Commonwealth"
+      },
+      {
+        "title": "Kentucky Sales Tax Facts, April 2004",
+        "url": "https://revenue.ky.gov/News/Publications/Sales%20Tax%20Newsletters/Sales%20Tax%20Facts%202004%20-%20Apr.pdf",
+        "quote": "beginning July 1, 2004, prewritten software and other tangible personal property such as books and movies that are downloaded electronically to Kentucky customers will be taxable on the same basis as comparable products delivered by mail or purchased over the counter."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is tangible personal property in Kentucky, taxable at 6% whether delivered on media or downloaded.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "KRS 139.010 (tangible personal property)",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58185",
+        "quote": "\"Tangible personal property\" means personal property which may be seen, weighed, measured, felt, or touched, or which is in any other manner perceptible to the senses and includes natural, artificial, and mixed gas, electricity, water, steam, and prewritten computer software;"
+      },
+      {
+        "title": "KRS 139.200(1)(a)",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186",
+        "quote": "Tangible personal property, regardless of the method of delivery, made within this Commonwealth"
+      },
+      {
+        "title": "Kentucky Sales Tax Facts, April 2004",
+        "url": "https://revenue.ky.gov/News/Publications/Sales%20Tax%20Newsletters/Sales%20Tax%20Facts%202004%20-%20Apr.pdf",
+        "quote": "beginning July 1, 2004, prewritten software and other tangible personal property such as books and movies that are downloaded electronically to Kentucky customers will be taxable on the same basis as comparable products delivered by mail or purchased over the counter."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52020",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52020\",\"Durable medical equipment, not for home use, with a prescription\",\"\",\"X\",\"KRS 139.472(1)(i);\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52030",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52030\",\"Durable medical equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52040",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52040\",\"Durable medical equipment, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52060\",\"Durable medical equipment, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52080",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52080\",\"Durable medical equipment for home use with a prescription\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52100",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52100\",\"Durable medical equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52120",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52120\",\"Durable medical equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52260",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52260\",\"Kidney dialysis equipment, not for home use, with a prescription\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52280",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52280\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52300",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52300\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52320",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52320",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52320\",\"Kidney dialysis equipment for home use with a prescription\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52330",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52330\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicare\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52340",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52340\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52350",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52350\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52360",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52360\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52380",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52380",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52380\",\"Enteral feeding systems, not for home use, with a prescription\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52390",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52390",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52390\",\"Enteral feeding systems, not for home use, with a prescription paid for by Medicare\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52400",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52400",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52400\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52420",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52420",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52420\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52440",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52440",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52440\",\"Enteral feeding systems for home use with a prescription\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52450",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52450",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52450\",\"Enteral feeding systems for home use with a prescription paid for by Medicare\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52460",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52460",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52460\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicare\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52480",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Kentucky exempts durable medical equipment sold on prescription, including equipment for use outside the home.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KY Library of Definitions, row 52480",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52480\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicaid\",\"\",\"X\",\"KRS 139.472(1)(i)\",\"effective 7/1/2009\""
+      },
+      {
+        "title": "KRS 139.472(1)(i)",
+        "url": "https://apps.legislature.ky.gov/Law/statutes/statute.aspx?id=53349",
+        "quote": "Durable medical equipment, including hospital beds for which a prescription is issued."
+      }
+    ]
   }
 ]

@@ -2161,5 +2161,77 @@
         "quote": "\"54240\",\"Hearing aids with a prescription reimbursed by Medicaid.\",\"\",\"X\""
       }
     ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software delivered to the customer, on media or by download, is tangible personal property and taxable in Michigan.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "MI Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "MCL 205.51a(r) (current)",
+        "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-205-51a",
+        "quote": "\"Tangible personal property\" means personal property that can be seen, weighed, measured, felt, or touched or that is in any other manner perceptible to the senses and includes electricity, water, gas, steam, and prewritten computer software."
+      },
+      {
+        "title": "MCL 205.51a, history",
+        "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-205-51a",
+        "quote": "Add. 2004, Act 173, Eff. Sept. 1, 2004"
+      },
+      {
+        "title": "2017 PA 221, MCL 205.51a(p)",
+        "url": "https://www.legislature.mi.gov/documents/2017-2018/publicact/pdf/2017-PA-0221.pdf",
+        "quote": "means computer software, including prewritten upgrades, that is delivered by"
+      },
+      {
+        "title": "RAB 2023-10",
+        "url": "https://www.michigan.gov/taxes/rep-legal/rab/2023-revenue-administrative-bulletins/revenue-administrative-bulletin-2023-10",
+        "quote": "Although not specifically addressed in Auto Owners, computer software that is downloaded in its entirety onto the user’s computer is “delivered” to the user and, therefore, treated as taxable “prewritten computer software.”"
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software delivered to the customer, on media or by download, is tangible personal property and taxable in Michigan.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "MI Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "MCL 205.51a(r) (current)",
+        "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-205-51a",
+        "quote": "\"Tangible personal property\" means personal property that can be seen, weighed, measured, felt, or touched or that is in any other manner perceptible to the senses and includes electricity, water, gas, steam, and prewritten computer software."
+      },
+      {
+        "title": "MCL 205.51a, history",
+        "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-205-51a",
+        "quote": "Add. 2004, Act 173, Eff. Sept. 1, 2004"
+      },
+      {
+        "title": "2017 PA 221, MCL 205.51a(p)",
+        "url": "https://www.legislature.mi.gov/documents/2017-2018/publicact/pdf/2017-PA-0221.pdf",
+        "quote": "means computer software, including prewritten upgrades, that is delivered by"
+      },
+      {
+        "title": "RAB 2023-10",
+        "url": "https://www.michigan.gov/taxes/rep-legal/rab/2023-revenue-administrative-bulletins/revenue-administrative-bulletin-2023-10",
+        "quote": "Although not specifically addressed in Auto Owners, computer software that is downloaded in its entirety onto the user’s computer is “delivered” to the user and, therefore, treated as taxable “prewritten computer software.”"
+      }
+    ]
   }
 ]

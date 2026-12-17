@@ -2695,5 +2695,67 @@
         "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
       }
     ]
+  },
+  {
+    "tax": "WA",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software sold to a consumer is subject to Washington retail sales tax whether delivered on tangible media or electronically.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WA Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14954",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "WAC 458-20-15502(3)(b)",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=458-20-15502",
+        "quote": "Regardless of the method of delivery, whether through tangible media or electronic means, prewritten computer software remains subject to retail sales tax and retailing B&O tax."
+      },
+      {
+        "title": "WAC 458-20-15502 history",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=458-20-15502",
+        "quote": "WSR 13-06-015, § 458-20-15502, filed 2/25/13, effective 3/28/13."
+      },
+      {
+        "title": "WA Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14955",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WA",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software sold to a consumer is subject to Washington retail sales tax whether delivered on tangible media or electronically.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WA Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14954",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "WAC 458-20-15502(3)(b)",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=458-20-15502",
+        "quote": "Regardless of the method of delivery, whether through tangible media or electronic means, prewritten computer software remains subject to retail sales tax and retailing B&O tax."
+      },
+      {
+        "title": "WAC 458-20-15502 history",
+        "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=458-20-15502",
+        "quote": "WSR 13-06-015, § 458-20-15502, filed 2/25/13, effective 3/28/13."
+      },
+      {
+        "title": "WA Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14955",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
   }
 ]

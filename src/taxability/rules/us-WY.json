@@ -2975,5 +2975,77 @@
         "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
       }
     ]
+  },
+  {
+    "tax": "WY",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is tangible personal property in Wyoming and taxable however it is delivered, including downloads.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WY Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "Wyoming DOR Excise Tax Division bulletin, Computer Sales & Services (last revised August 2026)",
+        "url": "https://drive.google.com/uc?export=download&id=1G7wMRbQOm56A9GQzlqX7PjkCzQC1CvvA",
+        "quote": "Please be aware that sales of prewritten computer software are taxable regardless of the delivery method."
+      },
+      {
+        "title": "Wyoming DOR Excise Tax Division bulletin, Computer Sales & Services (last revised August 2026)",
+        "url": "https://drive.google.com/uc?export=download&id=1G7wMRbQOm56A9GQzlqX7PjkCzQC1CvvA",
+        "quote": "An annual license fee for possession/usage of software is subject to sales tax."
+      },
+      {
+        "title": "W.S. 39-15-205 (local sales and use taxes: exemptions)",
+        "url": "https://wyoleg.gov/statutes/compress/title39.pdf",
+        "quote": "There are no specific applicable provisions for exemptions for this article. The provisions of W.S. 39-15-105 shall apply to the taxes imposed by this article."
+      },
+      {
+        "title": "WY Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WY",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is tangible personal property in Wyoming and taxable however it is delivered, including downloads.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WY Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "Wyoming DOR Excise Tax Division bulletin, Computer Sales & Services (last revised August 2026)",
+        "url": "https://drive.google.com/uc?export=download&id=1G7wMRbQOm56A9GQzlqX7PjkCzQC1CvvA",
+        "quote": "Please be aware that sales of prewritten computer software are taxable regardless of the delivery method."
+      },
+      {
+        "title": "Wyoming DOR Excise Tax Division bulletin, Computer Sales & Services (last revised August 2026)",
+        "url": "https://drive.google.com/uc?export=download&id=1G7wMRbQOm56A9GQzlqX7PjkCzQC1CvvA",
+        "quote": "An annual license fee for possession/usage of software is subject to sales tax."
+      },
+      {
+        "title": "W.S. 39-15-205 (local sales and use taxes: exemptions)",
+        "url": "https://wyoleg.gov/statutes/compress/title39.pdf",
+        "quote": "There are no specific applicable provisions for exemptions for this article. The provisions of W.S. 39-15-105 shall apply to the taxes imposed by this article."
+      },
+      {
+        "title": "WY Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
   }
 ]

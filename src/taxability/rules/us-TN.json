@@ -2782,5 +2782,67 @@
         "quote": "\"54300\",\"Dental prosthesis with a prescription reimbursed by Medicaid\",\"\",\"X\""
       }
     ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software delivered to a Tennessee customer, on media, by download or load-and-leave, is taxed at the 7% state rate plus local tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "TN Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "TN DOR Sales and Use Tax Manual (August 2026), ch. 13, Computer Software",
+        "url": "https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/august-2026/sales-use-tax-manual.pdf",
+        "quote": "Both prewritten and customized computer software are taxable in Tennessee if provided:"
+      },
+      {
+        "title": "TN DOR Sales and Use Tax Manual (August 2026), ch. 13, Computer Software",
+        "url": "https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/august-2026/sales-use-tax-manual.pdf",
+        "quote": "However, effective January 1, 2008, the definition of tangible personal property only includes prewritten computer software."
+      },
+      {
+        "title": "TN DOR Sales and Use Tax Manual (August 2022), ch. 13",
+        "url": "https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/august-2022/Sales-Use-Tax.pdf",
+        "quote": "Both prewritten and customized computer software are taxable in Tennessee if provided:"
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software delivered to a Tennessee customer, on media, by download or load-and-leave, is taxed at the 7% state rate plus local tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "TN Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "TN DOR Sales and Use Tax Manual (August 2026), ch. 13, Computer Software",
+        "url": "https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/august-2026/sales-use-tax-manual.pdf",
+        "quote": "Both prewritten and customized computer software are taxable in Tennessee if provided:"
+      },
+      {
+        "title": "TN DOR Sales and Use Tax Manual (August 2026), ch. 13, Computer Software",
+        "url": "https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/august-2026/sales-use-tax-manual.pdf",
+        "quote": "However, effective January 1, 2008, the definition of tangible personal property only includes prewritten computer software."
+      },
+      {
+        "title": "TN DOR Sales and Use Tax Manual (August 2022), ch. 13",
+        "url": "https://www.tn.gov/content/dam/tn/revenue/documents/tax_manuals/august-2022/Sales-Use-Tax.pdf",
+        "quote": "Both prewritten and customized computer software are taxable in Tennessee if provided:"
+      }
+    ]
   }
 ]

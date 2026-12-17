@@ -64,6 +64,12 @@ alone cannot settle its local taxes. Use the [rule replay](../benchmarks.md#taxa
 to check all dates and choices after updating rules. Verify municipal cases
 with the specific address part code and a control outside the jurisdiction.
 
+Review equipment use separately from the purchaser. A resident and a facility
+can buy the same equipment under different rules. For software, check the
+buyer, delivery method, and whether maintenance includes support, updates or
+both. Some forms report percentages instead of checkboxes. Preserve those
+fields verbatim and cite an independent rule before settling the amount.
+
 ## One jurisdiction's own rules
 
 How a part picks its rule (the keys, most specific first) and how a class

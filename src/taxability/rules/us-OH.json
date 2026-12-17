@@ -2476,5 +2476,339 @@
         "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
       }
     ]
+  },
+  {
+    "tax": "OH",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten computer software, on media or downloaded, is tangible personal property and taxable in Ohio.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "OH Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14973",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "Information Release ST 2003-06, Definition of Tangible Personal Property including Prewritten Computer Software",
+        "url": "https://tax.ohio.gov/business/ohio-business-taxes/sales-and-use/information-releases/st200306",
+        "quote": "Effective July 1, 2003, a new R.C. 5739.01(YY) was added to the sales tax chapter."
+      },
+      {
+        "title": "R.C. 5739.01(WW) (current version)",
+        "url": "https://codes.ohio.gov/ohio-revised-code/section-5739.01",
+        "quote": "\"tangible personal property\" includes motor vehicles, electricity, water, gas, steam, and prewritten computer software"
+      },
+      {
+        "title": "R.C. 5739.01(WW) (version effective March 23, 2018)",
+        "url": "https://codes.ohio.gov/assets/laws/revised-code/authenticated/57/5739/5739.01/3-23-2018/5739.01-3-23-2018.pdf",
+        "quote": "\"tangible personal property\" includes motor vehicles, electricity, water, gas, steam, and prewritten computer software"
+      },
+      {
+        "title": "Ohio Department of Taxation, Sales and Use Taxability FAQ, Taxable Items",
+        "url": "https://tax.ohio.gov/business/sales-and-use-tax/taxability",
+        "quote": "Prewritten Software (whether purchased online or on physical media)"
+      },
+      {
+        "title": "OH Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14911",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "OH",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten computer software, on media or downloaded, is tangible personal property and taxable in Ohio.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "OH Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14973",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "Information Release ST 2003-06, Definition of Tangible Personal Property including Prewritten Computer Software",
+        "url": "https://tax.ohio.gov/business/ohio-business-taxes/sales-and-use/information-releases/st200306",
+        "quote": "Effective July 1, 2003, a new R.C. 5739.01(YY) was added to the sales tax chapter."
+      },
+      {
+        "title": "R.C. 5739.01(WW) (current version)",
+        "url": "https://codes.ohio.gov/ohio-revised-code/section-5739.01",
+        "quote": "\"tangible personal property\" includes motor vehicles, electricity, water, gas, steam, and prewritten computer software"
+      },
+      {
+        "title": "R.C. 5739.01(WW) (version effective March 23, 2018)",
+        "url": "https://codes.ohio.gov/assets/laws/revised-code/authenticated/57/5739/5739.01/3-23-2018/5739.01-3-23-2018.pdf",
+        "quote": "\"tangible personal property\" includes motor vehicles, electricity, water, gas, steam, and prewritten computer software"
+      },
+      {
+        "title": "Ohio Department of Taxation, Sales and Use Taxability FAQ, Taxable Items",
+        "url": "https://tax.ohio.gov/business/sales-and-use-tax/taxability",
+        "quote": "Prewritten Software (whether purchased online or on physical media)"
+      },
+      {
+        "title": "OH Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14911",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "OH",
+    "code": "sst.30200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Ohio taxes mandatory maintenance with the taxable prewritten software and treats optional updates alone as a software sale.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "OH Library of Definitions, row 30200",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14973",
+        "quote": "\"30200\",\"Mandatory computer software maintenance contracts with respect to prewritten computer software\",\"X\",\"\""
+      },
+      {
+        "title": "Ohio Administrative Code 5703-9-59",
+        "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5703-9-59",
+        "quote": "A charge for a mandatory computer software maintenance contract is considered to be part of the sales price of the computer software to which it relates."
+      },
+      {
+        "title": "Information Release ST 2003-06, Definition of Tangible Personal Property including Prewritten Computer Software",
+        "url": "https://tax.ohio.gov/business/ohio-business-taxes/sales-and-use/information-releases/st200306",
+        "quote": "Effective July 1, 2003, a new R.C. 5739.01(YY) was added to the sales tax chapter."
+      },
+      {
+        "title": "R.C. 5739.01(WW) (current version)",
+        "url": "https://codes.ohio.gov/ohio-revised-code/section-5739.01",
+        "quote": "\"tangible personal property\" includes motor vehicles, electricity, water, gas, steam, and prewritten computer software"
+      },
+      {
+        "title": "OH Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14911",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "OH",
+    "code": "sst.30210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Ohio taxes mandatory maintenance with the taxable prewritten software and treats optional updates alone as a software sale.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "OH Library of Definitions, row 30210",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14973",
+        "quote": "\"30210\",\"Mandatory computer software maintenance contracts with respect to prewritten computer software which is delivered electronically.\",\"X\",\"\""
+      },
+      {
+        "title": "Ohio Administrative Code 5703-9-59",
+        "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5703-9-59",
+        "quote": "A charge for a mandatory computer software maintenance contract is considered to be part of the sales price of the computer software to which it relates."
+      },
+      {
+        "title": "Information Release ST 2003-06, Definition of Tangible Personal Property including Prewritten Computer Software",
+        "url": "https://tax.ohio.gov/business/ohio-business-taxes/sales-and-use/information-releases/st200306",
+        "quote": "Effective July 1, 2003, a new R.C. 5739.01(YY) was added to the sales tax chapter."
+      },
+      {
+        "title": "R.C. 5739.01(WW) (current version)",
+        "url": "https://codes.ohio.gov/ohio-revised-code/section-5739.01",
+        "quote": "\"tangible personal property\" includes motor vehicles, electricity, water, gas, steam, and prewritten computer software"
+      },
+      {
+        "title": "OH Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14911",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "OH",
+    "code": "sst.30220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Ohio taxes mandatory maintenance with the taxable prewritten software and treats optional updates alone as a software sale.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "OH Library of Definitions, row 30220",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14973",
+        "quote": "\"30220\",\"Mandatory computer software maintenance contracts with respect to prewritten computer software which is delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "Ohio Administrative Code 5703-9-59",
+        "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5703-9-59",
+        "quote": "A charge for a mandatory computer software maintenance contract is considered to be part of the sales price of the computer software to which it relates."
+      },
+      {
+        "title": "Information Release ST 2003-06, Definition of Tangible Personal Property including Prewritten Computer Software",
+        "url": "https://tax.ohio.gov/business/ohio-business-taxes/sales-and-use/information-releases/st200306",
+        "quote": "Effective July 1, 2003, a new R.C. 5739.01(YY) was added to the sales tax chapter."
+      },
+      {
+        "title": "R.C. 5739.01(WW) (current version)",
+        "url": "https://codes.ohio.gov/ohio-revised-code/section-5739.01",
+        "quote": "\"tangible personal property\" includes motor vehicles, electricity, water, gas, steam, and prewritten computer software"
+      },
+      {
+        "title": "OH Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14911",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "OH",
+    "code": "sst.30300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Ohio taxes mandatory maintenance with the taxable prewritten software and treats optional updates alone as a software sale.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "OH Library of Definitions, row 30300",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14973",
+        "quote": "\"30300\",\"Optional computer software maintenance contracts with respect to prewritten computer software that only provide updates or upgrades with respect to the software\",\"X\",\"\""
+      },
+      {
+        "title": "Ohio Administrative Code 5703-9-59",
+        "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5703-9-59",
+        "quote": "If the optional computer software maintenance contract only obligates the vendor or seller to provide upgrades and updates, the contract will be deemed to be a sale of prewritten computer software"
+      },
+      {
+        "title": "Information Release ST 2003-06, Definition of Tangible Personal Property including Prewritten Computer Software",
+        "url": "https://tax.ohio.gov/business/ohio-business-taxes/sales-and-use/information-releases/st200306",
+        "quote": "Effective July 1, 2003, a new R.C. 5739.01(YY) was added to the sales tax chapter."
+      },
+      {
+        "title": "R.C. 5739.01(WW) (current version)",
+        "url": "https://codes.ohio.gov/ohio-revised-code/section-5739.01",
+        "quote": "\"tangible personal property\" includes motor vehicles, electricity, water, gas, steam, and prewritten computer software"
+      },
+      {
+        "title": "OH Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14911",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "OH",
+    "code": "sst.30310",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Ohio taxes mandatory maintenance with the taxable prewritten software and treats optional updates alone as a software sale.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "OH Library of Definitions, row 30310",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14973",
+        "quote": "\"30310\",\"Optional computer software maintenance contracts with respect to prewritten computer software that only provide updates or upgrades delivered electronically with respect to the software\",\"X\",\"\""
+      },
+      {
+        "title": "Ohio Administrative Code 5703-9-59",
+        "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5703-9-59",
+        "quote": "If the optional computer software maintenance contract only obligates the vendor or seller to provide upgrades and updates, the contract will be deemed to be a sale of prewritten computer software"
+      },
+      {
+        "title": "Information Release ST 2003-06, Definition of Tangible Personal Property including Prewritten Computer Software",
+        "url": "https://tax.ohio.gov/business/ohio-business-taxes/sales-and-use/information-releases/st200306",
+        "quote": "Effective July 1, 2003, a new R.C. 5739.01(YY) was added to the sales tax chapter."
+      },
+      {
+        "title": "R.C. 5739.01(WW) (current version)",
+        "url": "https://codes.ohio.gov/ohio-revised-code/section-5739.01",
+        "quote": "\"tangible personal property\" includes motor vehicles, electricity, water, gas, steam, and prewritten computer software"
+      },
+      {
+        "title": "OH Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14911",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "OH",
+    "code": "sst.30320",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Ohio taxes mandatory maintenance with the taxable prewritten software and treats optional updates alone as a software sale.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "OH Library of Definitions, row 30320",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14973",
+        "quote": "\"30320\",\"Optional computer software maintenance contracts with respect to prewritten computer software that only provide updates or upgrades delivered via load and leave with respect to the software\",\"X\",\"\""
+      },
+      {
+        "title": "Ohio Administrative Code 5703-9-59",
+        "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5703-9-59",
+        "quote": "If the optional computer software maintenance contract only obligates the vendor or seller to provide upgrades and updates, the contract will be deemed to be a sale of prewritten computer software"
+      },
+      {
+        "title": "Information Release ST 2003-06, Definition of Tangible Personal Property including Prewritten Computer Software",
+        "url": "https://tax.ohio.gov/business/ohio-business-taxes/sales-and-use/information-releases/st200306",
+        "quote": "Effective July 1, 2003, a new R.C. 5739.01(YY) was added to the sales tax chapter."
+      },
+      {
+        "title": "R.C. 5739.01(WW) (current version)",
+        "url": "https://codes.ohio.gov/ohio-revised-code/section-5739.01",
+        "quote": "\"tangible personal property\" includes motor vehicles, electricity, water, gas, steam, and prewritten computer software"
+      },
+      {
+        "title": "OH Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14911",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "OH",
+    "code": "sst.30430",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Ohio treats optional support without updates as a nontaxable service.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "OH Library of Definitions, row 30430",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14973",
+        "quote": "\"30430\",\"Optional computer software maintenance contracts with respect to prewritten computer software that only provide support services to the software\",0,100"
+      },
+      {
+        "title": "Ohio Administrative Code 5703-9-59",
+        "url": "https://codes.ohio.gov/ohio-administrative-code/rule-5703-9-59",
+        "quote": "If the optional computer software maintenance contract only obligates the vendor or seller to provide support services, and no upgrades or updates, the transaction will be considered to be the sale of a non-taxable personal or professional service."
+      },
+      {
+        "title": "Information Release ST 2003-06, Definition of Tangible Personal Property including Prewritten Computer Software",
+        "url": "https://tax.ohio.gov/business/ohio-business-taxes/sales-and-use/information-releases/st200306",
+        "quote": "Effective July 1, 2003, a new R.C. 5739.01(YY) was added to the sales tax chapter."
+      },
+      {
+        "title": "R.C. 5739.01(WW) (current version)",
+        "url": "https://codes.ohio.gov/ohio-revised-code/section-5739.01",
+        "quote": "\"tangible personal property\" includes motor vehicles, electricity, water, gas, steam, and prewritten computer software"
+      },
+      {
+        "title": "OH Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14911",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
   }
 ]

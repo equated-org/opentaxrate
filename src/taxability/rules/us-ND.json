@@ -2846,5 +2846,77 @@
         "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
       }
     ]
+  },
+  {
+    "tax": "ND",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten (off-the-shelf) software is subject to North Dakota sales tax, whether on media, downloaded, or loaded and left.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "ND Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14970",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "NDCC 57-39.2-02.1(1)(g)",
+        "url": "https://ndlegis.gov/cencode/t57c39-2.pdf",
+        "quote": "Sale, lease, or rental of a computer and prewritten computer software, including prewritten computer software delivered electronically or by load and leave."
+      },
+      {
+        "title": "NDAC 81-04.1-03-11(6)(b)",
+        "url": "https://ndlegis.gov/information/acdata/pdf/81-04.1-03.pdf",
+        "quote": "The sale of prewritten computer software is a taxable transaction, even though the program is delivered electronically or by load and leave."
+      },
+      {
+        "title": "ND Tax Commissioner, Guideline: Computers (updated 2-2026)",
+        "url": "https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/gl-21825-1.pdf",
+        "quote": "The sale of a COTS program is a taxable transaction, even when the program is transferred by remote telecommunications from the seller’s place of business, to or through the purchaser’s computer."
+      },
+      {
+        "title": "ND Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14969",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "ND",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten (off-the-shelf) software is subject to North Dakota sales tax, whether on media, downloaded, or loaded and left.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "ND Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14970",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "NDCC 57-39.2-02.1(1)(g)",
+        "url": "https://ndlegis.gov/cencode/t57c39-2.pdf",
+        "quote": "Sale, lease, or rental of a computer and prewritten computer software, including prewritten computer software delivered electronically or by load and leave."
+      },
+      {
+        "title": "NDAC 81-04.1-03-11(6)(b)",
+        "url": "https://ndlegis.gov/information/acdata/pdf/81-04.1-03.pdf",
+        "quote": "The sale of prewritten computer software is a taxable transaction, even though the program is delivered electronically or by load and leave."
+      },
+      {
+        "title": "ND Tax Commissioner, Guideline: Computers (updated 2-2026)",
+        "url": "https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/gl-21825-1.pdf",
+        "quote": "The sale of a COTS program is a taxable transaction, even when the program is transferred by remote telecommunications from the seller’s place of business, to or through the purchaser’s computer."
+      },
+      {
+        "title": "ND Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14969",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
   }
 ]

@@ -2579,5 +2579,1427 @@
         "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
       }
     ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software, on media or downloaded, is subject to South Dakota state and municipal sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "SDCL 10-45-1(14)",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-1.html",
+        "quote": "\"Tangible personal property,\" personal property that can be seen, weighed, measured, felt, or touched, or that is in any other manner perceptible to the senses. The term includes electricity, water, gas, steam, and prewritten computer software."
+      },
+      {
+        "title": "SDCL 10-45-2.4",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.4.html",
+        "quote": "There is hereby imposed a tax at the same rate as that imposed upon sales of tangible personal property in this state upon the gross receipts of all sales, leases, or rentals of any product transferred electronically."
+      },
+      {
+        "title": "ARSD 64:06:02:78 (as of 2019-09-20)",
+        "url": "http://sdlegislature.gov/rules/DisplayRule.aspx?Rule=64:06:02:78",
+        "quote": "The gross receipts from the sale of computer software, technical services and attendant appliances, equipment, and facilities are subject to the retail occupational sales tax."
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software, on media or downloaded, is subject to South Dakota state and municipal sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "SDCL 10-45-1(14)",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-1.html",
+        "quote": "\"Tangible personal property,\" personal property that can be seen, weighed, measured, felt, or touched, or that is in any other manner perceptible to the senses. The term includes electricity, water, gas, steam, and prewritten computer software."
+      },
+      {
+        "title": "SDCL 10-45-2.4",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.4.html",
+        "quote": "There is hereby imposed a tax at the same rate as that imposed upon sales of tangible personal property in this state upon the gross receipts of all sales, leases, or rentals of any product transferred electronically."
+      },
+      {
+        "title": "ARSD 64:06:02:78 (as of 2019-09-20)",
+        "url": "http://sdlegislature.gov/rules/DisplayRule.aspx?Rule=64:06:02:78",
+        "quote": "The gross receipts from the sale of computer software, technical services and attendant appliances, equipment, and facilities are subject to the retail occupational sales tax."
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52501",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52501",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52501\",\"Breast pump, not for home use, with a prescription\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52502",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52502",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52502\",\"Breast pump, not for home use, wiith a prescription paid by Medicare\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52503",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52503",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52503\",\"Breast pump, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52504",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52504",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52504\",\"Breast pump, not for home use, with a prescription paid by Medicaid\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52505",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52505",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52505\",\"Breast pump, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52507",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52507",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52507\",\"Breast pump for home use with a prescription\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52508",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52508",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52508\",\"Breast pump for home use with a prescription paid for by Medicare\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52509",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52509",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52509\",\"Breast pump for home use with a prescription reimbursed by Medicare\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52510",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52510",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52510\",\"Breast pump for home use with a prescription paid for by Medicaid\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52511",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52511",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52511\",\"Breast pump for home use with a prescription reimbursed by Medicaid\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52516",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52516",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52516\",\"Breast pump collection and storage supplies, not for home use, with a prescription\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52517",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52517",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52517\",\"Breast pump collection and storage supplies, not for home use, with a prescription paid for by Medicare\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52518",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52518",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52518\",\"Breast pump collection and storage supplies, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52519",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52519",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52519\",\"Breast pump collection and storage supplies, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52520",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52520",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52520\",\"Breast pump collection and storage supplies, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52522",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52522",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52522\",\"Breast pump collection and storage supplies for home use with a prescription\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52523",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52523",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52523\",\"Breast pump collection and storage supplies for home use with a prescription paid for by Medicare\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52524",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52524",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52524\",\"Breast pump collection and storage supplies for home use with a prescription reimbursed by Medicare\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52525",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52525",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52525\",\"Breast pump collection and storage supplies for home use with a prescription paid for by Medicaid\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52526",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52526",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52526\",\"Breast pump collection and storage supplies for home use with a prescription reimbursed by Medicaid\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52531",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52531",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52531\",\"Breast pump kit, not for home use, with a prescription\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52532",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52532",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52532\",\"Breast pump kit, not for home use, with a prescription paid for by Medicare\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52534",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52534",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52534\",\"Breast pump kit, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52535",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52535",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52535\",\"Breast pump kit, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52536",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52536",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52536\",\"Breast pump kit, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52538",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52538",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52538\",\"Breast pump kit for home use with a prescription\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52539",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52539",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52539\",\"Breast pump kit for home use with a prescription paid for by Medicare\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52540",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52540",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52540\",\"Breast pump kit for home use with a prescription reimbursed by Medicare\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52541",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52541",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52541\",\"Breast pump kit for home use with a prescription paid for by Medicaid\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
+  },
+  {
+    "tax": "SD",
+    "code": "sst.52542",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
+    "conditions": [
+      {
+        "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "SD Library of Definitions, row 52542",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14940",
+        "quote": "\"52542\",\"Breast pump kit for home use with a prescription reimbursed by Medicaid\",\"\",\"X\",\"SDCL 10-45-14.12\",\"Medical Device\""
+      },
+      {
+        "title": "SDCL 10-45-14.12, prescribers",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "if the medical device is prescribed by prescription by a physician, chiropractor, optometrist, dentist, podiatrist, or audiologist."
+      },
+      {
+        "title": "SDCL 10-45-14.12, use",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-14.12.html",
+        "quote": "that is prescribed for use on a single patient"
+      },
+      {
+        "title": "SDCL 10-45-2",
+        "url": "https://sdlegislature.gov/api/Statutes/10-45-2.html",
+        "quote": "upon the gross receipts of all sales of tangible personal property consisting of goods, wares, or merchandise, except as otherwise provided in this chapter"
+      },
+      {
+        "title": "SD Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14939",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"yes\""
+      }
+    ]
   }
 ]

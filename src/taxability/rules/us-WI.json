@@ -3058,5 +3058,459 @@
         "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
       }
     ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is tangible personal property in Wisconsin and taxable however it is delivered.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "Wis. Stat. 77.51(20), \"Tangible personal property\"",
+        "url": "https://docs.legis.wisconsin.gov/statutes/statutes/77/iii/51/20",
+        "quote": "“Tangible personal property” means personal property that can be seen, weighed, measured, felt, or touched, or that is in any other manner perceptible to the senses, and includes electricity, gas, steam, water, and prewritten computer software, regardless of how it is delivered to the purchaser."
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Therefore, the sale, license, lease, or rental of computer hardware and prewritten computer software is subject to Wisconsin sales or use tax."
+      },
+      {
+        "title": "Wisconsin DOR, Computer - Hardware, Software, Services common questions, as of 2017-02-10",
+        "url": "https://revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "As of March 6, 2009, tangible personal property is defined to include prewritten computer software, regardless of how it is delivered to the purchaser."
+      },
+      {
+        "title": "Wisconsin DOR, Computer - Hardware, Software, Services common questions",
+        "url": "https://revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Tangible personal property is defined to include prewritten computer software, regardless of how it is delivered to the purchaser."
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is tangible personal property in Wisconsin and taxable however it is delivered.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "Wis. Stat. 77.51(20), \"Tangible personal property\"",
+        "url": "https://docs.legis.wisconsin.gov/statutes/statutes/77/iii/51/20",
+        "quote": "“Tangible personal property” means personal property that can be seen, weighed, measured, felt, or touched, or that is in any other manner perceptible to the senses, and includes electricity, gas, steam, water, and prewritten computer software, regardless of how it is delivered to the purchaser."
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Therefore, the sale, license, lease, or rental of computer hardware and prewritten computer software is subject to Wisconsin sales or use tax."
+      },
+      {
+        "title": "Wisconsin DOR, Computer - Hardware, Software, Services common questions, as of 2017-02-10",
+        "url": "https://revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "As of March 6, 2009, tangible personal property is defined to include prewritten computer software, regardless of how it is delivered to the purchaser."
+      },
+      {
+        "title": "Wisconsin DOR, Computer - Hardware, Software, Services common questions",
+        "url": "https://revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Tangible personal property is defined to include prewritten computer software, regardless of how it is delivered to the purchaser."
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30025",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Wisconsin exempts software written for one buyer and maintenance of that custom program. This excludes prewritten packages.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30025",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30025\",\"Non-prewritten (custom) computer software delivered electronically\",\"\",\"X\",\"\",\"Custom software is not tangible personal property and is not taxable in Wisconsin.\""
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Writing computer software other than prewritten computer software"
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Charges to customers for the following services are not subject to Wisconsin sales or use tax:"
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30035",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Wisconsin exempts software written for one buyer and maintenance of that custom program. This excludes prewritten packages.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30035",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30035\",\"Non-prewritten (custom) computer software delivered via load and leave\",\"\",\"X\",\"\",\"Custom software is not tangible personal property and is not taxable in Wisconsin.\""
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Writing computer software other than prewritten computer software"
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Charges to customers for the following services are not subject to Wisconsin sales or use tax:"
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Wisconsin exempts software written for one buyer and maintenance of that custom program. This excludes prewritten packages.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30230",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30230\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) computer software\",\"\",\"X\",\"77.52(2)(a)13m.\",\"Custom software is not taxable in Wisconsin so a maintenance contract on that custom program is also not taxable in Wisconsin.\""
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Writing computer software other than prewritten computer software"
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Charges to customers for the following services are not subject to Wisconsin sales or use tax:"
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Wisconsin exempts software written for one buyer and maintenance of that custom program. This excludes prewritten packages.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30240",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30240\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) software which is delivered electronically\",\"\",\"X\",\"77.52(2)(a)13m.\",\"Custom software is not taxable in Wisconsin so a maintenance contract on that custom program is also not taxable in Wisconsin.\""
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Writing computer software other than prewritten computer software"
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Charges to customers for the following services are not subject to Wisconsin sales or use tax:"
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30250",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Wisconsin exempts software written for one buyer and maintenance of that custom program. This excludes prewritten packages.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30250",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30250\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) software which is  delivered via load and leave\",\"\",\"X\",\"77.52(2)(a)13m.\",\"Custom software is not taxable in Wisconsin so a maintenance contract on that custom program is also not taxable in Wisconsin.\""
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Writing computer software other than prewritten computer software"
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Charges to customers for the following services are not subject to Wisconsin sales or use tax:"
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Wisconsin exempts software written for one buyer and maintenance of that custom program. This excludes prewritten packages.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30330",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30330\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades with respect to the software\",\"\",\"X\",\"77.52(2)(a)13m.\",\"Custom software is not taxable in Wisconsin so a maintenance contract on that custom program is also not taxable in Wisconsin.\""
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Writing computer software other than prewritten computer software"
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Charges to customers for the following services are not subject to Wisconsin sales or use tax:"
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Wisconsin exempts software written for one buyer and maintenance of that custom program. This excludes prewritten packages.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30340",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30340\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades delivered electronically with respect to the software\",\"\",\"X\",\"77.52(2)(a)13m\",\"Custom software is not taxable in Wisconsin so a maintenance contract on that custom program is also not taxable in Wisconsin.\""
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Writing computer software other than prewritten computer software"
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Charges to customers for the following services are not subject to Wisconsin sales or use tax:"
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Wisconsin exempts software written for one buyer and maintenance of that custom program. This excludes prewritten packages.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30350",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30350\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades delivered via load and leave with respect to the software\",\"\",\"X\",\"77.52(2)(a)13m\",\"Custom software is not taxable in Wisconsin so a maintenance contract on that custom program is also not taxable in Wisconsin.\""
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Writing computer software other than prewritten computer software"
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Charges to customers for the following services are not subject to Wisconsin sales or use tax:"
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Wisconsin exempts software written for one buyer and maintenance of that custom program. This excludes prewritten packages.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30360",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30360\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide support services to the software\",\"\",\"X\",\"77.52(2)(a)13m\",\"Custom software is not taxable in Wisconsin so a maintenance contract on that custom program is also not taxable in Wisconsin.\""
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Writing computer software other than prewritten computer software"
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Charges to customers for the following services are not subject to Wisconsin sales or use tax:"
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30370",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Wisconsin exempts software written for one buyer and maintenance of that custom program. This excludes prewritten packages.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30370",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30370\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that provide updates or upgrades and support services to the software\",\"\",\"X\",\"77.52(2)(a)13m\",\"Custom software is not taxable in Wisconsin so a maintenance contract on that custom program is also not taxable in Wisconsin.\""
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Writing computer software other than prewritten computer software"
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Charges to customers for the following services are not subject to Wisconsin sales or use tax:"
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30380",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Wisconsin exempts software written for one buyer and maintenance of that custom program. This excludes prewritten packages.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30380",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30380\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that provide updates or upgrades delivered electronically and support services to the software\",\"\",\"X\",\"77.52(2)(a)13m\",\"Custom software is not taxable in Wisconsin so a maintenance contract on that custom program is also not taxable in Wisconsin.\""
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Writing computer software other than prewritten computer software"
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Charges to customers for the following services are not subject to Wisconsin sales or use tax:"
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "WI",
+    "code": "sst.30390",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Wisconsin exempts software written for one buyer and maintenance of that custom program. This excludes prewritten packages.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WI Library of Definitions, row 30390",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14903",
+        "quote": "\"30390\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software provide updates or upgrades delivered via load and leave and support services to the software\",\"\",\"X\",\"77.52(2)(a)13m\",\"Custom software is not taxable in Wisconsin so a maintenance contract on that custom program is also not taxable in Wisconsin.\""
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Writing computer software other than prewritten computer software"
+      },
+      {
+        "title": "Wisconsin DOR, Sales and Use Tax Treatment Computer - Hardware, Software, Services (October 1, 2009 and Thereafter)",
+        "url": "https://www.revenue.wi.gov/Pages/FAQS/pcs-computerc.aspx",
+        "quote": "Charges to customers for the following services are not subject to Wisconsin sales or use tax:"
+      },
+      {
+        "title": "WI Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14972",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
   }
 ]

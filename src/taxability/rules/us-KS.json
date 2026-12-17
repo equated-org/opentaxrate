@@ -3590,5 +3590,77 @@
         "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
       }
     ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is taxable in Kansas however it is delivered: on media, electronically, or by load and leave.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KS Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "K.S.A. 79-3603 (current)",
+        "url": "https://www.ksrevisor.gov/statutes/chapters/ch79/079_036_0003.html",
+        "quote": "the gross receipts received from the sale of prewritten computer software and the sale of the services of modifying, altering, updating or maintaining prewritten computer software, whether the prewritten computer software is installed or delivered electronically by tangible storage media physically transferred to the purchaser or by load and leave;"
+      },
+      {
+        "title": "K.S.A. 79-3603 as in force January 2019 (L. 2015 text; as of 2019-01-06)",
+        "url": "https://ksrevisor.gov/statutes/chapters/ch79/079_036_0003.html",
+        "quote": "on and after January 1, 2005, the gross receipts received from the sale of prewritten computer software"
+      },
+      {
+        "title": "KDOR EDU-71R, Revised Sales Tax Guidelines: Taxing Charges for Computer Products and Services (July 23, 2010)",
+        "url": "https://www.ksrevenue.gov/pdf/edu71r.pdf",
+        "quote": "Sales of prewritten software are taxable."
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is taxable in Kansas however it is delivered: on media, electronically, or by load and leave.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "KS Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "K.S.A. 79-3603 (current)",
+        "url": "https://www.ksrevisor.gov/statutes/chapters/ch79/079_036_0003.html",
+        "quote": "the gross receipts received from the sale of prewritten computer software and the sale of the services of modifying, altering, updating or maintaining prewritten computer software, whether the prewritten computer software is installed or delivered electronically by tangible storage media physically transferred to the purchaser or by load and leave;"
+      },
+      {
+        "title": "K.S.A. 79-3603 as in force January 2019 (L. 2015 text; as of 2019-01-06)",
+        "url": "https://ksrevisor.gov/statutes/chapters/ch79/079_036_0003.html",
+        "quote": "on and after January 1, 2005, the gross receipts received from the sale of prewritten computer software"
+      },
+      {
+        "title": "KDOR EDU-71R, Revised Sales Tax Guidelines: Taxing Charges for Computer Products and Services (July 23, 2010)",
+        "url": "https://www.ksrevenue.gov/pdf/edu71r.pdf",
+        "quote": "Sales of prewritten software are taxable."
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
   }
 ]

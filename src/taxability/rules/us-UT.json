@@ -3121,5 +3121,77 @@
         "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
       }
     ]
+  },
+  {
+    "tax": "UT",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is tangible personal property in Utah and taxable however it is delivered.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "UT Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14917",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "Utah Publication 64, Sales Tax Information for Computer Service Providers (Rev. 05/12)",
+        "url": "https://tax.utah.gov/forms-pubs/pub-64/",
+        "quote": "Sales, rentals, leases and charges for using prewritten software in Utah are taxable regardless of delivery method (boxed, hosted, downloaded, etc."
+      },
+      {
+        "title": "Utah Code 59-12-102 (eff. 7/1/2017)",
+        "url": "https://le.utah.gov/xcode/Title59/Chapter12/C59-12-S102_2017050920170701.html",
+        "quote": "prewritten computer software, regardless of the manner in which the prewritten computer software is transferred"
+      },
+      {
+        "title": "Utah Code 59-12-103 (eff. 7/1/2026)",
+        "url": "https://le.utah.gov/xcode/Title59/Chapter12/C59-12-S103_2026050620260701.html",
+        "quote": "(i) prewritten computer software delivered electronically or by load and leave;"
+      },
+      {
+        "title": "UT Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14916",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "UT",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is tangible personal property in Utah and taxable however it is delivered.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "UT Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14917",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "Utah Publication 64, Sales Tax Information for Computer Service Providers (Rev. 05/12)",
+        "url": "https://tax.utah.gov/forms-pubs/pub-64/",
+        "quote": "Sales, rentals, leases and charges for using prewritten software in Utah are taxable regardless of delivery method (boxed, hosted, downloaded, etc."
+      },
+      {
+        "title": "Utah Code 59-12-102 (eff. 7/1/2017)",
+        "url": "https://le.utah.gov/xcode/Title59/Chapter12/C59-12-S102_2017050920170701.html",
+        "quote": "prewritten computer software, regardless of the manner in which the prewritten computer software is transferred"
+      },
+      {
+        "title": "Utah Code 59-12-103 (eff. 7/1/2026)",
+        "url": "https://le.utah.gov/xcode/Title59/Chapter12/C59-12-S103_2026050620260701.html",
+        "quote": "(i) prewritten computer software delivered electronically or by load and leave;"
+      },
+      {
+        "title": "UT Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14916",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
   }
 ]

@@ -2896,5 +2896,894 @@
         "quote": "\"54300\",\"Dental prosthesis with a prescription reimbursed by Medicaid\",\"\",\"X\""
       }
     ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.30050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is taxable in Rhode Island at 7%, on media or delivered electronically (electronic delivery since October 1, 2011).",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 30050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30050\",\"Prewritten computer software delivered electronically\",\"X\",\"\""
+      },
+      {
+        "title": "RI Division of Taxation ADV 2018-38 (September 4, 2018, rev. September 13, 2018)",
+        "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/Advisory/ADV_2018_38.pdf",
+        "quote": "Pre-written computer software delivered electronically or by “load and leave” became subject to Rhode Island sales and use tax October 1, 2011."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-7, Sales defined",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-7.htm",
+        "quote": "computer software delivered electronically or by load and leave"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.30060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Prewritten software is taxable in Rhode Island at 7%, on media or delivered electronically (electronic delivery since October 1, 2011).",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 30060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30060\",\"Prewritten computer software delivered via load and leave\",\"X\",\"\""
+      },
+      {
+        "title": "RI Division of Taxation ADV 2018-38 (September 4, 2018, rev. September 13, 2018)",
+        "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/Advisory/ADV_2018_38.pdf",
+        "quote": "Pre-written computer software delivered electronically or by “load and leave” became subject to Rhode Island sales and use tax October 1, 2011."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-7, Sales defined",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-7.htm",
+        "quote": "computer software delivered electronically or by load and leave"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52010",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52010\",\"Durable medical equipment, not for home use, without a prescription\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52020",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52020\",\"Durable medical equipment, not for home use, with a prescription\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52030",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52030\",\"Durable medical equipment, not for home use, with a prescription paid for by Medicare\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52040",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52040\",\"Durable medical equipment, not for home use, with a prescription reimbursed by Medicare\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52050\",\"Durable medical equipment, not for home use, with a prescription paid for by Medicaid\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52060\",\"Durable medical equipment, not for home use, with a prescription reimbursed by Medicaid\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52070",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52070",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52070\",\"Durable medical equipment for home use without a prescription\",\"\",\"X\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Supplies sold in connection with DME, must be sold on prescription for exemption 44-18-30(10)(ii)\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52130",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52130",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52130\",\"Oxygen delivery equipment, not for home use, without a prescription\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52140",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52140",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52140\",\"Oxygen delivery equipment, not for home use, with a prescription\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52150",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52150",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52150\",\"Oxygen delivery equipment, not for home use, with a prescription paid for by Medicare\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52160",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52160",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52160\",\"Oxygen delivery equipment, not for home use, with a prescription reimbursed by Medicare\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52170",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52170",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52170\",\"Oxygen delivery equipment, not for home use, with a prescription paid for by Medicaid\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52180",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52180",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52180\",\"Oxygen delivery equipment, not for home use, with a prescription reimbursed by Medicaid\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52200",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52200\",\"Oxygen delivery equipment for home use with a prescription\",\"\",\"X\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Supplies sold in connection with DME, must be sold on prescription for exemption 44-18-30(10)(ii)\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52250",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52250",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52250\",\"Kidney dialysis equipment, not for home use, without a prescription\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52260",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52260\",\"Kidney dialysis equipment, not for home use, with a prescription\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52270",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52270",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52270\",\"Kidney dialysis equipment, not for home use, with a prescription paid for by Medicare\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52280",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52280\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicare\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52290",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52290",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52290\",\"Kidney dialysis equipment, not for home use, with a prescription paid for by Medicaid\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52300",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52300\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicaid\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52310",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52310",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52310\",\"Kidney dialysis equipment for home use without a prescription\",\"\",\"X\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Supplies sold in connection with DME, must be sold on prescription for exemption 44-18-30(10)(ii)\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52370",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52370",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52370\",\"Enteral feeding systems, not for home use, without a prescription\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52380",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52380",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52380\",\"Enteral feeding systems, not for home use, with a prescription\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52390",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52390",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52390\",\"Enteral feeding systems, not for home use, with a prescription paid for by Medicare\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52400",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52400",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52400\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicare\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52410",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52410",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52410\",\"Enteral feeding systems, not for home use, with a prescription paid for by Medicaid\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52420",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Rhode Island exempts the equipment for home use only. A for-profit nursing home buying for its own use pays tax. Supplies have separate rules.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, row 52420",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52420\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicaid\",\"X\",\"\",\"44-18-30(10)(ii) & 280-RICR-20-70-38\",\"Exempt for: HOME USE ONLY\""
+      },
+      {
+        "title": "280-RICR-20-70-38, home use",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "The tax does not apply to the sale or rental of durable medical equipment for home use only"
+      },
+      {
+        "title": "280-RICR-20-70-38, facility purchase",
+        "url": "https://rules.sos.ri.gov/regulations/Part/280-20-70-38",
+        "quote": "the tax applies to such items when sold to a convalescent or nursing home operated for profit."
+      },
+      {
+        "title": "R.I. Gen. Laws § 44-18-18, Sales tax imposed",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+        "quote": "A tax is imposed upon sales at retail in this state"
+      }
+    ]
   }
 ]
