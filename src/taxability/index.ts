@@ -45,6 +45,7 @@
  */
 import type { AddressRate, RatePart } from "../rates/index.js";
 import { TAX_CODES, type TaxCode } from "./codes.js";
+import { extendOutcomes } from "./outcomes.js";
 import { decide, decisionInput, shownCondition, type SaleFacts } from "./decisions.js";
 import { caseWordsOf, compiledOf, differs, keysFor } from "./compile.js";
 import { loadRules as loadRuleSet, type Condition, type Rule, type RuleSet, type PartTreatment } from "./rules/index.js";
@@ -77,6 +78,7 @@ export interface TaxGroup {
 }
 
 export interface Taxability {
+  question?: string;
   matrix?: ReturnType<typeof matrixEvidence>;
   /** taxable: every part at its rate; partial: some parts, or a special
    *  rate; not_taxed: no part; conditional: turns on the rules' listed
@@ -98,6 +100,10 @@ export interface Taxability {
 }
 
 export interface Outcome {
+  id?: string;
+  label?: string;
+  facts?: SaleFacts;
+  anyOf?: SaleFacts[];
   when: string;
   rate: number;
   code?: string;
@@ -159,10 +165,12 @@ export function taxabilityWithFacts(
   input: { facts?: SaleFacts; choices?: Record<string, string> } = {},
 ) {
   const parsed = decisionInput.parse(input);
+  const sources = new Map<number, Rule>();
   const used = new Set<string>();
   const picks = new Map<number, Condition>();
   const pending: { group: number; decision: Exclude<ReturnType<typeof decide>, { kind: "matched" }> }[] = [];
   const original = evaluate(answer, code, date, rules, (group, rule, classCases) => {
+    sources.set(group, rule);
     const decision = classCases ? { kind: "jurisdiction", reason: "rate_class" } as const
       : rule.conditions.some(caseWordsOf) ? { kind: "product" } as const
       : decide(rule, parsed);
@@ -174,6 +182,7 @@ export function taxabilityWithFacts(
   if (Object.keys(parsed.choices).some(id => !used.has(id))) throw new Error("Unknown taxability question");
   const result = picks.size ? settleCases(original, answer.parts, picks) : original;
   if (original.matrix) result.matrix = original.matrix;
+  if (result.outcomes) extendOutcomes(result, openCasesOf(result)!, sources, parsed.facts);
   return { answer: result, pending };
 }
 
@@ -408,8 +417,8 @@ export function reopenCases(t: Taxability, parts: RatePart[], reopen: Set<number
 }
 
 /** One entry per code asked. */
-export function taxabilityByCode(answer: Pick<AddressRate, "state" | "parts">, codes: TaxCode[], date: string, rules: RuleSet): Record<string, Taxability> {
-  return Object.fromEntries(codes.map((code) => [code, taxabilityOf(answer, code, date, rules)]));
+export function taxabilityByCode(answer: Pick<AddressRate, "state" | "parts">, codes: TaxCode[], date: string, rules: RuleSet, facts?: SaleFacts): Record<string, Taxability> {
+  return Object.fromEntries(codes.map((code) => [code, taxabilityWithFacts(answer, code, date, rules, { facts }).answer]));
 }
 
 /** "food.catering,nontaxable" → codes, or the first word that isn't one. */

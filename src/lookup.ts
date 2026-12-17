@@ -14,6 +14,7 @@ import { JEV_PRICE, toMicros, type AccountBudget } from "./credits.js";
 import { jevChoice, type StreetPicker } from "./rates/streets/jev.js";
 import { regionsAt, type Regions } from "./regions.js";
 import type { LocatedPoint, Locate } from "./geocoding/types.js";
+import type { SaleFacts } from "./taxability/decisions.js";
 import { loadRules, taxabilityByCode, type Taxability, type TaxCode } from "./taxability/index.js";
 import { describedTaxability, type Described } from "./taxability/describe.js";
 import { cachedPicker, jevPicker, memoryStore, openRouterPicker, paidPicker as paidDescribe, type Picker } from "./taxability/picker.js";
@@ -31,6 +32,7 @@ export interface RateQuery {
   /** What was sold, one or more codes; adds how each is taxed there
    *  (taxability/). */
   codes?: TaxCode[];
+  facts?: SaleFacts;
   /** What was sold, in plain words, alone or beside one code
    *  (taxability/describe.ts). */
   describe?: string;
@@ -82,7 +84,7 @@ export async function lookUpRate(q: RateQuery, options: LookupOptions = {}): Pro
     const rate: LookupResult = q.describe
       ? { ...general, taxability: await describedEntry(general, q.describe, q.codes?.[0], date, policy, budget) }
       : q.codes?.length
-        ? { ...general, taxability: taxabilityByCode(general, q.codes, date, await loadRules()) }
+        ? { ...general, taxability: taxabilityByCode(general, q.codes, date, await loadRules(), q.facts) }
         : general;
     if (!options.regions) return rate;
     const regions = await regionsAt(state, date, () => lastPoint ? Promise.resolve(lastPoint) : locate());

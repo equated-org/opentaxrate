@@ -1,10 +1,12 @@
+import { answerKey } from "../src/cache.js";
+import { TaxabilitySchema } from "../src/api-schema.js";
 import { expect, it } from "vitest";
-import { ruleSet, taxabilityOf, taxabilityWithFacts, type Rule } from "../src/taxability/index.js";
+import { ruleSet, taxabilityByCode, taxabilityOf, taxabilityWithFacts, type Rule } from "../src/taxability/index.js";
 import { readRuleFiles } from "../src/taxability/rules/index.js";
 import { validDecisions } from "../src/taxability/decisions.js";
 
 const rows = readRuleFiles().rules;
-const rules = ruleSet(rows);
+const rules = ruleSet(rows.map(({ file, ...rule }) => rule));
 const place = (state: string) => ({
   state, parts: [{ kind: "state" as const, name: state, code: state, rate: 0.06, ids: {} }],
 });
@@ -14,7 +16,7 @@ it("keeps the public answer unchanged and asks only for facts still needed", () 
   const lookup = (facts = {}) => taxabilityWithFacts(place("CT"), "software.saas", date, rules, { facts });
   const usual = taxabilityOf(place("CT"), "software.saas", date, rules);
   expect(JSON.stringify(usual)).not.toContain('"resolve"');
-  expect(lookup().answer).toEqual(usual);
+  expect(lookup().answer).toMatchObject(usual);
   expect(lookup({ use: "business" }).pending[0].decision).toEqual({ kind: "facts", missing: ["businessBuyer"] });
   expect(lookup({ use: "business", businessBuyer: true }).answer.rate).toBe(0.01);
   expect(lookup({ use: "personal" }).answer.rate).toBe(0.06);
@@ -93,4 +95,44 @@ it("keeps an unresearched part open when another part matches", () => {
   expect(result.answer.taxes[0].rate).toBe(0);
   expect(result.answer.treatment).toBe("not_researched");
   expect(result.answer.rate).toBeNull();
+});
+
+it("exposes the priced alternatives and round-trips their facts", () => {
+  const lookup = (facts = {}) => taxabilityByCode(place("CT"), ["software.saas"], date, rules, facts)["software.saas"];
+  const answer = lookup();
+  expect(TaxabilitySchema.parse(answer)).toEqual(answer);
+  expect(answer.question).toBe("How is the software purchased and used?");
+  expect(answer.outcomes).toMatchObject([
+    { id: expect.any(String), label: "Business purchase for business use", facts: { businessBuyer: true, use: "business" }, rate: 0.01 },
+    { id: expect.any(String), label: "Personal use", facts: { use: "personal" }, rate: 0.06 },
+  ]);
+  for (const option of answer.outcomes!) {
+    const selected = lookup(option.facts);
+    expect(selected.rate).toBe(option.rate);
+    expect(selected.question).toBeUndefined();
+    expect(selected.outcomes).toBeUndefined();
+  }
+  expect(lookup({ use: "business" }).question).toBe("Is the purchaser a business?");
+  expect(lookup({ use: "business" }).outcomes).toEqual([answer.outcomes![0]]);
+  expect(lookup({ use: "mixed" }).outcomes).toBeUndefined();
+});
+
+it("distinguishes alternatives from required fields and pairs state and local cases", () => {
+  const delivery = (facts = {}) => taxabilityByCode(place("IL"), ["delivery.taxable_goods"], date, rules, facts)["delivery.taxable_goods"];
+  const [first] = delivery().outcomes!;
+  expect(first.anyOf).toEqual([{ deliveryOptional: false }, { deliverySeparatelyStated: false }]);
+  expect(first.facts).toBeUndefined();
+  for (const option of first.anyOf!) expect(delivery(option).rate).toBe(first.rate);
+  const va = place("VA");
+  const parts = [...va.parts, { ...va.parts[0], kind: "city" as const, code: "city" }];
+  const diapers = taxabilityByCode({ state: "VA", parts }, ["hygiene.child_diaper"], date, rules)["hygiene.child_diaper"];
+  expect(diapers.outcomes).toMatchObject([{ facts: { diaper: "disposable" }, rate: 0.01 }, { facts: { diaper: "reusable_cloth" }, rate: 0.12 }]);
+});
+
+it("isolates cached facts and normalizes field order", () => {
+  const q = { state: "CT", street: "", city: "", date, codes: ["software.saas" as const] };
+  const key = answerKey({ ...q, facts: { use: "business", businessBuyer: true } }, []);
+  expect(key).toBe(answerKey({ ...q, facts: { businessBuyer: true, use: "business" } }, []));
+  expect(key).not.toBe(answerKey({ ...q, facts: { use: "personal" } }, []));
+  expect(key).not.toBe(answerKey(q, []));
 });

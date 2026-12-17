@@ -310,6 +310,10 @@ describe("taxability", () => {
     expect(apart).toMatchObject({ treatment: "conditional", rate: null, independent: true });
     expect(apart.outcomes?.map((o) => [o.tax, o.rate])).toEqual([["ZZ", 0], ["ZZ", 0], ["ZZ", 0.09], ["ZZ:local", 0], ["ZZ:local", 0.01]]);
     expect(apart.outcomes?.[3].when).toBe(`ZZ:local: ${other.conditions[0].when}`);
+    const extended = taxabilityByCode({ state: "ZZ", parts: zz }, ["food.uncooked"], "2026-01-01", ruleSet([state, other] as Rule[]))["food.uncooked"];
+    expect(extended).toMatchObject(apart);
+    expect(extended.question).toBeUndefined();
+    expect(extended.outcomes?.every(o => o.id && o.label && o.tax)).toBe(true);
     expectSameCases(apart, "apart");
     expect(TaxabilitySchema.parse(apart)).toBeTruthy();
   });

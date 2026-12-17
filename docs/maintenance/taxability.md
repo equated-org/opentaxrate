@@ -288,7 +288,14 @@ A selection asserts the whole description. Leave it unanswered if none
 fits or several might fit. Review each label against the source before
 enabling a choice. A missing rate must stay open.
 
-When adding a fact or topic, update the strict schema in
+Check the [public outcomes](../context/api.html#facts) for a code lookup.
+Keep every qualifier in `when`. Check that each advertised fact set selects
+the displayed rate, including alternatives in `anyOf`. For independent taxes
+check each tax separately. A missing local rate must never become a final
+rate when the caller selects a state case.
+
+When adding a fact or topic, update the prompt or label in
+`src/taxability/outcomes.ts` and the strict schema in
 `src/taxability/decisions.ts` and add tests for each alternative, omissions,
 and contradictory or out-of-scope inputs in `test/tax-decisions.test.ts`.
 Check the old and new dates and each affected tax group. Keep the source

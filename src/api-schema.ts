@@ -8,6 +8,7 @@
  */
 import { z } from "@hono/zod-openapi";
 import { RATE_ERROR_CODES } from "./errors.js";
+import { saleFacts } from "./taxability/decisions.js";
 import { TAX_CODES } from "./taxability/codes.js";
 
 const rate = (description: string, example = 0.1055) => z.number().openapi({ description, example });
@@ -206,9 +207,14 @@ export const TaxabilitySchema = z
         })
         .openapi("TaxGroup"),
     ),
+    question: z.string().optional().openapi({ description: "Prompt for the priced alternatives below, when a single selection applies." }),
     outcomes: z
       .array(
         z.object({
+          id: z.string().optional().openapi({ description: "Opaque display identifier scoped to the dated conditions." }),
+          label: z.string().optional().openapi({ description: "Display label. Keep when available for the full qualifications." }),
+          facts: saleFacts.optional().openapi({ description: "All facts required for this case. Send as JSON in facts." }),
+          anyOf: z.array(saleFacts).optional().openapi({ description: "Alternative fact sets. Send one complete set that matches the sale." }),
           when: z.string().openapi({ description: "The case, as the rules state it. Where several taxes are undecided, only cases that describe the same sale are combined: one wording where the taxes' rules say it alike, else each tax's case joined by \"; and\". On an independent answer, prefixed by its tax." }),
           rate: z.number().openapi({ description: "The sale's combined rate in this case. On an independent answer: this case's rate for its tax plus the settled taxes'.", example: 0.12 }),
           code: z.string().optional().openapi({ description: "The narrower code this case is, where it is one: send it instead to get this answer settled." }),
@@ -368,6 +374,10 @@ export const RateQuerySchema = z.object({
   code: z.string().max(300).optional().openapi({
     description: `What was sold, one or more codes separated by commas, from: ${Object.keys(TAX_CODES).join(", ")}. Adds taxability to the answer, one entry per code; an unknown code is a 400.`,
     example: "food.catering,nontaxable",
+  }),
+  facts: z.string().max(2000).optional().openapi({
+    description: "JSON object of known sale facts for one code, without describe. Omit unknown fields. See outcomes[].facts and outcomes[].anyOf.",
+    example: '{"use":"business","businessBuyer":true}',
   }),
   describe: z.string().trim().min(1).max(200).optional().openapi({
     description:

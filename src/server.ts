@@ -57,6 +57,7 @@ import { eq } from "drizzle-orm";
 import { regionSourcesFor } from "./regions.js";
 import { PARSE_HINT, parseAddress } from "./address-text.js";
 import { AddressRateSchema, CoverageSchema, ErrorSchema, RateQuerySchema } from "./api-schema.js";
+import { saleFacts, type SaleFacts } from "./taxability/decisions.js";
 import { loadRules, parseCodes, researchedCodes, TAX_CODES, type Taxability, type TaxCode } from "./taxability/index.js";
 import { isProvince, provinceParts } from "./rates/canada.js";
 
@@ -128,9 +129,18 @@ app.get(rateRoute.path, async (c) => {
   const badRequest = (error: string) => c.json({ error, code: "BAD_REQUEST" }, 400);
   const parsed = query.safeParse(c.req.query());
   if (!parsed.success) return badRequest(usage);
-  const { include: includeParam, address, code, describe, ...fields } = parsed.data;
+  const { include: includeParam, address, code, describe, facts: rawFacts, ...fields } = parsed.data;
   const codes = code ? parseCodes(code) : { codes: [] };
   if ("unknown" in codes) return badRequest(`code "${codes.unknown}" isn't one of: ${Object.keys(TAX_CODES).join(", ")}.`);
+  let facts: SaleFacts | undefined;
+  if (rawFacts !== undefined) {
+    if (codes.codes.length !== 1 || describe) return badRequest("Send facts with exactly one code and without describe.");
+    try {
+      facts = saleFacts.parse(JSON.parse(rawFacts));
+    } catch {
+      return badRequest("facts must be a JSON object of recognized sale facts with valid values.");
+    }
+  }
   if (describe && codes.codes.length > 1) return badRequest("describe= names one item: send it alone, or beside one code.");
   // Reading text costs a model call: keyed callers only.
   if (describe && c.var.access.tier !== "keyed")
@@ -144,6 +154,7 @@ app.get(rateRoute.path, async (c) => {
     ...fields,
     ...(codes.codes.length ? { codes: codes.codes } : {}),
     ...(describe ? { describe } : {}),
+    ...(facts ? { facts } : {}),
     state,
     street: fields.street || from?.street || "",
     city: fields.city || from?.city || "",
@@ -171,7 +182,7 @@ app.get(rateRoute.path, async (c) => {
   }
 });
 
-type Query = Omit<z.infer<typeof query>, "address" | "state" | "code" | "describe"> & { state: string; date: string; codes?: TaxCode[]; describe?: string };
+type Query = Omit<z.infer<typeof query>, "address" | "state" | "code" | "describe" | "facts"> & { facts?: SaleFacts; state: string; date: string; codes?: TaxCode[]; describe?: string };
 
 /** A lookup with a key: charged, answered from the caller's own recent
  *  answers when it can, and logged. */
@@ -191,10 +202,10 @@ async function keyedLookup(
       402,
     );
   const key = answerKey(q, include);
-  const { codes, ...rest } = q;
+  const { codes, facts, ...rest } = q;
   const logged = {
     answerKey: key,
-    query: Object.fromEntries(Object.entries({ ...rest, code: codes?.join(","), include: include.join(",") }).filter(([, v]) => v)) as Record<string, string>,
+    query: Object.fromEntries(Object.entries({ ...rest, facts: JSON.stringify(facts), code: codes?.join(","), include: include.join(",") }).filter(([, v]) => v)) as Record<string, string>,
   };
   // Only the tax answer is kept: a traced lookup (geocoders' points,
   // outlines) is never stored, so it's never answered from history either.
