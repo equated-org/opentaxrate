@@ -83,10 +83,12 @@
     "summary": "Candy, as \"food and food ingredients\", is exempt from the 4% state sales tax; local sales taxes still apply.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"consumption": "home"}]},
         "when": "sold for home consumption",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"consumption": "on_premises"}]},
         "when": "sold for on-premises consumption, such as at a movie theater or sports arena",
         "treatment": "taxable"
       }
@@ -124,14 +126,17 @@
     "summary": "A caterer's food and drink, with the services the customer must buy with them and mandatory gratuities, are taxable at the state and local rates; a separately itemized optional service, or a gratuity stated to be optional, is not.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "The food and drink, and charges the customer must pay with them: staff or bartenders the caterer requires, setup, delivery or fuel surcharges, cover or minimum charges, and mandatory tips, gratuities or service charges (even if separately itemized)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "A separately itemized charge for an optional service that isn't needed to complete the sale of the food (coat checking, for example)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "A tip, gratuity or service charge the bill, menu or signage clearly and conspicuously states is optional and may be removed at the customer's discretion",
         "treatment": "exempt"
       }
@@ -211,18 +216,22 @@
     "summary": "Prepared food is taxable at the Georgia state and local rates, except that food a manufacturer sells without utensils, or food prepared away from where it is sold and sold unheated without utensils to go, is exempt from the state tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold with eating utensils provided by the seller (food customarily eaten with them), or sold for consumption on the seller's premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold to go without utensils, sold heated or heated, mixed or combined by the seller at the place where it is sold, by a seller that isn't a seller whose primary NAICS classification is food manufacturing (subsector 311), other than bakeries and tortilla manufacturing (industry group 3118)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold to go without utensils by a seller whose primary NAICS classification is food manufacturing (subsector 311), other than bakeries and tortilla manufacturing (industry group 3118) (local taxes still apply)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold to go without utensils and not heated, prepared entirely by the seller away from the place where it is sold (a commissary or central kitchen) (local taxes still apply)",
         "treatment": "exempt"
       }
@@ -275,14 +284,17 @@
     "summary": "Georgia taxes bakery items baked by the seller where they are sold as prepared food at the state and local rates, with or without utensils; items baked elsewhere and sold unheated without utensils to go are exempt from the state tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Baked or heated by the seller at the place where it is sold (a retail bakery, or a grocery store's in-store bakery), with or without utensils",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold with eating utensils provided by the seller, or for consumption on the seller's premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Baked by the seller somewhere other than the place where it is sold (a central bakery supplying its shops), sold to go unheated and without utensils (local taxes still apply)",
         "treatment": "exempt"
       }
@@ -325,14 +337,17 @@
     "summary": "Cold deli food is prepared food (taxable) when the store combines ingredients into one item or sells it with utensils; food only sliced or repackaged is exempt from the state tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients mixed or combined by the seller and sold as a single item (salads, prepared meals)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Neither heated, combined by the seller nor sold with utensils (sliced meats or cheese, cut fruit of one kind)",
         "treatment": "exempt"
       }
@@ -556,10 +571,12 @@
     "summary": "Custom software is a nontaxable professional service in Georgia, even on a tangible medium, unless its charge is bundled, not separately stated, with a sale of hardware.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Sold on its own, or its charge separately stated on the invoice from any hardware, machinery or equipment sold with it (delivered electronically or on a tangible medium)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Its charge isn't separately stated on the invoice from a sale, lease or rental of hardware, machinery or equipment",
         "treatment": "taxable"
       }
@@ -629,10 +646,12 @@
     "summary": "Prewritten software is taxable on a tangible medium and not taxed when delivered only electronically.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Delivered in a tangible medium, or the buyer also receives (or has a right to) a tangible copy",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Delivered only electronically",
         "treatment": "exempt"
       }
@@ -686,14 +705,17 @@
     "summary": "Local sales taxes treat a delivery charge as they treat the goods: not taxed on goods exempt from local tax too, taxed on groceries (exempt from the state tax only).",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "The goods are exempt from Georgia's local sales taxes as well as the state tax",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "The goods are food and food ingredients exempt from the state tax only (groceries for off-premises consumption), outside DeKalb County's EHOST area",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Groceries in DeKalb County outside Atlanta, where the SPLOST imposed with the EHOST doesn't apply to food (the place's food rate per the DOR chart)",
         "treatment": "special_rate"
       }
@@ -957,10 +979,12 @@
     "summary": "Separately stated repair and alteration labor is exempt; a combined charge for parts and labor is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Repair or alteration labor separately stated from parts and materials",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Repairer bills parts and labor together without separating the materials and supplies",
         "treatment": "taxable"
       }

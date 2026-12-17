@@ -35,10 +35,12 @@
     "summary": "A seller's delivery charge that is part of the price of zero-rated goods (e.g. sold F.O.B. destination) follows the goods and is zero-rated for QST; delivery supplied as a separate freight service is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"deliverySupply": "with_goods"}]},
         "when": "the seller's delivery charge is part of the sale of the zero-rated goods (e.g. a sale F.O.B. destination, one supply with the goods)",
         "treatment": "zero_rated"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"deliverySupply": "separate"}]},
         "when": "the delivery is supplied separately from the goods, as a freight transportation service (by a carrier or platform, or a separate supply by the seller)",
         "treatment": "taxable"
       }
@@ -182,10 +184,12 @@
     "summary": "Prepared food stays QST-taxable, except that platters of prepared fruit or vegetables sold at grocery stores and similar establishments became zero-rated for QST on 2026-07-15.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Fruit salads, or platters/arrangements of prepared (cut, washed) fruit or vegetables with incidental accompaniments, sold at a grocery store or similar establishment that is not one where all or substantially all food sales are taxable, and not through a vending machine or under/with catering",
         "treatment": "zero_rated"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Any other prepared food: heated food, sandwiches, other salads, cheese or cold-cut platters, or any food at a restaurant or other establishment where all or substantially all food sales are taxable",
         "treatment": "taxable"
       }
@@ -224,10 +228,12 @@
     "summary": "Single-serving sweet baked goods sold in quantities of fewer than six, and anything heated for consumption, were taxable; bread products and larger quantities were zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "doughnuts, cookies, sweetened croissants, cakes, muffins, pastries, tarts or pies in single servings sold in quantities of fewer than six, or any bakery item heated for consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "bread products without sweetened coating, icing or filling, items larger than a single serving, or six or more single servings not for consumption at a restaurant-type establishment",
         "treatment": "zero_rated"
       }
@@ -255,10 +261,12 @@
     "summary": "Since July 15, 2026, single-serving sweet baked goods are zero-rated for QST in any quantity, except at a restaurant-type establishment, through a vending machine or with catering.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "sold at an establishment where substantially all food sales are taxable (bakery-café, coffee shop, restaurant), through a vending machine, or heated for consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "sold by a grocery, bakery counter or other seller that is not such an establishment, in any quantity; or bread products",
         "treatment": "zero_rated"
       }
@@ -292,10 +300,12 @@
     "summary": "From a grocery or deli, salads (including fruit salads) were taxable; other cold food the seller prepared, such as a cooked chicken sold cold, stayed zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "a salad not canned or vacuum sealed, or a platter or arrangement of prepared food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "other unheated food the seller prepared, sold by a store that is not a restaurant-type establishment (a cold cooked chicken, deli meats or cheese by weight)",
         "treatment": "zero_rated"
       }
@@ -323,10 +333,12 @@
     "summary": "Since July 15, 2026, a grocery's fruit salads and cut fruit or vegetable arrangements are zero-rated for QST; other salads stay taxable, and other cold prepared food stays zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "a vegetable, pasta or other salad that is not a fruit salad, or a cheese or cold-cut arrangement",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "a fruit salad, or cut fruit or vegetables arranged with incidental accompaniments, or other unheated prepared food (cold cooked chicken, deli meats by weight), sold by a store that is not a restaurant-type establishment",
         "treatment": "zero_rated"
       }
@@ -381,10 +393,12 @@
     "summary": "Food served for eating on the premises is taxable at a restaurant-type establishment (substantially all food sales taxable) or when the item is itself excluded from zero-rating; a basic-grocery item eaten at another seller stays zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "the seller is an establishment where all or substantially all food and beverage sales are taxable (most restaurants), or the item is heated, a sandwich, a salad, a platter, a dispensed beverage, candy, a snack or a soft drink",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "the seller is not such an establishment and the item is otherwise a basic grocery",
         "treatment": "zero_rated"
       }
@@ -452,10 +466,12 @@
     "summary": "Since July 15, 2026, platters of cut fruit or vegetables from a grocery or similar seller are zero-rated for QST; cheese, cold-cut and other platters, and any platter from a restaurant-type establishment or caterer, stay taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "a platter of cheese, cold cuts, sandwiches or other prepared food, or any platter sold at a restaurant-type establishment, through a vending machine or with catering",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "a platter or arrangement of prepared (cut, washed) fruit or vegetables, with incidental accompaniments, sold by a store that is not a restaurant-type establishment",
         "treatment": "zero_rated"
       }
@@ -505,10 +521,12 @@
     "summary": "Carbonated soft drinks and fruit drinks under 25% juice are taxable for QST in any size; other sweetened non-carbonated drinks are taxable in single servings and zero-rated in multipacks or larger containers.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "a carbonated beverage, a non-carbonated fruit-flavoured beverage with less than 25% natural juice, a beverage dispensed where sold, or another sweetened beverage in a single-serving container",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "a non-carbonated, non-fruit-flavoured sweetened beverage (e.g. iced tea) in a multipack of single servings packaged by the manufacturer, or in a container holding more than a single serving",
         "treatment": "zero_rated"
       }

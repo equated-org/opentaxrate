@@ -145,10 +145,12 @@
     "summary": "Bakery items are exempt when sold to go by a substantial grocery or market business, and taxable otherwise.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold for consumption off the premises by a vendor operating a substantial grocery or market business at that location (including a bakery whose food sales are at least 10% grocery or market items)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a vendor that is not a substantial grocery or market business, heated, or for consumption on the premises",
         "treatment": "taxable"
       }
@@ -176,14 +178,17 @@
     "summary": "Cold prepared food from a grocery's deli is exempt when sold to go by a substantial grocery or market business, unless it comes from a salad, soup or dessert bar.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Taken from a salad, soup, dessert bar or buffet",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold to go (deli salads, food by weight, a cooled cooked chicken) by a vendor operating a substantial grocery or market business at that location",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a deli or food vendor that is not a substantial grocery or market business (under 10% of food sales are grocery items)",
         "treatment": "taxable"
       }
@@ -407,11 +412,13 @@
     "summary": "IT consulting, systems integration and support are taxed at 3% from July 1, 2025 as NAICS 5415 services; IT training is not on the list.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "IT consulting, systems integration, network design, installation, disaster recovery, software support or facilities management (NAICS 5415, 518)",
         "treatment": "special_rate",
         "rate": 0.03
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "IT training sold on its own (NAICS 6114, not a listed taxable service)",
         "treatment": "exempt"
       }
@@ -506,14 +513,17 @@
     "summary": "Prewritten software is taxable at 6% on tangible media, and electronically as a digital product unless bought solely for use in an enterprise computer system.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Delivered on tangible media",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Obtained electronically for individual use, or for commercial use outside an enterprise computer system",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Obtained electronically solely for commercial use in an enterprise computer system",
         "treatment": "exempt"
       }
@@ -546,14 +556,17 @@
     "summary": "Prewritten software is taxed at 6% (tangible, or a digital product for individual use) or 3% as a software publishing service when bought for an enterprise computer system.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Delivered on tangible media",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Obtained electronically for individual use, or outside an enterprise computer system",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Obtained electronically solely for commercial use in an enterprise computer system",
         "treatment": "special_rate",
         "rate": 0.03
@@ -588,10 +601,12 @@
     "summary": "SaaS is a taxable digital product at 6% unless bought solely for commercial use in an enterprise computer system.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"enterpriseSystem": false}]},
         "when": "Bought for individual (non-commercial) use, or for commercial use outside an enterprise computer system (single-user, standalone)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"enterpriseSystem": true, "use": "business"}]},
         "when": "Bought solely for commercial purposes for use in an enterprise computer system",
         "treatment": "exempt"
       }
@@ -624,10 +639,12 @@
     "summary": "SaaS is taxed at 6% as a digital product for individual use, and at 3% as a software publishing service when bought for use in an enterprise computer system.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"enterpriseSystem": false}]},
         "when": "Bought for individual or other use outside an enterprise computer system",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"enterpriseSystem": true, "use": "business"}]},
         "when": "Bought solely for commercial use in an enterprise computer system",
         "treatment": "special_rate",
         "rate": 0.03
@@ -774,15 +791,18 @@
     "summary": "Ocean City charges 0.5% local sales tax on alcohol served on premises; off-premises beer, wine and spirits are exempt, and elsewhere Maryland has no general local sales tax.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "served for consumption on premises in Ocean City",
         "treatment": "special_rate",
         "rate": 0.005
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "sold outside Ocean City",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "beer, wine or distilled spirits sold for off-premises consumption in Ocean City",
         "treatment": "exempt"
       }
@@ -832,10 +852,12 @@
     "summary": "Restoring existing goods is exempt repair labor; fabricating a new or different item or altering a new suit is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Repair or alteration restores existing goods, including a used suit, to original condition or usefulness",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Work creates a new or different item, or alters a new suit to the buyer’s requirements",
         "treatment": "taxable"
       }
@@ -878,10 +900,12 @@
     "summary": "Ordinary goods cleaning and personal laundry are exempt; recurring commercial textile laundering is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Recurring commercial cleaning or laundering of textiles for a business that requires that service",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Personal laundry, dry cleaning or other ordinary cleaning of customer goods outside defined taxable services",
         "treatment": "exempt"
       }
@@ -914,10 +938,12 @@
     "summary": "Fabrication or assembly by special order is taxable even on customer materials; enhancing an existing item without making a new and different item is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Fabrication or assembly by special order, including engraving, monogramming or customizing to finish a new item",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Reconfiguring or enhancing an existing item without creating a new and different item",
         "treatment": "exempt"
       }

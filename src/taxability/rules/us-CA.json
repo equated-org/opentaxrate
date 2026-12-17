@@ -79,14 +79,17 @@
     "summary": "Carbonated soft drinks are taxable in California; non-carbonated sweetened drinks (sweetened tea, non-carbonated energy or sports drinks, fruit drinks) are exempt food products.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Carbonated (soda, sparkling sweetened drinks)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Not carbonated (sweetened tea, lemonade, non-carbonated energy or sports drink)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Served for drinking at the seller's tables, from a vending machine, or as a hot or to-go drink from a seller meeting the 80-80 rule (§ 6359(d))",
         "treatment": "taxable"
       }
@@ -115,30 +118,37 @@
     "summary": "Ready-to-eat food is taxable when hot, served as a meal or for eating at the retailer's facilities, or sold to go by a seller meeting the 80-80 rule; otherwise cold food to go is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold as a hot prepared food product (prepared for sale heated and sold above room air temperature), or a hot-and-cold combination sold for one established price",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Served as a meal, or furnished for consumption at tables, chairs or counters or from trays, glasses, dishes or other tableware provided by the retailer (or its contractor)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold at a drive-in type location where parking is provided primarily for patrons to eat there, even if taken to go",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold for consumption within a place that charges admission (other than national and state parks and monuments, marinas, campgrounds and RV parks)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold through a vending machine",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Cold food to go in a form suitable for consumption on the seller's premises, and at that location over 80% of gross receipts are from food and over 80% of retail food sales are taxable (80-80 rule)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Cold food to go, including separately priced hot bakery goods and hot non-soup beverages, when none of the above applies (seller fails the 80-80 rule, or food is not in a form suitable for on-premises consumption, e.g. a party tray)",
         "treatment": "exempt"
       }
@@ -171,34 +181,42 @@
     "summary": "Ready-to-eat food is taxable when hot, served as a meal or for eating at the retailer's facilities, or sold to go by a seller meeting the 80-80 rule that hasn't elected separate accounting; otherwise cold food to go is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold as a hot prepared food product (prepared for sale heated and sold above room air temperature), or a hot-and-cold combination sold for one established price",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Served as a meal, or furnished for consumption at tables, chairs or counters or from trays, glasses, dishes or other tableware provided by the retailer (or its contractor)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold at a drive-in type location where parking is provided primarily for patrons to eat there, even if taken to go",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold for consumption within a place that charges admission (other than national and state parks and monuments, marinas, campgrounds and RV parks)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold through a vending machine",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Cold food to go in a form suitable for consumption on the seller's premises, and at that location over 80% of gross receipts are from food and over 80% of retail food sales are taxable (80-80 rule)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Cold food to go, including separately priced hot bakery goods and hot non-soup beverages, when none of the above applies (seller fails the 80-80 rule, or food is not in a form suitable for on-premises consumption, e.g. a party tray)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Cold food to go suitable for on-premises consumption from a seller that meets the 80-80 rule but elects to separately account for, and documents, its to-go cold food sales",
         "treatment": "exempt"
       }
@@ -246,14 +264,17 @@
     "summary": "Hot food is taxable in California, to go or to stay; hot coffee and other hot drinks (not soup) and hot bakery goods sold for their own price to go are exempt unless the seller meets the 80-80 rule.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Hot food, a hot meal, sandwich, pizza or soup, or a hot-and-cold combination for one price",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Hot coffee, tea or other hot drink (not soup), or a hot bakery item, sold for its own price to go, by a seller not meeting the 80-80 rule or separately accounting for to-go sales",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Hot drink or hot bakery item sold to go by a seller meeting the 80-80 rule that hasn't elected separate accounting",
         "treatment": "taxable"
       }
@@ -328,14 +349,17 @@
     "summary": "A cold sandwich sold to go is usually exempt in California (from a grocery store or other seller failing the 80-80 rule) but taxable from a sandwich shop or restaurant meeting the 80-80 rule that doesn't separately account for to-go food.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller meets the 80-80 rule at that location (over 80% of its gross receipts from food, over 80% of its food sales taxable as hot, dine-in, drive-in or similar) and hasn't elected to separately account for to-go cold food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller doesn't meet the 80-80 rule, or meets it and separately accounts for its to-go cold food sales",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold at a drive-in where parking is provided mainly for eating there, within a place that charges admission (other than parks, marinas, campgrounds), or from a vending machine",
         "treatment": "taxable"
       }
@@ -383,14 +407,17 @@
     "summary": "Cold prepared food sold to go by a grocery or deli is usually exempt in California: a grocery's sales are mostly exempt food, so it fails the 80-80 rule; a deli whose sales are mostly taxable may meet it.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller meets the 80-80 rule at that location (over 80% of its gross receipts from food, over 80% of its food sales taxable as hot, dine-in, drive-in or similar) and hasn't elected to separately account for to-go cold food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller doesn't meet the 80-80 rule, or meets it and separately accounts for its to-go cold food sales",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold at a drive-in where parking is provided mainly for eating there, within a place that charges admission (other than parks, marinas, campgrounds), or from a vending machine",
         "treatment": "taxable"
       }
@@ -443,14 +470,17 @@
     "summary": "Cold food or drink sold to go by a restaurant is usually taxable in California when the restaurant's sales are mostly hot or dine-in food (the 80-80 rule) and it doesn't separately account for to-go cold food; otherwise it is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller meets the 80-80 rule at that location (over 80% of its gross receipts from food, over 80% of its food sales taxable as hot, dine-in, drive-in or similar) and hasn't elected to separately account for to-go cold food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller doesn't meet the 80-80 rule, or meets it and separately accounts for its to-go cold food sales",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold at a drive-in where parking is provided mainly for eating there, within a place that charges admission (other than parks, marinas, campgrounds), or from a vending machine",
         "treatment": "taxable"
       }
@@ -498,14 +528,17 @@
     "summary": "Bakery items sold to go, even warm, are usually exempt in California; they are taxable from a seller meeting the 80-80 rule (a café or restaurant whose sales are mostly taxable food) that doesn't separately account for to-go food.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller meets the 80-80 rule at that location (over 80% of its gross receipts from food, over 80% of its food sales taxable as hot, dine-in, drive-in or similar) and hasn't elected to separately account for to-go cold food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller doesn't meet the 80-80 rule, or meets it and separately accounts for its to-go cold food sales",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold at a drive-in where parking is provided mainly for eating there, within a place that charges admission (other than parks, marinas, campgrounds), or from a vending machine",
         "treatment": "taxable"
       }
@@ -594,22 +627,27 @@
     "summary": "A caterer's whole charge for food, drinks, serving labor, dishes, tables and related event planning is taxable, as are mandatory service charges; optional tips and separately stated non-food-service staff are not.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Food, drinks, serving labor (by the caterer, employees or subcontractors), use of dishes, silverware, glasses, chairs and tables, and event planning or coordination done in connection with the food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Tip, gratuity or service charge the caterer adds to the bill or that was negotiated in advance (mandatory, even if 'suggested' and later paid to staff)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Optional tip or gratuity the customer adds to the bill on its own",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Separately stated charges for services unrelated to the food service: optional entertainment, or staff who don't take part in preparing or serving food (coat check, parking, security)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Separately stated or itemized rental of property (the caterer is a lessor, taxed under Reg 1660 lease rules)",
         "treatment": "taxable"
       }
@@ -730,10 +768,12 @@
     "summary": "Until 2026, prewritten software sold on a disc or other storage media is taxable in California, but software only downloaded, with no tangible copy, is not.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "physical"}, {"softwareDelivery": "load_and_leave"}]},
         "when": "Delivered on storage media (disc, drive) or with any tangible copy, or installed by the seller from its own media",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "download_only"}]},
         "when": "Delivered only electronically (download or remote transfer), with no tangible property passing to the buyer",
         "treatment": "exempt"
       }
@@ -792,14 +832,17 @@
     "summary": "Custom programs and separately stated custom modifications are not sales and aren't taxable in any form; modification charges bundled unstated with a taxable prewritten program are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Program written to the customer's special order (other than a basic operational program), in any form, including the storage media and its documentation",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Separately stated charges for modifying a prewritten program to the customer's special order",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Modification charges not separately stated from a taxable sale of a prewritten program (e.g. on storage media), unless the modification is significant enough that the result qualifies as a custom program",
         "treatment": "taxable"
       }
@@ -918,18 +961,22 @@
     "summary": "Under a construction contract the contractor is the consumer of the materials and the owner is charged no sales tax on materials or labor, but the contractor is the retailer of fixtures (and machinery and equipment) it furnishes and installs, and tax applies to them.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Materials that lose their identity in the real property (lumber, concrete, drywall, paint, roofing, etc.) and installation labor under a construction contract; the contractor pays tax on its own purchase",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Fixtures furnished and installed (e.g. lighting and plumbing fixtures, alarm fixtures), measured by the stated sale price or, if none is stated, the contractor's cost price",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Machinery and equipment furnished and installed under the contract",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Contract explicitly transfers title to materials before installation and separately states their sale price, or a time-and-material contract bills 'sales tax' on marked-up materials (the contractor is the retailer of the materials)",
         "treatment": "taxable"
       }
@@ -967,30 +1014,37 @@
     "summary": "A separately stated delivery charge is exempt when the goods ship directly to the buyer by common or contract carrier or US mail and the charge doesn't exceed the actual cost; handling, the excess over cost, and most deliveries in the seller's own vehicles are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "The goods' sale is not taxable (e.g. groceries)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Shipped directly to the purchaser by US mail, independent contract carrier or common carrier, separately stated, up to the seller's actual transportation cost",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Portion of the charge above the seller's actual cost, or the seller keeps no records of actual delivery cost",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Charge designated 'handling', or the handling portion of a 'shipping and handling' or 'postage and handling' charge",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery in the seller's own vehicles or for a delivered price, where the sale (title passage) occurs on delivery",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery in the seller's own vehicles, separately stated, where the sale occurs before transport begins (e.g. explicit prior title transfer), up to a reasonable charge",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Charge for freight-in to the seller's place of business",
         "treatment": "taxable"
       }
@@ -1033,30 +1087,37 @@
     "summary": "A separately stated delivery charge for taxable goods is exempt when they ship directly to the buyer by common or contract carrier or US mail, up to the actual cost; handling, the excess over cost, and most deliveries in the seller's own vehicles are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Shipped directly to the purchaser by US mail, independent contract carrier or common carrier, separately stated, up to the seller's actual transportation cost",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Portion of the charge above the seller's actual cost, or the seller keeps no records of actual delivery cost",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Charge designated 'handling', or the handling portion of a 'shipping and handling' or 'postage and handling' charge",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery in the seller's own vehicles or for a delivered price, where the sale (title passage) occurs on delivery",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery in the seller's own vehicles, separately stated, where the sale occurs before transport begins (e.g. explicit prior title transfer), up to a reasonable charge, of goods other than hot prepared food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Charge for freight-in to the seller's place of business",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "The seller delivers hot prepared food itself (its own staff or vehicle) and charges a delivery fee",
         "treatment": "taxable"
       }
@@ -1212,14 +1273,17 @@
     "summary": "Leases of goods generally pay use tax on rentals; substantially unchanged goods bought tax-paid may be leased without tax on rental receipts.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "lessor timely paid tax on purchase price and leases property in substantially the same form as acquired",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "ordinary taxable lease without the tax-paid purchase election",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "linen supplies rented under a contract whose essential part is recurring laundering or cleaning",
         "treatment": "exempt"
       }
@@ -1252,14 +1316,17 @@
     "summary": "Repair labor and alterations of used goods are generally exempt; fabrication and alterations of new goods are taxable, subject to the qualifying cleaner exception.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "itemized labor repairs or restores existing goods, or refits used garments to their original use",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "alteration of a new garment or other new item, except by a qualifying clothes cleaner or dyer",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "new or used garment altered by a qualifying cleaning/dyeing establishment with at least 75% cleaning/dyeing receipts and no more than 20% alteration receipts in preceding calendar year",
         "treatment": "exempt"
       }

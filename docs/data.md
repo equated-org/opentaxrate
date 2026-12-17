@@ -34,6 +34,11 @@ pnpm ingest --kind taxability --no-fetch # the same, fetching nothing; lists pag
 pnpm bench taxability                    # score the loaded rules (docs/benchmarks.md)
 ```
 
+Conditional rules store [structured decisions](maintenance/taxability.md#record-how-the-engine-can-decide-each-case)
+beside the wording in the existing `conditions` JSON column. Reingest after
+changing a decision. An older snapshot without this metadata still supports
+ordinary lookup and leaves that decision open on the structured path.
+
 Ingest checks every file before writing (fields, codes, dates, citations, conditions, that a `follows` rule's target exists, and that no two rules for one tax and code cover the same day; the table's own constraints enforce the same), then replaces `taxability_rules` in one transaction. Every cited page is filed in `artifacts/sources/` like any other download, so it is versioned and backed up with the rest; a page is fetched only when the archive has no copy, and one that can't be fetched is listed, not a reason to drop its rule. The table ships in releases like the rate tables; the API reads it once per process.
 
 ## Raw sources and backups

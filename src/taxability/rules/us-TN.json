@@ -111,10 +111,12 @@
     "summary": "Catered food and drink are taxed at the 7% prepared food rate, with delivery and unseparated service charges; separately stated charges for servers, setup and bartenders are not taxed.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "Food, drink, delivery fees, and labor or service charges not separately stated from the food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "Charges for servers, setup, bartenders or valets separately stated on the invoice",
         "treatment": "exempt"
       }
@@ -277,10 +279,12 @@
     "summary": "Cold deli food is taxed at 7% when the seller mixed, combined or cooked it, and at the 4% food rate when the seller only cut or repackaged it.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller combined two or more ingredients, cooked or heated it, or provides utensils with it (e.g. deli salads it makes, fruit trays, cooked chicken)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller only cut, sliced, repackaged or pasteurized it (e.g. sliced deli meat or cheese)",
         "treatment": "special_rate",
         "rate": 0.04
@@ -310,10 +314,12 @@
     "summary": "During the 2023 food holiday, cold deli food the seller only cut or repackaged was tax-free; prepared items stayed taxable at 7%.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller combined two or more ingredients, cooked or heated it, or provides utensils with it",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller only cut, sliced, repackaged or pasteurized it",
         "treatment": "exempt"
       }
@@ -346,10 +352,12 @@
     "summary": "Cold deli food is taxed at 7% when the seller mixed, combined or cooked it, and at the 4% food rate when the seller only cut or repackaged it.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller combined two or more ingredients, cooked or heated it, or provides utensils with it (e.g. deli salads it makes, fruit trays, cooked chicken)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller only cut, sliced, repackaged or pasteurized it (e.g. sliced deli meat or cheese)",
         "treatment": "special_rate",
         "rate": 0.04
@@ -479,11 +487,13 @@
     "summary": "Food a Tennessee seller assembles for the buyer to cook is prepared food at 7% unless it contains raw eggs, fish, meat or poultry the buyer must cook, which is food at the reduced 4% state rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook (seasoned, marinated or stuffed raw meat or fish, raw kebabs, a pizza topped with raw meat)",
         "treatment": "special_rate",
         "rate": 0.04
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller with no raw animal food needing cooking (a take-and-bake pizza of cheese, vegetables or cured meats; a meal kit of combined ingredients)",
         "treatment": "taxable"
       }
@@ -537,10 +547,12 @@
     "summary": "During the August 1 - October 31, 2023 food tax holiday, assembled food with raw animal food the buyer must cook was exempt; other seller-assembled food stayed taxable prepared food.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook (seasoned, marinated or stuffed raw meat or fish, raw kebabs, a pizza topped with raw meat)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller with no raw animal food needing cooking (a take-and-bake pizza of cheese, vegetables or cured meats; a meal kit of combined ingredients)",
         "treatment": "taxable"
       }
@@ -583,11 +595,13 @@
     "summary": "Food a Tennessee seller assembles for the buyer to cook is prepared food at 7% unless it contains raw eggs, fish, meat or poultry the buyer must cook, which is food at the reduced 4% state rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook (seasoned, marinated or stuffed raw meat or fish, raw kebabs, a pizza topped with raw meat)",
         "treatment": "special_rate",
         "rate": 0.04
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller with no raw animal food needing cooking (a take-and-bake pizza of cheese, vegetables or cured meats; a meal kit of combined ingredients)",
         "treatment": "taxable"
       }
@@ -694,10 +708,12 @@
     "summary": "IT services are taxable in Tennessee when they install, repair or maintain software or equipment, or are part of a software sale; stand-alone IT consulting, training and data processing are not taxed.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Installing, repairing or maintaining software or computer equipment, or a service sold with and necessary to complete a sale of software",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Stand-alone IT consulting, training, software configuration by a third party, or data processing",
         "treatment": "exempt"
       }
@@ -896,10 +912,12 @@
     "summary": "Local tax applies to food and food ingredients at the full local rate unless the city or county has adopted a reduced local rate on food and food ingredients.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "The city or county where the sale is sourced has adopted a reduced local rate on food and food ingredients (for example the City of Hendersonville, 2.25% from 2025-02-01; Davidson County and the cities in it, 1.75% from 2026-11-01), or a city has exempted food from its city tax rate under Pub. Ch. 917 (2024) so only the county rate applies",
         "treatment": "special_rate"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "No reduced local food rate has been adopted where the sale is sourced",
         "treatment": "taxable"
       }
@@ -1003,10 +1021,12 @@
     "summary": "Local tax applies to soft drinks at the full local rate unless the city or county has adopted a reduced local rate on food and food ingredients.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "The city or county where the sale is sourced has adopted a reduced local rate on food and food ingredients (for example the City of Hendersonville, 2.25% from 2025-02-01; Davidson County and the cities in it, 1.75% from 2026-11-01), or a city has exempted food from its city tax rate under Pub. Ch. 917 (2024) so only the county rate applies",
         "treatment": "special_rate"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "No reduced local food rate has been adopted where the sale is sourced",
         "treatment": "taxable"
       }
@@ -1073,10 +1093,12 @@
     "summary": "During the 2023 food tax holiday, local tax didn't apply to assembled food with raw animal food the buyer must cook; other seller-assembled food stayed taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook (seasoned, marinated or stuffed raw meat or fish, raw kebabs, a pizza topped with raw meat)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller with no raw animal food needing cooking (a take-and-bake pizza of cheese, vegetables or cured meats; a meal kit of combined ingredients)",
         "treatment": "taxable"
       }
@@ -1137,14 +1159,17 @@
     "summary": "Local tax applies at the full local rate to seller-assembled prepared food; assembled food with raw animal food the buyer must cook takes the place's reduced local food rate where one has been adopted.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Combined by the seller with no raw animal food needing cooking (a take-and-bake pizza of cheese, vegetables or cured meats; a meal kit of combined ingredients)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook (seasoned, marinated or stuffed raw meat or fish, raw kebabs, a pizza topped with raw meat), where the city or county has adopted a reduced local rate on food and food ingredients (e.g. Hendersonville 2.25% from 2025-02-01; Davidson County 1.75% from 2026-11-01) or a city has exempted food from its city rate",
         "treatment": "special_rate"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook (seasoned, marinated or stuffed raw meat or fish, raw kebabs, a pizza topped with raw meat), where no reduced local food rate has been adopted",
         "treatment": "taxable"
       }
@@ -1275,18 +1300,22 @@
     "summary": "Cleaning, laundry and dry cleaning of customers’ goods are taxable, with exceptions for self-service laundry and qualifying automated or self-service car washes.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Coin-operated laundry or dry cleaning where the customer handles all clothing activities",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Car wash where customer retains custody and customer or automated equipment performs most cleaning activities",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Pressing-only charges separately stated and separately accounted for",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Other cleaning, laundry or dry cleaning of the customer's goods",
         "treatment": "taxable"
       }

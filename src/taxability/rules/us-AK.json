@@ -530,10 +530,12 @@
     "summary": "Juneau exempts cold sandwiches for home consumption but taxes restaurant sandwiches.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Eligible food bought for home consumption from a grocery store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Purchased from a restaurant or for immediate consumption on the premises",
         "treatment": "taxable"
       }
@@ -565,10 +567,12 @@
     "summary": "Juneau exempts candy for home consumption but taxes purchases from restaurants.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Eligible food bought for home consumption from a grocery store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Purchased from a restaurant or for immediate consumption on the premises",
         "treatment": "taxable"
       }

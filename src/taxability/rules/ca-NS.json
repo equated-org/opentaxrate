@@ -247,11 +247,13 @@
     "summary": "Nova Scotia rebates the provincial part of the HST on qualifying children's clothing and footwear at the point of sale, leaving the 5% federal part; other clothing pays the full HST.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "qualifying children's clothing or footwear: garments for babies, girls' sizes to Canada Standard Size 16 and boys' to 20 (or XS to L where no standard size), children's hosiery, hats, scarves, belts, mitts and gloves, and footwear with an insole of 24.25 cm or less",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "adult-sized clothing even if bought for a child, costumes, children's clothing or footwear used only for sports or recreation, and all other clothing",
         "treatment": "taxable"
       }
@@ -322,11 +324,13 @@
     "summary": "Nova Scotia rebates the provincial part of the HST on qualifying children's clothing and footwear at the point of sale, leaving the 5% federal part; other clothing pays the full HST.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "qualifying children's clothing or footwear: garments for babies, girls' sizes to Canada Standard Size 16 and boys' to 20 (or XS to L where no standard size), children's hosiery, hats, scarves, belts, mitts and gloves, and footwear with an insole of 24.25 cm or less",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "adult-sized clothing even if bought for a child, costumes, children's clothing or footwear used only for sports or recreation, and all other clothing",
         "treatment": "taxable"
       }

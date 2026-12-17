@@ -204,18 +204,22 @@
     "summary": "Cold food prepared by a grocery or deli is exempt in Wyoming when only cut or sold by weight without utensils, and taxable when sold with utensils or combined by the seller as a single item.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller (plates, forks, napkins, cups)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, repackaged or pasteurized by the seller (cut fruit, sliced deli meat), or sold unheated by weight or volume as a single item, without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients combined by the seller and sold as a single item, not by weight or volume, without utensils",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller is a food vendor more than 75% of whose food sales are prepared food (heated or combined by the seller), and the item is a single-serving item",
         "treatment": "taxable"
       }
@@ -540,10 +544,12 @@
     "summary": "IT support and consulting are not taxed in Wyoming unless the service repairs, alters or improves hardware or prewritten software, such as installing software or removing malware.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Advice, monitoring, help-desk guidance or training only, separately stated, with no repair, alteration or improvement of hardware or prewritten software",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "The service repairs, alters or improves computer hardware or prewritten software, including installing software, updates or patches, configuration changes or virus removal, on site or remotely",
         "treatment": "taxable"
       }

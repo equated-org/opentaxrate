@@ -152,15 +152,18 @@
     "summary": "New Hampshire's 8.5% meals tax doesn't reach bakery products sold in units of 6 or more, or food products provided by a store; bakery items a restaurant sells singly are taxable meals.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant in units of fewer than 6, ready to eat",
         "treatment": "special_rate",
         "rate": 0.085
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold in units of 6 or more",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Provided by a store",
         "treatment": "exempt"
       }
@@ -188,10 +191,12 @@
     "summary": "New Hampshire's meals tax doesn't reach food products a store provides: a grocery deli's coleslaw or potato salad, in any quantity, isn't a taxable meal unless sold as part of a combination plate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "deli items sold by the container or weight",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "sold as part of a combination plate",
         "treatment": "special_rate",
         "rate": 0.085

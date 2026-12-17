@@ -140,15 +140,18 @@
     "summary": "Bakery items sold without utensils are exempt; with utensils they are taxable prepared food, 8% from an eating or drinking establishment and 7% from a store without eating facilities.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold without utensils (plates, cutlery, napkins, cups, straws) provided by the seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold with utensils by an eating and/or drinking establishment (e.g. a bakery/café with seating)",
         "treatment": "special_rate",
         "rate": 0.08
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold with utensils by a store without eating facilities",
         "treatment": "taxable"
       }
@@ -181,15 +184,18 @@
     "summary": "Cold food a store prepared is exempt when sold unheated by weight or volume as a single item without utensils; otherwise it is taxable prepared food, 8% where the store has eating facilities or a deli selling platters and sandwiches.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item (e.g. potato salad by the pound), without utensils from the seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller into a single item, or sold with utensils, by a store that has eating facilities or a deli area (or by that area)",
         "treatment": "special_rate",
         "rate": 0.08
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller into a single item, or sold with utensils, by a food store without eating facilities or a deli area",
         "treatment": "taxable"
       }
@@ -232,10 +238,12 @@
     "summary": "Cold food a restaurant prepares is taxable prepared food at 8%, unless sold unheated by weight or volume as a single item without utensils.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item (e.g. a quart of soup or salad by volume), without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the restaurant into a single item, or sold with utensils (sold by an eating and/or drinking establishment)",
         "treatment": "special_rate",
         "rate": 0.08
@@ -307,11 +315,13 @@
     "summary": "Hot prepared food is taxable: 8% from an eating or drinking establishment, 7% from a food store without eating facilities.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by an eating and/or drinking establishment (restaurant, café, or a food store that provides seating or counters for eating)",
         "treatment": "special_rate",
         "rate": 0.08
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a food store or supermarket without eating facilities (or from its separately registered grocery section)",
         "treatment": "taxable"
       }
@@ -382,11 +392,13 @@
     "summary": "A sandwich made by the seller is taxable prepared food: 8% from an eating establishment or a deli (including a food store's deli area), 7% from a food store without a deli or eating facilities.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by an eating and/or drinking establishment, or by a delicatessen or a food store's deli area (a 'caterer' under the regulation)",
         "treatment": "special_rate",
         "rate": 0.08
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a food store without a deli area or eating facilities",
         "treatment": "taxable"
       }
@@ -424,11 +436,13 @@
     "summary": "Soft drinks are taxable at 7%, plus the 1% meals and beverage tax (8%) when sold by an eating or drinking establishment.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by an eating and/or drinking establishment (restaurant, café, store with eating facilities)",
         "treatment": "special_rate",
         "rate": 0.08
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a food store or other seller without eating facilities",
         "treatment": "taxable"
       }
@@ -466,15 +480,18 @@
     "summary": "Food a seller assembled for the buyer to cook is exempt in Rhode Island when it contains raw eggs, fish, meat or poultry requiring cooking; otherwise it is taxable prepared food, 8% where the seller is an eating establishment or a deli area selling platters and sandwiches.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry requiring cooking by the consumer (e.g. kebabs, stuffed or marinated raw meat, a pizza topped with raw sausage), sold without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller with no raw animal food requiring cooking (e.g. a cheese or vegetable take-and-bake pizza, a meal kit of combined non-raw ingredients), sold by a store that has eating facilities or a deli area (or by that area), or by a restaurant",
         "treatment": "special_rate",
         "rate": 0.08
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller with no raw animal food requiring cooking, sold by a food store without eating facilities or a deli area",
         "treatment": "taxable"
       }
@@ -738,10 +755,12 @@
     "summary": "Rhode Island exempts the first $250 of the price of each item of clothing or footwear; only the part of an item's price above $250 is taxed. Costumes and formal wear are clothing.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "The first $250 of the price of an item of clothing or footwear (an item at $250 or less is wholly exempt)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "The part of an item's price above $250 (charge the tax on that part only)",
         "treatment": "taxable"
       }
@@ -808,14 +827,17 @@
     "summary": "Wine and spirits sold by Class A package/liquor stores are exempt from sales tax; beer and malt beverages remain taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "wine or spirits sold by a Class A package or liquor store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "beer or malt beverages",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "other taxable alcohol sales outside the Class A wine and spirits exemption",
         "treatment": "taxable"
       }
@@ -898,14 +920,17 @@
     "summary": "Tangible-goods rental receipts are taxable unless the lessor elects acquisition-basis tax; recurring linen/towel services are treated as services with tax on provider purchases.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "rental"},
         "when": "ordinary rental or lease without a valid acquisition-basis tax election",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "rental"},
         "when": "lessor elects and pays sales/use tax measured by acquisition cost under section 21.9",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "rental"},
         "when": "recurring laundering/cleaning supply service such as linen or towel supply under section 21.7(D)",
         "treatment": "exempt"
       }
@@ -938,14 +963,17 @@
     "summary": "Separately stated repair labor is exempt; an unsegregated repair charge including substantial parts is presumed to be the taxable price of the parts.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "labor or services separately stated from substantial sold parts, including automobile repair labor",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "substantial sold parts and labor not segregated on invoices and records",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "only small incidental materials, no separate materials charge; repairer is consumer",
         "treatment": "exempt"
       }
@@ -1143,10 +1171,12 @@
     "summary": "Only the price above $250 per item is taxable. Split the price when it exceeds that threshold.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "health_product"},
         "when": "The first $250 per item",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "health_product"},
         "when": "The portion above $250 per item",
         "treatment": "taxable"
       }
@@ -1173,10 +1203,12 @@
     "summary": "Only the price above $250 per item is taxable. Split the price when it exceeds that threshold.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "health_product"},
         "when": "The first $250 per item",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "health_product"},
         "when": "The portion above $250 per item",
         "treatment": "taxable"
       }

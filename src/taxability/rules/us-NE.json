@@ -8,18 +8,22 @@
     "summary": "Nebraska construction and real property repair labor is generally exempt; whether the owner is charged tax on materials depends on the contractor's registered option.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Contractor is registered as Option 2 or Option 3 (it pays sales or use tax on materials itself)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Contractor is Option 1 (or made no election) and charges one amount for materials and labor",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Contractor is Option 1: the building materials charge, where labor is stated separately",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Contractor is Option 1: the separately stated labor charge",
         "treatment": "exempt"
       }
@@ -232,18 +236,22 @@
     "summary": "Bakery items are exempt in Nebraska when sold unheated without eating utensils; sold warmed, with utensils handed over, or by a seller over the 75% prepared-food threshold with utensils available, they are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold unheated, without utensils handed over, by a seller whose prepared food is 75% or less of its food sales (bakery, grocery, convenience store)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold warmed or heated by the seller",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared food exceeds 75% of its food sales (coffee shop, restaurant) and napkins or other utensils are available on the premises, unless four or more servings are packaged as one item",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "The seller hands over a plate, napkin, fork or other eating utensil with the item",
         "treatment": "taxable"
       }
@@ -291,22 +299,27 @@
     "summary": "Cold food from a Nebraska grocery or deli is taxable if the seller cooked it, combined it into a single item, or hands over utensils; food only sliced or cut, or sold unheated by weight or volume, is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Cooked or otherwise heated by the seller at any time before sale, even if sold cold (e.g. a cooked chicken sold cold)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only sliced, cut, repackaged or pasteurized by the seller (deli meats, cheeses, cut fruit), unheated, without utensils handed over",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Unheated, and measured and sold by weight or volume as a single item (deli salads by the pound or in lidded containers), without utensils handed over",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients mixed or combined by the seller and sold as a single item not by weight or volume (e.g. a pre-portioned salad)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller hands over a plate, fork, napkin or other eating utensil, or the seller's prepared-food sales exceed 75% of its food sales and utensils are available",
         "treatment": "taxable"
       }
@@ -480,14 +493,17 @@
     "summary": "A Nebraska party tray of items the seller only sliced or cut (meat, cheese, fruit, vegetables) is exempt; a tray of sandwiches or other items the seller combined, a caterer's tray, or one sold with utensils is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Tray of items only sliced, cut or repackaged by the seller (cold cuts, cheeses, fruit, vegetables), not heated, sold without eating utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Tray includes sandwiches or other items the seller mixed or combined, or anything the seller heated",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a caterer, or with eating utensils (plates, napkins, or a platter designed for serving) provided by the seller",
         "treatment": "taxable"
       }
@@ -705,10 +721,12 @@
     "summary": "Nebraska advertising agency services (copywriting, consultation, market research, media placement) are exempt, but agency fees on projects that produce advertising materials delivered to the client are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Project results only in services: writing copy or artwork for media, consultation, market research, compiling information, or placing advertisements in newspapers, magazines, television or radio",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Project results in advertising materials (printed matter, signs, tapes, graphics) delivered to the client or its customers, with the agency acting as retailer: total billed including fees and commissions",
         "treatment": "taxable"
       }
@@ -921,14 +939,17 @@
     "summary": "Nebraska taxes repair and alteration labor on taxable tangible goods, but separately stated motor-vehicle repair labor is exempt; painting and accessory installation remain taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Motor-vehicle repair labor, separately stated or separately invoiced, excluding painting and accessory/add-on installation",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Property repaired is itself exempt from tax",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repair or alteration of other taxable goods",
         "treatment": "taxable"
       }
@@ -971,14 +992,17 @@
     "summary": "Nebraska exempts laundry and dry-cleaning restoration services but taxes motor-vehicle washing/waxing and cleaning of goods located in buildings as building-cleaning services.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Laundry or dry-cleaning restoration service, including coin-operated laundry/dry cleaning",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Motor-vehicle washing, waxing, polishing or detailing, including coin-operated car washes",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Cleaning tangible personal property located in a building as building-cleaning service",
         "treatment": "taxable"
       }

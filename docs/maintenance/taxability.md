@@ -253,17 +253,69 @@ For each change that affects a rule:
 - **Something you couldn't settle**: write it in the rule's `notes` and the
   report; don't change the treatment.
 
+### Record how the engine can decide each case
+
+Every reviewed rule must have an internal representation. A settled rule
+uses its treatment, rate or class and taxable share. Its listed exceptions
+remain exceptions. A `follows` rule points to its dated target. For a
+`conditional` rule, keep the full `when`, outcome and source quotations,
+and add a `resolve` object to **every** condition. Read every branch of the
+rule together, including exclusions. Use one method for the whole rule.
+
+| Method | What belongs in the file | What to check |
+| --- | --- | --- |
+| `facts` | A nonempty `match` array of typed sale facts | Each object requires all its fields. Any object can satisfy that branch. Branches must be mutually exclusive. |
+| `choice` | A shared `topic` and distinct `when` labels | A person who knows the sale can identify the entire applicable alternative. Retain all qualifiers. Never ask the caller to decide the law. |
+| `jurisdiction` | `reason` of `local_rule` or `rate_class` | Identify the missing local evidence or rate table entry. |
+| `calculation` | `reason` of `allocation` or `basket` | Document which amounts, shares or totals a calculation will require. |
+| `research` | `reason` of `missing_rate` or `statutory_scope` | Use the rule notes to identify the unresolved authority or qualification. |
+
+For example, these predicates belong on the respective Connecticut
+`software.saas` conditions starting 2019-10-01.
+
+```json
+[
+  { "kind": "facts", "match": [{ "businessBuyer": true, "use": "business" }] },
+  { "kind": "facts", "match": [{ "use": "personal" }] }
+]
+```
+
+Business use alone leaves the buyer question open. Mixed use matches
+neither branch. Never infer a negative answer from an omitted field.
+For a compound choice, repeat e.g. `{"kind":"choice","topic":"construction"}`
+on each alternative. The engine returns opaque question and option IDs.
+A selection asserts the whole description. Leave it unanswered if none
+fits or several might fit. Review each label against the source before
+enabling a choice. A missing rate must stay open.
+
+When adding a fact or topic, update the strict schema in
+`src/taxability/decisions.ts` and add tests for each alternative, omissions,
+and contradictory or out-of-scope inputs in `test/tax-decisions.test.ts`.
+Check the old and new dates and each affected tax group. Keep the source
+copy and its quote with the rule. Generated broad-code choices come from
+the compiler. Narrow the product first. A rate table can also supply
+conditional class cases at lookup time. Neither requires another authored row.
+
+Run `pnpm exec tsx scripts/check-tax-decisions.mts` before ingest. It checks
+every reviewed row, exercises fact alternatives and scoped choices, and
+checks all compiled conditional segments. Report the counts by method and
+any change in blockers. Full classification includes unresolved cases.
+It measures representation coverage separately from rates answered and
+accuracy on agency examples.
+
 ## 4. Check, then apply or propose
 
 ```bash
 pnpm rates maintain taxability-check    # loads the rules into this run's database, then the gates
 ```
 
-It loads the rule files into this run's database (filing any newly cited
-page in the archive), checks every rule changed since `origin/main`
+The check loads the rule files into this run's database and files any newly
+cited page in the archive. It runs `scripts/check-tax-decisions.mts --loaded`
+to compare every stored condition with the reviewed file and replay the
+decisions. It checks every rule changed since `origin/main`
 (`npx tsx src/cli.ts taxability verify`: each citation quotes its page, the page is
 archived, the quote is on it; a removed rule fails, for a person to
-approve), runs `test/taxability.test.ts`, and scores the benchmark against
+approve), runs the regression suite including `test/tax-decisions.test.ts`, and scores the benchmark against
 the accepted run's: the wrong count can't rise, and no case may be newly
 wrong (`taxability score --gate` lists the wrong ids with a fingerprint of
 the case set; the accepted run's line is `taxability-wrong:`). If the cases

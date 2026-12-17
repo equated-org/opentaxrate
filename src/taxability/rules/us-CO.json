@@ -8,22 +8,27 @@
     "summary": "Colorado treats a contractor building or repairing real property as the consumer of materials under a lump-sum contract, so the owner is charged no sales tax; under a time-and-materials contract the contractor collects tax on the separately stated materials only.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Lump-sum contract (one price; materials not stated separately from labor)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Time-and-materials contract: the separately stated, marked-up price of the construction materials",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Time-and-materials contract: the separately stated labor",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Not a building contract: an over-the-counter sale of a complete unit not made to order (an appliance, stock carpet, ready-made cabinets, storm doors and similar items) with an agreement to install it, the installation not segregated on the bid or invoice",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Not a building contract: an over-the-counter sale of a complete unit not made to order with an agreement to install it: the installation charge, segregated on the bid or invoice",
         "treatment": "exempt"
       }
@@ -118,10 +123,12 @@
     "summary": "A delivery charge on taxable goods is excluded from Colorado's taxable price only if it is separately stated and separable (the buyer could choose to pick up instead); otherwise it is taxed with the goods.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "Separately stated, and delivery is optional: the buyer could pick the goods up without paying the charge",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "Delivery is not optional (the goods are only sold delivered), the charge is overstated to shift price, or it is not separately stated",
         "treatment": "taxable"
       }
@@ -270,18 +277,22 @@
     "summary": "In Colorado, bakery items sold to go by a bakery or food store are exempt from state tax as food for home consumption; the same items sold by a restaurant, café or other dining establishment are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a bakery or pastry shop without eating facilities, or by a grocery or convenience store, to go",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a bakery or pastry shop that has eating facilities, on a take-out or to-go basis",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant, café, coffee shop, carryout shop or other dining establishment (not from a separate pastry or grocery operation)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold hot or marketed to be heated on the premises",
         "treatment": "taxable"
       }
@@ -324,14 +335,17 @@
     "summary": "Cold food prepared by a grocery or deli is taxable in Colorado if it is a prepared salad or salad-bar item; other cold food sold for home consumption (cooked chicken sold cold, cut fruit, deli meats by weight) is exempt from state tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "A prepared salad requiring refrigeration (egg, potato, fruit, pasta, meat salad, etc.) or salad-bar food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Other cold food sold for home consumption by a grocery, convenience store or deli that is not a dining establishment (e.g. a cooked chicken sold cold, sliced deli meat or cheese, cut fruit not sold as a salad)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a restaurant, café, carryout shop or other dining establishment, or for eating on the seller's premises",
         "treatment": "taxable"
       }
@@ -658,14 +672,17 @@
     "summary": "Prewritten software is taxable in Colorado only when sold prepackaged, under a tear-open license, on a physical medium; downloaded or load-and-leave software is not taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Prepackaged (shrink-wrapped), governed by a tear-open nonnegotiable license, and delivered to the buyer on a tape, disk, CD, card or similar physical medium",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Delivered electronically (download) or by load and leave (installed from media the buyer does not keep)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Licensed under a written agreement signed by licensor and licensee (not a tear-open license), even on physical media",
         "treatment": "exempt"
       }
@@ -727,14 +744,17 @@
     "summary": "For Colorado local sales taxes, a delivery charge on goods exempt from state tax (such as groceries) follows the goods unless it is separately stated and separable.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Separately stated, and delivery is optional (buyer could pick up without the charge)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Not separable or not separately stated, and the local jurisdiction exempts the goods (e.g. has adopted the food exemption)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Not separable or not separately stated, and the local jurisdiction taxes the goods (e.g. a city or county that taxes food)",
         "treatment": "taxable"
       }
@@ -782,14 +802,17 @@
     "summary": "Colorado cities, counties and special districts may tax groceries: food for home consumption is exempt from a local sales tax only where the local ordinance expressly adopts the food exemption.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city, county or special district (RTD, CD, RTA, MTS, LID) has adopted the food-for-home-consumption exemption (exemption 'A' in DR 1002); RTD and CD have",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city or county (state-administered or home-rule) has not adopted the food exemption and taxes food for home consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Paid with SNAP (food stamps) or WIC benefits",
         "treatment": "exempt"
       }
@@ -847,14 +870,17 @@
     "summary": "For Colorado local sales taxes, bakery items sold by dining establishments are taxable; bakery items sold to go by bakeries and food stores follow the jurisdiction's food option.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold by a restaurant, café, coffee shop or other dining establishment, or sold hot",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold to go by a bakery or food store, in a city, county or special district that has adopted the food exemption (DR 1002 exemption A; RTD and CD have)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold to go by a bakery or food store, in a city or county that taxes food",
         "treatment": "taxable"
       }
@@ -902,14 +928,17 @@
     "summary": "For Colorado local sales taxes, prepared salads and salad-bar items are taxable; other cold food sold for home consumption follows the jurisdiction's food option.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "A prepared salad requiring refrigeration or salad-bar food, or food sold by a dining establishment",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Other cold food sold for home consumption, in a city, county or special district that has adopted the food exemption (DR 1002 exemption A; RTD and CD have)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Other cold food sold for home consumption, in a city or county that taxes food",
         "treatment": "taxable"
       }
@@ -1127,16 +1156,19 @@
     "summary": "In Denver, prepared salads, salad-bar food and food marketed for immediate consumption are taxed at the special 4.00% food and drink rate; other cold food a grocery or deli sells for home consumption is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "A prepared salad requiring refrigeration (not frozen), salad-bar food, or other food marketed for immediate consumption",
         "treatment": "special_rate",
         "rate": 0.04
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a newsstand, gift shop, or a shop in a public transportation center, office or other public or commercial building, or an entertainment or recreation facility, that isn't approved by the USDA to accept SNAP benefits",
         "treatment": "special_rate",
         "rate": 0.04
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Other cold food sold for home consumption by a grocery, convenience store, butcher or other retail food store, as grocers commonly sell it",
         "treatment": "exempt"
       }
@@ -1194,20 +1226,24 @@
     "summary": "In Denver, bakery items sold to go by a bakery or other retail food store are exempt; eaten at the bakery's own tables, delivered to a business, sold by a restaurant or sold hot, they are taxed at the special 4.00% food and drink rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold to go by a bakery, pastry shop or other retail food store, picked up or delivered to an individual at a residence for their own use",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Eaten at the bakery's own eating facilities",
         "treatment": "special_rate",
         "rate": 0.04
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Delivered to a business, or to a commercial location",
         "treatment": "special_rate",
         "rate": 0.04
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant, café, coffee shop or similar establishment, or sold hot",
         "treatment": "special_rate",
         "rate": 0.04
@@ -1684,10 +1720,12 @@
     "summary": "In Fort Collins, prepared salads, salad bars and food marketed for immediate consumption are taxed at 4.35%; other cold food sold for home consumption at 2.25%.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "A prepared salad or salad-bar food, or other food marketed for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Other cold food sold for home consumption, as grocers commonly sell it",
         "treatment": "special_rate",
         "rate": 0.0225
@@ -1845,11 +1883,13 @@
     "summary": "In Boulder, hot prepared food is taxed at 4.01% (the 0.15% food service tax added to the 3.86% sales tax) when a food service establishment sells it, and at 3.86% from a grocery store or vending machine.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a restaurant, café, deli or other food service establishment (a place kept for preparing or serving food)",
         "treatment": "special_rate",
         "rate": 0.0401
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a grocery or similar store that qualifies for the federal food stamp program, or by a vending machine",
         "treatment": "taxable"
       }
@@ -1897,11 +1937,13 @@
     "summary": "In Boulder, a cold sandwich is taxed at 4.01% (the 0.15% food service tax added to the 3.86% sales tax) when a food service establishment sells it, and at 3.86% from a grocery store or vending machine.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a restaurant, café, deli or other food service establishment (a place kept for preparing or serving food)",
         "treatment": "special_rate",
         "rate": 0.0401
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a grocery or similar store that qualifies for the federal food stamp program, or by a vending machine",
         "treatment": "taxable"
       }
@@ -1949,11 +1991,13 @@
     "summary": "In Boulder, cold prepared food is taxed at 4.01% (the 0.15% food service tax added to the 3.86% sales tax) when a food service establishment sells it, and at 3.86% from a grocery store or vending machine.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a restaurant, café, deli or other food service establishment (a place kept for preparing or serving food)",
         "treatment": "special_rate",
         "rate": 0.0401
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a grocery or similar store that qualifies for the federal food stamp program, or by a vending machine",
         "treatment": "taxable"
       }
@@ -2001,11 +2045,13 @@
     "summary": "In Boulder, a platter is taxed at 4.01% (the 0.15% food service tax added to the 3.86% sales tax) when a food service establishment sells it, and at 3.86% from a grocery store or vending machine.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a restaurant, café, deli or other food service establishment (a place kept for preparing or serving food)",
         "treatment": "special_rate",
         "rate": 0.0401
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a grocery or similar store that qualifies for the federal food stamp program, or by a vending machine",
         "treatment": "taxable"
       }
@@ -2053,11 +2099,13 @@
     "summary": "In Boulder, a bakery item is taxed at 4.01% (the 0.15% food service tax added to the 3.86% sales tax) when a food service establishment sells it, and at 3.86% from a grocery store or vending machine.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a restaurant, café, deli or other food service establishment (a place kept for preparing or serving food)",
         "treatment": "special_rate",
         "rate": 0.0401
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a grocery or similar store that qualifies for the federal food stamp program, or by a vending machine",
         "treatment": "taxable"
       }
@@ -2442,10 +2490,12 @@
     "summary": "In Boulder, modified prewritten software is taxable unless the price of the modifications is more than 25% of the price of the unmodified software.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "The modifications cost more than 25% of the price of the unmodified software",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "The modifications cost 25% or less of the price of the unmodified software",
         "treatment": "taxable"
       }
@@ -2547,10 +2597,12 @@
     "summary": "Denver taxes custom software when the developer owns it while it is built and then transfers it or a license to the buyer; a work for hire, which the buyer owns throughout, is a nontaxable personal service.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "The developer owns the work in progress and transfers ownership of, or a license to use, the finished software to the buyer",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "A work for hire: the buyer owns the work in progress and the finished software throughout, and the developer has no right to reuse or resell it",
         "treatment": "exempt"
       }
@@ -2588,10 +2640,12 @@
     "summary": "In Denver, charges to modify software the buyer already owns, as a work for hire, aren't taxable; modified software whose title or license passes from the modifier to the buyer is taxed as software.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Modifying software the buyer already owns, the buyer owning all the work in progress (work for hire)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "The modifier owns the modified software and transfers ownership of it, or a license to use it, to the buyer",
         "treatment": "taxable"
       }
@@ -3138,10 +3192,12 @@
     "summary": "In Broomfield, modified software is taxable unless the modifications cost more than 50% of the price of the unmodified software.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "The modifications cost more than 50% of the price of the unmodified software",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "The modifications cost 50% or less of the price of the unmodified software",
         "treatment": "taxable"
       }
@@ -3315,14 +3371,17 @@
     "summary": "From January 1, 2027, Colorado exempts software developed for use by a particular user; whether a separately charged modification of prewritten software is that, or part of taxable prewritten software, the act and the publication don't say.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "The modification is software developed for use by this particular user",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "The modification is part of prewritten software sold under a standard license (not developed for this user)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Governed by a negotiated license agreement: individually bargained between licensor and licensee and signed by both (not a standard, form or click-through agreement)",
         "treatment": "exempt"
       }
@@ -3626,10 +3685,12 @@
     "summary": "Leases are taxable; a lease of 36 months or less is exempt when the lessor paid Colorado sales or use tax on acquisition.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "rental"},
         "when": "lease term 36 months or less and lessor paid Colorado sales or use tax on acquisition",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "rental"},
         "when": "lease longer than 36 months, or short-term lease under permission to buy tax-free and collect tax on payments",
         "treatment": "taxable"
       }
@@ -3657,10 +3718,12 @@
     "summary": "Work on customers’ goods is generally exempt; inseparable or unseparated services sold with taxable property are included in the taxable price.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "service only, or service is separable from taxable goods and separately stated on invoice",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "taxable property and service are sold for a lump sum without separate, separable service charges",
         "treatment": "taxable"
       }
@@ -3693,10 +3756,12 @@
     "summary": "Customization services are generally exempt, but photocopying is treated as taxable tangible property and bundled property charges can be taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "photocopying, or service bundled with taxable property without separable and separately stated charges",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "other customization work on customer-owned goods as a service alone, without a taxable sale of property",
         "treatment": "exempt"
       }

@@ -8,19 +8,23 @@
     "summary": "Mississippi taxes construction by contract type: a 3.5% contractor's tax on non-residential prime contracts over $10,000; otherwise 7% on some trades and none on others.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Non-residential prime contract over $10,000: 3.5% contractor's tax on the total contract price, paid by the prime contractor",
         "treatment": "special_rate",
         "rate": 0.035
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Residential, or $10,000 or less: plumbing, electrical, heating and air conditioning, excavating, landscaping, insulating, sheet metal and other services listed in Miss. Code Ann. 27-65-23 (7% on gross income)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Residential, or $10,000 or less: installed sales of roofing, tile, glass, carpet, fences, awnings or floor coverings by a dealer (7% on gross income)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Residential, or $10,000 or less: painting, drywall, masonry, carpentry, structural steel and other work not listed in 27-65-23 (no tax on the contract; contractor pays 7% on materials)",
         "treatment": "exempt"
       }
@@ -293,10 +297,12 @@
     "summary": "Prepared food stays at 7% when hot, sold by a restaurant or for immediate consumption; cold SNAP-eligible food sold for home consumption takes the 5% grocery rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold hot or heated, by a restaurant, café, caterer or other food-service vendor, or as cold prepared food for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Cold food sold by a grocery or other food store for consumption at home that is SNAP-eligible (e.g. a packaged deli salad, a cake or bread from the store bakery)",
         "treatment": "special_rate",
         "rate": 0.05
@@ -505,11 +511,13 @@
     "summary": "Food a store assembles for the buyer to cook at home takes Mississippi's 5% grocery rate when SNAP-eligible; sold by a restaurant or other food-service vendor it stays at 7%.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a grocery or other food store for cooking and eating at home, SNAP-eligible (not hot, not for immediate consumption)",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a restaurant, café, caterer or other food-service vendor",
         "treatment": "taxable"
       }
@@ -605,10 +613,12 @@
     "summary": "IT installation, configuration, troubleshooting and support tied to software sales are taxable in Mississippi; IT consulting, feasibility studies and data processing are not.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Installing, configuring, debugging, modifying, testing or troubleshooting hardware, networks or software; data recovery; training or phone support with a sale of hardware or software",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "IT consulting on information needs, business-process analysis, feasibility studies, data entry or other data processing, not incidental to a sale of hardware or software",
         "treatment": "exempt"
       }
@@ -695,10 +705,12 @@
     "summary": "Software hosted on a server outside Mississippi and used only over the internet is not taxable; hosted in Mississippi, it is a taxable computer software sale at 7%.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "use"},
         "when": "The software is maintained on a server outside Mississippi and accessible only via the internet",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "use"},
         "when": "The software is hosted on a server in Mississippi",
         "treatment": "taxable"
       }
@@ -769,10 +781,12 @@
     "summary": "Tupelo's 0.25% water procurement tax applies to candy from May 1, 2026; no other local levy reaches groceries.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold in the City of Tupelo (0.25% Tupelo Water Procurement Facility Tax)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold anywhere else in Mississippi, including Jackson",
         "treatment": "exempt"
       }
@@ -828,10 +842,12 @@
     "summary": "Tupelo's 0.25% water procurement tax applies to groceries from May 1, 2026; no other local levy reaches groceries.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold in the City of Tupelo (0.25% Tupelo Water Procurement Facility Tax)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold anywhere else in Mississippi, including Jackson",
         "treatment": "exempt"
       }
@@ -887,10 +903,12 @@
     "summary": "Tupelo's 0.25% water procurement tax applies to canned or bottled soft drinks from May 1, 2026; no other local levy reaches groceries.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold in the City of Tupelo (0.25% Tupelo Water Procurement Facility Tax)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold anywhere else in Mississippi, including Jackson",
         "treatment": "exempt"
       }
@@ -919,10 +937,12 @@
     "summary": "No local levy reaches assembled food sold at the 5% grocery rate; Jackson's and Tupelo's levies apply when it is taxed at 7%.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a grocery or other food store for cooking and eating at home, SNAP-eligible (not hot, not for immediate consumption)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a restaurant, café, caterer or other food-service vendor",
         "treatment": "taxable"
       }
@@ -955,14 +975,17 @@
     "summary": "Tupelo's levy reaches assembled food sold at the 5% grocery rate from May 1, 2026; Jackson's and Tupelo's levies apply when it is taxed at 7%.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold by a grocery or other food store for cooking and eating at home, SNAP-eligible (not hot, not for immediate consumption), in the City of Tupelo",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold by a grocery or other food store for cooking and eating at home, SNAP-eligible (not hot, not for immediate consumption), anywhere else in Mississippi",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold by a restaurant, café, caterer or other food-service vendor",
         "treatment": "taxable"
       }
@@ -1068,14 +1091,17 @@
     "summary": "Laundry, dry cleaning and staffed car-wash services are taxable; specified self-service cleaning and mobile car washes are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Self-service commercial laundering, drying, cleaning or pressing equipment",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Self-service coin-operated car wash without employee washing, drying or detailing assistance, or portable high-pressure car washing performed on the customer’s premises",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Laundry, dry cleaning or staffed car washing",
         "treatment": "taxable"
       }

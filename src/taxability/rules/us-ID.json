@@ -377,10 +377,12 @@
     "summary": "Prewritten (canned) software is taxable in Idaho only when delivered on storage media the buyer keeps; downloaded or load-and-leave software is not taxed.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "physical"}]},
         "when": "Delivered on storage media that the buyer keeps",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "download_only"}, {"softwareDelivery": "load_and_leave"}]},
         "when": "Delivered electronically (download), by load and leave, or as a key code in a box without the software on media",
         "treatment": "exempt"
       }
@@ -435,10 +437,12 @@
     "summary": "Whether an Idaho resort city's local sales tax applies to candy depends on that city's ordinance: some tax everything the state taxes, others only lodging, liquor by the drink and restaurant food.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city's ordinance taxes all sales subject to the state sales tax, or names this kind of sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city limits its tax to other categories (e.g. lodging and alcohol by the drink only)",
         "treatment": "exempt"
       }
@@ -471,10 +475,12 @@
     "summary": "Whether an Idaho resort city's local sales tax applies to catering depends on that city's ordinance: some tax everything the state taxes, others only lodging, liquor by the drink and restaurant food.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city's ordinance taxes all sales subject to the state sales tax, or names this kind of sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city limits its tax to other categories (e.g. lodging and alcohol by the drink only)",
         "treatment": "exempt"
       }
@@ -507,10 +513,12 @@
     "summary": "Whether an Idaho resort city's local sales tax applies to groceries depends on that city's ordinance: some tax everything the state taxes, others only lodging, liquor by the drink and restaurant food.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city's ordinance taxes all sales subject to the state sales tax, or names this kind of sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city limits its tax to other categories (e.g. lodging and alcohol by the drink only)",
         "treatment": "exempt"
       }
@@ -543,10 +551,12 @@
     "summary": "Whether an Idaho resort city's local sales tax applies to prepared food depends on that city's ordinance: some tax everything the state taxes, others only lodging, liquor by the drink and restaurant food.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city's ordinance taxes all sales subject to the state sales tax, or names this kind of sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city limits its tax to other categories (e.g. lodging and alcohol by the drink only)",
         "treatment": "exempt"
       }
@@ -579,10 +589,12 @@
     "summary": "Whether an Idaho resort city's local sales tax applies to soft drinks depends on that city's ordinance: some tax everything the state taxes, others only lodging, liquor by the drink and restaurant food.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city's ordinance taxes all sales subject to the state sales tax, or names this kind of sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city limits its tax to other categories (e.g. lodging and alcohol by the drink only)",
         "treatment": "exempt"
       }
@@ -615,10 +627,12 @@
     "summary": "Whether an Idaho resort city's local sales tax applies to food assembled for the buyer to cook depends on that city's ordinance: some tax everything the state taxes, others only lodging, liquor by the drink and restaurant food.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city's ordinance taxes all sales subject to the state sales tax, or names this kind of sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city limits its tax to other categories (e.g. lodging and alcohol by the drink only)",
         "treatment": "exempt"
       }
@@ -651,10 +665,12 @@
     "summary": "Whether an Idaho resort city's local sales tax applies to general retail goods depends on that city's ordinance: some tax everything the state taxes, others only lodging, liquor by the drink and restaurant food.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city's ordinance taxes all sales subject to the state sales tax, or names this kind of sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city limits its tax to other categories (e.g. lodging and alcohol by the drink only)",
         "treatment": "exempt"
       }
@@ -736,10 +752,12 @@
     "summary": "An Idaho resort city’s ordinance determines whether its local sales tax applies to clothing.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city ordinance includes this sale in its taxable base",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city ordinance limits its tax to other categories",
         "treatment": "exempt"
       }
@@ -767,10 +785,12 @@
     "summary": "An Idaho resort city’s ordinance determines whether its local sales tax applies to alcohol.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city ordinance includes this sale in its taxable base",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city ordinance limits its tax to other categories",
         "treatment": "exempt"
       }
@@ -820,10 +840,12 @@
     "summary": "Idaho exempts separately stated repair labor on customer-owned goods; a combined parts-and-labor charge is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Parts and repair labor are combined on the invoice",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Repair labor separately stated from parts",
         "treatment": "exempt"
       }
@@ -868,10 +890,12 @@
     "summary": "Idaho resort-city ordinances determine whether the local sales tax applies to this transaction.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city ordinance includes this transaction in its taxable base",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city ordinance limits its tax to other categories",
         "treatment": "exempt"
       }
@@ -899,10 +923,12 @@
     "summary": "Idaho resort-city ordinances determine whether the local sales tax applies to this transaction.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city ordinance includes this transaction in its taxable base",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The city ordinance limits its tax to other categories",
         "treatment": "exempt"
       }

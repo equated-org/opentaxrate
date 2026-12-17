@@ -8,10 +8,12 @@
     "summary": "Construction, repair and improvement of real property is not taxed to the owner (the contractor pays RST on materials), but installing or repairing mechanical and electrical systems is taxable on the total contract price.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Construction, installation, maintenance or repair of real property (land, buildings, permanent improvements) other than its mechanical and electrical systems or machinery and equipment, labour and materials billed together",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Work on mechanical and electrical systems (plumbing, heating, cooling, electrical, telecommunication, etc.) or machinery and equipment, which remain tangible personal property",
         "treatment": "taxable"
       }
@@ -44,14 +46,17 @@
     "summary": "A separately billed charge for delivering goods from the seller's Manitoba premises, added to the usual pickup price, is excluded from the taxable price; otherwise delivery charges are part of the taxable price.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery from the seller's premises in Manitoba, billed as a separate charge in addition to the usual or established cash selling price, where the seller regularly sells goods for pickup at those premises",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery charges not meeting those conditions (e.g. included in the price, or a seller with no pickup sales at its premises), on taxable goods",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery of goods that are themselves exempt (e.g. groceries)",
         "treatment": "exempt"
       }
@@ -79,10 +84,12 @@
     "summary": "A separately billed charge for delivering taxable goods from the seller's Manitoba premises, on top of the usual pickup price, is excluded from the taxable price; otherwise it is part of it.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "delivery from the seller's premises in Manitoba, billed separately in addition to the usual cash selling price, by a seller that regularly sells the goods for pickup there",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "the charge is included in the price, the seller has no pickup sales, or the goods come from outside Manitoba",
         "treatment": "taxable"
       }
@@ -128,10 +135,12 @@
     "summary": "From July 1, 2026, candy and chocolate are exempt from grocery, convenience and other ordinary retailers, but stay taxable from restaurants, vending machines, venues and the other listed sellers.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold by a restaurant (including bakeries, food courts, coffee shops, cafeterias, concession stands, food carts and food trucks), a food-service counter in a grocery store that isn't paid at the regular checkouts, licensed liquor premises, a cinema or venue charging admission, a sports or recreational facility, a vending machine, or under a catering contract",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold by any other seller, such as a grocery or convenience store paid at its regular checkouts",
         "treatment": "exempt"
       }
@@ -159,14 +168,17 @@
     "summary": "Food and drink sold under a catering contract is taxable on the total catering charge, except bartender, hall-rental and gratuity charges itemized separately.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "Food, beverages, service and other charges forming the catering service price (including meal guarantees and food-preparation consultant fees)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "Bartender or hall rental charges itemized separately on the invoice",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "Gratuities shown separately on the bill or paid separately",
         "treatment": "exempt"
       }
@@ -264,22 +276,27 @@
     "summary": "Ready-to-eat prepared food is exempt when sold by a grocery or other ordinary retailer, but stays taxable when sold by a restaurant, licensed premises, venue, recreational facility, vending machine or caterer.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a restaurant (including bakeries, food courts, coffee shops, cafeterias, concession stands, food carts and food trucks), including phone or online orders for delivery or pickup",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold at a food service location inside a grocery store where the food cannot be paid for at the regular grocery checkouts",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold at licensed liquor premises, a cinema or sports/live entertainment venue charging admission, or a sports or recreational facility (arena, golf course, curling club, hunting or fishing lodge)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold through a vending machine, or under or in conjunction with a catering contract",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Self-serve sandwiches, soups, rotisserie chickens, samosas and similar items, prepared salads, or platters/arrangements of prepared foods sold by any other seller (e.g. paid at a grocery store's regular checkout)",
         "treatment": "exempt"
       }
@@ -313,10 +330,12 @@
     "summary": "Before July 1, 2026, single-serving sweetened baked goods (under 230 g) in quantities under six were taxable; bread products and six or more single servings were exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "sweetened baked goods in single servings under 230 g, sold in quantities under six or prepackaged in quantities under six",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "traditional breads and bread products without sweetened filling or coating, sweetened baked goods larger than a single serving, or six or more single servings",
         "treatment": "exempt"
       }
@@ -344,10 +363,12 @@
     "summary": "From July 1, 2026, sweetened baked goods are exempt in any quantity from grocery stores and other ordinary retailers, but a bakery or café is a restaurant for this rule, so its single servings in quantities under six stay taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "single-serving sweetened baked goods in quantities under six, sold by a bakery, coffee shop or other restaurant (or another listed seller)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "sold by a grocery or other ordinary retailer, in any quantity; or bread products, larger items, or six or more single servings from any seller",
         "treatment": "exempt"
       }
@@ -381,10 +402,12 @@
     "summary": "Before July 1, 2026, a grocery's prepared salads were taxable, but cold cooked food sold from unheated shelves for reheating at home was exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "a prepared salad with the dressing mixed in, or other prepared food sold in a form for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "cold cooked food sold from unheated or refrigerated shelves to be reheated by the buyer, or meats and cheese not arranged as a platter",
         "treatment": "exempt"
       }
@@ -417,10 +440,12 @@
     "summary": "From July 1, 2026, a grocery's prepared salads and other cold ready-to-eat food are exempt when paid at its regular checkouts, but taxable from a food-service counter in the store that has its own till.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "sold at a food-service location within a grocery store where it can't be paid at the regular grocery checkouts",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "paid at the store's regular checkouts (prepared salads, cooked chicken, deli items)",
         "treatment": "exempt"
       }
@@ -471,10 +496,12 @@
     "summary": "Before July 1, 2026, food served at an eating establishment (substantially all of its food sales taxable) was taxable, as was heated or other prepared food anywhere; a basic-grocery item eaten at another seller stayed exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "sold at an eating establishment where all or substantially all food and beverage sales are taxable, or the item is heated, a sandwich, prepared salad, platter, snack food or other taxable item",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "a basic-grocery item sold by a seller that is not such an establishment",
         "treatment": "exempt"
       }
@@ -502,10 +529,12 @@
     "summary": "From July 1, 2026, food served for eating on the premises stays taxable at restaurants, food courts, cafeterias, licensed premises and venues; the expanded exemption covers it only at other sellers.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "sold by a restaurant (including bakeries, food courts, coffee shops, cafeterias, concession stands, food carts and food trucks), a food-service counter in a grocery store that isn't paid at the regular checkouts, licensed liquor premises, a cinema or venue charging admission, a sports or recreational facility, a vending machine, or under a catering contract, or an eating establishment where substantially all food sales are taxable",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "sold by any other seller, such as a grocery or convenience store paid at its regular checkouts, for an item in the expanded exemption or a basic grocery",
         "treatment": "exempt"
       }
@@ -538,10 +567,12 @@
     "summary": "From July 1, 2026, hot ready-to-eat food (soups, rotisserie chickens and similar self-serve items) is exempt when sold by a grocery or other ordinary retailer, but stays taxable from restaurants, venues and the other listed sellers.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold by a restaurant (including bakeries, food courts, coffee shops, cafeterias, concession stands, food carts and food trucks), a food-service counter in a grocery store that isn't paid at the regular checkouts, licensed liquor premises, a cinema or venue charging admission, a sports or recreational facility, a vending machine, or under a catering contract",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold by any other seller, such as a grocery or convenience store paid at its regular checkouts",
         "treatment": "exempt"
       }
@@ -574,10 +605,12 @@
     "summary": "From July 1, 2026, platters and arrangements of prepared food are exempt from grocery stores and other ordinary retailers, but taxable from restaurants, caterers and the other listed sellers.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold by a restaurant (including bakeries, food courts, coffee shops, cafeterias, concession stands, food carts and food trucks), a food-service counter in a grocery store that isn't paid at the regular checkouts, licensed liquor premises, a cinema or venue charging admission, a sports or recreational facility, a vending machine, or under a catering contract",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold by any other seller, such as a grocery or convenience store paid at its regular checkouts",
         "treatment": "exempt"
       }
@@ -605,10 +638,12 @@
     "summary": "From July 1, 2026, a cold sandwich to go is exempt from a grocery or other ordinary retailer, but taxable from a restaurant, café, food truck or the other listed sellers.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold by a restaurant (including bakeries, food courts, coffee shops, cafeterias, concession stands, food carts and food trucks), a food-service counter in a grocery store that isn't paid at the regular checkouts, licensed liquor premises, a cinema or venue charging admission, a sports or recreational facility, a vending machine, or under a catering contract",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold by any other seller, such as a grocery or convenience store paid at its regular checkouts",
         "treatment": "exempt"
       }
@@ -642,10 +677,12 @@
     "summary": "Before July 1, 2026, carbonated drinks and fruit drinks under 25% juice were taxable in any size; other sweetened non-carbonated drinks were taxable in single servings (under 600 mL) and exempt in multipacks or larger containers.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "a carbonated beverage, a fruit-flavoured beverage with less than 25% juice, or another sweetened non-carbonated beverage in a single serving under 600 mL",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "a sweetened non-carbonated, non-fruit-flavoured beverage (e.g. iced tea) in a multipack of single servings or a container of 600 mL or more",
         "treatment": "exempt"
       }
@@ -673,10 +710,12 @@
     "summary": "From July 1, 2026, soft drinks and energy drinks are exempt in any size from grocery, convenience and other ordinary retailers, but stay taxable from restaurants, vending machines, venues and the other listed sellers.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold by a restaurant (including bakeries, food courts, coffee shops, cafeterias, concession stands, food carts and food trucks), a food-service counter in a grocery store that isn't paid at the regular checkouts, licensed liquor premises, a cinema or venue charging admission, a sports or recreational facility, a vending machine, or under a catering contract",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold by any other seller, such as a grocery or convenience store paid at its regular checkouts",
         "treatment": "exempt"
       }
@@ -764,18 +803,22 @@
     "summary": "Legal and accounting services and the design portion of engineering and architectural services relating to Manitoba are taxable; general advice and consulting are not.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Legal services (practice of law) relating to Manitoba, including wills, other than legal aid and similar listed exemptions",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Accounting, bookkeeping, financial statement and tax return preparation (including personal income tax returns), audit and payroll services relating to Manitoba",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Engineering or architectural design services for a project in Manitoba: tax on 30% of design-phase fees and related disbursements",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Advice or consulting of a general nature, business management consulting, tax and estate planning",
         "treatment": "exempt"
       }
@@ -813,26 +856,32 @@
     "summary": "Legal and accounting services and the design portion of engineering and architectural services relating to Manitoba are taxable, with personal tax return preparation and will/estate-planning documents exempt; general advice and consulting are not taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Legal services (practice of law) relating to Manitoba, other than legal aid and specified estate planning documents (wills, health care directives, related powers of attorney)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Preparing, reviewing, amending or executing a will, health care directive or related power of attorney",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Accounting, bookkeeping, financial statement and non-personal tax return preparation, audit and payroll services relating to Manitoba",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Preparing or filing a personal income tax return",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Engineering or architectural design services for a project in Manitoba: tax on 30% of design-phase fees and related disbursements",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Advice or consulting of a general nature, business management consulting, tax and estate planning",
         "treatment": "exempt"
       }
@@ -1013,15 +1062,18 @@
     "summary": "Engineering and architectural design services for a Manitoba project are taxed on a deemed 30% of the design-phase fees, so the RST of 7% works out to 2.1% of the fee.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "design-phase services for a Manitoba project (tax on a deemed 30% of the fee)",
         "treatment": "special_rate",
         "rate": 0.021
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "pre-design work (feasibility and environmental studies, general consulting), construction-contract administration, post-construction or as-built services, or design for a project outside Manitoba",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "design of tangible personal property that is actually built, manufactured or constructed (taxed on 100% of that category of service)",
         "treatment": "taxable"
       }
@@ -1060,15 +1112,18 @@
     "summary": "Engineering and architectural design services for a Manitoba project are taxed on a deemed 30% of the design-phase fees, so the RST of 8% works out to 2.4% of the fee.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "design-phase services for a Manitoba project (tax on a deemed 30% of the fee)",
         "treatment": "special_rate",
         "rate": 0.024
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "pre-design work (feasibility and environmental studies, general consulting), construction-contract administration, post-construction or as-built services, or design for a project outside Manitoba",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "design of tangible personal property that is actually built, manufactured or constructed (taxed on 100% of that category of service)",
         "treatment": "taxable"
       }
@@ -1106,15 +1161,18 @@
     "summary": "Engineering and architectural design services for a Manitoba project are taxed on a deemed 30% of the design-phase fees, so the RST of 7% works out to 2.1% of the fee.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "design-phase services for a Manitoba project (tax on a deemed 30% of the fee)",
         "treatment": "special_rate",
         "rate": 0.021
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "pre-design work (feasibility and environmental studies, general consulting), construction-contract administration, post-construction or as-built services, or design for a project outside Manitoba",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "design of tangible personal property that is actually built, manufactured or constructed (taxed on 100% of that category of service)",
         "treatment": "taxable"
       }
@@ -1153,10 +1211,12 @@
     "summary": "Services to taxable software (installing, configuring, maintaining, repairing) and to hardware are taxable in Manitoba, but optional IT consulting, training and help-line support billed separately are not.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "installing, configuring, maintaining, upgrading or repairing taxable software, or repairing or maintaining computer hardware, or a software support contract",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "IT consulting, procurement, staff training or help-line support that is optional and separately billed",
         "treatment": "exempt"
       }
@@ -1184,14 +1244,17 @@
     "summary": "Services to taxable software (installing, configuring, maintaining, repairing) and to hardware are taxable in Manitoba, but optional IT consulting, training and help-line support billed separately are not, and from January 1, 2026 services to software between related corporations or partnerships are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "installing, configuring, maintaining, upgrading or repairing taxable software, or a software support contract, where the buyer and seller are not related corporations or partnerships; or repairing or maintaining computer hardware",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "services to software where the buyer and seller are two corporations related under section 251 of the Income Tax Act (Canada), or two partnerships that would be related under it if they were corporations controlled by their majority-interest partner",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "IT consulting, procurement, staff training or help-line support that is optional and separately billed",
         "treatment": "exempt"
       }
@@ -1256,18 +1319,22 @@
     "summary": "Custom software developed solely for one customer is exempt, but customization of prewritten software is taxable unless the modification charge is separate and exceeds the prewritten software's price.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Software developed solely to meet the requirements of a specific person, and its later modification, installation and support for that same person",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Modifications to prewritten software for a specific person, priced separately, where the modification charge is greater than the price of the unmodified software",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Prewritten software modified for a specific person and sold as modified, where the price is more than double the unmodified price",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Modifications to prewritten software that do not meet those thresholds, or modifications sold to more than one person",
         "treatment": "taxable"
       }
@@ -1332,10 +1399,12 @@
     "summary": "Modifying prewritten software for one customer is taxable unless the modification charge is greater than the cost of the prewritten software itself.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "the modification is for one specific person and its charge is greater than the cost of the prewritten software",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "the modification charge is not greater than the software's cost, or the modification is sold to more than one person",
         "treatment": "taxable"
       }
@@ -1425,18 +1494,22 @@
     "summary": "Manitoba taxes clothing except qualifying children’s items priced at $150 or less, used items valued at $100 or less and specified medical clothing.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Qualifying children’s garments or footwear priced $150 or less in Schedule A children’s sizes, or larger sizes certified in writing for a child age 14 or under",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Used clothing or footwear valued at $100 or less",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Qualifying medical clothing or footwear, including prescribed orthopaedic footwear and adaptive clothing designed for provision of care",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Other clothing or footwear, including an item or normally sold set over $150, costumes and work/safety uniforms",
         "treatment": "taxable"
       }
@@ -1511,10 +1584,12 @@
     "summary": "Manitoba generally taxes protective and sport gear; helmets suitable for cycling are excluded from the taxable helmet list.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Helmet suitable for cycling",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Other new sports or safety gear, including pads, sports gloves, cleats, skates, ski boots, hard hats and safety goggles",
         "treatment": "taxable"
       }
@@ -1586,10 +1661,12 @@
     "summary": "Manitoba taxes repair, maintenance and alteration labour, including clothing alterations; footwear repair is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repair of footwear",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repair or alteration of ordinary taxable goods, including vehicles and clothing",
         "treatment": "taxable"
       }
@@ -1617,10 +1694,12 @@
     "summary": "Manitoba taxes cleaning, washing and polishing goods; coin-operated self-serve car washes, laundry and dry cleaning are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "coin-operated self-serve car wash, laundry or dry-cleaning service",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "other cleaning, washing or polishing of ordinary taxable goods",
         "treatment": "taxable"
       }
@@ -1648,10 +1727,12 @@
     "summary": "Manitoba taxes work on goods such as engraving, imprinting, painting, decorating and modifying.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "printing or related functions in respect of tax-exempt books or newspapers and magazines provided to the public free of charge",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "engraving, imprinting, painting, decorating, modifying or other listed work on ordinary taxable goods",
         "treatment": "taxable"
       }

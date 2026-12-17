@@ -45,7 +45,8 @@
  */
 import type { AddressRate, RatePart } from "../rates/index.js";
 import { TAX_CODES, type TaxCode } from "./codes.js";
-import { compiledOf, differs, keysFor } from "./compile.js";
+import { decide, decisionInput, shownCondition, type SaleFacts } from "./decisions.js";
+import { caseWordsOf, compiledOf, differs, keysFor } from "./compile.js";
 import { loadRules as loadRuleSet, type Condition, type Rule, type RuleSet, type PartTreatment } from "./rules/index.js";
 import { matrixEvidence } from "./matrix.js";
 
@@ -148,6 +149,38 @@ const round = (n: number) => Math.round(n * 1e6) / 1e6;
 
 /** How `code` is taxed in `answer` on `date`. */
 export function taxabilityOf(answer: Pick<AddressRate, "state" | "parts">, code: TaxCode, date: string, rules: RuleSet): Taxability {
+  return evaluate(answer, code, date, rules);
+}
+
+/** Internal opt-in path. Group numbers refer to answer.taxes. Never apply
+ * a child's predicates to the combined cases of a broader product. */
+export function taxabilityWithFacts(
+  answer: Pick<AddressRate, "state" | "parts">, code: TaxCode, date: string, rules: RuleSet,
+  input: { facts?: SaleFacts; choices?: Record<string, string> } = {},
+) {
+  const parsed = decisionInput.parse(input);
+  const used = new Set<string>();
+  const picks = new Map<number, Condition>();
+  const pending: { group: number; decision: Exclude<ReturnType<typeof decide>, { kind: "matched" }> }[] = [];
+  const original = evaluate(answer, code, date, rules, (group, rule, classCases) => {
+    const decision = classCases ? { kind: "jurisdiction", reason: "rate_class" } as const
+      : rule.conditions.some(caseWordsOf) ? { kind: "product" } as const
+      : decide(rule, parsed);
+    if (decision.kind === "matched") {
+      if (decision.id) used.add(decision.id);
+      picks.set(group, shownCondition(rule.conditions[decision.index]));
+    } else pending.push({ group, decision });
+  });
+  if (Object.keys(parsed.choices).some(id => !used.has(id))) throw new Error("Unknown taxability question");
+  const result = picks.size ? settleCases(original, answer.parts, picks) : original;
+  if (original.matrix) result.matrix = original.matrix;
+  return { answer: result, pending };
+}
+
+function evaluate(
+  answer: Pick<AddressRate, "state" | "parts">, code: TaxCode, date: string, rules: RuleSet,
+  onConditional?: (group: number, rule: Rule, classCases: boolean) => void,
+): Taxability {
   // Not a sale: no rule is consulted, every part in one group.
   if (code === "nontaxable")
     return { treatment: "not_taxed", rate: 0, taxes: answer.parts.length ? [{ tax: "*", parts: answer.parts.map((p) => p.code), treatment: "not_a_sale", rate: 0, rule: NOT_A_SALE }] : [] };
@@ -179,6 +212,10 @@ export function taxabilityOf(answer: Pick<AddressRate, "state" | "parts">, code:
     if (!rule) groups.set(key, { tax: broadest, parts: [part.code], treatment: "not_researched", rate: null, rule: null });
     else {
       const { tax, code: _code, notes: _notes, follows: _follows, treatment, ...rest } = rule;
+      if (treatment === "conditional") {
+        onConditional?.(groups.size, rule, Boolean(cases?.length));
+        rest.conditions = rule.conditions.map(shownCondition);
+      }
       const decided = treatment as PartTreatment;
       groups.set(key, { tax, parts: [part.code], treatment: decided, rate: null, rule: { ...rest, treatment: decided } });
     }

@@ -73,10 +73,12 @@
     "summary": "Candy is exempt food in Vermont when sold by a store; sold by a restaurant it is a taxable meal at the 9% meals tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a store (not a restaurant), prepackaged or self-serve by weight",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a restaurant (including an establishment with 80% or more taxable food sales)",
         "treatment": "special_rate",
         "rate": 0.09
@@ -170,15 +172,18 @@
     "summary": "Bakery items are exempt as grocery-type take-out when whole (pies, cakes, loaves) or three or more single servings; one or two single servings from a restaurant or unpackaged are a taxable meal at 9%.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Whole pies, cakes or loaves, or three or more single-serving items, to go",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "One or two single-serving items from a restaurant, or nonprepackaged from another seller, or eaten on the premises",
         "treatment": "special_rate",
         "rate": 0.09
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Prepackaged single items from a store that is not a restaurant",
         "treatment": "exempt"
       }
@@ -216,10 +221,12 @@
     "summary": "Cold prepared food from a store is a taxable meal (9%) when not prepackaged; deli food sold by weight or measure, and prepackaged food, are exempt groceries.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Deli food sold by weight or measure (not a party platter), or prepackaged food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Nonprepackaged prepared food (e.g. a deli salad in a container filled for the sale, salad-bar items)",
         "treatment": "special_rate",
         "rate": 0.09
@@ -433,10 +440,12 @@
     "summary": "Soft drinks are taxable at the 6% sales tax when a store sells them prepackaged, and at the 9% meals tax when a restaurant sells them or they are poured.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Prepackaged, sold by a store that is not a restaurant",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a restaurant, or nonprepackaged (fountain or poured) from any seller",
         "treatment": "special_rate",
         "rate": 0.09
@@ -475,14 +484,17 @@
     "summary": "A whole uncooked pizza for take-out is not a taxable meal in Vermont and is exempt as food; other food a seller assembled for the buyer to cook is a 9% taxable meal when sold by a restaurant or sold nonprepackaged, and exempt food when prepackaged or sold by weight from a deli.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "A whole uncooked pizza furnished for take-out, by any seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Other assembled-to-cook food sold by a non-restaurant prepackaged, or by weight or measure from a delicatessen",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Other assembled-to-cook food (kebabs, marinated or stuffed raw meat, a meal kit) sold by a restaurant, or sold nonprepackaged by another seller",
         "treatment": "special_rate",
         "rate": 0.09
@@ -706,11 +718,13 @@
     "summary": "The local part on a taxable meal is the 1% local option meals tax where the town levies it; the local option sales tax does not apply to meals.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies the 1% local option meals tax",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies only the local option sales tax, not the meals tax",
         "treatment": "exempt"
       }
@@ -743,11 +757,13 @@
     "summary": "The local part on a taxable meal is the 1% local option meals tax where the town levies it; the local option sales tax does not apply to meals.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies the 1% local option meals tax",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies only the local option sales tax, not the meals tax",
         "treatment": "exempt"
       }
@@ -780,11 +796,13 @@
     "summary": "The local part on a taxable meal is the 1% local option meals tax where the town levies it; the local option sales tax does not apply to meals.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies the 1% local option meals tax",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies only the local option sales tax, not the meals tax",
         "treatment": "exempt"
       }
@@ -817,11 +835,13 @@
     "summary": "The local part on a taxable meal is the 1% local option meals tax where the town levies it; the local option sales tax does not apply to meals.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies the 1% local option meals tax",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies only the local option sales tax, not the meals tax",
         "treatment": "exempt"
       }
@@ -854,11 +874,13 @@
     "summary": "The local part on a taxable meal is the 1% local option meals tax where the town levies it; the local option sales tax does not apply to meals.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies the 1% local option meals tax",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies only the local option sales tax, not the meals tax",
         "treatment": "exempt"
       }
@@ -891,11 +913,13 @@
     "summary": "The local part on a taxable meal is the 1% local option meals tax where the town levies it; the local option sales tax does not apply to meals.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies the 1% local option meals tax",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies only the local option sales tax, not the meals tax",
         "treatment": "exempt"
       }
@@ -928,19 +952,23 @@
     "summary": "Vermont's local option taxes follow the state: no local tax on a whole uncooked pizza or other assembled-to-cook food that is exempt food; on such food that is a taxable meal, the 1% local option meals tax where the town levies it.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "A whole uncooked pizza furnished for take-out, by any seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Other assembled-to-cook food sold by a non-restaurant prepackaged, or by weight or measure from a delicatessen",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Other assembled-to-cook food (kebabs, marinated or stuffed raw meat, a meal kit) sold by a restaurant, or sold nonprepackaged by another seller; in a town that levies the 1% local option meals tax",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Other assembled-to-cook food (kebabs, marinated or stuffed raw meat, a meal kit) sold by a restaurant, or sold nonprepackaged by another seller; in a town that levies only the local option sales tax, not the meals tax",
         "treatment": "exempt"
       }
@@ -1089,11 +1117,13 @@
     "summary": "The local part on an alcoholic drink served in Vermont is the 1% local option alcoholic beverage tax where the town levies it; the local option sales tax does not apply.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies the 1% local option alcoholic beverage tax",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "The town levies only the local option sales tax, not the alcoholic beverage tax",
         "treatment": "exempt"
       }
@@ -1158,14 +1188,17 @@
     "summary": "Separately stated repair labor restoring existing goods is exempt; unseparated parts-and-labor invoices and work producing a new or different taxable item are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repair/remodeling produces a new or different taxable item",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repair parts/materials and labor are not separately stated on the invoice",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repair labor restoring existing goods, separately stated from parts",
         "treatment": "exempt"
       }

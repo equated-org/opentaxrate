@@ -30,10 +30,12 @@
     "summary": "Repair of a building is not taxable in Pennsylvania; routine building maintenance and cleaning services are.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Repair or repainting of the building or fixtures permanently affixed to realty",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Routine and periodic building maintenance or cleaning (janitorial, bulb maintenance and the like)",
         "treatment": "taxable"
       }
@@ -139,10 +141,12 @@
     "summary": "Groceries are not taxable in Pennsylvania when sold by a grocery store or similar seller; all food sold by a restaurant or other establishment selling ready-to-eat food is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a grocery store, supermarket, delicatessen, bakery, convenience store or similar seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a caterer or an establishment selling ready-to-eat food (restaurant, café, snack bar, coffee shop and the like), in any quantity",
         "treatment": "taxable"
       }
@@ -175,10 +179,12 @@
     "summary": "Bakery items are not taxable from a bakery, pastry or donut shop or grocery store; from a restaurant, café or coffee shop they are.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a bakery, donut shop, pastry shop, grocery store or similar store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a caterer or establishment selling ready-to-eat food (restaurant, café, coffee shop, snack bar)",
         "treatment": "taxable"
       }
@@ -211,10 +217,12 @@
     "summary": "Deli food from a store (meats, cheeses, potato or macaroni salad) is not taxable; ready-to-eat meals and self-service salad-bar food are.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Deli items such as sliced meats and cheeses or potato or macaroni salad",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "A ready-to-eat meal, self-service salad-bar food, or sushi",
         "treatment": "taxable"
       }
@@ -318,10 +326,12 @@
     "summary": "Party trays from a store are not taxable in Pennsylvania; from a caterer or restaurant they are.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a grocery store, delicatessen or similar store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a caterer or establishment selling ready-to-eat food",
         "treatment": "taxable"
       }
@@ -398,10 +408,12 @@
     "summary": "Food a seller assembled for the buyer to cook is not taxable in Pennsylvania when sold by a grocery store or similar seller (meals requiring additional preparation are excluded from taxable meals); from a restaurant or other establishment selling ready-to-eat food, all food is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a grocery store, supermarket, delicatessen, butcher, convenience store or similar seller (not an establishment selling ready-to-eat food)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a caterer or an establishment selling ready-to-eat food (restaurant, pizzeria, café, snack bar and the like), in any quantity",
         "treatment": "taxable"
       }
@@ -571,14 +583,17 @@
     "summary": "IT consulting that ends in a recommendation is not taxable in Pennsylvania; support, installation and configuration of canned software are, and consulting sold with taxable software or hardware is part of its taxable price.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Consulting ending in a recommendation, with no transfer of software or hardware; help-desk support that does not access the software; separately stated live training",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Support, installation, configuration or repair of canned software, or consulting sold with taxable software or hardware",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Staff working under the customer's supervision (help supply)",
         "treatment": "taxable"
       }
@@ -847,14 +862,17 @@
     "summary": "Packaged liquor-store purchases, distributor/brewer beer sales and wine-to-go are taxable; beer sold by licensed retail dispensers is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "liquor or wine purchased from a Pennsylvania Liquor store; malt beverages purchased from a brewer or distributor",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "wine sold to go by a Wine Expanded Permit holder",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "beer sold by a retail dispenser or liquor licensee rather than a brewer or distributor",
         "treatment": "exempt"
       }
@@ -936,10 +954,12 @@
     "summary": "Repair and alteration work on taxable goods is taxable, including auto repair labor; work on nontaxable clothing and shoes is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repairing or altering nontaxable wearing apparel or shoes",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repairing or altering other taxable tangible goods, including motor vehicles, whether or not parts are transferred",
         "treatment": "taxable"
       }
@@ -972,14 +992,17 @@
     "summary": "Cleaning tangible goods is taxable except work on nontaxable clothing/shoes and qualifying coin-operated laundry.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "cleaning, laundering or dry cleaning nontaxable wearing apparel or shoes",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "laundering or dry cleaning wearing apparel or household goods by coin-operated equipment",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "cleaning other taxable tangible goods, including motor vehicles; no qualifying coin-operated exception",
         "treatment": "taxable"
       }

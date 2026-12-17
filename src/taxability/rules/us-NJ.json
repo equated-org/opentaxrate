@@ -8,14 +8,17 @@
     "summary": "Capital improvements to real property are exempt in New Jersey when the owner gives the contractor Form ST-8; carpet and flooring, landscaping plantings and hard-wired alarm installations are taxable even as capital improvements.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "A capital improvement (new construction, an addition, new siding, a kitchen remodel) with a completed Form ST-8 given to the contractor",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Carpet or other flooring installation, planting or new lawn landscaping, or a hard-wired alarm or security system",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "A capital improvement without Form ST-8: the contractor charges tax",
         "treatment": "taxable"
       }
@@ -165,10 +168,12 @@
     "summary": "Bakery items are exempt in New Jersey unless the seller provides eating utensils with them.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"sellerProvidesUtensils": false}]},
         "when": "Sold without eating utensils (plates, cutlery, napkins, cups, straws) from the seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"sellerProvidesUtensils": true}]},
         "when": "Sold with eating utensils provided by the seller",
         "treatment": "taxable"
       }
@@ -201,10 +206,12 @@
     "summary": "Cold food a store prepares is taxable when combined into a single item or sold with utensils; food sold unheated by weight or volume as a single item, or only cut and repackaged, is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item (e.g. potato salad by the pound), or only cut or repackaged by the seller, without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller and sold as a single item not by weight (e.g. a packaged meal or salad), or sold with utensils",
         "treatment": "taxable"
       }
@@ -247,10 +254,12 @@
     "summary": "Cold food a restaurant prepares is taxable prepared food, unless sold unheated by weight or volume as a single item without utensils.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the restaurant into a single item, or sold with utensils",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item, without utensils",
         "treatment": "exempt"
       }
@@ -332,10 +341,12 @@
     "summary": "A platter of foods the seller combined is taxable prepared food; a platter of a single food only cut and arranged is not, unless sold with utensils.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more foods combined by the seller (e.g. a sandwich or cold-cut and cheese platter), or sold with utensils",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "A single food only cut and repackaged (e.g. cut fruit), without utensils",
         "treatment": "exempt"
       }
@@ -368,10 +379,12 @@
     "summary": "A sandwich the seller makes is taxable prepared food; one made by a manufacturer and resold without utensils is not.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Made by the seller (two or more ingredients combined by the seller)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Made by a food manufacturer and resold prepackaged, without utensils",
         "treatment": "exempt"
       }
@@ -421,10 +434,12 @@
     "summary": "Food a seller assembled for the buyer to cook is exempt in New Jersey when it contains raw eggs, fish, meat or poultry requiring cooking; otherwise (a cheese or vegetable take-and-bake pizza, a meal kit of non-raw ingredients) it is taxable prepared food.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that require cooking by the consumer (e.g. kebabs, stuffed or marinated raw meat, a pizza topped with raw sausage), sold without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients combined by the seller with no raw animal food requiring cooking (e.g. a cheese, vegetable or cured-meat take-and-bake pizza, a meal kit of combined non-raw ingredients), or sold with utensils",
         "treatment": "taxable"
       }
@@ -479,10 +494,12 @@
     "summary": "New Jersey taxes only the services listed in N.J.S.A. 54:32B-3, and lists professional services as exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service the state's law doesn't list as taxable",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service NJ's law lists as taxable (an enumerated service, such as investment counseling or credit reporting where listed)",
         "treatment": "taxable"
       }
@@ -620,10 +637,12 @@
     "summary": "IT consulting, data processing and web design are not taxable in New Jersey; maintenance and repair of computers (and of prewritten software) is.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "IT consulting, systems integration, data processing, IT training, website design",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Maintenance, repair or support of computer hardware or prewritten software (tangible personal property)",
         "treatment": "taxable"
       }
@@ -739,14 +758,17 @@
     "summary": "Prewritten software is taxable in New Jersey, except that software delivered electronically is exempt when used directly and exclusively in the buyer's business.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Delivered electronically and used directly and exclusively in the conduct of the buyer's business, trade or occupation",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Delivered electronically to an individual for personal use",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Delivered on tangible media, any buyer",
         "treatment": "taxable"
       }
@@ -845,10 +867,12 @@
     "summary": "Sports equipment is taxable; protective equipment necessary for daily work is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Protective equipment necessary for the daily work of the user",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Sports or recreational equipment, or protective equipment not necessary for daily work",
         "treatment": "taxable"
       }
@@ -929,10 +953,12 @@
     "summary": "Repair and maintenance labor on tangible goods is taxable, including auto repair labor; clothing tailoring and shoe repair are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Tailoring, mending or altering clothing, or repairing shoes",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Repair or maintenance of other goods, including motor vehicles",
         "treatment": "taxable"
       }
@@ -965,14 +991,17 @@
     "summary": "Cleaning goods is taxable, including car washing and carpet cleaning; laundering and dry cleaning clothing are exempt. Shoe shining is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Laundering, dry cleaning or pressing clothing",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Shoe shining",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Cleaning other goods, including car washing and carpet cleaning",
         "treatment": "taxable"
       }
@@ -2275,10 +2304,12 @@
     "summary": "New Jersey exempts electronic delivery only for direct, exclusive business use.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"use": "business", "directBusinessUse": true}]},
         "when": "Used directly and exclusively in the conduct of the buyer’s business, trade or occupation",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"use": "personal"}, {"use": "mixed"}]},
         "when": "Personal use or mixed business and personal use",
         "treatment": "taxable"
       }

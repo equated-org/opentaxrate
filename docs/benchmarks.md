@@ -148,6 +148,8 @@ individual expected answers and refusals.
 For the full rule replay and additional cited examples, run
 
 ```sh
+# Structural coverage and branch replay, independent of the agency examples
+pnpm exec tsx scripts/check-tax-decisions.mts
 mkdir -p artifacts/taxability
 pnpm exec tsx scripts/evaluate-tax-rules.mts > artifacts/taxability/rules.jsonl
 pnpm bench taxability --files --cases artifacts/taxability/examples-followup

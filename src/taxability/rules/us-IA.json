@@ -35,14 +35,17 @@
     "summary": "In Iowa carpeting is never a building material: its sale is a taxable retail sale, and a lump-sum carpet-and-installation price is taxed in full. Other floor coverings attached to the floor are building materials, taxed to the contractor, not the customer.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Carpet and installation billed as one charge or lump sum",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Carpet with the installation itemized separately, or under a separate contract: the carpet's price is taxed, the installation is not",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Floor coverings other than carpeting, shaped to fit and permanently attached (building materials in a construction contract)",
         "treatment": "exempt"
       }
@@ -247,18 +250,22 @@
     "summary": "Cold deli food from a grocery is exempt in Iowa when sold without utensils and priced by weight or volume, or only cut or repackaged; meals and items priced per piece are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated, without utensils, as a single item priced by weight or volume (deli salads by the pound or container size)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, repackaged or pasteurized by the seller, with nothing mixed or combined into it (cut fruit, sliced meat; not lettuce tossed with dressing), without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller and priced per item rather than by weight or volume (a prepared meal, a salad priced per piece)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller",
         "treatment": "taxable"
       }
@@ -392,10 +399,12 @@
     "summary": "A party tray in Iowa is taxable if the seller combined foods (sandwiches) or provides utensils; a tray of food only cut or repackaged (sliced meats, cheese, cut fruit or vegetables) without utensils is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Food only cut or repackaged by the seller (cold cuts, cheese, fruit or vegetables), without eating utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients combined by the seller (sandwich trays, dressed salads), or sold with eating utensils",
         "treatment": "taxable"
       }
@@ -560,10 +569,12 @@
     "summary": "Iowa taxes a service only when state law specifically names it; professional services not on the enumerated list are not taxed.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service the state's law doesn't list as taxable",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service IA's law lists as taxable (an enumerated service, such as investment counseling or credit reporting where listed)",
         "treatment": "taxable"
       }
@@ -751,14 +762,17 @@
     "summary": "Before 2019 Iowa taxed electronic equipment repair and installation and software maintenance contracts, but not IT consulting, support or training.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "IT consulting, systems advice, help-desk support or training",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Repair or installation of computers or other electronic equipment, or office machine repair",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Optional software maintenance or support contract (not technical support only)",
         "treatment": "taxable"
       }
@@ -796,18 +810,22 @@
     "summary": "Since 2019 Iowa taxes services installing, maintaining, servicing, operating or upgrading software and digital products (unless bought by a commercial enterprise for its exclusive use) and electronic repair and installation; IT consulting and training not tied to them are not taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Services installing, maintaining, servicing, repairing, operating or upgrading software or digital products, bought by a commercial enterprise for its exclusive use",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Services installing, maintaining, servicing, repairing, operating or upgrading software or digital products, bought by anyone else",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Repair or installation of computers or other electronic equipment",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "IT consulting, advice or training not related to installing, maintaining or operating software",
         "treatment": "exempt"
       }
@@ -927,10 +945,12 @@
     "summary": "Since 2019 Iowa taxes custom software like prewritten software, and taxes services enhancing or upgrading software, except when sold to a commercial enterprise for its exclusive use.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Sold to a commercial enterprise (business, profession, occupation, insurer, financial institution, public utility) for its exclusive use (noncommercial use no more than de minimis)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Sold to anyone else, or used for more than de minimis noncommercial purposes",
         "treatment": "taxable"
       }
@@ -969,10 +989,12 @@
     "summary": "Before 2019 Iowa taxed prewritten software delivered on a disc or other tangible medium but not software delivered electronically.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "physical"}]},
         "when": "Delivered on a disc or other tangible medium",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "download_only"}]},
         "when": "Delivered electronically (download)",
         "treatment": "exempt"
       }
@@ -1000,10 +1022,12 @@
     "summary": "Since 2019 prewritten software is taxable in Iowa however delivered, except when sold to a commercial enterprise for its exclusive use.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Sold to a commercial enterprise (business, profession, occupation, insurer, financial institution, public utility) for its exclusive use (noncommercial use no more than de minimis)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Sold to anyone else, or used for more than de minimis noncommercial purposes",
         "treatment": "taxable"
       }
@@ -1064,10 +1088,12 @@
     "summary": "Since 2019 software as a service is taxable in Iowa, except when sold to a commercial enterprise for its exclusive use.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Sold to a commercial enterprise (business, profession, occupation, insurer, financial institution, public utility) for its exclusive use (noncommercial use no more than de minimis)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Sold to anyone else, or used for more than de minimis noncommercial purposes",
         "treatment": "taxable"
       }
@@ -1186,14 +1212,17 @@
     "summary": "Iowa taxes enumerated repair and alteration services, including vehicle, machine, appliance, garment, shoe, jewelry and watch repairs.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "The work is an enumerated taxable repair or alteration service",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "The work is not an enumerated taxable service",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Nontaxable service is combined with taxable materials without separate itemization",
         "treatment": "taxable"
       }
@@ -3162,10 +3191,12 @@
     "summary": "Since 2019 prewritten software is taxable in Iowa however delivered, except when sold to a commercial enterprise for its exclusive use.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Sold to a commercial enterprise (business, profession, occupation, insurer, financial institution, public utility) for its exclusive use (noncommercial use no more than de minimis)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Sold to anyone else, or used for more than de minimis noncommercial purposes",
         "treatment": "taxable"
       }
@@ -3212,10 +3243,12 @@
     "summary": "Since 2019 prewritten software is taxable in Iowa however delivered, except when sold to a commercial enterprise for its exclusive use.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Sold to a commercial enterprise (business, profession, occupation, insurer, financial institution, public utility) for its exclusive use (noncommercial use no more than de minimis)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Sold to anyone else, or used for more than de minimis noncommercial purposes",
         "treatment": "taxable"
       }

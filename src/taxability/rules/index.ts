@@ -30,6 +30,7 @@
  *                  checked for that code;
  *   "BC:PST"       a provincial tax, by its part code.
  */
+import { resolution, validDecisions, type Resolution } from "../decisions.js";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -62,6 +63,7 @@ export interface Citation {
 }
 
 export interface Condition {
+  resolve?: Resolution;
   when: string;
   treatment: "taxable" | "special_rate" | "exempt" | "zero_rated";
   /** The part's rate in this case, where it isn't the part's full rate. */
@@ -211,7 +213,7 @@ const RuleFile = z.array(
       summary: z.string().min(10),
       conditions: z.array(
         z
-          .object({ when: z.string().min(3), treatment: z.enum(["taxable", "special_rate", "exempt", "zero_rated"]), rate: z.number().min(0).max(1).optional(), rateClass: rateClass.optional(), base: share.optional() })
+          .object({ resolve: resolution.optional(), when: z.string().min(3), treatment: z.enum(["taxable", "special_rate", "exempt", "zero_rated"]), rate: z.number().min(0).max(1).optional(), rateClass: rateClass.optional(), base: share.optional() })
           .strict()
           .refine((c) => c.rateClass === undefined || (c.treatment === "special_rate" && c.rate === undefined), "rateClass is a special_rate case's rate: never beside rate")
           .refine((c) => c.base === undefined || c.treatment === "taxable" || c.treatment === "special_rate", "base is a share of the charge taxed: only on a taxable or special_rate case"),
@@ -228,6 +230,7 @@ const RuleFile = z.array(
     .refine((r) => (r.treatment === "special_rate") === (r.rate !== undefined || r.rateClass !== undefined), "rate or rateClass is set exactly when treatment is special_rate")
     .refine((r) => r.rate === undefined || r.rateClass === undefined, "a special rate is a rate or a class's rates, not both")
     .refine((r) => r.treatment !== "conditional" || r.conditions.length > 0, "a conditional rule lists its conditions")
+    .refine(validDecisions, "conditional cases require a consistent resolution with disjoint facts, distinct choices or an explicit blocker")
     .refine((r) => r.base === undefined || r.treatment === "taxable" || r.treatment === "special_rate", "base is a share of the charge taxed: only on a taxable or special_rate rule"),
 );
 

@@ -95,10 +95,12 @@
     "summary": "Before 2025, a seller's separately stated charge for delivering goods from the place of sale was not taxable in Louisiana if the buyer could avoid it; delivery folded into the price, unavoidable, or inbound freight passed through was taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "Separately stated charge for delivery from the place of sale that the buyer could avoid by picking up or using its own carrier",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "Delivery not separately stated, or unavoidable, or the seller's own inbound freight passed through",
         "treatment": "taxable"
       }
@@ -255,10 +257,12 @@
     "summary": "Bakery items are exempt from Louisiana state sales tax when sold by grocery stores, bakeries and donut shops, but were taxable when sold by restaurants and other establishments with eating facilities; parish and municipal taxes apply either way.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a grocery store, bakery or donut shop, without utensils (state part; local tax applies)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant, drive-in, snack bar or other establishment with on-premises eating facilities",
         "treatment": "taxable"
       }
@@ -333,14 +337,17 @@
     "summary": "Cold food from a grocery or deli is taxable in Louisiana if the seller cooked it or combined ingredients (salads, cooked chicken, sandwiches); food only cut, sliced or repackaged is exempt from the state tax but locally taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Cooked or heated by the seller, or two or more ingredients mixed or combined by the seller (salads, cooked chicken, cooked meats or seafood)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller (plates, forks, cups, napkins, straws)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, sliced, repackaged or pasteurized by the seller (cut fruit, sliced deli meat or cheese), sold without utensils (state part; local tax applies)",
         "treatment": "exempt"
       }
@@ -479,14 +486,17 @@
     "summary": "A party tray is taxable in Louisiana when it holds sandwiches or cooked or combined items, or comes with utensils; a tray of food only cut or sliced is exempt from the state tax but locally taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Tray of sandwiches or of items the seller cooked, heated or mixed (dips, salads, cooked meats)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Tray of fruit, vegetables, cheese or deli meat only cut or sliced by a grocery or deli, without utensils (state part; local tax applies)",
         "treatment": "exempt"
       }
@@ -603,14 +613,17 @@
     "summary": "Food a Louisiana seller assembles for the buyer to cook is taxable prepared food unless it contains raw eggs, fish, meat or poultry the buyer must cook, which stays exempt from the state tax as food for home consumption.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook (seasoned, marinated or stuffed raw meat or fish, raw kebabs, a pizza topped with raw meat)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller with no raw animal food needing cooking (a take-and-bake pizza of cheese, vegetables or cured meats; a meal kit of combined ingredients)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller",
         "treatment": "taxable"
       }
@@ -670,10 +683,12 @@
     "summary": "Louisiana taxes only services the law specifically enumerates; professional services are not among them.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service the state's law doesn't list as taxable",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service LA's law lists as taxable (an enumerated service, such as investment counseling or credit reporting where listed)",
         "treatment": "taxable"
       }
@@ -846,14 +861,17 @@
     "summary": "IT services in Louisiana are taxable when they repair or maintain computer hardware or deliver software updates; IT consulting, separately billed support and training are not taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repair or maintenance of computer hardware or other tangible equipment",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Software maintenance that delivers updates, fixes or enhancements, or support bundled with taxable software",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "IT consulting, systems advice, separately stated support or training, hosting or data processing",
         "treatment": "exempt"
       }
@@ -1330,18 +1348,22 @@
     "summary": "Laundry and fabric cleaning are taxable; ordinary cleaning of nonfabric goods and customer-operated laundry machines are not.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Cleaning, pressing or dyeing fabric, fur, leather or cloth, including clothing, furniture, rugs and carpets",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Cleaning nonfabric goods, including ordinary automobile washing, rather than repairing their workings",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Customer personally operates coin-operated laundry or dry-cleaning equipment",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Cleaning restores goods to proper working condition, such as engine fuel injectors",
         "treatment": "taxable"
       }
@@ -1413,18 +1435,22 @@
     "summary": "Laundry and fabric cleaning are taxable; ordinary cleaning of nonfabric goods and customer-operated laundry machines are not.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Cleaning, pressing or dyeing fabric, fur, leather or cloth, including clothing, furniture, rugs and carpets",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Cleaning nonfabric goods, including ordinary automobile washing, rather than repairing their workings",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Customer personally operates coin-operated laundry or dry-cleaning equipment",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Cleaning restores goods to proper working condition, such as engine fuel injectors",
         "treatment": "taxable"
       }

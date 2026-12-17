@@ -35,10 +35,12 @@
     "summary": "In West Virginia a retailer that installs wall-to-wall carpeting sold from its own inventory collects sales tax on the carpet, labour and materials; flooring installed by a contractor as a capital improvement is contracting, not taxed to the customer.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Wall-to-wall carpeting sold from the retailer's inventory and installed by it, the installation incidental to the sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Installed by a contractor as a capital improvement",
         "treatment": "exempt"
       }
@@ -250,18 +252,22 @@
     "summary": "Cold deli food is prepared food when the store mixes or combines ingredients into one item, but not when it is only cut or repackaged, or sold unheated by weight or volume.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients mixed or combined by the seller and sold as a single item by the unit (a packaged salad or meal)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item (deli salad by the pound)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, repackaged or pasteurized by the seller (cut fruit, sliced meat or cheese)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller",
         "treatment": "taxable"
       }
@@ -485,10 +491,12 @@
     "summary": "Accounting by CPAs, public accountants and enrolled agents is an excepted professional service; bookkeeping by others is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Performed by a certified public accountant, public accountant or IRS enrolled agent",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Bookkeeping or tax preparation by a person without those credentials",
         "treatment": "taxable"
       }
@@ -521,10 +529,12 @@
     "summary": "Advertising agency services (layout, artwork, design and the agency's fee or commission for buying on a client's behalf) are taxable in West Virginia; broadcasting time and newspaper or outdoor advertising space are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "The agency's own services: advice, layout, artwork, design, writing, and its fee or commission for purchasing on the client's behalf",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Radio or television broadcasting time, preprinted advertising circulars, or newspaper or outdoor advertising space billed to the client",
         "treatment": "exempt"
       }
@@ -682,10 +692,12 @@
     "summary": "Lobbying is not a professional service in West Virginia and is taxable at 6% (plus any municipal tax); a licensed attorney's legal services to a client, such as drafting or analyzing legislation, are excepted.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "A licensed attorney provides professional legal services to a specific client, including legislative drafting or written analysis of legislation, rules or regulations",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Any other lobbying for a client",
         "treatment": "taxable"
       }
@@ -733,10 +745,12 @@
     "summary": "West Virginia taxes all nonprofessional services; services of the licensed professions the Tax Division recognizes as professional are excepted.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "A professional service of a profession 110 CSR 15 § 8.1.1.1 recognizes (e.g. physicians, lawyers, CPAs, architects, professional engineers, enrolled agents, licensed real estate appraisers and brokers, licensed professional counselors)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Any other professional-type service (a nonprofessional activity, e.g. by consultants, bookkeepers, interior decorators, private investigators)",
         "treatment": "taxable"
       }

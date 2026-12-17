@@ -67,10 +67,12 @@
     "summary": "A delivery charge for taxable goods is part of taxable gross receipts only when there is an 'inseparable link': the buyer could not get the goods without paying it (no pickup, no free-delivery option).",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"deliveryOptional": false}, {"deliverySeparatelyStated": false}]},
         "when": "The seller offers no way to get the goods without the delivery charge (no pickup option, no free or qualifying free delivery), or the charge is not separately identified",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"deliveryOptional": true, "deliverySeparatelyStated": true}]},
         "when": "The buyer could pick up the goods or had a free delivery option for the same item price, and chose paid delivery",
         "treatment": "exempt"
       }
@@ -999,10 +1001,12 @@
     "summary": "Until July 1, 2022: a cold sandwich is high rate (6.25% plus local taxes) when made to the customer's order, and low-rate qualifying food when premade and set out in a deli case.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Made to the customer's individual order (a made-to-order sub or wrap), or sold by a restaurant or cafeteria, or eaten on the premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Premade by the seller and set out in a deli case or other storage unit for the customer to pick, sold to go by a seller meeting the separate-records/seating test",
         "treatment": "special_rate",
         "rate": 0.01
@@ -1062,10 +1066,12 @@
     "summary": "July 1, 2022 to June 30, 2023 (state food rate 0%): a cold sandwich is high rate (6.25% plus local taxes) when made to the customer's order, and low-rate qualifying food when premade and set out in a deli case.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Made to the customer's individual order (a made-to-order sub or wrap), or sold by a restaurant or cafeteria, or eaten on the premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Premade by the seller and set out in a deli case or other storage unit for the customer to pick, sold to go by a seller meeting the separate-records/seating test",
         "treatment": "exempt"
       }
@@ -1114,10 +1120,12 @@
     "summary": "July 1, 2023 to December 31, 2025: a cold sandwich is high rate (6.25% plus local taxes) when made to the customer's order, and low-rate qualifying food when premade and set out in a deli case.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Made to the customer's individual order (a made-to-order sub or wrap), or sold by a restaurant or cafeteria, or eaten on the premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Premade by the seller and set out in a deli case or other storage unit for the customer to pick, sold to go by a seller meeting the separate-records/seating test",
         "treatment": "special_rate",
         "rate": 0.01
@@ -1166,10 +1174,12 @@
     "summary": "Since January 1, 2026 (state grocery tax repealed): a cold sandwich is high rate (6.25% plus local taxes) when made to the customer's order, and low-rate qualifying food when premade and set out in a deli case.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Made to the customer's individual order (a made-to-order sub or wrap), or sold by a restaurant or cafeteria, or eaten on the premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Premade by the seller and set out in a deli case or other storage unit for the customer to pick, sold to go by a seller meeting the separate-records/seating test",
         "treatment": "exempt"
       }
@@ -1573,20 +1583,24 @@
     "summary": "Groceries (qualifying food for off-premises consumption). Local parts: only the transit-district taxes reach low-rate food (RTA 1.25% in Cook, 0.75% in the collar counties, MED in Metro East); every other local tax excludes it.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in Cook County (RTA): the RTA's 1.25% on qualifying food is the only local tax; home-rule and other local taxes exclude it",
         "treatment": "special_rate",
         "rate": 0.0125
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in DuPage, Kane, Lake, McHenry or Will County (RTA 0.75%, which includes qualifying food)",
         "treatment": "special_rate",
         "rate": 0.0075
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in the Metro East Mass Transit District (parts of Madison and St. Clair counties): the MED tax (0.25%, or the higher rate approved under its subsection (d-5)) applies to qualifying food",
         "treatment": "special_rate"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold anywhere else in Illinois: home-rule, non-home-rule, county and other local occupation taxes do not apply to food taxed at the state's 1% (or 0%) rate",
         "treatment": "exempt"
       }
@@ -1752,28 +1766,34 @@
     "summary": "Bakery items baked by the seller (bread, pastries, doughnuts, cookies, whole cakes and pies) sold for off-premises consumption are low-rate qualifying food. Local parts: only the transit-district taxes reach low-rate food (RTA 1.25% in Cook, 0.75% in the collar counties, MED in Metro East); every other local tax excludes it.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold heated (above room temperature), or sold for eating on the seller's premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in Cook County (RTA): the RTA's 1.25% on qualifying food is the only local tax; home-rule and other local taxes exclude it",
         "treatment": "special_rate",
         "rate": 0.0125
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in DuPage, Kane, Lake, McHenry or Will County (RTA 0.75%, which includes qualifying food)",
         "treatment": "special_rate",
         "rate": 0.0075
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in the Metro East Mass Transit District (parts of Madison and St. Clair counties): the MED tax (0.25%, or the higher rate approved under its subsection (d-5)) applies to qualifying food",
         "treatment": "special_rate"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold anywhere else in Illinois: home-rule, non-home-rule, county and other local occupation taxes do not apply to food taxed at the state's 1% (or 0%) rate",
         "treatment": "exempt"
       }
@@ -1827,14 +1847,17 @@
     "summary": "Bakery items baked by the seller (bread, pastries, doughnuts, cookies, whole cakes and pies) sold for off-premises consumption are low-rate qualifying food. Local parts: each location's local rate on groceries, from IDOR's grocery rate file (the RTA, now NITA, and MED taxes on groceries, plus the 1% local grocery tax where a municipality or county adopted it).",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Sold heated (above room temperature), or sold for eating on the seller's premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Otherwise, as low-rate qualifying food: the location's local rate on groceries",
         "treatment": "special_rate",
         "rateClass": "grocery"
@@ -1918,14 +1941,17 @@
     "summary": "Bakery items baked by the seller (bread, pastries, doughnuts, cookies, whole cakes and pies) sold for off-premises consumption are low-rate qualifying food. Local parts: each location's local rate on groceries, from IDOR's grocery rate file (the RTA, now NITA, and MED taxes on groceries, plus the 1% local grocery tax where a municipality or county adopted it).",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Sold heated (above room temperature), or sold for eating on the seller's premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Otherwise, as low-rate qualifying food: the location's local rate on groceries",
         "treatment": "special_rate",
         "rateClass": "grocery"
@@ -1995,28 +2021,34 @@
     "summary": "Cold deli food (salads, cut fruit, unheated cooked food, deli items by weight) sold to go by a food store is low-rate qualifying food, not food prepared for immediate consumption. Local parts: only the transit-district taxes reach low-rate food (RTA 1.25% in Cook, 0.75% in the collar counties, MED in Metro East); every other local tax excludes it.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold heated (above room temperature), or sold for eating on the seller's premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in Cook County (RTA): the RTA's 1.25% on qualifying food is the only local tax; home-rule and other local taxes exclude it",
         "treatment": "special_rate",
         "rate": 0.0125
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in DuPage, Kane, Lake, McHenry or Will County (RTA 0.75%, which includes qualifying food)",
         "treatment": "special_rate",
         "rate": 0.0075
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in the Metro East Mass Transit District (parts of Madison and St. Clair counties): the MED tax (0.25%, or the higher rate approved under its subsection (d-5)) applies to qualifying food",
         "treatment": "special_rate"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold anywhere else in Illinois: home-rule, non-home-rule, county and other local occupation taxes do not apply to food taxed at the state's 1% (or 0%) rate",
         "treatment": "exempt"
       }
@@ -2075,14 +2107,17 @@
     "summary": "Cold deli food (salads, cut fruit, unheated cooked food, deli items by weight) sold to go by a food store is low-rate qualifying food, not food prepared for immediate consumption. Local parts: each location's local rate on groceries, from IDOR's grocery rate file (the RTA, now NITA, and MED taxes on groceries, plus the 1% local grocery tax where a municipality or county adopted it).",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Sold heated (above room temperature), or sold for eating on the seller's premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Otherwise, as low-rate qualifying food: the location's local rate on groceries",
         "treatment": "special_rate",
         "rateClass": "grocery"
@@ -2171,14 +2206,17 @@
     "summary": "Cold deli food (salads, cut fruit, unheated cooked food, deli items by weight) sold to go by a food store is low-rate qualifying food, not food prepared for immediate consumption. Local parts: each location's local rate on groceries, from IDOR's grocery rate file (the RTA, now NITA, and MED taxes on groceries, plus the 1% local grocery tax where a municipality or county adopted it).",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Sold heated (above room temperature), or sold for eating on the seller's premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Otherwise, as low-rate qualifying food: the location's local rate on groceries",
         "treatment": "special_rate",
         "rateClass": "grocery"
@@ -2253,28 +2291,34 @@
     "summary": "Cheese, fruit, vegetable or meat trays prepared by the seller, to order or premade, are low-rate qualifying food when sold to go. Local parts: only the transit-district taxes reach low-rate food (RTA 1.25% in Cook, 0.75% in the collar counties, MED in Metro East); every other local tax excludes it.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "A tray of sandwiches made to the customer's order, or any hot item on the tray",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in Cook County (RTA): the RTA's 1.25% on qualifying food is the only local tax; home-rule and other local taxes exclude it",
         "treatment": "special_rate",
         "rate": 0.0125
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in DuPage, Kane, Lake, McHenry or Will County (RTA 0.75%, which includes qualifying food)",
         "treatment": "special_rate",
         "rate": 0.0075
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in the Metro East Mass Transit District (parts of Madison and St. Clair counties): the MED tax (0.25%, or the higher rate approved under its subsection (d-5)) applies to qualifying food",
         "treatment": "special_rate"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold anywhere else in Illinois: home-rule, non-home-rule, county and other local occupation taxes do not apply to food taxed at the state's 1% (or 0%) rate",
         "treatment": "exempt"
       }
@@ -2328,14 +2372,17 @@
     "summary": "Cheese, fruit, vegetable or meat trays prepared by the seller, to order or premade, are low-rate qualifying food when sold to go. Local parts: each location's local rate on groceries, from IDOR's grocery rate file (the RTA, now NITA, and MED taxes on groceries, plus the 1% local grocery tax where a municipality or county adopted it).",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "A tray of sandwiches made to the customer's order, or any hot item on the tray",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Otherwise, as low-rate qualifying food: the location's local rate on groceries",
         "treatment": "special_rate",
         "rateClass": "grocery"
@@ -2419,14 +2466,17 @@
     "summary": "Cheese, fruit, vegetable or meat trays prepared by the seller, to order or premade, are low-rate qualifying food when sold to go. Local parts: each location's local rate on groceries, from IDOR's grocery rate file (the RTA, now NITA, and MED taxes on groceries, plus the 1% local grocery tax where a municipality or county adopted it).",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "A tray of sandwiches made to the customer's order, or any hot item on the tray",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Otherwise, as low-rate qualifying food: the location's local rate on groceries",
         "treatment": "special_rate",
         "rateClass": "grocery"
@@ -2496,24 +2546,29 @@
     "summary": "Local parts on a cold sandwich: all local taxes when made to order (high rate); when premade in a deli case, only the taxes that reach low-rate food. Local parts: only the transit-district taxes reach low-rate food (RTA 1.25% in Cook, 0.75% in the collar counties, MED in Metro East); every other local tax excludes it.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Made to the customer's individual order, or sold by a restaurant or cafeteria, or eaten on the premises: every local tax applies",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Premade and set out in a deli case, sold to go; sold in Cook County (RTA): the RTA's 1.25% on qualifying food is the only local tax; home-rule and other local taxes exclude it",
         "treatment": "special_rate",
         "rate": 0.0125
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Premade and set out in a deli case, sold to go; sold in DuPage, Kane, Lake, McHenry or Will County (RTA 0.75%, which includes qualifying food)",
         "treatment": "special_rate",
         "rate": 0.0075
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Premade and set out in a deli case, sold to go; sold in the Metro East Mass Transit District (parts of Madison and St. Clair counties): the MED tax (0.25%, or the higher rate approved under its subsection (d-5)) applies to qualifying food",
         "treatment": "special_rate"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Premade and set out in a deli case, sold to go; sold anywhere else in Illinois: home-rule, non-home-rule, county and other local occupation taxes do not apply to food taxed at the state's 1% (or 0%) rate",
         "treatment": "exempt"
       }
@@ -2577,10 +2632,12 @@
     "summary": "Local parts on a cold sandwich: all local taxes when made to order (high rate); when premade in a deli case, only the taxes that reach low-rate food. Local parts: each location's local rate on groceries, from IDOR's grocery rate file (the RTA, now NITA, and MED taxes on groceries, plus the 1% local grocery tax where a municipality or county adopted it).",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Made to the customer's individual order, or sold by a restaurant or cafeteria, or eaten on the premises: every local tax applies",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Premade and set out in a deli case, sold to go: taxed at the location's local rate on groceries",
         "treatment": "special_rate",
         "rateClass": "grocery"
@@ -2674,10 +2731,12 @@
     "summary": "Local parts on a cold sandwich: all local taxes when made to order (high rate); when premade in a deli case, only the taxes that reach low-rate food. Local parts: each location's local rate on groceries, from IDOR's grocery rate file (the RTA, now NITA, and MED taxes on groceries, plus the 1% local grocery tax where a municipality or county adopted it).",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Made to the customer's individual order, or sold by a restaurant or cafeteria, or eaten on the premises: every local tax applies",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Premade and set out in a deli case, sold to go: taxed at the location's local rate on groceries",
         "treatment": "special_rate",
         "rateClass": "grocery"
@@ -2757,24 +2816,29 @@
     "summary": "Illinois local taxes treat food a store assembled for the buyer to cook as qualifying (grocery) food: only the RTA/NITA, Metro East transit and, from 2026, local grocery taxes apply to it.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in Cook County (RTA): the RTA's 1.25% on qualifying food is the only local tax; home-rule and other local taxes exclude it",
         "treatment": "special_rate",
         "rate": 0.0125
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in DuPage, Kane, Lake, McHenry or Will County (RTA 0.75%, which includes qualifying food)",
         "treatment": "special_rate",
         "rate": 0.0075
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold in the Metro East Mass Transit District (parts of Madison and St. Clair counties): the MED tax (0.25%, or the higher rate approved under its subsection (d-5)) applies to qualifying food",
         "treatment": "special_rate"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold anywhere else in Illinois: home-rule, non-home-rule, county and other local occupation taxes do not apply to food taxed at the state's 1% (or 0%) rate",
         "treatment": "exempt"
       }
@@ -2833,10 +2897,12 @@
     "summary": "Illinois local taxes treat food a store assembled for the buyer to cook as qualifying (grocery) food: only the RTA/NITA, Metro East transit and, from 2026, local grocery taxes apply to it. Local parts: each location's local rate on groceries, from IDOR's grocery rate file (the RTA, now NITA, and MED taxes on groceries, plus the 1% local grocery tax where a municipality or county adopted it).",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Otherwise, as low-rate qualifying food: the location's local rate on groceries",
         "treatment": "special_rate",
         "rateClass": "grocery"
@@ -2925,10 +2991,12 @@
     "summary": "Illinois local taxes treat food a store assembled for the buyer to cook as qualifying (grocery) food: only the RTA/NITA, Metro East transit and, from 2026, local grocery taxes apply to it. Local parts: each location's local rate on groceries, from IDOR's grocery rate file (the RTA, now NITA, and MED taxes on groceries, plus the 1% local grocery tax where a municipality or county adopted it).",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Otherwise, as low-rate qualifying food: the location's local rate on groceries",
         "treatment": "special_rate",
         "rateClass": "grocery"
@@ -3361,11 +3429,13 @@
     "summary": "Nonprescription medicines for people with a medicinal claim on the label qualify for the 1% Illinois state rate. Local taxes on medicines and medical appliances vary by location.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "health_product"},
         "when": "Medicine with a label claim to treat illness, injury, pain or symptoms",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "choice", "topic": "health_product"},
         "when": "Nonprescription grooming or hygiene product without a qualifying medicinal claim",
         "treatment": "taxable"
       }

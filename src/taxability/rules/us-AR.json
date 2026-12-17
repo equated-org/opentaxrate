@@ -8,14 +8,17 @@
     "summary": "In Arkansas, new construction and work on a building's nonmechanical components (walls, roofs, wiring, plumbing) is not taxed to the customer, but installing mechanical or electrical equipment, appliances or flooring in an existing building is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "New construction or a substantially modified building, including first-time installation of equipment and flooring there",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Work on nonmechanical, passive components of an existing building (walls, roofs, doors, windows, wiring, pipes, ductwork)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Installing mechanical or electrical equipment, appliances, HVAC units or flooring in an existing building",
         "treatment": "taxable"
       }
@@ -58,10 +61,12 @@
     "summary": "In Arkansas, repairing a building's nonmechanical components (roofs, walls, plumbing pipes, wiring) is not taxed to the customer, but repairing or replacing mechanical or electrical equipment, appliances, flooring or carpet is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Repair or replacement of nonmechanical components (roofs, walls, doors, windows, pipes, wiring, ductwork, painting)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Repair or replacement of mechanical or electrical equipment, appliances, HVAC units, elevators, flooring or carpet",
         "treatment": "taxable"
       }
@@ -310,14 +315,17 @@
     "summary": "Cold food from a grocery or deli is taxed in full in Arkansas if the seller made, combined or cooked it or provides utensils; food only cut, sliced or repackaged is taxed at the reduced 1.5% state rate, with local taxes in full.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Made, mixed or combined by the seller (salads, mixed fruit), or cooked or heated by the seller at any time before sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, sliced, repackaged or pasteurized by the seller (sliced deli meat, cut melon), sold without utensils: food at the reduced 1.5% state rate",
         "treatment": "special_rate",
         "rate": 0.015
@@ -372,14 +380,17 @@
     "summary": "Cold food from a grocery or deli is taxed in full in Arkansas if the seller made, combined or cooked it or provides utensils; food only cut, sliced or repackaged is taxed at the reduced 0.125% state rate, with local taxes in full.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Made, mixed or combined by the seller (salads, mixed fruit), or cooked or heated by the seller at any time before sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, sliced, repackaged or pasteurized by the seller (sliced deli meat, cut melon), sold without utensils: food at the reduced 0.125% state rate",
         "treatment": "special_rate",
         "rate": 0.00125
@@ -438,14 +449,17 @@
     "summary": "Cold food from a grocery or deli is taxed in full in Arkansas if the seller made, combined or cooked it or provides utensils; food only cut, sliced or repackaged is exempt from the state tax, with local taxes in full.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Made, mixed or combined by the seller (salads, mixed fruit), or cooked or heated by the seller at any time before sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, sliced, repackaged or pasteurized by the seller (sliced deli meat, cut melon), sold without utensils: food, exempt from state tax",
         "treatment": "exempt"
       }
@@ -671,11 +685,13 @@
     "summary": "Food an Arkansas seller assembles for the buyer to cook is prepared food taxed in full unless it contains raw eggs, fish, meat or poultry the buyer must cook, which is food at the reduced 1.5% state rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook (seasoned, marinated or stuffed raw meat or fish, raw kebabs, a pizza topped with raw meat): food at the reduced 1.5% state rate",
         "treatment": "special_rate",
         "rate": 0.015
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller with no raw animal food needing cooking (a take-and-bake pizza of cheese, vegetables or cured meats; a meal kit of combined ingredients)",
         "treatment": "taxable"
       }
@@ -724,11 +740,13 @@
     "summary": "Food an Arkansas seller assembles for the buyer to cook is prepared food taxed in full unless it contains raw eggs, fish, meat or poultry the buyer must cook, which is food at the reduced 0.125% state rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook (seasoned, marinated or stuffed raw meat or fish, raw kebabs, a pizza topped with raw meat): food at the reduced 0.125% state rate",
         "treatment": "special_rate",
         "rate": 0.00125
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller with no raw animal food needing cooking (a take-and-bake pizza of cheese, vegetables or cured meats; a meal kit of combined ingredients)",
         "treatment": "taxable"
       }
@@ -781,10 +799,12 @@
     "summary": "Food an Arkansas seller assembles for the buyer to cook is prepared food taxed in full unless it contains raw eggs, fish, meat or poultry the buyer must cook, which is food, exempt from the state tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook (seasoned, marinated or stuffed raw meat or fish, raw kebabs, a pizza topped with raw meat): food, exempt from state tax",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller with no raw animal food needing cooking (a take-and-bake pizza of cheese, vegetables or cured meats; a meal kit of combined ingredients)",
         "treatment": "taxable"
       }
@@ -1004,10 +1024,12 @@
     "summary": "IT services in Arkansas are taxable when they install, repair or maintain computer hardware; software support, programming, consulting and data processing are not taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Installation, repair or maintenance of computers or computer hardware, or a service contract covering it",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Separately stated software technical support, help-desk advice, consulting, programming or data processing with no hardware work",
         "treatment": "exempt"
       }
@@ -1094,10 +1116,12 @@
     "summary": "Prewritten software is taxable in Arkansas when delivered on a tangible medium (disk, CD) and not taxable when downloaded or delivered electronically.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Delivered on a tangible storage medium transferred to the buyer (disk, CD, USB)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Downloaded or otherwise delivered electronically, or by load and leave, with the license charge separately stated from any tangible items",
         "treatment": "exempt"
       }
@@ -1250,10 +1274,12 @@
     "summary": "Alcohol is subject to ordinary state and local sales tax whether sold by the bottle or the drink, with a state exemption for qualifying sacramental wine. Separate alcohol excise and supplemental mixed-drink taxes are not included.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "ordinary beer, wine, liquor or other alcoholic beverage sold to a consumer by the bottle or drink, for consumption on or off premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "wine sold for use as sacramental wine, with the required Sacramental Wine decal attached by the winery (state tax exemption)",
         "treatment": "exempt"
       }
@@ -1286,10 +1312,12 @@
     "summary": "Rental receipts are taxable, except long-term leases of nonvehicle goods when the lessor elected to pay tax on purchase.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "rental"},
         "when": "lease of 30 days or longer and lessor paid Arkansas sales or use tax on acquisition",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "rental"},
         "when": "rental for less than 30 days, or long-term lease with property purchased tax-free for resale",
         "treatment": "taxable"
       }
@@ -1317,10 +1345,12 @@
     "summary": "Repair and alteration labor on listed goods, including automobiles, appliances, machinery, shoes and furniture, is taxable; separately stated clothing repairs and alterations are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repair/maintenance/alteration of goods listed in GR-9(A)(1), including vehicles, machinery, appliances, computers, jewelry, furniture and shoes",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repairs or alterations of cloth or fabric separately stated from taxable laundry or dry-cleaning services",
         "treatment": "exempt"
       }
@@ -1349,22 +1379,27 @@
     "summary": "Laundry and cleaning listed goods are taxable; coin-operated self-service laundry and qualifying coin-operated car washes are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "laundry, dry cleaning or industrial laundry, other than exempt self-service machines",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "self-service coin-operated clothing washing/drying or dry-cleaning machines",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "cleaning listed goods such as rugs, upholstery, appliances and furniture",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "coin-operated car wash activated by coins, with exterior wash performed solely by customer or mechanical equipment",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "other motor-vehicle cleaning, including attendant-assisted washing",
         "treatment": "taxable"
       }
@@ -1407,22 +1442,27 @@
     "summary": "Laundry and cleaning listed goods remain taxable; qualifying automatic, tunnel and self-service car-wash operators’ cleaning services are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "laundry, dry cleaning or industrial laundry, other than exempt self-service machines",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "self-service coin-operated clothing washing/drying or dry-cleaning machines",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "cleaning listed goods such as rugs, upholstery, appliances and furniture",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "cleaning by an automatic car wash, car wash tunnel or self-service bay operator, including ancillary interior/exterior cleaning",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "manual vehicle cleaning by a business that is not an automatic, tunnel or self-service car-wash operator",
         "treatment": "taxable"
       }

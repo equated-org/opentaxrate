@@ -8,14 +8,17 @@
     "summary": "In Kansas, labor for original construction (a new building, an added room or floor) and for any work on a residence is not taxed; labor to remodel an existing commercial building is taxable. Contractors pay tax on their materials.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Original construction of a building or facility, including adding an entire room or floor, or rebuilding after fire, flood, tornado or similar listed disaster",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Any construction, remodeling or renovation of a residence (where people customarily live)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Remodeling or improving an existing commercial building or facility (not original construction): tax on the labor portion",
         "treatment": "taxable"
       }
@@ -68,14 +71,17 @@
     "summary": "In Kansas, repair and maintenance labor on a residence is not taxed; on a commercial building it is taxable (tax on the labor portion). Contractors pay tax on their materials.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Repair, maintenance or repainting of a residence",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Repair of commercial property after fire, flood, tornado, lightning, explosion, windstorm (80 mph+), ice loading, terrorism or earthquake (treated as original construction)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Other repair, maintenance or repainting of a commercial building or facility: tax on the labor portion",
         "treatment": "taxable"
       }
@@ -605,16 +611,19 @@
     "summary": "Cold prepared deli food takes the Kansas state food rate (4%) when sold unheated by weight or volume without utensils, or when only cut or repackaged; at a fixed price per container it is taxed at the full state rate. Local tax applies in full.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item (price varies with weight), without eating utensils provided by the seller",
         "treatment": "special_rate",
         "rate": 0.04
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, repackaged or pasteurized by the seller (e.g. sliced deli meat, cut fruit of one kind), not mixed with other ingredients",
         "treatment": "special_rate",
         "rate": 0.04
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold at a standard price per container or item, or with eating utensils provided by the seller, or sold heated",
         "treatment": "taxable"
       }
@@ -658,16 +667,19 @@
     "summary": "Cold prepared deli food takes the Kansas state food rate (2%) when sold unheated by weight or volume without utensils, or when only cut or repackaged; at a fixed price per container it is taxed at the full state rate. Local tax applies in full.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item (price varies with weight), without eating utensils provided by the seller",
         "treatment": "special_rate",
         "rate": 0.02
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, repackaged or pasteurized by the seller (e.g. sliced deli meat, cut fruit of one kind), not mixed with other ingredients",
         "treatment": "special_rate",
         "rate": 0.02
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold at a standard price per container or item, or with eating utensils provided by the seller, or sold heated",
         "treatment": "taxable"
       }
@@ -710,14 +722,17 @@
     "summary": "Cold prepared deli food takes the Kansas state food rate (0% (exempt)) when sold unheated by weight or volume without utensils, or when only cut or repackaged; at a fixed price per container it is taxed at the full state rate. Local tax applies in full.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item (price varies with weight), without eating utensils provided by the seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, repackaged or pasteurized by the seller (e.g. sliced deli meat, cut fruit of one kind), not mixed with other ingredients",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold at a standard price per container or item, or with eating utensils provided by the seller, or sold heated",
         "treatment": "taxable"
       }
@@ -1258,10 +1273,12 @@
     "summary": "Kansas taxes services only when they install, apply, repair, service, alter or maintain tangible property (plus admissions); professional services are not taxed.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service the state's law doesn't list as taxable",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service KS's law lists as taxable (an enumerated service, such as investment counseling or credit reporting where listed)",
         "treatment": "taxable"
       }
@@ -1463,14 +1480,17 @@
     "summary": "IT consulting, training, troubleshooting without repair, virus removal and technical support are not taxed in Kansas; repairing or maintaining hardware and installing or updating prewritten software are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "IT consulting, systems design, training, technical support, diagnosing without repair, virus removal or data recovery",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Installing, repairing, servicing or maintaining computer hardware (tangible personal property)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Installing, configuring, updating or maintaining prewritten software (other than source-code customization)",
         "treatment": "taxable"
       }
@@ -1836,10 +1856,12 @@
     "summary": "Kansas packaged alcohol generally bears the separate 8% liquor enforcement tax instead of sales tax; beer sold by CMB retailers bears general state and local sales tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "Alcoholic liquor or CMB sold by a retail liquor store, or alcoholic liquor sold by a microbrewery, microdistillery or farm winery subject to liquor enforcement tax",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "CMB or beer not more than 6% alcohol by volume sold by a CMB retailer",
         "treatment": "taxable"
       }
@@ -1872,10 +1894,12 @@
     "summary": "Kansas drinks subject to the separate 10% liquor drink tax are exempt from sales tax; drinks sold under a CMB license instead bear general state and local sales tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "A drink subject to liquor drink tax sold by a club, caterer or drinking establishment",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "CMB or qualifying beer sold by a CMB license holder rather than a liquor drink licensee",
         "treatment": "taxable"
       }

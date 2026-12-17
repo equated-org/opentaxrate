@@ -281,14 +281,17 @@
     "summary": "Cold food a store prepared is taxable at 6% in Kentucky when the store combined two or more ingredients (salads) or provides utensils; food it only cut, sliced or repackaged is exempt food.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients mixed or combined by the seller (e.g. deli salads), or sold with eating utensils provided by the seller",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, sliced, repackaged or pasteurized by the seller (sliced deli meat or cheese by weight, cut fruit), sold without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold without utensils by a seller whose primary NAICS classification is food manufacturing (sector 311, except 3118)",
         "treatment": "exempt"
       }
@@ -432,10 +435,12 @@
     "summary": "A party tray is taxable at 6% in Kentucky when the seller combined different foods on it or provides utensils; a tray of food the seller only cut or repackaged, sold without utensils, is exempt food.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients combined by the seller (sandwich trays, meat-and-cheese trays with other items, vegetables with dip), or sold with eating utensils provided by the seller",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut or repackaged by the seller and sold without utensils (e.g. sliced fruit or vegetables only)",
         "treatment": "exempt"
       }
@@ -542,14 +547,17 @@
     "summary": "Food a Kentucky seller assembles for the buyer to cook is taxable prepared food unless it contains raw eggs, fish, meat or poultry the buyer must cook, which stays exempt food.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook (seasoned, marinated or stuffed raw meat or fish, raw kebabs, a pizza topped with raw meat)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller with no raw animal food needing cooking (a take-and-bake pizza of cheese, vegetables or cured meats; a meal kit of combined ingredients)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold without eating utensils by a seller whose primary NAICS classification is food manufacturing (sector 311, except bakeries 3118)",
         "treatment": "exempt"
       }
@@ -775,10 +783,12 @@
     "summary": "Custom software development is not taxed in Kentucky, except that from 2023 website design and development services are a taxable service.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "The work is website design and development",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Other software written to the customer's specifications",
         "treatment": "exempt"
       }
@@ -1050,14 +1060,17 @@
     "summary": "Kentucky taxes repair labor associated with taxable parts sales; labor-only and qualifying incidental-material repairs are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Labor accompanies the sale and installation or application of taxable repair parts, including auto parts",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Labor-only repair with no taxable property or enumerated taxable service sold",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Non-enumerated repair service with incidental parts below 10% of the total charge and no separate charge for the parts",
         "treatment": "exempt"
       }
@@ -1095,22 +1108,27 @@
     "summary": "Kentucky taxes repairs sold with taxable parts and, from 2023, labor-only apparel, footwear, watch, jewelry and commercial refrigeration repairs; other labor-only repairs remain exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repair or alteration of apparel, footwear, watches or jewelry, including labor-only work",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repair or maintenance of commercial refrigeration equipment, including labor-only work",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Labor accompanies the sale and installation or application of taxable repair parts, including auto parts",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Other labor-only repair with no taxable property or enumerated taxable service sold",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Non-enumerated repair service with incidental parts below 10% of the total charge and no separate charge for the parts",
         "treatment": "exempt"
       }
@@ -1153,14 +1171,17 @@
     "summary": "Kentucky taxes non-coin-operated laundry, dry cleaning, and carpet and upholstery cleaning; coin-operated laundry is outside the enumerated laundry category.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Non-coin-operated laundry or dry cleaning",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Carpet or upholstery cleaning",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Coin-operated laundry service without another taxable sale",
         "treatment": "exempt"
       }

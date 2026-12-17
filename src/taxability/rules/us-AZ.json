@@ -8,10 +8,12 @@
     "summary": "New construction is taxed in Arizona under the prime contracting classification on 65% of the contract price; additions and remodels of existing property are taxed that way only when the alteration exceeds the statutory threshold, otherwise they are nontaxable MRRA work (the contractor pays tax on materials).",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "New ('ground up') construction, grading or demolition, or an alteration whose contract amount exceeds 25% of the property's full cash value (residential and certain other property) or $750,000 (other property): taxable at the full rate on 65% of the gross contract (a 35% deduction), state, county and city",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Alteration of existing property at or under those thresholds, or replacement of a component or system (e.g. a new roof): MRRA, not taxed to the owner; the contractor pays retail tax on its materials",
         "treatment": "exempt"
       }
@@ -118,10 +120,12 @@
     "summary": "A retailer's separately stated charge for its actual cost of shipping to the buyer is not taxable in Arizona; a flat shipping or handling fee unrelated to the actual cost of delivery is part of the taxable sale.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "The charge reflects the actual cost of delivery from the retailer's location to the buyer, separately stated on the invoice and in the seller's books",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "A flat shipping or handling fee not related to the size, weight or distance of the shipment",
         "treatment": "taxable"
       }
@@ -273,10 +277,12 @@
     "summary": "Bakery items sold without utensils by a bakery, grocery or other qualified retailer are exempt from the Arizona state and county taxes as food for home consumption; sold by a restaurant or café with eating facilities they are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a qualified retailer: a bakery, grocery or other SNAP-eligible store, a store selling food like a grocery, or a seller without eating facilities",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant, café or coffee shop that provides eating facilities and is not a qualified retailer, or within an admission-charging venue",
         "treatment": "taxable"
       }
@@ -346,10 +352,12 @@
     "summary": "Cold food sold to go by a restaurant or café is taxable under Arizona's restaurant classification when the seller provides eating facilities; a seller with no eating facilities sells cold food (not sandwiches or drinks in cups) for home consumption exempt from state and county tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller provides or makes available eating facilities (tables, chairs, counters, tableware, in-car parking) on its premises, or the item is a sandwich or a drink in a cup or open container",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller provides no eating facilities, is not eligible for SNAP, and the item is cold food (not a sandwich, not a drink in a cup)",
         "treatment": "exempt"
       }
@@ -489,10 +497,12 @@
     "summary": "A party tray is taxable in Arizona if it holds sandwiches or hot food or comes from a caterer or restaurant; a cold tray of cheese, cold cuts, fruit or vegetables sold to go by a grocery or deli is exempt from state and county tax as food for home consumption.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The tray holds sandwiches or hot food, or is sold by a caterer or a restaurant with eating facilities",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "A cold tray (no sandwiches) sold to go by a qualified retailer such as a grocery or separately run deli counter, without tableware",
         "treatment": "exempt"
       }
@@ -557,10 +567,12 @@
     "summary": "Soft drinks in sealed bottles, cans or cartons sold by a qualified retailer for home consumption are exempt from the Arizona state and county taxes; drinks sold in cups, glasses or open containers are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold in a closed or sealed bottle, can or carton by a qualified retailer (grocery or convenience store, a store without eating facilities, a vending machine)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold in a cup, glass or open container (fountain drinks), or by a restaurant, or within an admission-charging venue",
         "treatment": "taxable"
       }
@@ -723,14 +735,17 @@
     "summary": "Candy is food for home consumption: county taxes exempt it like the state, and a city taxes it only if the city taxes food for home consumption.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "County excise tax part (every county): exempt, as for the state",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "City or town part, where the city taxes food for home consumption: taxable at the city's food rate",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "City or town part, where the city's food-for-home-consumption rate is zero",
         "treatment": "exempt"
       }
@@ -768,14 +783,17 @@
     "summary": "Arizona cities may tax food for home consumption that the state exempts; whether a city does, and at what rate, is the city's choice. County excise taxes exempt it like the state.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "County excise tax part (every county): food for home consumption sold by a qualified retailer is exempt, as for the state",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "City or town part, where the city taxes food for home consumption (MCTC § 462 rate above zero): taxable at the city's food rate",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "City or town part, where the city's food-for-home-consumption rate is zero",
         "treatment": "exempt"
       }
@@ -818,18 +836,22 @@
     "summary": "Bakery items from a qualified retailer are food for home consumption: county taxes exempt them like the state, and a city taxes them only if it taxes food for home consumption; from a restaurant with eating facilities they are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold by a restaurant or café with eating facilities that is not a qualified retailer: taxable for county and city",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Qualified retailer, county excise tax part: exempt, as for the state",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Qualified retailer, city part where the city taxes food for home consumption: taxable at the city's food rate",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Qualified retailer, city part where the city's food rate is zero",
         "treatment": "exempt"
       }
@@ -867,14 +889,17 @@
     "summary": "Cold prepared food sold to go by a grocery or deli is food for home consumption: county taxes exempt it like the state, and a city taxes it only if the city taxes food for home consumption.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "County excise tax part (every county): exempt, as for the state",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "City or town part, where the city taxes food for home consumption: taxable at the city's food rate",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "City or town part, where the city's food-for-home-consumption rate is zero",
         "treatment": "exempt"
       }
@@ -907,19 +932,23 @@
     "summary": "Cold food sold to go by a restaurant with eating facilities is taxable by Arizona cities and counties; from a seller with no eating facilities it is food for home consumption, exempt from county tax and taxed only by cities that tax food.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Seller provides eating facilities, or the item is a sandwich or a drink in a cup: taxed by the county and city at their restaurants and bars rates",
         "treatment": "special_rate",
         "rateClass": "restaurant"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Seller provides no eating facilities, county excise tax part: exempt, as for the state",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Seller provides no eating facilities, city part where the city taxes food for home consumption: taxable at the city's food rate",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Seller provides no eating facilities, city part where the city's food rate is zero",
         "treatment": "exempt"
       }
@@ -962,18 +991,22 @@
     "summary": "A party tray with sandwiches or hot food, or from a caterer or restaurant, is taxable by Arizona cities and counties; a cold tray from a grocery is exempt from county tax and taxed only by cities that tax food for home consumption.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Holds sandwiches or hot food, or sold by a caterer or restaurant: taxable for county and city",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Cold tray from a qualified retailer, county excise tax part: exempt, as for the state",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Cold tray from a qualified retailer, city part where the city taxes food for home consumption: taxable at the city's food rate",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Cold tray from a qualified retailer, city part where the city's food rate is zero",
         "treatment": "exempt"
       }
@@ -1011,18 +1044,22 @@
     "summary": "A sealed soft drink sold for home consumption is food: county taxes exempt it like the state, and a city taxes it only if it taxes food for home consumption; drinks in cups or open containers are taxable everywhere.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold in a cup, glass or open container, or by a restaurant: taxable for county and city",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sealed container sold by a qualified retailer, county excise tax part: exempt, as for the state",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sealed container sold by a qualified retailer, city part where the city taxes food for home consumption: taxable at the city's food rate",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sealed container sold by a qualified retailer, city part where the city's food rate is zero",
         "treatment": "exempt"
       }
@@ -1154,10 +1191,12 @@
     "summary": "Repair labor is exempt when stated separately on the invoice and in the seller’s records; unseparated retail charges are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "repair labor separately stated on invoice and in books and records",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "repair labor included in a retail parts charge without required separation",
         "treatment": "taxable"
       }

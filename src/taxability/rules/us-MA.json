@@ -47,10 +47,12 @@
     "summary": "Candy and confectionery sold for home consumption are exempt from Massachusetts sales tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold for home consumption, other than by a restaurant",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "individual snack-size candy or mints sold by a restaurant",
         "treatment": "taxable"
       }
@@ -88,11 +90,13 @@
     "summary": "Catering is a taxable sale of meals in Massachusetts (a caterer is a restaurant); 7% where the town levies the local meals excise.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that adopted the 0.75% local option meals excise",
         "treatment": "special_rate",
         "rate": 0.07
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that has not adopted it",
         "treatment": "taxable"
       }
@@ -157,23 +161,28 @@
     "summary": "Bakery items are exempt in units of six or more, and from a bakery that sells only baked goods; a restaurant's or coffee-selling bakery's sales of five or fewer are taxable meals, 7% where the town levies the local meals excise.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Six or more items (or a whole pie, cake or loaf) to go, from any seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "From a bakery or store bakery section that sells only baked goods (no beverages or meals at that counter), any quantity, to go",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Prepackaged single items sold by a store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that adopted the 0.75% local option meals excise",
         "treatment": "special_rate",
         "rate": 0.07
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that has not adopted it",
         "treatment": "taxable"
       }
@@ -221,15 +230,18 @@
     "summary": "Cold prepared food from a store is exempt unless sold as a meal (a combination plate, a salad-bar salad, a single-portion entree where the store provides a microwave); taxable meals are 7% where the town levies the local meals excise.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Unheated deli food sold by a store not as a meal: salads by the container (not a salad-bar salad, and not a salad sold as a meal, such as an individual salad with fixings), cold fried chicken or ribs, whole cooked chicken, sliced meats",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal (a combination plate, a salad-bar salad, or a salad sold as a meal, such as an individual salad with fixings), in a city or town that adopted the 0.75% local option meals excise",
         "treatment": "special_rate",
         "rate": 0.07
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal (a combination plate, a salad-bar salad, or a salad sold as a meal, such as an individual salad with fixings), in a city or town that has not adopted it",
         "treatment": "taxable"
       }
@@ -282,15 +294,18 @@
     "summary": "Cold food a restaurant prepares and sells to go is a taxable meal; 7% where the town levies the local meals excise.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Food a restaurant sells by weight, measure or count in the same manner as a grocery store (e.g. a pint of ice cream, a quart of sauce), not ready-made meals",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that adopted the 0.75% local option meals excise",
         "treatment": "special_rate",
         "rate": 0.07
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that has not adopted it",
         "treatment": "taxable"
       }
@@ -333,11 +348,13 @@
     "summary": "Food served by a restaurant or a store's restaurant part for eating there is a taxable meal; 7% where the town levies the local meals excise.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that adopted the 0.75% local option meals excise",
         "treatment": "special_rate",
         "rate": 0.07
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that has not adopted it",
         "treatment": "taxable"
       }
@@ -380,11 +397,13 @@
     "summary": "Hot prepared food is a taxable meal in Massachusetts, from a restaurant or a store; 7% where the town levies the local meals excise.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that adopted the 0.75% local option meals excise",
         "treatment": "special_rate",
         "rate": 0.07
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that has not adopted it",
         "treatment": "taxable"
       }
@@ -427,15 +446,18 @@
     "summary": "A store's party platters are exempt; a restaurant's or caterer's platters are taxable meals, 7% where the town levies the local meals excise.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "A party platter of meats, poultry or cheeses sold by a store (not a restaurant)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that adopted the 0.75% local option meals excise",
         "treatment": "special_rate",
         "rate": 0.07
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that has not adopted it",
         "treatment": "taxable"
       }
@@ -478,11 +500,13 @@
     "summary": "Sandwiches are taxable meals from any restaurant or store, packaged or not; 7% where the town levies the local meals excise.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that adopted the 0.75% local option meals excise",
         "treatment": "special_rate",
         "rate": 0.07
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that has not adopted it",
         "treatment": "taxable"
       }
@@ -520,19 +544,23 @@
     "summary": "Soft drinks are exempt food products when a store sells them in unopened containers; poured drinks and a restaurant's drinks (other than unopened containers of 26 oz or more) are taxable meals.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold by a store (not a restaurant) in an unopened original container",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Sold by a restaurant in an unopened container of at least 26 fl oz, to go",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Poured or fountain drink from any seller, or a restaurant's drink in a smaller container, in a town with the local meals excise",
         "treatment": "special_rate",
         "rate": 0.07
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Poured or fountain drink from any seller, or a restaurant's drink in a smaller container, elsewhere",
         "treatment": "taxable"
       }
@@ -753,14 +781,17 @@
     "summary": "Massachusetts exempts the first $175 of the price of each item of clothing or footwear; only the part of an item's price above $175 is taxed. Apparel solely for athletic or protective use is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "The first $175 of the price of an item of clothing or footwear (an item at $175 or less is wholly exempt)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "The part of an item's price above $175 (charge the tax on that part only)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Apparel designed solely for athletic or protective use, at any price",
         "treatment": "taxable"
       }
@@ -872,11 +903,13 @@
     "summary": "An alcoholic drink served by a bar or restaurant is part of a taxable meal in Massachusetts; 7% where the town levies the local meals excise.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that adopted the 0.75% local option meals excise",
         "treatment": "special_rate",
         "rate": 0.07
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Taxable as a meal, in a city or town that has not adopted it",
         "treatment": "taxable"
       }
@@ -956,18 +989,22 @@
     "summary": "Repair labor is exempt when separated from parts; combined charges with consequential parts are taxable, and reupholstering is taxable fabrication.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Repair labor with no parts or with parts separately stated, or only inconsequential parts not separately billed",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Consequential parts and labor are not separated on customer invoices and in repairer records",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Reupholstering or making a new slipcover, constituting fabrication rather than a mechanical or structural repair",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Shoe repair with materials supplied as part of the repair service",
         "treatment": "exempt"
       }
@@ -1022,10 +1059,12 @@
     "summary": "Fabrication substantially changing customer goods is taxable; a pure service without a transfer or substantial alteration is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Work changes the form or substance or substantially alters the shape of the customer’s property, constituting fabrication",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Pure service without a transfer of goods or fabrication",
         "treatment": "exempt"
       }

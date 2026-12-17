@@ -68,10 +68,12 @@
     "summary": "Before April 26, 2023, Michigan taxed delivery charges incurred before ownership of the taxable goods passed to the buyer, even if separately stated.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"deliveryChargeBeforeTitle": true}]},
         "when": "Delivery charge incurred before the transfer of ownership to the buyer is complete (the general case for seller-arranged delivery)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"deliveryChargeBeforeTitle": false}]},
         "when": "Delivery charge incurred after ownership has passed to the buyer",
         "treatment": "exempt"
       }
@@ -150,14 +152,17 @@
     "summary": "Candy is food and food ingredients in Michigan and is exempt unless sold as prepared food.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold as food, without utensils, unheated and uncombined",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "The seller gives or hands eating utensils (e.g. a napkin) with the candy, or the candy is heated or combined by the seller",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold from a vending machine that cools it below 65°F",
         "treatment": "taxable"
       }
@@ -289,14 +294,17 @@
     "summary": "Michigan taxes prepared food (heated, combined by the seller, or sold with utensils the seller provides) and exempts other food; bakery items and food sold by weight without utensils are excluded.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Hot food, dine-in food, sandwiches and other items the seller mixed or combined (food.prepared.hot, .dine_in, .sandwich, .cold_restaurant)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Food only cut, repackaged or pasteurized by the seller, or sold unheated by weight or volume as a single item without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Bakery items sold without eating utensils (food.prepared.bakery; see its rule for the utensil standard by date)",
         "treatment": "exempt"
       }
@@ -345,10 +353,12 @@
     "summary": "Bakery items sold without utensils were exempt in Michigan, but under Treasury's Rule 86 a seller with over 75% prepared-food sales that made utensils available was treated as providing them.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared-food sales percentage over 75% and it makes eating utensils available to customers",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared-food sales percentage 75% or less, and no utensils packaged with or handed over with the item",
         "treatment": "exempt"
       }
@@ -419,34 +429,42 @@
     "summary": "Bakery items sold without eating utensils are exempt in Michigan. A utensil (a napkin counts) packaged with the item or handed over makes it taxable; a seller with over 75% prepared-food sales also provides utensils by making them available, except on an item of 4 or more servings sold for one price, where they must be handed over; a seller at 75% or less, by a practice of handing them over or by making available utensils needed to receive the food.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Any seller: the seller places an eating utensil in the package with the item, or a packager other than a food manufacturer (NAICS subsector 311) does",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared-food sales percentage over 75%: it gives or hands an eating utensil (a napkin counts) to the purchaser with the item",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared-food sales percentage over 75%: it makes eating utensils available to purchasers (a napkin dispenser counts), and the item is not 4 or more servings packaged as 1 item sold for a single price",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared-food sales percentage over 75%: the item is 4 or more servings packaged as 1 item sold for a single price (servings by its label, else the seller's reasonable count), and utensils are only made available, not given, handed or packaged with it",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared-food sales percentage over 75%: it makes no eating utensils available, and none is given, handed or packaged with the item",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared-food sales percentage 75% or less: its business practice is to give or hand eating utensils (a napkin counts) to purchasers, even where it didn't on this sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared-food sales percentage 75% or less: it makes available eating utensils necessary to receive the item, such as plates, bowls or cups",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared-food sales percentage 75% or less: its business practice is not to give or hand utensils, none is packaged with the item, and any it makes available (a napkin dispenser, forks) aren't needed to receive the item",
         "treatment": "exempt"
       }
@@ -554,18 +572,22 @@
     "summary": "Cold deli food in Michigan is taxable if the seller combined it and sells it by the item; it is exempt if sold by weight without utensils or only cut or repackaged.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Mixed or combined by the seller (salads, dips) and sold at a fixed price per item",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item (price varies with weight), without eating utensils, even if previously cooked",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, repackaged or pasteurized by the seller (cut fruit, sliced meats), with or without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller (packaged with it, handed over, or, for a seller with over 75% prepared-food sales before 2020-11-19 or from 2024-02-13, merely made available)",
         "treatment": "taxable"
       }
@@ -728,10 +750,12 @@
     "summary": "A Michigan party tray is taxable if the seller combined its food (sandwiches, made dips); a tray of only sliced meats, cheese or cut vegetables arranged by the seller is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The tray holds items the seller mixed or combined (sandwiches, salads, a dip or dressing the seller made)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller only cut, repackaged or arranged the food (cold cuts, cheese, cut vegetables or fruit, a sealed purchased dip)",
         "treatment": "exempt"
       }
@@ -806,10 +830,12 @@
     "summary": "Soft drinks are food in Michigan: exempt in sealed bottles or cans, taxable as prepared food when poured into a cup the seller provides.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold in a sealed bottle or can, without eating utensils the seller gives or hands to the buyer",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "A fountain or poured drink served in a cup or glass the seller provides, or sold with utensils the seller hands over",
         "treatment": "taxable"
       }
@@ -847,10 +873,12 @@
     "summary": "In Michigan, food the seller assembled for the buyer to cook is exempt if it contains raw egg, fish, meat or poultry that needs cooking, and taxable as prepared food otherwise (e.g. a cheese take-and-bake pizza).",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook to prevent foodborne illness (seasoned raw patties, kebabs, a take-and-bake pizza whose dough contains raw egg)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients combined by the seller with no raw animal food requiring cooking (a take-and-bake pizza of dough, sauce and cheese or cured meats; a kit of non-raw ingredients combined as one item)",
         "treatment": "taxable"
       }
@@ -1112,10 +1140,12 @@
     "summary": "Rental receipts are subject to use tax if the lessor elects rental-receipts taxation; otherwise the lessor pays tax at acquisition and receipts are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"rentalTaxBasis": "receipts"}]},
         "when": "Lessor elects to pay use tax on rental receipts",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"rentalTaxBasis": "acquisition"}]},
         "when": "Lessor pays tax on acquisition without electing rental-receipts taxation",
         "treatment": "exempt"
       }
@@ -1143,14 +1173,17 @@
     "summary": "Separately itemized repair and maintenance labor is exempt; bundled repair charges with nonincidental parts are taxable, with a 35% goods share for combined shoe repairs.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Repair labor separately itemized, or only incidental or negligible materials used in a service",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Nonincidental repair parts and labor not separately itemized, other than the special combined shoe-repair treatment",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Combined shoe repair charge governed by R 205.118",
         "treatment": "taxable",
         "base": 0.35

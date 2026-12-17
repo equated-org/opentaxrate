@@ -232,14 +232,17 @@
     "summary": "Bakery items sold without utensils are exempt in Minnesota, unless the seller's prepared food sales exceed 75 percent and it makes utensils available.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "The seller neither hands nor makes utensils available, or its prepared food sales are 75 percent or less of its food sales",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "The seller's prepared food sales exceed 75 percent and utensils are available, for an item of fewer than four servings",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Four or more servings sold for a single price, and the seller does not hand utensils with it",
         "treatment": "exempt"
       }
@@ -282,22 +285,27 @@
     "summary": "Cold food prepared by a grocery or deli is taxable in Minnesota if the seller combined ingredients or fully cooked it, but sliced-only food and ready-to-eat meat sold by weight are exempt unless sold with utensils.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients mixed or combined by the seller (deli salads, a dressed salad), whether or not sold by weight",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Food the seller fully cooked and sells cold (other than ready-to-eat meat or seafood sold by weight)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Ready-to-eat meat or seafood sold unheated by weight (sliced deli meat, a cooked chicken sold cold by weight), without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Food only sliced, repackaged or pasteurized by the seller (cut fruit), without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils the seller provides, including utensils merely made available by a seller whose prepared food sales exceed 75 percent (except items of four or more servings)",
         "treatment": "taxable"
       }
@@ -605,10 +613,12 @@
     "summary": "Minnesota taxes a service only if the statutes specifically list it (Minn. Stat. § 297A.61, subd. 3); professional services are not listed.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service the state's law doesn't list as taxable",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service MN's law lists as taxable (an enumerated service, such as investment counseling or credit reporting where listed)",
         "treatment": "taxable"
       }
@@ -723,10 +733,12 @@
     "summary": "Interior design is not taxable in Minnesota by itself, but is taxable when tied to the designer's own sale of taxable goods (ordered within a year, or credited against them).",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Design services alone, or the client buys the goods from another business",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "The same business sells the client taxable goods within a year of the related design services, or credits the design fee against them",
         "treatment": "taxable"
       }
@@ -759,10 +771,12 @@
     "summary": "Interior design is not taxable in Minnesota by itself, but is taxable when it is necessary to complete the designer's own sale of taxable goods, whenever those goods are bought.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Design services alone, or the client buys the goods from another business",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "The design service is necessary to complete the same business's sale of taxable goods to the client (e.g. credited against them), regardless of elapsed time",
         "treatment": "taxable"
       }
@@ -827,14 +841,17 @@
     "summary": "IT consulting, support and training are not taxable in Minnesota, but installing or setting up computer systems, hardware or prewritten software is.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "IT consulting, technical or help-desk support, or training, not required as a condition of a taxable sale",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Installing or setting up a computer system, hardware or prewritten software (systems integration that installs them)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Services the seller requires as a condition of selling it prewritten software or hardware",
         "treatment": "taxable"
       }
@@ -1017,11 +1034,13 @@
     "summary": "Food and drink served at a Duluth bar or restaurant also carries Duluth's 2.25% food and beverage tax when the seller has $100,000 or more in yearly taxable sales.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a bar or restaurant (food and beverage establishment) with $100,000 or more in yearly taxable sales: Duluth's 1.5% sales tax plus its 2.25% food and beverage tax",
         "treatment": "special_rate",
         "rate": 0.0375
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a bar or restaurant with less than $100,000 in yearly taxable sales",
         "treatment": "taxable"
       }
@@ -1059,11 +1078,13 @@
     "summary": "Cold food and drink a Duluth bar or restaurant sells to go also carries Duluth's 2.25% food and beverage tax when the seller has $100,000 or more in yearly taxable sales.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a bar or restaurant (food and beverage establishment) with $100,000 or more in yearly taxable sales: Duluth's 1.5% sales tax plus its 2.25% food and beverage tax",
         "treatment": "special_rate",
         "rate": 0.0375
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a bar or restaurant with less than $100,000 in yearly taxable sales",
         "treatment": "taxable"
       }
@@ -1236,22 +1257,27 @@
     "summary": "Separately stated ordinary repair labor is exempt; clothing repairs and alterations are taxable, and bundled repairs with significant parts are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Ordinary repair labor separately stated from materials, including vehicle or appliance repair, or customer provides all materials",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Ordinary repair labor bundled with significant taxable parts or materials",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Ordinary repair bundled with only insignificant materials",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repairing or altering customer clothing, including replacing zippers or shortening garments; excluding shoe repair",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shoe repair",
         "treatment": "exempt"
       }
@@ -1340,10 +1366,12 @@
     "summary": "Fabrication, printing, framing and embroidery on customer clothing are taxable; engraving an item supplied by the customer is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Engraving an item supplied by the customer",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Fabrication altering goods into a new or changed product, including printing, painting tangible items, matting/framing artwork, embroidery or screen printing customer clothing",
         "treatment": "taxable"
       }

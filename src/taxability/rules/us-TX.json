@@ -8,14 +8,17 @@
     "summary": "In Texas, new construction (new structures, added square footage, initial finish-out) and any work on residential property is not taxed to the customer under a lump-sum contract, while remodeling of existing nonresidential property is taxable on the total charge.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "New construction: a new structure, new usable square footage, or initial finish-out of a structure, under a lump-sum contract",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Remodeling, restoring or modifying residential real property (homes, apartments, nursing and retirement homes; not hotels), under a lump-sum contract",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Remodeling, restoring or modifying existing nonresidential real property (offices, shops, restaurants, factories)",
         "treatment": "taxable"
       }
@@ -58,14 +61,17 @@
     "summary": "In Texas, repairing residential real property is not taxed to the customer (the contractor pays tax on materials under a lump-sum contract), while repairing nonresidential real property is taxable on the total charge; scheduled periodic maintenance is not taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Repair of residential real property (family dwellings, apartments, nursing and retirement homes; not hotels or stays under 30 days)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Repair of nonresidential real property",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Scheduled, periodic maintenance of real property that is not broken (labor; incorporated parts are taxable)",
         "treatment": "exempt"
       }
@@ -248,14 +254,17 @@
     "summary": "Bakery items sold without plates or utensils are exempt in Texas; a non-bakery seller that heats them makes them taxable, while a bakery's sales stay exempt even if heated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a bakery (a location primarily selling bakery items from a case or counter for off-premises consumption), heated or not",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by another retailer or restaurant, not heated by the seller, without plates or utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by another retailer or restaurant and heated by the seller",
         "treatment": "taxable"
       }
@@ -298,18 +307,22 @@
     "summary": "Cold prepared food from a grocery is taxable in Texas if the seller combined two or more ingredients or sells it ready to eat from an in-store deli or lunch counter; food only cut up, repackaged or pasteurized is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients mixed or combined by the seller and sold as one item (salads, salsa, hummus), including when sold by weight",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold ready to eat at a deli, lunch counter or restaurant location inside the store",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils (plates, forks, cups, straws) provided by the seller",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, repackaged or pasteurized by the seller, or food typically reheated before eating, sold without utensils outside a deli location",
         "treatment": "exempt"
       }
@@ -458,14 +471,17 @@
     "summary": "A party tray is taxable in Texas when it holds sandwiches or items the seller combined or is sold ready to eat by a restaurant or deli; a grocery's tray of fruit, vegetables or cheese that is only cut up is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Tray of sandwiches or of items the seller mixed or combined (dips, salads)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a restaurant, deli or similar place as food ready for immediate consumption, or with plates or utensils",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Grocery tray of fruit, vegetables or cheese that the seller only cut up or repackaged, sold without utensils",
         "treatment": "exempt"
       }
@@ -646,10 +662,12 @@
     "summary": "Texas taxes only the services enumerated in Tax Code § 151.0101; professional services are not among them.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service the state's law doesn't list as taxable",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service TX's law lists as taxable (an enumerated service, such as investment counseling or credit reporting where listed)",
         "treatment": "taxable"
       }
@@ -878,15 +896,18 @@
     "summary": "IT services in Texas are taxable when they are data processing (hosting, data storage, website creation and maintenance, entering or manipulating client data; 80% of the charge taxed) or repair of computer hardware; IT consulting is not taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Data processing: hosting, data storage or backup, website creation or maintenance, entering, retrieving or manipulating the client's data (taxed on 80% of the charge)",
         "treatment": "taxable",
         "base": 0.8
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Repair, maintenance or restoration of computer hardware",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "IT consulting, systems design or advice using the provider's expertise, with no data processing",
         "treatment": "exempt"
       }
@@ -988,10 +1009,12 @@
     "summary": "Custom software development or modification in Texas is taxable when the developer sells or licenses the resulting program to the customer, and not taxable when the program is not sold by the developer (the customer owns it outright).",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "The developer sells, licenses or otherwise transfers the program it created or modified (it keeps rights in it)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "The program is not sold by the developer: written or modified for the customer, who owns it, as a service",
         "treatment": "exempt"
       }
@@ -1112,10 +1135,12 @@
     "summary": "Texas taxes clothing and footwear, except qualifying maternity clothing, exempt from September 1, 2023.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Maternity clothing labeled for pregnancy, designed to accommodate pregnancy changes or facilitate breastfeeding, including nursing bras and nursing pads",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Any other clothing or footwear",
         "treatment": "taxable"
       }
@@ -1175,10 +1200,12 @@
     "summary": "Drinks sold by a mixed beverage permittee are exempt from general sales tax; separate 8.25% mixed beverage sales tax and 6.7% gross receipts tax apply instead and are not included. Other permittees’ beer and wine remain subject to general sales tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "Sales by a mixed beverage permittee subject to Chapter 183 mixed beverage taxes",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "Beer or wine sold by a wine and malt beverage retailer’s permittee that is not a mixed beverage permittee",
         "treatment": "taxable"
       }
@@ -1277,18 +1304,22 @@
     "summary": "Repair, maintenance and restoration of ordinary tangible goods are taxable; motor vehicle repair labor is exempt, while vehicle remodeling is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Motor vehicle repair or maintenance labor, including a lump-sum repair invoice (repairer pays tax on parts)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repair, maintenance or restoration of aircraft",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repair, maintenance or restoration of ships, boats or other vessels other than taxable boats/motors, sports-fishing boats or other pleasure vessels",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repair, maintenance or restoration of other tangible goods",
         "treatment": "taxable"
       }
@@ -1336,14 +1367,17 @@
     "summary": "Laundry, dry cleaning, rug and upholstery cleaning are taxable; coin-operated washers/dryers and ordinary motor-vehicle washing or detailing are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Motor-vehicle washing, vacuuming or ordinary detailing, excluding separately charged carpet shampoo",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Customer uses coin-operated washers or dryers",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Laundry, dry cleaning, rug or upholstery cleaning, or other cleaning",
         "treatment": "taxable"
       }
@@ -1398,14 +1432,17 @@
     "summary": "Texas taxes individual snacks, snacks from vending machines and snacks sold with a meal. A retail multipack sold as one unit is generally exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold from a vending machine or as part of a meal",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold separately in one portion under 2.5 ounces or labeled as one serving or less",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold separately in a larger package with more than one serving, or in a prepackaged multipack of individual portions",
         "treatment": "exempt"
       }
@@ -1447,14 +1484,17 @@
     "summary": "Texas taxes individual snacks, snacks from vending machines and snacks sold with a meal. A retail multipack sold as one unit is generally exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold from a vending machine or as part of a meal",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold separately in one portion under 2.5 ounces or labeled as one serving or less",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold separately in a larger package with more than one serving, or in a prepackaged multipack of individual portions",
         "treatment": "exempt"
       }
@@ -1496,10 +1536,12 @@
     "summary": "Texas taxes sweetened bottled or canned tea. Unsweetened packaged tea is generally exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "A bottle or can with a natural or artificial sweetener, or tea sold in a cup or glass or with a straw",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Unsweetened tea in a bottle or can without a straw, or dry tea such as bags or loose leaves",
         "treatment": "exempt"
       }
@@ -1579,10 +1621,12 @@
     "summary": "Texas exempts qualifying dietary supplements such as vitamins. Products containing CBD do not qualify for this exemption.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "A qualifying supplement without CBD, including a product with an FDA-compliant Supplement Facts panel or one required to have that panel",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "A product containing CBD sold as a supplement with no other applicable exemption",
         "treatment": "taxable"
       }
@@ -1619,10 +1663,12 @@
     "summary": "Texas exempts nonprescription medicines for people when the package carries a compliant Drug Facts panel or a physician dispenses the medicine.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "health_product"},
         "when": "The medicine has an FDA-compliant Drug Facts panel or a physician dispenses it",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "health_product"},
         "when": "The medicine has no Drug Facts panel and no physician prescribes or dispenses it",
         "treatment": "taxable"
       }

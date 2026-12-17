@@ -169,26 +169,32 @@
     "summary": "Prepared food (heated, combined by the seller, or sold with utensils the seller provides) is subject to Washington retail sales tax, except bakery items and a few other foods sold without utensils.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Heated by the seller, combined by the seller, or sold with eating utensils the seller provides, and none of the exceptions below",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Bakery items (bread, pastries, cookies, tortillas, etc.) sold without eating utensils provided by the seller, even if heated",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Food sold unheated by weight or volume as a single item, without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Seller's primary NAICS classification is food manufacturing (sector 311, not bakeries) and the food is sold without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Item is only cut, repackaged or pasteurized by the seller, or is raw meat/fish/eggs requiring cooking by the consumer, and not heated or sold with utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Four or more servings packaged as one item, from a seller with over 75% prepared-food sales, where the seller does not customarily hand over utensils with it",
         "treatment": "exempt"
       }
@@ -337,26 +343,32 @@
     "summary": "Cold food a store prepared is exempt when sold by weight or volume, or only cut or repackaged, without utensils; mixed or combined items sold at a fixed price, salad-bar food and items handed over with utensils are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item (deli salad by the pound), without utensils the seller provides",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, repackaged or pasteurized by the seller (cut fruit, sliced cheese), without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Single-ingredient cooked food sold cold at a fixed price (a cooled roast chicken), without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more foods mixed or combined by the seller and sold at a fixed price per item (a packaged salad, a cold meal)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "From a self-serve salad bar, or with a fork, napkin or other utensil the seller customarily hands over or packs with it",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller's prepared food is over 75% of its food sales and it makes utensils available (fewer than four servings)",
         "treatment": "taxable"
       }
@@ -460,14 +472,17 @@
     "summary": "Bakery items sold without utensils are exempt even if warmed, the usual case at a bakery or grocery; at a café or restaurant whose prepared food is over 75% of its food sales and that makes utensils available, single servings are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared food is 75% or less of its food sales (most bakeries and groceries), and it doesn't customarily hand over a utensil with the item",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared food is over 75% of its food sales and it makes utensils available: items under four servings",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller's prepared food is over 75% of its food sales: a package of four or more servings sold for one price, with no utensil customarily handed over",
         "treatment": "exempt"
       }
@@ -520,10 +535,12 @@
     "summary": "A tray of foods the seller combined (cold cuts and cheese, sandwiches, vegetables with dip) is prepared food subject to Washington retail sales tax; a tray of produce the seller only cut, sold without utensils, is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more foods combined by the seller (meat and cheese, sandwiches, vegetables with dip), or sold with utensils (plates, napkins) the seller provides",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut and arranged produce or a single food, with no dip or other added food, and no utensils provided",
         "treatment": "exempt"
       }
@@ -761,34 +778,42 @@
     "summary": "From October 1, 2025, traditional professional services (legal, accounting, engineering, architecture, general consulting) stay untaxed, but IT services and IT consulting, advertising services, investigation and security, temporary staffing, custom website development and live group presentations are taxable retail sales.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Legal, accounting, engineering, architecture, appraisal, lobbying or other traditional professional advice not in a category below",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Information technology services, including IT consulting, network support, help desk, IT training, data processing or data entry",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Advertising services, including advice on the best methods of advertising, design, placement and campaign planning (not newspaper, printing, broadcast or out-of-home advertising)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Investigation, background check, security guard or security monitoring services",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Temporary staffing services (supplying workers to a business)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Custom website design, development or support",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Live lecture, seminar, workshop or course with real-time interaction, in person or online (not one-on-one consulting or tutoring)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Service delivered as a digital automated service, e.g. a do-it-yourself software portal whose results the professional only reviews",
         "treatment": "taxable"
       }
@@ -1069,14 +1094,17 @@
     "summary": "A seller's delivery charge is part of the selling price, so it is taxed when the goods are taxable and exempt when they are exempt, even if stated separately.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "The goods delivered are taxable",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "The goods delivered are exempt (e.g. grocery food)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Shipment mixes taxable and exempt goods: only the share of the charge allocated to taxable goods (by price or weight)",
         "treatment": "taxable"
       }
@@ -1168,18 +1196,22 @@
     "summary": "Food a seller assembles for the buyer to cook is prepared food taxed in Washington when it combines two or more ingredients (a take-and-bake pizza), but stays exempt food when it contains raw meat, fish, poultry or eggs that need cooking for safety (raw kebabs, stuffed raw meat).",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients combined by the seller, none of them raw eggs, fish, meat or poultry that must be cooked to prevent foodborne illness (e.g. an unbaked cheese, vegetable or cured-meat pizza; a meal kit of non-raw ingredients)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry requiring cooking by the consumer as the FDA Food Code recommends (raw kebabs, marinated or stuffed raw meat, a pizza topped with raw sausage), sold without eating utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, repackaged or pasteurized by the seller, or sold unheated by weight or volume as a single item, without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller",
         "treatment": "taxable"
       }
@@ -1249,10 +1281,12 @@
     "summary": "Beer, cider and wine carry general retail sales tax. Spirits in original containers are exempt from general retail sales tax; separate spirits sales and liter taxes apply instead and are not included.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "Spirits sold in their original containers",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "Beer, cider, wine or sake that is not classified as spirits",
         "treatment": "taxable"
       }

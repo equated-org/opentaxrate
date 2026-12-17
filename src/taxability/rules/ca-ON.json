@@ -43,11 +43,13 @@
     "summary": "Candy carries the full 13% HST, except when sold for a single price with qualifying prepared food or a beverage (a combo) totalling $4.00 or less, when the 8% provincial part is rebated.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "sold with a qualifying prepared food or beverage for a single consideration, the qualifying items totalling $4.00 or less before HST",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "sold on its own, or the qualifying items total more than $4.00",
         "treatment": "taxable"
       }
@@ -93,11 +95,13 @@
     "summary": "After the temporary break ended, candy again carries the full 13% HST, except in a combo with qualifying prepared food or a beverage totalling $4.00 or less.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "sold with a qualifying prepared food or beverage for a single consideration, the qualifying items totalling $4.00 or less before HST",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "sold on its own, or the qualifying items total more than $4.00",
         "treatment": "taxable"
       }
@@ -160,11 +164,13 @@
     "summary": "In Ontario, taxable prepared food and non-alcoholic beverages sold for a total of $4.00 or less (before HST) get a point-of-sale rebate of the 8% provincial part, so only the 5% federal part of the 13% HST applies.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "qualifying prepared food and beverages (e.g. heated food, fresh sandwiches and salads, dispensed beverages, single servings of baked goods) totalling $4.00 or less before HST, sold to a person at one time",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "total of qualifying items over $4.00, or items that do not qualify (alcoholic beverages, snack foods such as chips and candy)",
         "treatment": "taxable"
       }
@@ -220,11 +226,13 @@
     "summary": "After the break, Ontario's $4.00 point-of-sale rebate again leaves only the 5% federal part on qualifying prepared food and beverages.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "qualifying prepared food and beverages totalling $4.00 or less before HST, sold to a person at one time",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "total of qualifying items over $4.00, or items that do not qualify (alcoholic beverages, snack foods such as chips and candy)",
         "treatment": "taxable"
       }
@@ -263,15 +271,18 @@
     "summary": "Bakery items are zero-rated except single-serving sweet goods in quantities under six or heated items, which carry the 13% HST with the 8% provincial part rebated when the qualifying items total $4.00 or less.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "single-serving sweet goods (cakes, muffins, pastries, cookies, doughnuts, sweetened croissants) not prepackaged and sold in quantities under six single servings (bagels, rolls and other bread products bought with them count toward the six), or a bakery item heated for consumption, with qualifying items totalling $4.00 or less before HST",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "such items with qualifying items totalling more than $4.00, or prepackaged single servings in quantities under six sold without a qualifying food or beverage",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "bread products without sweet filling or coating, whole cakes and pies, or six or more single servings bought together and not prepackaged in packs of fewer than six, counting bagels, rolls and other bread products bought with them (zero-rated federally)",
         "treatment": "zero_rated"
       }
@@ -309,15 +320,18 @@
     "summary": "Bakery items are zero-rated except single-serving sweet goods in quantities under six or heated items, which carry the 13% HST with the 8% provincial part rebated when the qualifying items total $4.00 or less.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "single-serving sweet goods (cakes, muffins, pastries, cookies, doughnuts, sweetened croissants) not prepackaged and sold in quantities under six single servings (bagels, rolls and other bread products bought with them count toward the six), or a bakery item heated for consumption, with qualifying items totalling $4.00 or less before HST",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "such items with qualifying items totalling more than $4.00, or prepackaged single servings in quantities under six sold without a qualifying food or beverage",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "bread products without sweet filling or coating, whole cakes and pies, or six or more single servings bought together and not prepackaged in packs of fewer than six, counting bagels, rolls and other bread products bought with them (zero-rated federally)",
         "treatment": "zero_rated"
       }
@@ -356,15 +370,18 @@
     "summary": "From a grocery or deli, salads and platters carry the 13% HST, with the 8% provincial part rebated at the till when the qualifying items total $4.00 or less; other cold food the seller prepared stays zero-rated as basic groceries.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "a salad not canned or vacuum sealed, or a platter or other arrangement of prepared food, with qualifying items in the sale totalling $4.00 or less before HST",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "a salad or platter, with qualifying items totalling more than $4.00",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "other unheated food the seller prepared (e.g. a cold cooked chicken, deli meats or cheese by weight), zero-rated federally",
         "treatment": "zero_rated"
       }
@@ -392,15 +409,18 @@
     "summary": "From a grocery or deli, salads and platters carry the 13% HST, with the 8% provincial part rebated at the till when the qualifying items total $4.00 or less; other cold food the seller prepared stays zero-rated as basic groceries.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "a salad not canned or vacuum sealed, or a platter or other arrangement of prepared food, with qualifying items in the sale totalling $4.00 or less before HST",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "a salad or platter, with qualifying items totalling more than $4.00",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "other unheated food the seller prepared (e.g. a cold cooked chicken, deli meats or cheese by weight), zero-rated federally",
         "treatment": "zero_rated"
       }
@@ -429,15 +449,18 @@
     "summary": "Food served for eating on the premises carries the 13% HST where the federal base taxes it, with the 8% provincial part rebated at the till on qualifying food and drink totalling $4.00 or less; a basic-grocery item eaten at a store that isn't a restaurant-type establishment stays zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "taxable federally (a restaurant-type establishment, or a heated, sandwich, salad, platter or dispensed-beverage item) and the qualifying prepared food and beverages in the sale total $4.00 or less before HST",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "taxable federally and the qualifying items total more than $4.00, or the item doesn't qualify for the rebate (alcoholic beverages, snack foods sold alone)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "the seller is not a restaurant-type establishment and the item is otherwise a basic grocery",
         "treatment": "zero_rated"
       }
@@ -470,15 +493,18 @@
     "summary": "Food served for eating on the premises carries the 13% HST where the federal base taxes it, with the 8% provincial part rebated at the till on qualifying food and drink totalling $4.00 or less; a basic-grocery item eaten at a store that isn't a restaurant-type establishment stays zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "taxable federally (a restaurant-type establishment, or a heated, sandwich, salad, platter or dispensed-beverage item) and the qualifying prepared food and beverages in the sale total $4.00 or less before HST",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "taxable federally and the qualifying items total more than $4.00, or the item doesn't qualify for the rebate (alcoholic beverages, snack foods sold alone)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "the seller is not a restaurant-type establishment and the item is otherwise a basic grocery",
         "treatment": "zero_rated"
       }
@@ -512,15 +538,18 @@
     "summary": "Soft drinks carry the 13% HST where the federal base taxes them; the 8% provincial part is rebated on a non-carbonated drink dispensed where sold, or on a soda dispensed or in a single-serving container sold with qualifying prepared food, when the qualifying items total $4.00 or less.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "a non-carbonated beverage dispensed where sold, or a carbonated beverage dispensed or in a single-serving container sold together with a qualifying prepared food or beverage, with qualifying items totalling $4.00 or less before HST",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "taxable federally (carbonated, low-juice fruit-flavoured, or a single serving) and sold on its own, or the qualifying items total more than $4.00",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "a non-carbonated, non-fruit-flavoured sweetened beverage in a multipack or a container holding more than a single serving (zero-rated federally)",
         "treatment": "zero_rated"
       }
@@ -571,15 +600,18 @@
     "summary": "After the temporary break ended, soft drinks again carry the 13% HST where the federal base taxes them, with the provincial part rebated on dispensed or combo drinks in sales of qualifying items totalling $4.00 or less.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "a non-carbonated beverage dispensed where sold, or a carbonated beverage dispensed or in a single-serving container sold together with a qualifying prepared food or beverage, with qualifying items totalling $4.00 or less before HST",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "taxable federally (carbonated, low-juice fruit-flavoured, or a single serving) and sold on its own, or the qualifying items total more than $4.00",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "basket"},
         "when": "a non-carbonated, non-fruit-flavoured sweetened beverage in a multipack or a container holding more than a single serving (zero-rated federally)",
         "treatment": "zero_rated"
       }
@@ -738,11 +770,13 @@
     "summary": "Ontario rebates the provincial part of the HST on qualifying children's clothing and footwear at the point of sale, leaving the 5% federal part; other clothing pays the full HST.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "qualifying children's clothing or footwear: garments for babies, girls' sizes to Canada Standard Size 16 and boys' to 20 (or XS to L where no standard size), children's hosiery, hats, scarves, belts, mitts and gloves, and footwear with an insole of 24.25 cm or less",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "adult-sized clothing even if bought for a child, costumes, children's clothing or footwear used only for sports or recreation, and all other clothing",
         "treatment": "taxable"
       }
@@ -813,11 +847,13 @@
     "summary": "Ontario rebates the provincial part of the HST on qualifying children's clothing and footwear at the point of sale, leaving the 5% federal part; other clothing pays the full HST.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "qualifying children's clothing or footwear: garments for babies, girls' sizes to Canada Standard Size 16 and boys' to 20 (or XS to L where no standard size), children's hosiery, hats, scarves, belts, mitts and gloves, and footwear with an insole of 24.25 cm or less",
         "treatment": "special_rate",
         "rate": 0.05
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "adult-sized clothing even if bought for a child, costumes, children's clothing or footwear used only for sports or recreation, and all other clothing",
         "treatment": "taxable"
       }

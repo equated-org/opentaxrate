@@ -68,18 +68,22 @@
     "summary": "Before July 1, 2021: Candy sold at a retail food store was deductible from gross receipts; sold elsewhere, or completed at the buyer's location, it was taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP) and the sale takes place at the store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a retail food store but the sale is completed at the buyer's location (e.g. groceries paid for on delivery)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -122,14 +126,17 @@
     "summary": "Candy sold by a retail food store, delivered or not, is deductible from gross receipts; sold by any other seller it is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP), including when delivered",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -205,18 +212,22 @@
     "summary": "Before July 1, 2021: Unprepared food sold at a retail food store was deductible from gross receipts; sold elsewhere, or completed at the buyer's location, it was taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP) and the sale takes place at the store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a retail food store but the sale is completed at the buyer's location (e.g. groceries paid for on delivery)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -254,14 +265,17 @@
     "summary": "Unprepared food sold by a retail food store, delivered or not, is deductible from gross receipts; sold by any other seller it is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP), including when delivered",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -300,18 +314,22 @@
     "summary": "Before July 1, 2021: Bakery items sold at a retail food store was deductible from gross receipts; sold elsewhere, or completed at the buyer's location, it was taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold unheated, by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP) and the sale takes place at the store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a retail food store but the sale is completed at the buyer's location (e.g. groceries paid for on delivery)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -354,14 +372,17 @@
     "summary": "Bakery items sold by a retail food store, delivered or not, is deductible from gross receipts; sold by any other seller it is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold unheated, by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP), including when delivered",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -405,18 +426,22 @@
     "summary": "Before July 1, 2021: Cold prepared food sold to go by a food store sold at a retail food store was deductible from gross receipts; sold elsewhere, or completed at the buyer's location, it was taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated, packaged for home consumption, by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP) and the sale takes place at the store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a retail food store but the sale is completed at the buyer's location (e.g. groceries paid for on delivery)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -459,14 +484,17 @@
     "summary": "Cold prepared food sold to go by a food store sold by a retail food store, delivered or not, is deductible from gross receipts; sold by any other seller it is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated, packaged for home consumption, by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP), including when delivered",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -596,18 +624,22 @@
     "summary": "Before July 1, 2021: A cold party platter sold at a retail food store was deductible from gross receipts; sold elsewhere, or completed at the buyer's location, it was taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold unheated, by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP) and the sale takes place at the store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a retail food store but the sale is completed at the buyer's location (e.g. groceries paid for on delivery)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -650,14 +682,17 @@
     "summary": "A cold party platter sold by a retail food store, delivered or not, is deductible from gross receipts; sold by any other seller it is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold unheated, by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP), including when delivered",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -701,18 +736,22 @@
     "summary": "Before July 1, 2021: A cold sandwich sold to go sold at a retail food store was deductible from gross receipts; sold elsewhere, or completed at the buyer's location, it was taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated, packaged to go, by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP) and the sale takes place at the store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a retail food store but the sale is completed at the buyer's location (e.g. groceries paid for on delivery)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -755,14 +794,17 @@
     "summary": "A cold sandwich sold to go sold by a retail food store, delivered or not, is deductible from gross receipts; sold by any other seller it is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated, packaged to go, by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP), including when delivered",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -806,18 +848,22 @@
     "summary": "Before July 1, 2021: Soft drinks sold at a retail food store was deductible from gross receipts; sold elsewhere, or completed at the buyer's location, it was taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP) and the sale takes place at the store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a retail food store but the sale is completed at the buyer's location (e.g. groceries paid for on delivery)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -860,14 +906,17 @@
     "summary": "Soft drinks sold by a retail food store, delivered or not, is deductible from gross receipts; sold by any other seller it is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP), including when delivered",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -911,18 +960,22 @@
     "summary": "Before July 1, 2021: food assembled for the buyer to cook, sold unheated at a retail food store, was deductible from gross receipts; sold by another seller, or completed at the buyer's location, it was taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated for the buyer to cook at home by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP) and the sale takes place at the store",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a retail food store but the sale is completed at the buyer's location (e.g. groceries paid for on delivery)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }
@@ -975,14 +1028,17 @@
     "summary": "Food assembled for the buyer to cook (take-and-bake pizza, raw kebabs, a meal kit) sold unheated by a retail food store, delivered or not, is deductible from gross receipts; sold by any other seller it is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated for the buyer to cook at home by a retail food store (a store meeting the federal SNAP retail food store definition, whether or not it accepts SNAP), including when delivered",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seller is not a retail food store (restaurant, vending machine, concession, convenience store without the required staple stock)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Paid for with SNAP benefits",
         "treatment": "exempt"
       }

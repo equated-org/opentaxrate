@@ -53,10 +53,12 @@
     "summary": "In Ohio, selling and installing carpet is a retail sale, taxed on the carpet, materials and labour; installing other floor coverings (tile, wood, linoleum) is a construction contract, not taxed to the customer.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Carpet, sold and installed",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Other floor coverings (linoleum, tile, wood) incorporated into real property",
         "treatment": "exempt"
       }
@@ -165,14 +167,17 @@
     "summary": "Ohio taxes catering at the caterer's own facility in full; at another location the food is exempt but beverages and rentals are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "The event is held at the caterer's own facility (its premises): food, beverages and rentals",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "The event is held elsewhere (off the caterer's premises): the food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "The event is held elsewhere: soft drinks, alcoholic beverages and rentals of tables, chairs, dishware and linens",
         "treatment": "taxable"
       }
@@ -247,10 +252,12 @@
     "summary": "Ohio taxes prepared food only when it is consumed on the seller's premises; food sold to go is exempt, whether hot or cold.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Consumed on the seller's premises ('for here', dine-in, food-court seating, the seller's parking lot)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold to be consumed off the premises ('to go', drive-through, delivered), and not a soft drink",
         "treatment": "exempt"
       }
@@ -283,10 +290,12 @@
     "summary": "Bakery items are food in Ohio: exempt when sold to go, taxable when eaten on the seller's premises.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"consumption": "on_premises"}]},
         "when": "Consumed on the seller's premises",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"consumption": "off_premises"}]},
         "when": "Sold for consumption off the premises",
         "treatment": "exempt"
       }
@@ -419,10 +428,12 @@
     "summary": "Hot prepared food is taxable in Ohio when eaten on the seller's premises and exempt when sold to go.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"consumption": "on_premises"}]},
         "when": "Consumed on the seller's premises ('for here')",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"consumption": "off_premises"}]},
         "when": "Sold to go, through a drive-through or delivered, for consumption off the premises",
         "treatment": "exempt"
       }
@@ -620,10 +631,12 @@
     "summary": "Ohio taxes only the services its law lists; professional services are not on that list.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service the state's law doesn't list as taxable",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service OH's law lists as taxable (an enumerated service, such as investment counseling or credit reporting where listed)",
         "treatment": "taxable"
       }
@@ -811,14 +824,17 @@
     "summary": "Ohio taxes some IT services (computer services, data processing, electronic information services) when bought for use in business; IT consulting and analysis are not taxed.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Computer services (specifying hardware configurations, evaluating technical processing characteristics, programming systems software, training programmers or operators) provided to support taxable computer equipment, bought for use in business",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Automatic data processing or electronic information services (e.g. hosted processing, remote access to the provider's computers) bought for use in business",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "IT consulting, feasibility studies, analysis of hardware or software needs, application-software training or help, or any IT service bought for personal (non-business) use",
         "treatment": "exempt"
       }
@@ -1020,10 +1036,12 @@
     "summary": "Ohio taxes remote access to software as automatic data processing or electronic information services only when bought for use in business.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"use": "business", "primaryService": "data_processing_or_information"}]},
         "when": "Bought for use in the buyer's business, where the true object is the data processing or electronic information service",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"use": "personal"}]},
         "when": "Bought for personal (non-business) use",
         "treatment": "exempt"
       }
@@ -1159,14 +1177,17 @@
     "summary": "Laundry and dry cleaning services and motor-vehicle washing, cleaning, waxing and polishing are taxable; self-service laundry facilities are excluded.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Self-service laundry facilities used by consumers",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Laundry or dry cleaning of customer towels, linens, clothing or other fabric items",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Washing, cleaning, waxing or polishing a motor vehicle",
         "treatment": "taxable"
       }

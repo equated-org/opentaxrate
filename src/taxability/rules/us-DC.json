@@ -30,10 +30,12 @@
     "summary": "Maintenance and minor repairs of a building are taxable real property maintenance in the District; major repairs are not.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Maintenance or minor repairs and adjustments that keep the building clean, orderly and functional (cleaning, pest control, minor fixes)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Major repairs (masonry, re-tiling, waterproofing, asphalt repair) or painting as part of construction or major repair",
         "treatment": "exempt"
       }
@@ -180,10 +182,12 @@
     "summary": "Bakery items are exempt food from a grocery-type store or bakery selling for home consumption, and taxed at 10% from a restaurant, café or carry-out.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a grocery-type store or bakery in the form and quantity sold for home consumption",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold in or by a restaurant, café, coffee shop, carry-out or similar place, or for immediate consumption",
         "treatment": "special_rate",
         "rate": 0.1
@@ -227,11 +231,13 @@
     "summary": "Prepared salads, salad-bar food and party platters from a store are taxed at 10%; other cold cooked food a store sells in grocery-type form and quantity is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Prepared salads, salad-bar items, or food otherwise sold for immediate consumption",
         "treatment": "special_rate",
         "rate": 0.1
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Other cold food sold in the form, quantity and packaging of a grocery store for home consumption (e.g. a whole cooked chicken sold cold, sliced deli meat)",
         "treatment": "exempt"
       }
@@ -484,11 +490,13 @@
     "summary": "Soft drinks are taxed at 8% in the District; a drink dispensed in a cup or sold by a restaurant is food for immediate consumption at 10%.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Packaged soft drink sold by a store",
         "treatment": "special_rate",
         "rate": 0.08
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Dispensed in or with a cup or glass, or sold by a restaurant, carry-out or similar place",
         "treatment": "special_rate",
         "rate": 0.1
@@ -549,10 +557,12 @@
     "summary": "Professional service transactions are not retail sales in the District unless D.C. Code § 47-2001(n)(1) names the service, so professional services are not taxed.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service the state's law doesn't list as taxable",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service DC's law lists as taxable (an enumerated service, such as investment counseling or credit reporting where listed)",
         "treatment": "taxable"
       }
@@ -580,10 +590,12 @@
     "summary": "Accounting, auditing and tax preparation are not taxable in the District; computerized bookkeeping and payroll processing are taxable data processing.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Professional accounting, auditing or tax return preparation, where data processing is incidental",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Computerized business accounting, bookkeeping or payroll processing sold as a service",
         "treatment": "taxable"
       }
@@ -694,10 +706,12 @@
     "summary": "IT consulting, systems analysis and hardware configuration are taxable data processing services in the District; computer training not sold with software is not.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "IT consulting, systems analysis, hardware configuration, network or help-desk support for computer systems",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Computer training courses not sold with software",
         "treatment": "exempt"
       }
@@ -989,11 +1003,13 @@
     "summary": "Takeaway alcohol generally carries 10.25% sales tax; specified licensed takeaway sales carry the 10% food-and-drink rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "alcohol sold off premises by a licensee acting under D.C. Code §§25-112(h)(1), 25-113(a)(3)(C), or 25-113.01(f) or (g)",
         "treatment": "special_rate",
         "rate": 0.1
       },
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "other off-premises alcoholic beverage retail sales",
         "treatment": "special_rate",
         "rate": 0.1025
@@ -1096,10 +1112,12 @@
     "summary": "Laundry, dry cleaning, pressing and car washing are taxable; self-service coin-operated laundry and car washes are excluded.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Laundering, dry cleaning or pressing tangible goods, or car washing, other than the stated self-service exceptions",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Self-service coin-operated laundry/dry cleaning or coin-operated self-service carwash",
         "treatment": "exempt"
       }

@@ -8,14 +8,17 @@
     "summary": "Contractors do not charge PST to the owner for improvements to real property; the contractor pays PST on the materials it installs, and goods supplied that do not become real property are taxable to the customer.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Labour and materials that become part of real property (improvements, painting, roofing, plumbing, on-site repairs) (no PST charged to owner; contractor paid PST on materials)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Goods supplied or installed that do not become part of real property, or goods sold without installation",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Services to affixed machinery removed off-site, or travelling cranes/hoists",
         "treatment": "taxable"
       }
@@ -102,22 +105,27 @@
     "summary": "A seller's delivery charge for taxable goods, even separately stated, is part of the taxable purchase price when incurred at or before title transfers; delivery of exempt goods, and delivery incurred after title passes, is not taxed.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery of taxable goods, charge incurred at or before title transfers (the usual case), or goods delivered into B.C. from outside",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery of exempt goods (e.g. food)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Mixed taxable and exempt goods in one delivery: the delivery charge is taxable on the portion reasonably attributed to the taxable goods",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery charge incurred after title has passed to the buyer (customer-owned goods delivered within B.C.)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Optional seller delivery of aggregate (from 2018-04-01)",
         "treatment": "exempt"
       }
@@ -162,14 +170,17 @@
     "summary": "A seller's delivery charge for taxable goods, even separately stated, is part of the goods' taxable purchase price when incurred at or before title transfers, which is the usual case.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "The goods are delivered from within B.C. and the delivery charge is incurred at or before title to the goods transfers (the usual case)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "The goods are delivered from within B.C. and the delivery charge is incurred after title has passed to the buyer",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "The goods are delivered from outside B.C. to the buyer in B.C.",
         "treatment": "taxable"
       }
@@ -224,22 +235,27 @@
     "summary": "Catering food and catering services are not subject to B.C. PST, but goods the customer keeps or goods the caterer leases to the customer (separately charged) are taxable at 7%, and liquor at 10%.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "Food and the catering service itself (menu planning, preparing, plating, serving), including staff and setup, and mandatory gratuities",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "All-inclusive or package price where tables, linens, dishware etc. are used by the caterer and not kept by the customer (caterer pays PST on its own purchase/lease of those goods; no PST charged to customer)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "Goods the customer keeps after the event (decorations, candles, cake stands)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "Rentals leased to the customer: contract says leased, the goods are charged separately, or package price varies with goods selected",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "Liquor served (10% PST) or soda beverages (7% PST)",
         "treatment": "taxable"
       }
@@ -334,10 +350,12 @@
     "summary": "Since April 1, 2021, sweetened carbonated or effervescent beverages (soda beverages) are taxable at 7%, as is any beverage from a soda fountain or a vending machine that dispenses soda; sweetened non-carbonated drinks such as iced tea sold otherwise stay exempt as food.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "a carbonated or effervescent beverage containing sugar or any natural or artificial sweetener (soda pop, sparkling juice, carbonated energy drinks, kombucha), or any beverage dispensed by a soda fountain or soda gun, or by a vending machine that dispenses any soda beverage",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "a sweetened non-carbonated beverage (e.g. iced tea, a still energy drink) not dispensed by a soda fountain or such a vending machine",
         "treatment": "exempt"
       }
@@ -410,14 +428,17 @@
     "summary": "Legal services are taxable at 7% under B.C. PST; other professional services (accounting, consulting, engineering, etc.) are not taxed.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Legal services (practice of law / notary services) provided in B.C. to a person who resides or carries on business in B.C.",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Legal services partly paid by legal aid, or other specific exemptions in Bulletin PST 106",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Accounting, consulting, engineering, architectural and other non-legal professional services",
         "treatment": "exempt"
       }
@@ -450,14 +471,17 @@
     "summary": "Legal services stay taxable at 7%, with a new exemption for B.C. clients' legal services that relate to another jurisdiction; the planned PST on accounting, architectural, engineering, geoscience, non-residential real estate and security services was paused and did not start.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Legal services provided in B.C. to a B.C. resident/business relating to B.C.",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Portion of legal services relating to a jurisdiction other than B.C. (foreign real property, foreign proceedings, foreign law, etc.) for a B.C. resident/business",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Accounting, architectural, engineering, geoscience, consulting and other non-legal professional services",
         "treatment": "exempt"
       }
@@ -610,10 +634,12 @@
     "summary": "IT consulting, services to software and training are not subject to B.C. PST, but repairing, maintaining or installing computer hardware is a taxable related service.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "IT consulting, services to software (installing, configuring, modifying software), or training courses",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repair, maintenance or installation of computers or other taxable hardware (a related service)",
         "treatment": "taxable"
       }
@@ -762,22 +788,27 @@
     "summary": "BC generally taxes clothing; qualifying children’s clothing, used items under $100 and specified protective clothing are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Qualifying children-sized garments (girls through national standard size 16, boys through size 20, or marketed as children’s sizes where no national size applies), children’s hats, hosiery, ties, belts, suspenders, mittens, gloves and uniforms; baby footwear and children’s footwear with insole length 24.25 cm or less",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Qualifying adult-sized garments or footwear for a child under 15, with completed FIN 425 exemption certificate",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Used clothing or footwear sold for under $100 per item (not rentals)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Listed safety footwear, including steel-toed boots, or protective clothing meeting the PST 100 exemption",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Other clothing, including adult clothing, scarves other than part of an exempt uniform, and children’s costumes sold with masks, toys or accessories",
         "treatment": "taxable"
       }
@@ -847,14 +878,17 @@
     "summary": "BC exempts specified safety equipment and qualifying children’s sports footwear; other athletic gear is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Listed work safety equipment (including hard hats, safety glasses and protective worker gloves), sport/recreation/transportation safety helmets, life jackets and visibility-only safety vests; qualifying required work protection bought by an employer, self-employed person or educational institution with required documentation",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Children’s qualifying ski/snowboard gloves and footwear including cleats, ski boots, golf shoes and motocross boots (children’s insole limit 24.25 cm), or qualifying adult-sized equivalents for a child under 15 with FIN 425",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Other sports equipment including pads, skates, swim goggles and sports gloves other than skiing/snowboarding gloves",
         "treatment": "taxable"
       }
@@ -948,14 +982,17 @@
     "summary": "BC taxes repairs and maintenance of taxable goods, with exemptions for specified household goods and clothing or footwear services through September 30, 2026.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a related service to an exempt good, or to household refrigerators, stoves, ovens, dishwashers, clothes washers or dryers, freezers, vacuums, rug-cleaning or carpet-cleaning machines, rugs, carpets, sewing machines, curtains or draperies",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "services to clothing or footwear, other than blades for skates",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repair, maintenance or alteration of other taxable goods, including motor vehicles",
         "treatment": "taxable"
       }
@@ -994,10 +1031,12 @@
     "summary": "Cleaning customer-owned goods is generally exempt in BC; cleaning combined with taxable related work is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "standalone cleaning services on customer-owned goods",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "cleaning provided to taxable goods along with another taxable related service, such as repair",
         "treatment": "taxable"
       }
@@ -1031,18 +1070,22 @@
     "summary": "BC taxes other related services on customer-owned goods, but engraving and services to specified goods are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "engraving services",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a related service to an exempt good, or to household refrigerators, stoves, ovens, dishwashers, clothes washers or dryers, freezers, vacuums, rug-cleaning or carpet-cleaning machines, rugs, carpets, sewing machines, curtains or draperies",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "services to clothing or footwear, other than blades for skates",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "other related services on taxable customer-owned goods for which no specific exemption applies",
         "treatment": "taxable"
       }
@@ -1090,10 +1133,12 @@
     "summary": "BC taxes repairs and maintenance of taxable goods, with exemptions for specified household goods; clothing and footwear services become taxable October 1, 2026.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a related service to an exempt good, or to household refrigerators, stoves, ovens, dishwashers, clothes washers or dryers, freezers, vacuums, rug-cleaning or carpet-cleaning machines, rugs, carpets, sewing machines, curtains or draperies",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repair, maintenance or alteration of other taxable goods, including motor vehicles and clothing or footwear",
         "treatment": "taxable"
       }
@@ -1131,14 +1176,17 @@
     "summary": "Cleaning customer-owned goods is generally exempt in BC; cleaning combined with taxable related work is taxable, except dry-cleaning, wet-cleaning and laundry remain exempt from October 1, 2026.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "standalone cleaning services on customer-owned goods",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "dry-cleaning, wet-cleaning or laundry services, even with a taxable related service",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "cleaning other than dry-cleaning, wet-cleaning or laundry provided to taxable goods along with another taxable related service, such as repair",
         "treatment": "taxable"
       }
@@ -1171,14 +1219,17 @@
     "summary": "BC taxes other related services on customer-owned goods, but engraving and services to specified goods are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "engraving services",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a related service to an exempt good, or to household refrigerators, stoves, ovens, dishwashers, clothes washers or dryers, freezers, vacuums, rug-cleaning or carpet-cleaning machines, rugs, carpets, sewing machines, curtains or draperies",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "other related services on taxable customer-owned goods for which no specific exemption applies",
         "treatment": "taxable"
       }

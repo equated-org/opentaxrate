@@ -52,10 +52,12 @@
     "summary": "A separately stated delivery charge is excluded from Maine's taxable sale price when the goods ship by common or contract carrier or the U.S. mail; delivery in the seller's own vehicle is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "Shipped directly to the buyer by common carrier, contract carrier or the U.S. mail",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "Delivered in the seller's own vehicle",
         "treatment": "taxable"
       }
@@ -78,10 +80,12 @@
     "summary": "Candy and confections are not grocery staples and are taxable in Maine at 5.5%, or at the 8% prepared food rate where the seller's prepared food exceeds 75% of receipts.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a store where retailer-prepared food is 75% or less of receipts, prepackaged",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold at a location where retailer-prepared food exceeds 75% of receipts",
         "treatment": "special_rate",
         "rate": 0.08
@@ -143,10 +147,12 @@
     "summary": "Grocery staples are exempt in Maine, except at a location where retailer-prepared food is over 75% of receipts, where food needing no further preparation is taxed at 8%.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold at an ordinary food store, or any location where retailer-prepared food is 75% or less of receipts",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Food needing no further preparation (e.g. milk, juice) sold at a location where retailer-prepared food exceeds 75% of receipts, or from a restaurant section",
         "treatment": "special_rate",
         "rate": 0.08
@@ -185,10 +191,12 @@
     "summary": "Bakery items the seller made are taxed at 8%, except bread and bulk quantities of rolls, bagels and English muffins (six or more), which are exempt grocery staples.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Loaves of bread, or English muffins, bagels, dinner or sandwich rolls in quantities of six or more (not on a platter)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Other bakery items the seller made (doughnuts, cookies, muffins, pastries, cakes, pies), or rolls and bagels in smaller quantities",
         "treatment": "special_rate",
         "rate": 0.08
@@ -227,10 +235,12 @@
     "summary": "Cold food a store prepares is taxed at 8%, except grocery staples it only cut and repackaged (deli meat sliced by the pound, cut fruit), which are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "A grocery staple the store only cut and repackaged (deli meat or cheese sliced to order, cut fruit or vegetables), not on a platter",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Food the store prepared by cooking or combining (deli salads, cooked chicken sold cold, salad-bar items)",
         "treatment": "special_rate",
         "rate": 0.08
@@ -429,10 +439,12 @@
     "summary": "Soft drinks are not grocery staples and are taxable in Maine at 5.5%, or at the 8% prepared food rate where the seller's prepared food exceeds 75% of receipts.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold by a store where retailer-prepared food is 75% or less of receipts, prepackaged",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold at a location where retailer-prepared food exceeds 75% of receipts, or poured/fountain drinks the retailer prepares",
         "treatment": "special_rate",
         "rate": 0.08
@@ -815,10 +827,12 @@
     "summary": "Ordinary true-lease rental payments were exempt, with tax paid by the lessor on its purchase; qualifying interim rentals could instead be taxed on receipts.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "rental"},
         "when": "Ordinary true lease, without the retailer’s interim-rental election",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "rental"},
         "when": "Retailer elects to collect tax on a qualifying interim rental of resale inventory to one customer for no more than 12 months",
         "treatment": "taxable"
       }
@@ -864,10 +878,12 @@
     "summary": "Repair labor is exempt when separately stated from parts or when no parts are sold; combined parts and labor are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Labor separately stated from parts, or no parts sold",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Repair parts and labor billed together without separate statement",
         "treatment": "taxable"
       }
@@ -922,14 +938,17 @@
     "summary": "Fabrication of customer-supplied goods, including engraving and monogramming, is taxable; separately stated application work such as framing is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Fabricating taxable goods from customer materials, including engraving a ring, monogramming a shirt or printing customer-supplied paper",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Separately stated application or installation, including framing customer artwork or painting a business name on a customer vehicle",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Fabricated goods would themselves be exempt or otherwise not subject to sales tax if sold to the purchaser",
         "treatment": "exempt"
       }
@@ -977,14 +996,17 @@
     "summary": "Ordinary separately stated repair labor is exempt, bundled repairs are taxable, and telecommunications-equipment repair is taxable from January 2026.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Installation, maintenance or repair of telecommunications equipment",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Other repair labor separately stated from parts, or no parts sold",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Other repair parts and labor billed together without separate statement",
         "treatment": "taxable"
       }

@@ -259,14 +259,17 @@
     "summary": "Cold deli food is exempt from the Oklahoma state tax when sold unheated by weight or volume without utensils, or when only cut or repackaged; at a fixed price per container it is taxable at 4.5%. Local tax applies either way.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item (price varies with weight), without eating utensils provided by the seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, repackaged or pasteurized by the seller (e.g. sliced deli meat, sliced fruit)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold at a standard price per container, or with eating utensils provided by the seller, or heated by the seller",
         "treatment": "taxable"
       }
@@ -390,10 +393,12 @@
     "summary": "A seller-made tray of cold cheese, sliced meats, fruit or vegetables that are only cut and arranged is exempt from the Oklahoma state tax; a tray of items the seller made or mixed (sandwiches, salads) is taxable at 4.5%. Local tax applies either way.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Tray of items the seller only cut or repackaged (cheese, sliced meats, fruit, vegetables), without eating utensils provided by the seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Tray containing items the seller made, mixed or heated (sandwiches, salads, dips), or sold with eating utensils provided by the seller",
         "treatment": "taxable"
       }
@@ -536,10 +541,12 @@
     "summary": "Food that still needs cooking by the buyer, such as a take-and-bake pizza, is exempt from the Oklahoma state sales tax from August 29, 2024 unless the seller provides eating utensils; local taxes apply.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Requires additional cooking (not just reheating) by the buyer, sold without eating utensils provided by the seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold with eating utensils provided by the seller (including a seller whose prepared food sales exceed 75% and who makes utensils available)",
         "treatment": "taxable"
       }
@@ -688,10 +695,12 @@
     "summary": "Prewritten software delivered on tangible media or by load and leave is taxable in Oklahoma; prewritten software delivered electronically (downloaded) is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "physical"}, {"softwareDelivery": "load_and_leave"}]},
         "when": "Delivered on tangible storage media (disc, drive) or by load and leave",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "download_only"}]},
         "when": "Delivered electronically (download), with no tangible storage media",
         "treatment": "exempt"
       }
@@ -984,22 +993,27 @@
     "summary": "Repair labor is generally a service; automotive lump-sum repairs remain untaxed, while certain other repairs combining sold materials and labor are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "automotive repair labor separately stated from sold parts",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "automotive repair shop charges one lump sum for parts and labor; shop pays tax on its inputs",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "shoe repair service without sold goods, or labor in a separately billed separate transaction",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "fur used in fur repair or remodeling sold without separating materials from labor",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "tailoring or alteration of customer-owned clothing, with only incidental negligible materials",
         "treatment": "exempt"
       }

@@ -96,6 +96,9 @@ against this run's.
 Follow [taxability.md](taxability.md) after `maintain prepare` and `update`
 (step 2): fetch every cited and watched page again (`pnpm rates maintain
 taxability`), look for changed or new guidance, and update the rules.
+Record the [decision for every conditional branch](taxability.md#record-how-the-engine-can-decide-each-case)
+and include the counts from `taxability/check.txt` in the maintenance report.
+Review new choices and unresolved cases against the archived sources.
 `pnpm rates maintain taxability-check` decides where a change goes: past its
 gates, it is committed to `main` and this run's release carries it; short of
 them, it goes to a pull request and the release keeps `main`'s rules.

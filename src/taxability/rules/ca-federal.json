@@ -25,14 +25,17 @@
     "summary": "Delivery charged by the seller as part of a single supply of the goods follows the goods (e.g. zero-rated for basic groceries); delivery supplied separately is a taxable service.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "the seller supplies the goods and delivery together as a single supply and the goods are zero-rated (e.g. basic groceries)",
         "treatment": "zero_rated"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "the seller supplies the goods and delivery together as a single supply and the goods are taxable",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "delivery is supplied separately from the goods (e.g. by a platform or carrier)",
         "treatment": "taxable"
       }
@@ -70,10 +73,12 @@
     "summary": "A delivery charge on zero-rated goods (such as basic groceries) is zero-rated when the seller supplies the goods and delivery as a single supply, and taxable when the delivery is a separate supply.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"deliverySupply": "with_goods"}]},
         "when": "the seller supplies the zero-rated goods and their delivery together as a single supply",
         "treatment": "zero_rated"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"deliverySupply": "separate"}]},
         "when": "the delivery is supplied separately from the goods (e.g. by a platform or carrier, or as a separate service)",
         "treatment": "taxable"
       }
@@ -152,14 +157,17 @@
     "summary": "During the temporary GST/HST break, candy and other snacks were zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "paid for in full during the break (Dec 14, 2024 – Feb 15, 2025) and delivered or made available during the break, other than through a vending machine",
         "treatment": "zero_rated"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold through a vending machine",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "any of the consideration paid, or the goods delivered or service rendered, outside the break",
         "treatment": "taxable"
       }
@@ -242,14 +250,17 @@
     "summary": "During the temporary break, catering for providing, preparing and serving food and non-alcoholic or eligible alcoholic beverages was zero-rated, but admission, facility, entertainer and similar charges stayed taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "the provision, preparation and serving of food, non-alcoholic beverages or eligible alcoholic beverages, with service and payment both in the period (a deposit paid earlier and applied to the price during the period counts as paid in the period)",
         "treatment": "zero_rated"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "The customer paid part of the catering price before December 14, 2024 as a part payment rather than a deposit, or paid any of it or received any of the service after February 15, 2025",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "catering"},
         "when": "event admission charges, facility hosting fees, fees for entertainers, or chef services where the chef did not provide the ingredients",
         "treatment": "taxable"
       }
@@ -336,10 +347,12 @@
     "summary": "Prepared food is taxable when it falls in the Schedule VI Part III exclusions (heated, sandwiches, salads, platters, dispensed beverages, vending machines, restaurant-type establishments); other seller-prepared food sold unheated in grocery form stays zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "food or beverages heated for consumption; sandwiches and similar products (not frozen); salads not canned or vacuum sealed; platters and other arrangements of prepared food; beverages dispensed where sold; sold through a vending machine; or sold at an establishment where all or substantially all food sales are of such items (e.g. a restaurant), including delivered restaurant meals",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "other food prepared by the seller sold unheated and not at such an establishment (e.g. a cold prepared meal from a grocery store for reheating at home)",
         "treatment": "zero_rated"
       }
@@ -383,14 +396,17 @@
     "summary": "During the temporary GST/HST break, prepared meals, food and non-alcoholic beverages (including restaurant and take-out meals) were zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "paid for in full during the break (Dec 14, 2024 – Feb 15, 2025) and the service is rendered entirely during the break, other than through a vending machine",
         "treatment": "zero_rated"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold through a vending machine",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "any of the consideration paid, or the goods delivered or service rendered, outside the break",
         "treatment": "taxable"
       }
@@ -428,10 +444,12 @@
     "summary": "After the break, the same rule as before applies: Part III exclusions (heated, sandwiches, salads, platters, dispensed beverages, restaurant-type establishments) are taxable; other unheated seller-prepared food stays zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "food or beverages heated for consumption; sandwiches and similar products (not frozen); salads not canned or vacuum sealed; platters and other arrangements of prepared food; beverages dispensed where sold; sold through a vending machine; or sold at an establishment where all or substantially all food sales are of such items (e.g. a restaurant), including delivered restaurant meals",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "other food prepared by the seller sold unheated and not at such an establishment (e.g. a cold prepared meal from a grocery store for reheating at home)",
         "treatment": "zero_rated"
       }
@@ -465,10 +483,12 @@
     "summary": "Bakery items are zero-rated except single-serving sweet goods (cakes, muffins, pastries, cookies, doughnuts, sweetened croissants and the like, under 230 g) sold in quantities of fewer than six, and anything heated for consumption, which are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "single-serving cakes, muffins, pies, pastries, tarts, cookies, doughnuts, brownies or sweetened croissants sold in quantities of fewer than six single servings (bagels, rolls and other bread products bought with them count toward the six), or prepackaged singly or in packs of fewer than six, or any bakery item heated for consumption, or sold at a restaurant-type establishment in a form suitable for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "bread products without sweet filling or coating (bread, bagels, rolls, plain croissants), whole cakes and pies larger than a single serving, or six or more single servings bought together and not prepackaged in packs of fewer than six, counting bagels, rolls and other bread products bought with them, not for consumption at the seller's establishment",
         "treatment": "zero_rated"
       }
@@ -516,10 +536,12 @@
     "summary": "Bakery items are zero-rated except single-serving sweet goods (cakes, muffins, pastries, cookies, doughnuts, sweetened croissants and the like, under 230 g) sold in quantities of fewer than six, and anything heated for consumption, which are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "single-serving cakes, muffins, pies, pastries, tarts, cookies, doughnuts, brownies or sweetened croissants sold in quantities of fewer than six single servings (bagels, rolls and other bread products bought with them count toward the six), or prepackaged singly or in packs of fewer than six, or any bakery item heated for consumption, or sold at a restaurant-type establishment in a form suitable for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "bread products without sweet filling or coating (bread, bagels, rolls, plain croissants), whole cakes and pies larger than a single serving, or six or more single servings bought together and not prepackaged in packs of fewer than six, counting bagels, rolls and other bread products bought with them, not for consumption at the seller's establishment",
         "treatment": "zero_rated"
       }
@@ -568,10 +590,12 @@
     "summary": "From a grocery or deli, salads (including fruit salads) are taxable; other cold food the seller prepared, such as a cooked chicken sold cold or meat and cheese sliced by weight, stays zero-rated as basic groceries.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "a salad not canned or vacuum sealed (vegetable, pasta, fruit or gelatine salad), or a platter or other arrangement of prepared food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "other unheated food the seller prepared, sold by a store that is not a restaurant-type establishment (e.g. a cold cooked chicken, deli meats or cheese by weight, a single kind of cut fruit)",
         "treatment": "zero_rated"
       }
@@ -604,10 +628,12 @@
     "summary": "From a grocery or deli, salads (including fruit salads) are taxable; other cold food the seller prepared, such as a cooked chicken sold cold or meat and cheese sliced by weight, stays zero-rated as basic groceries.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "a salad not canned or vacuum sealed (vegetable, pasta, fruit or gelatine salad), or a platter or other arrangement of prepared food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "other unheated food the seller prepared, sold by a store that is not a restaurant-type establishment (e.g. a cold cooked chicken, deli meats or cheese by weight, a single kind of cut fruit)",
         "treatment": "zero_rated"
       }
@@ -686,10 +712,12 @@
     "summary": "Food served for eating on the premises is taxable when the seller is a restaurant-type establishment (90% or more of its food sales taxable) or the item is itself excluded from zero-rating (heated, a sandwich, a salad, a platter, a dispensed drink); the Act has no separate on-premises test, so another cold basic-grocery item eaten in a grocery's seating area stays zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "the seller is an establishment where all or substantially all (90% or more) of its food and beverage sales are taxable food and beverages (restaurants, fast food outlets, cafeterias, coffee shops, bars), or the item is heated, a sandwich, a salad, a platter, a dispensed beverage, a snack food, candy, a soft drink or a single-serving sweet baked good",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "the seller is not such an establishment and the item is otherwise a basic grocery (e.g. a cold, unprepared item eaten at a grocery store's tables)",
         "treatment": "zero_rated"
       }
@@ -722,10 +750,12 @@
     "summary": "Food served for eating on the premises is taxable when the seller is a restaurant-type establishment (90% or more of its food sales taxable) or the item is itself excluded from zero-rating (heated, a sandwich, a salad, a platter, a dispensed drink); the Act has no separate on-premises test, so another cold basic-grocery item eaten in a grocery's seating area stays zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "the seller is an establishment where all or substantially all (90% or more) of its food and beverage sales are taxable food and beverages (restaurants, fast food outlets, cafeterias, coffee shops, bars), or the item is heated, a sandwich, a salad, a platter, a dispensed beverage, a snack food, candy, a soft drink or a single-serving sweet baked good",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "the seller is not such an establishment and the item is otherwise a basic grocery (e.g. a cold, unprepared item eaten at a grocery store's tables)",
         "treatment": "zero_rated"
       }
@@ -874,10 +904,12 @@
     "summary": "Carbonated soft drinks, and non-carbonated fruit-flavoured drinks with under 25% juice, are taxable; other sweetened non-carbonated drinks (iced tea, non-carbonated energy drinks) are taxable in single servings but zero-rated in multipacks or containers larger than a single serving.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "a carbonated drink, in any size of container (soda such as cola, root beer or ginger ale; sparkling or soda water; a carbonated energy drink); or a drink that isn't carbonated and is fruit-flavoured with less than 25% natural juice; or a drink dispensed where sold; or any other sweetened drink sold in a single-serving container",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "a sweetened drink that is neither carbonated nor fruit-flavoured (e.g. iced tea), sold in a manufacturer's multipack of single servings or in a container holding more than a single serving",
         "treatment": "zero_rated"
       }
@@ -916,14 +948,17 @@
     "summary": "During the temporary GST/HST break, all non-alcoholic beverages, carbonated drinks included, were zero-rated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "paid for in full during the break (Dec 14, 2024 – Feb 15, 2025) and delivered or made available during the break, other than through a vending machine",
         "treatment": "zero_rated"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold through a vending machine",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "any of the consideration paid, or the goods delivered or service rendered, outside the break",
         "treatment": "taxable"
       }
@@ -961,10 +996,12 @@
     "summary": "After the temporary break ended, carbonated and low-juice fruit-flavoured drinks are taxable again, and other sweetened non-carbonated drinks are taxable in single servings only.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "a carbonated drink, in any size of container (soda such as cola, root beer or ginger ale; sparkling or soda water; a carbonated energy drink); or a drink that isn't carbonated and is fruit-flavoured with less than 25% natural juice; or a drink dispensed where sold; or any other sweetened drink sold in a single-serving container",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "a sweetened drink that is neither carbonated nor fruit-flavoured (e.g. iced tea), sold in a manufacturer's multipack of single servings or in a container holding more than a single serving",
         "treatment": "zero_rated"
       }
@@ -1053,10 +1090,12 @@
     "summary": "During the temporary GST/HST break, some goods in this code (toys, jigsaw puzzles, video game consoles, controllers and physical games, physical books, printed newspapers, Christmas trees) were zero-rated; other general goods stayed taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "holiday"},
         "when": "children's toys, jigsaw puzzles, video game consoles, controllers or physical video games, physical books, printed newspapers, or Christmas and similar decorative trees",
         "treatment": "zero_rated"
       },
       {
+        "resolve": {"kind": "choice", "topic": "holiday"},
         "when": "any other general goods",
         "treatment": "taxable"
       }
@@ -1228,10 +1267,12 @@
     "summary": "During the temporary GST/HST break, children's clothing and footwear (baby clothes, children's sizes, children's sport clothing and footwear) were zero-rated when paid for and delivered within the break; adult clothing stayed taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "children's clothing or footwear (baby clothes, children's sizes XS to L, children's sports clothing and footwear), paid for in full and delivered during the break (Dec 14, 2024 – Feb 15, 2025)",
         "treatment": "zero_rated"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "adult clothing or footwear (even if bought for a child), or any part paid for or delivered outside the break",
         "treatment": "taxable"
       }
@@ -1320,10 +1361,12 @@
     "summary": "During the temporary GST/HST break, beer, wine, cider and sake (22.9% ABV or less) and prepackaged coolers of 7% ABV or less were zero-rated, in a store or served; spirits and liqueurs stayed taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "beer or malt beverages, wine, cider or sake of 22.9% ABV or less, or prepackaged spirit coolers or premixed drinks of 7% ABV or less (or a drink mixed only from these), paid for in full and delivered or served during the break (Dec 14, 2024 – Feb 15, 2025)",
         "treatment": "zero_rated"
       },
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "spirits, liqueurs, or other alcoholic beverages over 7% ABV (a drink mixed with them included), or any part paid for or delivered outside the break",
         "treatment": "taxable"
       }

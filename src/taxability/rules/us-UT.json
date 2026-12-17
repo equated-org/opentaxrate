@@ -35,14 +35,17 @@
     "summary": "Labor to repair or maintain real property is not taxed and the contractor pays tax on materials; repairs of tangible personal property attached to the building (a furnace, a water heater) are taxed on the parts, and on labor unless it is separately stated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Repair of the building or land itself (roof, wall, step, plumbing lines, repainting), where the materials become part of the real property",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Repair of tangible personal property permanently attached to the building (e.g. a furnace or water heater): parts taxed, and labor too unless separately stated",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Repair of an appliance (dishwasher, refrigerator, stove, washer, dryer), which stays tangible personal property: all repair charges taxed",
         "treatment": "taxable"
       }
@@ -281,20 +284,24 @@
     "summary": "Cold deli food from a grocery is taxed at the full rate when the seller mixed or combined it or provides utensils, and at the reduced grocery rate when it is only cut or repackaged, or sold unheated by weight or volume as a single item without utensils.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller provides eating utensils in the area, or sells food it mixed or combined by the piece or package rather than by weight or volume (e.g. potato salad where utensils are provided; a packaged salad)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Food the seller only cut or repackaged (sliced meat or cheese, cut fruit), sold without utensils",
         "treatment": "special_rate",
         "rate": 0.0175
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item with no eating utensils provided (e.g. potato salad by the pound with no utensils in the area)",
         "treatment": "special_rate",
         "rate": 0.0175
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Heated by the seller (e.g. a rotisserie chicken from the warmer)",
         "treatment": "taxable"
       }
@@ -439,11 +446,13 @@
     "summary": "Food served for eating at the seller's premises bears the county restaurant tax (1% in every Utah county) on top of the local sales taxes when the seller is a restaurant, or a store prepared it at the customer's request; not when a grocery or convenience store's deli sold it ready-made.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Sold by a restaurant (a retail establishment whose primary business is prepared food for immediate consumption), or prepared or heated at the customer's request by a grocery store, convenience store or gas station (customized food): the local parts at their restaurant rates, the county's restaurant tax included",
         "treatment": "special_rate",
         "rateClass": "restaurant"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Sold by a grocery store, convenience store or gas station whose primary business is fuel or food for off-premises consumption, and not prepared or heated at the customer's request: no restaurant tax, the local parts at their general rates",
         "treatment": "taxable"
       }
@@ -523,11 +532,13 @@
     "summary": "Hot prepared food bears the county restaurant tax (1% in every Utah county) on top of the local sales taxes when the seller is a restaurant, or a store heated it at the customer's request; not when a grocery or convenience store sold it ready-made.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Sold by a restaurant (a retail establishment whose primary business is prepared food for immediate consumption), or prepared or heated at the customer's request by a grocery store, convenience store or gas station (customized food): the local parts at their restaurant rates, the county's restaurant tax included",
         "treatment": "special_rate",
         "rateClass": "restaurant"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Sold by a grocery store, convenience store or gas station whose primary business is fuel or food for off-premises consumption, and not prepared or heated at the customer's request: no restaurant tax, the local parts at their general rates",
         "treatment": "taxable"
       }
@@ -570,10 +581,12 @@
     "summary": "A party tray is taxed at the full rate when it holds food the seller combined (sandwiches, mixed salads) or comes with utensils, and at the reduced grocery rate when the seller only cut and arranged meat, cheese, fruit or vegetables and provides no utensils.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The tray holds food the seller made by combining ingredients (sandwiches, mixed salads), or is sold with plates, forks, napkins or other utensils",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller only cut, sliced or repackaged the meat, cheese, fruit or vegetables on it and provides no utensils",
         "treatment": "special_rate",
         "rate": 0.0175
@@ -644,11 +657,13 @@
     "summary": "A cold sandwich sold to go bears the county restaurant tax (1% in every Utah county) on top of the local sales taxes when the seller is a restaurant, or a store made it at the customer's request; not when a grocery or convenience store sold it premade.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Sold by a restaurant (a retail establishment whose primary business is prepared food for immediate consumption), or prepared or heated at the customer's request by a grocery store, convenience store or gas station (customized food): the local parts at their restaurant rates, the county's restaurant tax included",
         "treatment": "special_rate",
         "rateClass": "restaurant"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "rate_class"},
         "when": "Sold by a grocery store, convenience store or gas station whose primary business is fuel or food for off-premises consumption, and not prepared or heated at the customer's request: no restaurant tax, the local parts at their general rates",
         "treatment": "taxable"
       }
@@ -729,20 +744,24 @@
     "summary": "Food a Utah seller assembles for the buyer to cook is taxed at the full rate when it combines ingredients without raw animal food (a take-and-bake cheese pizza), and at the 1.75% grocery state rate when it contains raw meat, fish, poultry or eggs needing cooking (store-made raw kebabs).",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients mixed or combined by the seller and sold as a single item, none of them raw egg, fish, meat or poultry that must be cooked to prevent food-borne illness (e.g. an unbaked cheese or vegetable pizza, a meal kit of non-raw ingredients)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw egg, fish, meat or poultry the FDA Food Code says to cook (e.g. shish kebabs of raw meat made in the store, stuffed or marinated raw meat), sold without eating utensils",
         "treatment": "special_rate",
         "rate": 0.0175
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item, with no eating utensils provided",
         "treatment": "special_rate",
         "rate": 0.0175
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller provides eating utensils in the area",
         "treatment": "taxable"
       }
@@ -1076,20 +1095,24 @@
     "summary": "Cold deli food from a grocery is taxed at the full rate when the seller mixed or combined it or provides utensils, and at the reduced grocery rate when it is only cut or repackaged, or sold unheated by weight or volume as a single item without utensils.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller provides eating utensils in the area, or sells food it mixed or combined by the piece or package rather than by weight or volume (e.g. potato salad where utensils are provided; a packaged salad)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Food the seller only cut or repackaged (sliced meat or cheese, cut fruit), sold without utensils",
         "treatment": "special_rate",
         "rate": 0.0125
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item with no eating utensils provided (e.g. potato salad by the pound with no utensils in the area)",
         "treatment": "special_rate",
         "rate": 0.0125
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Heated by the seller (e.g. a rotisserie chicken from the warmer)",
         "treatment": "taxable"
       }
@@ -1137,10 +1160,12 @@
     "summary": "A party tray is taxed at the full rate when it holds food the seller combined (sandwiches, mixed salads) or comes with utensils, and at the reduced grocery rate when the seller only cut and arranged meat, cheese, fruit or vegetables and provides no utensils.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The tray holds food the seller made by combining ingredients (sandwiches, mixed salads), or is sold with plates, forks, napkins or other utensils",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller only cut, sliced or repackaged the meat, cheese, fruit or vegetables on it and provides no utensils",
         "treatment": "special_rate",
         "rate": 0.0125
@@ -1217,20 +1242,24 @@
     "summary": "Food a Utah seller assembles for the buyer to cook bears the full local rates when it combines ingredients without raw animal food (a take-and-bake cheese pizza), and the 1.25% local grocery rate when it contains raw meat, fish, poultry or eggs needing cooking (store-made raw kebabs).",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients mixed or combined by the seller and sold as a single item, none of them raw egg, fish, meat or poultry that must be cooked to prevent food-borne illness (e.g. an unbaked cheese or vegetable pizza, a meal kit of non-raw ingredients)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw egg, fish, meat or poultry the FDA Food Code says to cook (e.g. shish kebabs of raw meat made in the store, stuffed or marinated raw meat), sold without eating utensils",
         "treatment": "special_rate",
         "rate": 0.0125
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item, with no eating utensils provided",
         "treatment": "special_rate",
         "rate": 0.0125
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller provides eating utensils in the area",
         "treatment": "taxable"
       }

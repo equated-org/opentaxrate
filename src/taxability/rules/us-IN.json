@@ -8,14 +8,17 @@
     "summary": "An Indiana contractor's real property work is not taxed to the owner under a lump-sum contract (the contractor pays tax on its materials); under a time-and-material contract it collects tax on the separately stated materials, not the labor.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Lump-sum (or other non time-and-material) contract: one price for labor and materials",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Time-and-material contract: the separately stated charge for construction materials",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Time-and-material contract: the separately stated labor charges",
         "treatment": "exempt"
       }
@@ -254,14 +257,17 @@
     "summary": "Bakery items sold without utensils were exempt unless sold heated (or sold by a restaurant that makes utensils available).",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold in a heated state (warmed, or hot from the oven)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Utensils handed to the customer, or sold by a restaurant (75% or more prepared-food sales) that makes utensils available, unless four or more servings packaged as one item",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold unheated without utensils provided by the seller",
         "treatment": "exempt"
       }
@@ -299,14 +305,17 @@
     "summary": "Bakery items sold without utensils provided by the seller are exempt from Indiana sales tax, even when warmed or fresh from the oven.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "sold without utensils provided by the seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Utensils physically given to the customer with the item, or sold by the piece by a restaurant (75% or more prepared-food sales) that makes utensils available",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Four or more servings packaged together and sold as one item for one price (a box of a dozen donuts) by a restaurant that makes utensils available but doesn't hand them to the customer",
         "treatment": "exempt"
       }
@@ -349,18 +358,22 @@
     "summary": "Cold food a grocery or deli prepared is taxable when mixed or combined and sold by the item or with utensils, but exempt when sold unheated by weight or volume without utensils, or only cut or repackaged.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients mixed or combined by the seller and sold by the item or package (not priced by weight or volume)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Mixed food sold unheated by weight or volume as a single item, without utensils (deli salads by the pound)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Food only cut, repackaged or pasteurized by the seller (cut fruit, sliced meat or cheese), without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Utensils handed to the customer, or the seller is a restaurant (75% or more prepared-food sales) that makes utensils available",
         "treatment": "taxable"
       }
@@ -502,14 +515,17 @@
     "summary": "A platter is taxable when its items were mixed or combined by the seller (sandwich trays) or it's sold with utensils; a tray of food only cut or repackaged (vegetables, fruit, sliced meat or cheese) is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The tray holds items the seller mixed or combined (sandwiches, wraps, prepared salads) or heated",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The tray holds only food the seller cut, sliced or repackaged (vegetable, fruit, cheese or cold-cut tray), sold without utensils",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Utensils (plates, napkins, forks) are provided with the tray",
         "treatment": "taxable"
       }
@@ -839,10 +855,12 @@
     "summary": "Before July 1, 2018, remotely accessed software was taxable only if the customer got control, possession or ownership rights in it; plain access was not taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "use"},
         "when": "The customer is not transferred the software, has no ownership interest, and doesn't control or possess the software or server",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "use"},
         "when": "The customer obtains possession, control or ownership rights in the software (per the bulletin's factors: right to download copies, modify, unlimited term)",
         "treatment": "taxable"
       }
@@ -968,10 +986,12 @@
     "summary": "Indiana exempts separately stated repair labor; a combined repair charge is taxable when parts exceed 10% of the total.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Labor and parts are not separately stated and parts exceed 10% of the overall charge",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Repair labor separately stated, or parts of 10% or less of the charge",
         "treatment": "exempt"
       }

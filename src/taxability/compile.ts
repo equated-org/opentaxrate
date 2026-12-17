@@ -33,6 +33,7 @@
  *      (fromKinds), as the most specific such key's; and none at all
  *      before a one-jurisdiction key's earliest verified day.
  */
+import { shownCondition } from "./decisions.js";
 import type { RatePart } from "../rates/index.js";
 import { isTaxCode, parentOf, subcodesOf, TAX_CODES, type TaxCode } from "./codes.js";
 import { SELF_COLLECTED, selfCollected } from "./self-collected.js";
@@ -149,7 +150,7 @@ function conditionsOf(label: string, r: Rule, code?: TaxCode): Rule["conditions"
     caseWords.set(k, { kind: label, ...(code ? { code } : {}), ...(residualOf ? { residualOf } : {}), ...(inner ? { inner } : {}), ...(exception ? { exception } : {}) });
     return k;
   };
-  if (r.treatment === "conditional") return r.conditions.map((c) => words({ ...c, when: `${label}: ${c.when}`, ...send }, c));
+  if (r.treatment === "conditional") return r.conditions.map(shownCondition).map((c) => words({ ...c, when: `${label}: ${c.when}`, ...send }, c));
   return [
     words({ when: label, treatment: r.treatment as "taxable" | "exempt" | "zero_rated" | "special_rate", ...(r.rate !== undefined ? { rate: r.rate } : {}), ...(r.rateClass ? { rateClass: r.rateClass } : {}), ...(r.base !== undefined ? { base: r.base } : {}), ...send }),
     ...r.conditions.filter((c) => differs(c, r)).map((c) => words({ ...c, when: `${label}, except ${c.when.charAt(0).toLowerCase()}${c.when.slice(1)}`, ...send }, c, true)),

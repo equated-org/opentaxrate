@@ -45,10 +45,12 @@
     "summary": "Repairing a building's structure is a nontaxable real property activity in Wisconsin, but repairing or servicing listed items (furnaces, air conditioners, water heaters, fixtures, carpeting and others) is a taxable service even when affixed.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Repair or repainting of the structure itself (roof, walls, floors, steps, plumbing lines)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "Repair, service or maintenance of an item on the Wis. Stat. 77.52(2)(a)10 list (e.g. furnace, boiler, air conditioner, water heater, bathroom fixtures, carpeting, appliances)",
         "treatment": "taxable"
       }
@@ -256,14 +258,17 @@
     "summary": "Bakery items the retailer made are exempt when sold unheated without utensils, but taxable when sold in a heated state or by a retailer whose prepared-food sales exceed 75% and that makes utensils available.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold in a heated state (warmer than the room, e.g. from a heated case)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "The seller customarily hands utensils to the customer, or its prepared-food sales exceed 75% of food sales and it makes utensils available (unless four or more servings packaged as one item)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold unheated (baked earlier, cooled) without utensils",
         "treatment": "exempt"
       }
@@ -301,18 +306,22 @@
     "summary": "Cold food a grocery or deli prepared is taxable when mixed by the seller and sold by the item, but exempt when sold unheated by weight or volume, or only sliced or repackaged, without utensils.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Mixed or combined by the seller and priced per item or by container size (small/medium/large), not by weight or volume",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Mixed or combined by the seller, sold unheated and priced by weight or volume (potato salad by the pound or pint)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only sliced, repackaged or pasteurized by the seller (sliced deli meat or cheese)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller customarily hands utensils to the customer, or its prepared-food sales exceed 75% of food sales and it makes utensils available",
         "treatment": "taxable"
       }
@@ -450,14 +459,17 @@
     "summary": "A platter is taxable when its items were mixed or combined by the seller (sandwich or salad trays) or utensils are provided; a tray of food only sliced and repackaged (cheese, cold cuts, cut fruit) is exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The tray holds items the seller mixed or combined (sandwiches, salads, dips) and is priced per tray",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The tray holds only food the seller sliced or repackaged (cheese, cold cuts, cut fruit or vegetables)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Utensils (plates, napkins) are handed over with it, or the seller's prepared-food sales exceed 75% and it makes utensils available",
         "treatment": "taxable"
       }
@@ -558,18 +570,22 @@
     "summary": "In Wisconsin, a take-and-bake pizza or other food the retailer combined for the buyer to cook is taxable prepared food, unless it contains raw meat, fish, egg or poultry requiring cooking (and wasn't heated by the retailer) or is sold unheated by weight or volume.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook, no part previously heated by the retailer, sold unheated (marinated or seasoned raw meat, kebabs, a raw-meat take-and-bake pizza)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated and priced by weight or volume",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients combined by the retailer with no raw animal food requiring cooking, priced per item (a cheese or cured-meat take-and-bake pizza)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The seller customarily hands utensils to the customer, or its prepared-food sales exceed 75% of food sales and it makes utensils available",
         "treatment": "taxable"
       }
@@ -691,10 +707,12 @@
     "summary": "Advertising design and placement are not taxable in Wisconsin, but finished artwork (tangible or delivered electronically) and printed materials the agency sells are.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Advice, concepts, or preliminary artwork not developed into finished artwork; placing ads or selling advertising space; website design",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Finished artwork delivered to the client, in tangible form or electronically, or printed advertising materials",
         "treatment": "taxable"
       }
@@ -732,14 +750,17 @@
     "summary": "Wisconsin taxes installing, configuring, troubleshooting and repairing computer hardware and prewritten software, but not IT consulting, training, network assessment or data services.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Installing, setting up, configuring, troubleshooting, inspecting or repairing computer hardware or prewritten software (help-desk support for prewritten software)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Consulting and design services provided in connection with the sale of computer hardware or prewritten software",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Training, network assessment unrelated to a specific problem or sale, data conversion, recovery or backup, answering questions, web hosting",
         "treatment": "exempt"
       }

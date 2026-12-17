@@ -229,7 +229,7 @@ describe("taxability", () => {
     expect(problems([{ ...taxed, base: 0.8 }])).toBe("");
     expect(problems([{ ...taxed, base: 1 }])).not.toBe("");
     expect(problems([{ ...taxed, treatment: "exempt", base: 0.8 }])).toContain("base");
-    expect(problems([{ ...taxed, treatment: "conditional", conditions: [{ when: "Data processing", treatment: "taxable", base: 0.8 }] }])).toBe("");
+    expect(problems([{ ...taxed, treatment: "conditional", conditions: [{ when: "Data processing", treatment: "taxable", base: 0.8, resolve: { kind: "choice", topic: "service" } }, { when: "Consulting", treatment: "exempt", resolve: { kind: "choice", topic: "service" } }] }])).toBe("");
     expect(problems([{ ...taxed, treatment: "conditional", conditions: [{ when: "Consulting", treatment: "exempt", base: 0.8 }] }])).toContain("base");
   });
 

@@ -346,14 +346,17 @@
     "summary": "Advertising agency fees are exempt when the agency both prepares and places the advertisement in the media; otherwise they are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "The agency both prepares the advertisement and places it in the media (newspaper, broadcast, billboard, website)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "The advertisement (or brochure, flyer, sign, promotional item) is given to the client rather than placed in the media by the agency, even if the client later places it",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Separately billed public relations or consulting services",
         "treatment": "taxable"
       }
@@ -552,10 +555,12 @@
     "summary": "Other professional services are taxable in South Dakota unless the service is one SDCL 10-45-12.1 specifically exempts.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "The service is in a group SDCL 10-45-12.1 exempts (e.g. health services, SIC major group 80; educational or social services; security brokers; insurance agents' commissions; services of brokers and agents licensed under Title 47; vocational counseling)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Any other professional service",
         "treatment": "taxable"
       }
@@ -2661,10 +2666,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -2706,10 +2713,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -2751,10 +2760,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -2796,10 +2807,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -2841,10 +2854,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -2886,10 +2901,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -2931,10 +2948,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -2976,10 +2995,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3021,10 +3042,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3066,10 +3089,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3111,10 +3136,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3156,10 +3183,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3201,10 +3230,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3246,10 +3277,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3291,10 +3324,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3336,10 +3371,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3381,10 +3418,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3426,10 +3465,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3471,10 +3512,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3516,10 +3559,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3561,10 +3606,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3606,10 +3653,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3651,10 +3700,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3696,10 +3747,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3741,10 +3794,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3786,10 +3841,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3831,10 +3888,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3876,10 +3935,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3921,10 +3982,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }
@@ -3966,10 +4029,12 @@
     "summary": "South Dakota requires a qualifying medical device prescribed for a single human patient by a listed practitioner.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "For a single human patient, prescribed by a physician, chiropractor, optometrist, dentist, podiatrist or audiologist",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Shared equipment or prescription from a provider outside that list, without another exemption",
         "treatment": "taxable"
       }

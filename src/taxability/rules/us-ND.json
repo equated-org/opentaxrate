@@ -202,14 +202,17 @@
     "summary": "Cold deli food from a grocery is taxable if the seller mixed or combined it or provides utensils, but exempt if only cut or sold unheated by weight or volume as a single item without utensils.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more ingredients mixed or combined by the seller and sold as a unit (e.g. a packaged salad priced per container), or sold with utensils provided by the seller",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold unheated by weight or volume as a single item (deli counter by the pound) without utensils provided by the seller",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only cut, repackaged or pasteurized by the seller (e.g. cut fruit) and sold without utensils",
         "treatment": "exempt"
       }
@@ -333,10 +336,12 @@
     "summary": "A party tray is taxable prepared food in North Dakota unless it holds only items sold by weight or volume without utensils.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The tray contains prepared items (sandwiches, mixed or combined foods) or is priced as a tray rather than by weight or volume, or utensils are provided",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "The tray contains only unheated foods sold by weight or volume (sliced meats, cheese, cut fruit or vegetables) and no utensils are provided",
         "treatment": "exempt"
       }

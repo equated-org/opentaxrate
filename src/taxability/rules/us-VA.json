@@ -238,11 +238,13 @@
     "summary": "Bakery items sold without utensils: reduced 1.5% state rate when the seller qualifies for the food-for-home-consumption rate, else the full rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Packaged for home consumption and sold by a retailer whose sales of food prepared for immediate consumption are 80% or less of its gross receipts and that is not a vendor presumed to sell for immediate consumption (caterer, concession, mobile food vendor, etc.)",
         "treatment": "special_rate",
         "rate": 0.015
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant or other establishment whose prepared-food sales exceed 80% of gross receipts, by a presumed immediate-consumption vendor, or with hot food for a single price",
         "treatment": "taxable"
       }
@@ -275,10 +277,12 @@
     "summary": "Bakery items sold without utensils: exempt from the state tax from 2023 when the seller qualifies for the food-for-home-consumption rate, else the full rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Packaged for home consumption and sold by a retailer whose sales of food prepared for immediate consumption are 80% or less of its gross receipts and that is not a vendor presumed to sell for immediate consumption (caterer, concession, mobile food vendor, etc.)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant or other establishment whose prepared-food sales exceed 80% of gross receipts, by a presumed immediate-consumption vendor, or with hot food for a single price",
         "treatment": "taxable"
       }
@@ -396,11 +400,13 @@
     "summary": "Cold food sold to go by a restaurant: reduced 1.5% state rate when the seller qualifies for the food-for-home-consumption rate, else the full rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Packaged for home consumption and sold by a retailer whose sales of food prepared for immediate consumption are 80% or less of its gross receipts and that is not a vendor presumed to sell for immediate consumption (caterer, concession, mobile food vendor, etc.)",
         "treatment": "special_rate",
         "rate": 0.015
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant or other establishment whose prepared-food sales exceed 80% of gross receipts, by a presumed immediate-consumption vendor, or with hot food for a single price",
         "treatment": "taxable"
       }
@@ -438,10 +444,12 @@
     "summary": "Cold food sold to go by a restaurant: exempt from the state tax from 2023 when the seller qualifies for the food-for-home-consumption rate, else the full rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Packaged for home consumption and sold by a retailer whose sales of food prepared for immediate consumption are 80% or less of its gross receipts and that is not a vendor presumed to sell for immediate consumption (caterer, concession, mobile food vendor, etc.)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant or other establishment whose prepared-food sales exceed 80% of gross receipts, by a presumed immediate-consumption vendor, or with hot food for a single price",
         "treatment": "taxable"
       }
@@ -529,11 +537,13 @@
     "summary": "A cold party platter to go: reduced 1.5% state rate when the seller qualifies for the food-for-home-consumption rate, else the full rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Packaged for home consumption and sold by a retailer whose sales of food prepared for immediate consumption are 80% or less of its gross receipts and that is not a vendor presumed to sell for immediate consumption (caterer, concession, mobile food vendor, etc.)",
         "treatment": "special_rate",
         "rate": 0.015
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant or other establishment whose prepared-food sales exceed 80% of gross receipts, by a presumed immediate-consumption vendor, or with hot food for a single price",
         "treatment": "taxable"
       }
@@ -571,10 +581,12 @@
     "summary": "A cold party platter to go: exempt from the state tax from 2023 when the seller qualifies for the food-for-home-consumption rate, else the full rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Packaged for home consumption and sold by a retailer whose sales of food prepared for immediate consumption are 80% or less of its gross receipts and that is not a vendor presumed to sell for immediate consumption (caterer, concession, mobile food vendor, etc.)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant or other establishment whose prepared-food sales exceed 80% of gross receipts, by a presumed immediate-consumption vendor, or with hot food for a single price",
         "treatment": "taxable"
       }
@@ -613,11 +625,13 @@
     "summary": "A cold sandwich sold to go: reduced 1.5% state rate when the seller qualifies for the food-for-home-consumption rate, else the full rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Packaged for home consumption and sold by a retailer whose sales of food prepared for immediate consumption are 80% or less of its gross receipts and that is not a vendor presumed to sell for immediate consumption (caterer, concession, mobile food vendor, etc.)",
         "treatment": "special_rate",
         "rate": 0.015
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant or other establishment whose prepared-food sales exceed 80% of gross receipts, by a presumed immediate-consumption vendor, or with hot food for a single price",
         "treatment": "taxable"
       }
@@ -655,10 +669,12 @@
     "summary": "A cold sandwich sold to go: exempt from the state tax from 2023 when the seller qualifies for the food-for-home-consumption rate, else the full rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Packaged for home consumption and sold by a retailer whose sales of food prepared for immediate consumption are 80% or less of its gross receipts and that is not a vendor presumed to sell for immediate consumption (caterer, concession, mobile food vendor, etc.)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant or other establishment whose prepared-food sales exceed 80% of gross receipts, by a presumed immediate-consumption vendor, or with hot food for a single price",
         "treatment": "taxable"
       }
@@ -925,10 +941,12 @@
     "summary": "Prewritten software is taxable when delivered on a tangible medium and exempt when delivered only electronically.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Delivered (or any copy, including a backup, furnished) on disk, tape, CD or other tangible medium",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "software"},
         "when": "Delivered only electronically, with no tangible medium furnished",
         "treatment": "exempt"
       }
@@ -1072,11 +1090,13 @@
     "summary": "Bakery items sold without utensils: only the 1% local option tax when the seller qualifies for the food-for-home-consumption rate, else the full local and regional rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Packaged for home consumption and sold by a retailer whose sales of food prepared for immediate consumption are 80% or less of its gross receipts and that is not a vendor presumed to sell for immediate consumption (caterer, concession, mobile food vendor, etc.)",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant or other establishment whose prepared-food sales exceed 80% of gross receipts, by a presumed immediate-consumption vendor, or with hot food for a single price",
         "treatment": "taxable"
       }
@@ -1161,11 +1181,13 @@
     "summary": "Cold food sold to go by a restaurant: only the 1% local option tax when the seller qualifies for the food-for-home-consumption rate, else the full local and regional rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Packaged for home consumption and sold by a retailer whose sales of food prepared for immediate consumption are 80% or less of its gross receipts and that is not a vendor presumed to sell for immediate consumption (caterer, concession, mobile food vendor, etc.)",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant or other establishment whose prepared-food sales exceed 80% of gross receipts, by a presumed immediate-consumption vendor, or with hot food for a single price",
         "treatment": "taxable"
       }
@@ -1208,11 +1230,13 @@
     "summary": "A cold party platter to go: only the 1% local option tax when the seller qualifies for the food-for-home-consumption rate, else the full local and regional rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Packaged for home consumption and sold by a retailer whose sales of food prepared for immediate consumption are 80% or less of its gross receipts and that is not a vendor presumed to sell for immediate consumption (caterer, concession, mobile food vendor, etc.)",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant or other establishment whose prepared-food sales exceed 80% of gross receipts, by a presumed immediate-consumption vendor, or with hot food for a single price",
         "treatment": "taxable"
       }
@@ -1255,11 +1279,13 @@
     "summary": "A cold sandwich sold to go: only the 1% local option tax when the seller qualifies for the food-for-home-consumption rate, else the full local and regional rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Packaged for home consumption and sold by a retailer whose sales of food prepared for immediate consumption are 80% or less of its gross receipts and that is not a vendor presumed to sell for immediate consumption (caterer, concession, mobile food vendor, etc.)",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant or other establishment whose prepared-food sales exceed 80% of gross receipts, by a presumed immediate-consumption vendor, or with hot food for a single price",
         "treatment": "taxable"
       }
@@ -1442,10 +1468,12 @@
     "summary": "Separately stated repair and clothing-alteration labor is exempt; an unseparated parts-and-labor repair charge is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Repair invoice includes parts/materials not separately stated, itemized or segregated at a fixed or retail price",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "Repair or alteration labor separately stated from parts and materials",
         "treatment": "exempt"
       }
@@ -1523,11 +1551,13 @@
     "summary": "Disposable diapers bear 1.5% state tax in Virginia. Reusable cloth diapers bear the general rate.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"diaper": "disposable"}]},
         "when": "Disposable diapers",
         "treatment": "special_rate",
         "rate": 0.015
       },
       {
+        "resolve": {"kind": "facts", "match": [{"diaper": "reusable_cloth"}]},
         "when": "Reusable cloth diapers",
         "treatment": "taxable"
       }
@@ -1564,10 +1594,12 @@
     "summary": "Disposable diapers are exempt from Virginia state sales tax. Reusable cloth diapers bear the general rate.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"diaper": "disposable"}]},
         "when": "Disposable diapers",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"diaper": "reusable_cloth"}]},
         "when": "Reusable cloth diapers",
         "treatment": "taxable"
       }
@@ -1599,11 +1631,13 @@
     "summary": "Disposable diapers bear only Virginia’s 1% local option tax. Regional and additional local rates do not apply. Reusable cloth diapers bear the general rate.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"diaper": "disposable"}]},
         "when": "Disposable diapers",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "facts", "match": [{"diaper": "reusable_cloth"}]},
         "when": "Reusable cloth diapers",
         "treatment": "taxable"
       }
@@ -1641,11 +1675,13 @@
     "summary": "Disposable diapers bear 1.5% state tax in Virginia. Reusable cloth diapers bear the general rate.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"diaper": "disposable"}]},
         "when": "Disposable diapers",
         "treatment": "special_rate",
         "rate": 0.015
       },
       {
+        "resolve": {"kind": "facts", "match": [{"diaper": "reusable_cloth"}]},
         "when": "Reusable cloth diapers",
         "treatment": "taxable"
       }
@@ -1682,10 +1718,12 @@
     "summary": "Disposable diapers are exempt from Virginia state sales tax. Reusable cloth diapers bear the general rate.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"diaper": "disposable"}]},
         "when": "Disposable diapers",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"diaper": "reusable_cloth"}]},
         "when": "Reusable cloth diapers",
         "treatment": "taxable"
       }
@@ -1717,11 +1755,13 @@
     "summary": "Disposable diapers bear only Virginia’s 1% local option tax. Regional and additional local rates do not apply. Reusable cloth diapers bear the general rate.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"diaper": "disposable"}]},
         "when": "Disposable diapers",
         "treatment": "special_rate",
         "rate": 0.01
       },
       {
+        "resolve": {"kind": "facts", "match": [{"diaper": "reusable_cloth"}]},
         "when": "Reusable cloth diapers",
         "treatment": "taxable"
       }

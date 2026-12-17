@@ -177,10 +177,12 @@
     "summary": "Bakery items sold for home consumption (whole loaves and cakes) are exempt from the state tax even from a café or deli-bakery; single servings sold with drinks for eating there are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold for home consumption by the loaf or whole cake or tray (picked up, or delivered to a private residence), not for a party or gathering held at or near the seller, whether the seller is a store or sells ready-to-eat food (a coffee shop's whole sheet cake)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold as individual items (a slice of cake, a single muffin) by a business or location that holds itself out as selling ready-to-eat food for immediate consumption; for a party or gathering held at or near the seller; delivered to a location other than a private residence; or through a vending machine",
         "treatment": "taxable"
       }
@@ -228,10 +230,12 @@
     "summary": "Cold prepared food from a grocery is exempt from the state tax when sold for home consumption, and taxable from a deli area that holds itself out as selling food for immediate consumption.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold for home consumption by a grocery, convenience or similar store authorized to accept food stamps, from a location not holding itself out as selling ready-to-eat food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold from a business or identifiable location that holds itself out as selling ready-to-eat food for immediate consumption (hot food, seating, utensils), or through a vending machine",
         "treatment": "taxable"
       }
@@ -345,10 +349,12 @@
     "summary": "A cold platter or tray is exempt from the state tax when sold for home consumption, even by a seller of ready-to-eat food such as a coffee shop; taxable when sold for a party or gathering at or near the seller, delivered to a location other than a private residence, or through a vending machine.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold for home consumption: picked up, or delivered to a private residence, and not for a party or gathering held at or near the seller, whether the seller is a store or sells ready-to-eat food (a coffee shop's tray)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold for a party or gathering held at or near the seller, delivered to a location other than a private residence, or through a vending machine",
         "treatment": "taxable"
       }
@@ -396,10 +402,12 @@
     "summary": "A cold sandwich is exempt from the state tax when sold for home consumption by a grocery, and taxable from a deli counter, restaurant or other place selling for immediate consumption.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "A packaged cold sandwich sold for home consumption by a grocery or convenience store not holding that location out as selling ready-to-eat food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold from a business or identifiable location that holds itself out as selling ready-to-eat food for immediate consumption (hot food, seating, utensils), or through a vending machine",
         "treatment": "taxable"
       }
@@ -432,10 +440,12 @@
     "summary": "Soft drinks, as SNAP-eligible food sold for home consumption, are exempt from the 6% state sales tax from November 1, 2007; local taxes may apply.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "sold for home consumption",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold from a business or identifiable location that holds itself out as selling ready-to-eat food for immediate consumption (hot food, seating, utensils), or through a vending machine",
         "treatment": "taxable"
       }
@@ -468,10 +478,12 @@
     "summary": "Food assembled for the buyer to cook at home is exempt from the South Carolina state tax as unprepared food when sold for home consumption by a grocery or similar store, and taxable from a location that holds itself out as selling ready-to-eat food.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold for home consumption by a grocery, convenience or similar store authorized to accept food stamps, from a location not holding itself out as selling ready-to-eat food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold from a business or identifiable location that holds itself out as selling ready-to-eat food for immediate consumption (hot food, seating, utensils), or through a vending machine",
         "treatment": "taxable"
       }
@@ -553,10 +565,12 @@
     "summary": "Custom software, and modifying canned software, is taxable when delivered on a tangible medium and not taxed when delivered only electronically.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "physical"}]},
         "when": "Delivered on a disk, tape or other tangible medium (any part)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "download_only"}]},
         "when": "Delivered only electronically, with no part in tangible form",
         "treatment": "exempt"
       }
@@ -584,10 +598,12 @@
     "summary": "Canned software is taxable when delivered on a tangible medium and not taxed when delivered only electronically.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "physical"}, {"softwareDelivery": "load_and_leave"}]},
         "when": "Delivered on a disk, tape or other tangible medium, or by 'load and leave' (any part, including backups)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "download_only"}]},
         "when": "Delivered only electronically, with no part delivered in tangible form",
         "treatment": "exempt"
       }
@@ -637,18 +653,22 @@
     "summary": "Local tax on a delivery charge follows the goods: delivery of unprepared food exempt only from the state tax is taxed where the local taxes tax that food; delivery of goods exempt from local taxes too isn't.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Goods exempt from the local sales taxes at the place as well as the state tax (e.g. manufacturing machinery)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Unprepared food exempt from the state tax, where every local sales tax at the place exempts unprepared food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Unprepared food exempt from the state tax, where no local sales tax at the place exempts unprepared food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Unprepared food exempt from the state tax, where some of the place's local sales taxes exempt it and others don't (the place's unprepared-food rate in ST-575)",
         "treatment": "special_rate"
       }
@@ -681,14 +701,17 @@
     "summary": "Local sales taxes apply unless the local tax law exempts unprepared food; it depends on the place.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "every local sales tax at the place exempts unprepared food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "no local sales tax at the place exempts unprepared food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "some of the place's local sales taxes exempt unprepared food and others don't (the place's unprepared-food rate in ST-575)",
         "treatment": "special_rate"
       }
@@ -721,14 +744,17 @@
     "summary": "Local sales taxes apply unless the local tax law exempts unprepared food; it depends on the place.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "every local sales tax at the place exempts unprepared food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "no local sales tax at the place exempts unprepared food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "some of the place's local sales taxes exempt unprepared food and others don't (the place's unprepared-food rate in ST-575)",
         "treatment": "special_rate"
       }
@@ -761,18 +787,22 @@
     "summary": "Local taxes: taxable when sold for immediate consumption; when sold for home consumption, as the place's local unprepared-food treatment says.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold as individual items (a slice of cake, a single muffin) by a business or location that holds itself out as selling ready-to-eat food for immediate consumption; for a party or gathering held at or near the seller; delivered to a location other than a private residence; or through a vending machine",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption by the loaf or whole cake or tray, not for a party or gathering held at or near the seller or delivered to a non-residential location, whether the seller is a store or sells ready-to-eat food, and every local sales tax at the place exempts unprepared food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption by the loaf or whole cake or tray, not for a party or gathering held at or near the seller or delivered to a non-residential location, whether the seller is a store or sells ready-to-eat food, and no local sales tax at the place exempts unprepared food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption by the loaf or whole cake or tray, not for a party or gathering held at or near the seller or delivered to a non-residential location, whether the seller is a store or sells ready-to-eat food, and some of the place's local sales taxes exempt unprepared food and others don't (the place's unprepared-food rate in ST-575)",
         "treatment": "special_rate"
       }
@@ -825,18 +855,22 @@
     "summary": "Local taxes: taxable when sold for immediate consumption; when sold for home consumption, as the place's local unprepared-food treatment says.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold from a business or identifiable location that holds itself out as selling ready-to-eat food for immediate consumption (hot food, seating, utensils), or through a vending machine",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption by a grocery, convenience or similar store authorized to accept food stamps, from a location not holding itself out as selling ready-to-eat food, and every local sales tax at the place exempts unprepared food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption by a grocery, convenience or similar store authorized to accept food stamps, from a location not holding itself out as selling ready-to-eat food, and no local sales tax at the place exempts unprepared food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption by a grocery, convenience or similar store authorized to accept food stamps, from a location not holding itself out as selling ready-to-eat food, and some of the place's local sales taxes exempt unprepared food and others don't (the place's unprepared-food rate in ST-575)",
         "treatment": "special_rate"
       }
@@ -874,18 +908,22 @@
     "summary": "Local taxes: taxable when sold for immediate consumption; when sold for home consumption, as the place's local unprepared-food treatment says.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for a party or gathering held at or near the seller, delivered to a location other than a private residence, or through a vending machine",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption (picked up, or delivered to a private residence), not for a party or gathering held at or near the seller, whether the seller is a store or sells ready-to-eat food (a coffee shop's tray), and every local sales tax at the place exempts unprepared food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption (picked up, or delivered to a private residence), not for a party or gathering held at or near the seller, whether the seller is a store or sells ready-to-eat food (a coffee shop's tray), and no local sales tax at the place exempts unprepared food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption (picked up, or delivered to a private residence), not for a party or gathering held at or near the seller, whether the seller is a store or sells ready-to-eat food (a coffee shop's tray), and some of the place's local sales taxes exempt unprepared food and others don't (the place's unprepared-food rate in ST-575)",
         "treatment": "special_rate"
       }
@@ -938,18 +976,22 @@
     "summary": "Local taxes: taxable when sold for immediate consumption; when sold for home consumption, as the place's local unprepared-food treatment says.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold from a business or identifiable location that holds itself out as selling ready-to-eat food for immediate consumption (hot food, seating, utensils), or through a vending machine",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "A packaged cold sandwich sold for home consumption by a grocery or convenience store not holding that location out as selling ready-to-eat food, and every local sales tax at the place exempts unprepared food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "A packaged cold sandwich sold for home consumption by a grocery or convenience store not holding that location out as selling ready-to-eat food, and no local sales tax at the place exempts unprepared food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "A packaged cold sandwich sold for home consumption by a grocery or convenience store not holding that location out as selling ready-to-eat food, and some of the place's local sales taxes exempt unprepared food and others don't (the place's unprepared-food rate in ST-575)",
         "treatment": "special_rate"
       }
@@ -987,18 +1029,22 @@
     "summary": "Local sales taxes apply unless the local tax law exempts unprepared food; it depends on the place.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold from a business or identifiable location that holds itself out as selling ready-to-eat food for immediate consumption (hot food, seating, utensils), or through a vending machine",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption, and every local sales tax at the place exempts unprepared food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption, and no local sales tax at the place exempts unprepared food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption, and some of the place's local sales taxes exempt unprepared food and others don't (the place's unprepared-food rate in ST-575)",
         "treatment": "special_rate"
       }
@@ -1036,18 +1082,22 @@
     "summary": "Local taxes: taxable when sold from a location selling food for immediate consumption; when sold for home consumption, as the place's local unprepared-food treatment says.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold from a business or identifiable location that holds itself out as selling ready-to-eat food for immediate consumption (hot food, seating, utensils), or through a vending machine",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption by a grocery, convenience or similar store authorized to accept food stamps, from a location not holding itself out as selling ready-to-eat food, and every local sales tax at the place exempts unprepared food",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption by a grocery, convenience or similar store authorized to accept food stamps, from a location not holding itself out as selling ready-to-eat food, and no local sales tax at the place exempts unprepared food",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "missing_rate"},
         "when": "Sold for home consumption by a grocery, convenience or similar store authorized to accept food stamps, from a location not holding itself out as selling ready-to-eat food, and some of the place's local sales taxes exempt unprepared food and others don't (the place's unprepared-food rate in ST-575)",
         "treatment": "special_rate"
       }
@@ -1141,18 +1191,22 @@
     "summary": "Repair labor separately agreed and separated from substantial parts is exempt; bundled repairs with substantial parts are taxable. Laundry-related alterations follow taxable laundry treatment.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repair service alone or only inconsequential consumable materials",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "separate agreements for parts and repair labor, with separation shown in invoices and records, including automobile repairs",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "taxable substantial repair parts and labor bundled without the required separation",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repairing or altering an item as part of taxable laundry/dry-cleaning service",
         "treatment": "taxable"
       }
@@ -1200,18 +1254,22 @@
     "summary": "Laundry/dry cleaning and plant rug cleaning are taxable; coin-operated laundry and independently separated in-home rug cleaning are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "laundering, dry cleaning, dyeing or pressing service, including wash-and-fold",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "customer use of coin-operated laundry or dry-cleaning machines",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "rug cleaning at cleaner’s plant",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "rug/carpet cleaning solely at customer home/business, or separately accounted for from plant work under 117-303.2",
         "treatment": "exempt"
       }

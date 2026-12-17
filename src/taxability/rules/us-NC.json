@@ -54,10 +54,12 @@
     "summary": "In North Carolina, installing carpet or other floor covering that replaces an existing one is a taxable repair, maintenance and installation service; flooring installed as part of new construction or another capital improvement is not taxed to the customer.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "replacing existing carpet or floor covering, as a job of its own",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "construction"},
         "when": "installed as part of new construction, a reconstruction or another capital improvement",
         "treatment": "exempt"
       }
@@ -222,10 +224,12 @@
     "summary": "Bakery items are qualifying food only from an artisan bakery selling without utensils; baked by other retailers they are prepared food at the full rates.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold without eating utensils by an artisan bakery (over 80% of gross receipts from bakery items, and gross receipts within the statutory cap)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Baked (ingredients combined) by any other retailer, such as a grocery or restaurant, or sold with utensils",
         "treatment": "taxable"
       }
@@ -253,10 +257,12 @@
     "summary": "Cold deli food the retailer mixes or combines is prepared food (full rates); food it only slices or repackages is qualifying food (2% local only).",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Two or more foods mixed or combined by the retailer for sale as one item (deli salads, including by the pound), or sold with the retailer's utensils",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only sliced, repackaged or pasteurized by the retailer (sliced meats or cheese, cut fruit of one kind)",
         "treatment": "exempt"
       }
@@ -426,10 +432,12 @@
     "summary": "Food a North Carolina retailer assembles for the buyer to cook is prepared food (taxable) unless it contains raw eggs, fish, meat or poultry the buyer must cook, which stays qualifying food, exempt from the state tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Contains raw eggs, fish, meat or poultry that the buyer must cook (seasoned, marinated or stuffed raw meat or fish, raw kebabs, a pizza topped with raw meat)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Combined by the seller with no raw animal food needing cooking (a take-and-bake pizza of cheese, vegetables or cured meats; a meal kit of combined ingredients)",
         "treatment": "taxable"
       }
@@ -484,10 +492,12 @@
     "summary": "North Carolina taxes only tangible property, certain digital property and a short list of specified services; professional services are not among them.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service the state's law doesn't list as taxable",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "a service NC's law lists as taxable (an enumerated service, such as investment counseling or credit reporting where listed)",
         "treatment": "taxable"
       }
@@ -537,10 +547,12 @@
     "summary": "An advertising agency's professional services (advice, concept, production and media placement, or a research report) are not taxed in North Carolina if separately stated; charges tied to printed or digital items it sells the client are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Professional services for advertising the agency places in the media, or research or consulting resulting only in a report, separately stated on the invoice",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Charges (creative time, commissions, retainers, consultation) for producing items the agency sells to the client (brochures, catalogs, signs, photographs, digital audiovisual works), even if separately stated; or professional charges not separately stated",
         "treatment": "taxable"
       }
@@ -595,10 +607,12 @@
     "summary": "Interior design services are not taxed in North Carolina when sold alone or separately stated; design charges bundled into the designer's sale of furnishings without being separately stated are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Design services sold with the designer's sale of furnishings or other items, not separately stated on the invoice",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Design services separately stated, or sold without any sale of items",
         "treatment": "exempt"
       }
@@ -658,10 +672,12 @@
     "summary": "IT services in North Carolina are taxable when they repair, maintain or install computer hardware or software; consulting and training on software, and information services, are not.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Repair, maintenance or installation of computer hardware or software (including set-up, configuration and upgrades), or a service contract for them",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Consulting or training only, on how to use software, or an information service",
         "treatment": "exempt"
       }
@@ -804,15 +820,18 @@
     "summary": "Local tax on a delivery charge follows the goods: delivery of qualifying food bears the 2% food rate in the county's general local part; delivery of goods exempt from every sales tax is not taxed.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Qualifying food (exempt from the state rate only), the local part carrying the county's general local sales tax (Articles 39, 40 and 42, with any Article 46 tax in the same part)",
         "treatment": "special_rate",
         "rate": 0.02
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Qualifying food, a transit tax (Article 43) or other additional local part",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Goods exempt from local sales taxes as well as the state tax (not qualifying food)",
         "treatment": "exempt"
       }
@@ -850,11 +869,13 @@
     "summary": "Qualifying food bears a 2.00% local rate, from the county's general local taxes; transit and other local taxes don't apply.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "the local part carrying the county's general local sales tax (Articles 39, 40 and 42, with any Article 46 tax in the same part)",
         "treatment": "special_rate",
         "rate": 0.02
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "a transit tax (Article 43) or other additional local part",
         "treatment": "exempt"
       }
@@ -887,15 +908,18 @@
     "summary": "Local tax: the 2% local food rate on an artisan bakery's items sold without utensils; full local and transit rates otherwise.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Not from an artisan bakery, or sold with utensils (prepared food): every local part",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Artisan bakery item sold without utensils: the local part carrying the county's general local sales tax (Articles 39, 40 and 42, with any Article 46 tax in the same part)",
         "treatment": "special_rate",
         "rate": 0.02
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Artisan bakery item sold without utensils: a transit tax (Article 43) or other additional local part",
         "treatment": "exempt"
       }
@@ -928,15 +952,18 @@
     "summary": "Local tax: full local and transit rates on prepared deli food; the 2% local food rate on food only sliced or repackaged.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Mixed or combined by the retailer, or sold with its utensils (prepared food): every local part",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Only sliced or repackaged (qualifying food): the local part carrying the county's general local sales tax (Articles 39, 40 and 42, with any Article 46 tax in the same part)",
         "treatment": "special_rate",
         "rate": 0.02
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Only sliced or repackaged (qualifying food): a transit tax (Article 43) or other additional local part",
         "treatment": "exempt"
       }
@@ -969,15 +996,18 @@
     "summary": "Local tax: full local and transit rates when the assembled item is prepared food; the 2% local food rate when it contains raw animal food the buyer must cook.",
     "conditions": [
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Combined by the seller with no raw animal food needing cooking (a take-and-bake pizza of cheese, vegetables or cured meats; a meal kit of combined ingredients): every local part",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Contains raw eggs, fish, meat or poultry the buyer must cook (qualifying food): the local part carrying the county's general local sales tax (Articles 39, 40 and 42, with any Article 46 tax in the same part)",
         "treatment": "special_rate",
         "rate": 0.02
       },
       {
+        "resolve": {"kind": "jurisdiction", "reason": "local_rule"},
         "when": "Contains raw eggs, fish, meat or poultry the buyer must cook (qualifying food): a transit tax (Article 43) or other additional local part",
         "treatment": "exempt"
       }
@@ -1032,11 +1062,13 @@
     "summary": "Beer and wine bear general sales tax; packaged spirituous liquor bears the 7% combined general rate.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "Closed-container spirituous liquor, including antique spirituous liquor",
         "treatment": "special_rate",
         "rate": 0.07
       },
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "Beer, malt beverages or wine",
         "treatment": "taxable"
       }
@@ -1069,10 +1101,12 @@
     "summary": "General local/transit tax applies to beer and wine; packaged spirits at the combined general rate have no additional local tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "Packaged spirituous liquor taxed at the 7% combined general rate",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "beverage_sale"},
         "when": "Beer, malt beverages or wine",
         "treatment": "taxable"
       }
@@ -1144,10 +1178,12 @@
     "summary": "Repair and maintenance work on goods and motor vehicles is taxable; clothing alterations and repairs are exempt except belts, shoes and work included in clothing rentals.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Alteration or repair of clothing other than belts and shoes, not part of a taxable clothing rental",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repair or maintenance of other goods, including motor vehicles",
         "treatment": "taxable"
       }
@@ -1185,14 +1221,17 @@
     "summary": "Laundry, dry cleaning, rug cleaning and full-service vehicle cleaning are taxable; self-service laundry machines and self-service or limited-service vehicle washes are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Coin-, token- or card-operated washing machines, extractors and dryers",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Self-service vehicle wash or vacuum, or limited-service mechanical vehicle wash with only payment, guidance, low-pressure chemical spray or protective tape/cover assistance",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Other laundry, dry cleaning, rug cleaning or full-service vehicle cleaning",
         "treatment": "taxable"
       }
@@ -1235,14 +1274,17 @@
     "summary": "Customer-owned goods engraving is exempt with ownership records; clothing embroidery is exempt, while embroidery on other goods and listed painting, laminating and binding services are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Engraving customer-owned property not bought at the time of engraving, with retained ownership records",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Embroidery on clothing, other than belts/shoes or work included in taxable clothing rental receipts",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Embroidery on goods other than clothing, painting tangible goods, laminating or book binding",
         "treatment": "taxable"
       }

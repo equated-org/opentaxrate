@@ -58,22 +58,27 @@
     "summary": "A separately stated delivery charge on taxable goods is exempt when the goods ship from a point in Saskatchewan, and taxable when they ship from outside the province.",
     "conditions": [
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery of taxable goods from a supply point in Saskatchewan (including Lloydminster AB and Flin Flon MB), described as shipping, handling or delivery, reasonable, and separate from the selling price",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery of taxable goods from a supply point outside Saskatchewan",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery of PST-exempt goods",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery charge for prepared take-out food, charged separately from the taxable pick-up price (from April 1, 2017)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "calculation", "reason": "allocation"},
         "when": "Delivery charge forming part of a rental or lease, or of a real property service contract",
         "treatment": "taxable"
       }
@@ -128,10 +133,12 @@
     "summary": "A separately stated delivery charge on taxable goods is exempt when the goods ship from a point in Saskatchewan, and taxable when they ship from outside the province.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "the goods ship from a supply point in Saskatchewan and the charge is reasonable, described as delivery, and separate from the selling price",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "the goods ship from a supply point outside Saskatchewan, or the charge is not separately stated",
         "treatment": "taxable"
       }
@@ -303,10 +310,12 @@
     "summary": "Since April 1, 2017, single-serving sweetened baked goods (under 230 g) sold in quantities of fewer than six are taxable; bread products and larger quantities stay exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "sweetened baked goods in single servings (under 230 g) sold in quantities of fewer than six, or a bakery item heated for consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "bread products without sweetened filling or coating (bagels, croissants, rolls), whole cakes and pies, or six or more single servings",
         "treatment": "exempt"
       }
@@ -339,10 +348,12 @@
     "summary": "Since April 1, 2017, a grocery's salads and other food ready for immediate consumption are taxable, as for GST, but cold cooked food from unheated shelves for reheating at home stays exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "a salad, or other prepared food sold in a form for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "cold cooked food sold from unheated or refrigerated shelves to be reheated by the buyer, or meats and cheese by weight",
         "treatment": "exempt"
       }
@@ -402,10 +413,12 @@
     "summary": "Since April 1, 2017, food served at a restaurant or other eating establishment is taxable, as for GST; a basic-grocery item eaten at a store that isn't such an establishment stays exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "served by a restaurant or other eating establishment, or the item is heated, a sandwich, salad, platter, snack food or other item taxable for GST",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "the seller is not a restaurant-type establishment and the item is otherwise a basic grocery",
         "treatment": "exempt"
       }
@@ -509,10 +522,12 @@
     "summary": "Since April 1, 2017, soft drinks follow the GST: carbonated drinks and fruit drinks under 25% juice are taxable in any size, other sweetened drinks are taxable in single servings (under 600 mL).",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "a carbonated beverage, a fruit-flavoured beverage with less than 25% natural juice, or any other sweetened beverage in a single serving under 600 mL",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "a non-carbonated, non-fruit-flavoured sweetened beverage in a container of 600 mL or more or a multipack, as for GST",
         "treatment": "exempt"
       }
@@ -627,34 +642,42 @@
     "summary": "Saskatchewan PST applies to listed professional services (legal, accounting and bookkeeping, engineering, architecture), but general management and business consulting is not taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Legal services relating to Saskatchewan",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Accounting or bookkeeping services relating to Saskatchewan",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Engineering, geoscience or architectural services for site-specific facilities in Saskatchewan",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Computer consulting that includes creating or modifying software or other taxable computer services",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Fees or commissions of a registered real estate agent or broker on a completed sale or lease of land or a building in Saskatchewan, other than the sale of a new home",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Fees or commissions of a real estate agent or broker on the sale of a new home (a new single family dwelling or condominium)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "General consulting and advisory services (management consulting, marketing strategy, business plans) not included in a sale of taxable goods or services",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Any other professional service not on the Act's list of taxable services",
         "treatment": "exempt"
       }
@@ -752,10 +775,12 @@
     "summary": "Advertising services are on Saskatchewan's list of taxable services.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "advertising services other than placement: design, layout, production and similar",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "charges for placing advertising in the media (newspapers, magazines, television, radio, billboards, the Internet), shown separately on the invoice",
         "treatment": "exempt"
       }
@@ -832,14 +857,17 @@
     "summary": "Engineering and architectural services are taxable when site-specific to land or property in Saskatchewan; other engineering and architectural work is not.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "the services are site-specific: intended to have a material effect on land or tangible personal property in Saskatchewan",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "the services are not site-specific to Saskatchewan (e.g. for a project outside the province, or not tied to a site)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "the services are in the nature of feasibility studies, environmental studies, or general consulting or advisory services, wherever the project is",
         "treatment": "exempt"
       }
@@ -993,10 +1021,12 @@
     "summary": "Saskatchewan exempted qualifying children’s clothing and footwear for children age 17 and under before April 2017.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Qualifying children’s clothing and footwear in children’s sizes, or adult sizes for children age 17 or under with exemption certificate",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Other ordinary adult clothing and footwear",
         "treatment": "taxable"
       }
@@ -1084,18 +1114,22 @@
     "summary": "Saskatchewan taxes adult and children’s clothing and footwear; personal-use used goods receive a $300 per-item deduction.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "New clothing, footwear or wearable accessories/gear",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Used goods bought by an individual for personal use, price $300 or less per item",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Used personal-use goods priced over $300 per item: PST on the selling price less $300 (or trade-in value if greater)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "Used goods for commercial use: no $300 deduction",
         "treatment": "taxable"
       }
@@ -1160,10 +1194,12 @@
     "summary": "Saskatchewan taxes repair and maintenance labour on tangible goods, including vehicles, appliances and clothing alterations; repairs to exempt equipment are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repairs to exempt equipment, including qualifying farm implements or medical equipment",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "repair, maintenance or alteration of ordinary taxable goods",
         "treatment": "taxable"
       }
@@ -1201,18 +1237,22 @@
     "summary": "Saskatchewan taxes laundry and dry cleaning but exempts coin-operated self-serve laundry and standalone cleaning or vacuuming of equipment, furniture or vehicles.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "self-serve coin-operated laundry",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "laundry or dry cleaning of clothing, bedding, drapes, blinds, rugs or similar items, other than exempt self-serve coin-operated laundry",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "standalone cleaning or vacuuming of equipment, furniture or vehicles, separate from and unrelated to repair",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "cleaning of taxable goods forming part of a taxable repair",
         "treatment": "taxable"
       }

@@ -517,9 +517,10 @@ maintain() {
       out=$dir/taxability/check.txt
       mkdir -p "$dir/taxability"
       DATABASE_URL=$url pnpm -s ingest --kind taxability > "$out" 2>&1 || { cat "$out" >&2; die "The rule files don't load."; }
+      DATABASE_URL=$url pnpm -s tsx scripts/check-tax-decisions.mts --loaded >> "$out" 2>&1 || { cat "$out" >&2; die "Incomplete taxability decisions."; }
       npx tsx src/cli.ts taxability verify --since "${MAINT_BASE:-origin/main}" >> "$out" 2>&1 ||
         { cat "$out" >&2; die "A changed rule's citation doesn't check: $out."; }
-      pnpm -s vitest run test/taxability.test.ts test/product-matrix.test.ts test/item-exceptions.test.ts test/health-products.test.ts test/dated-rates.test.ts >> "$out" 2>&1 || { tail -20 "$out" >&2; die "Taxability regression tests failed."; }
+      pnpm -s vitest run test/tax-decisions.test.ts test/taxability.test.ts test/product-matrix.test.ts test/item-exceptions.test.ts test/health-products.test.ts test/dated-rates.test.ts >> "$out" 2>&1 || { tail -20 "$out" >&2; die "Taxability regression tests failed."; }
       # One scoring: the case set's fingerprint and every wrong case's id.
       gate=$(DATABASE_URL=$url scripts/bench taxability --gate) || die "The taxability benchmark didn't score."
       now=$(echo "$gate" | cut -d' ' -f3- | wc -w)

@@ -72,10 +72,12 @@
     "summary": "A separately stated delivery charge the buyer may choose is not taxed in Missouri; delivery the buyer must pay as part of the price, and handling charges, are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "Separately stated delivery the buyer is not required to buy (could pick up or arrange its own carrier)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "Delivery the buyer must pay as a condition of the sale, or a handling or combined shipping-and-handling charge",
         "treatment": "taxable"
       }
@@ -119,14 +121,17 @@
     "summary": "From August 28, 2017, a usual and customary delivery charge stated separately from the price isn't taxed in Missouri, whether or not the buyer could decline delivery; handling charges, and freight the seller paid to receive the goods and passes on, are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "A usual and customary charge for delivering the goods to the buyer, or to a place the buyer picks, stated separately from the price, whether or not the buyer could decline delivery",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "A charge passing on freight the seller paid to receive the goods from its own supplier (inbound freight)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "A separately stated handling charge",
         "treatment": "taxable"
       }
@@ -306,11 +311,13 @@
     "summary": "Bakery items, even warm, are qualifying food at Missouri's reduced 1.225% state rate when sold by a store under the 80% prepared-food threshold, and at the full rate when sold by a bakery or doughnut shop over it.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Bakery items, sold by a seller whose receipts from food it prepares for immediate consumption are 80% or less of its total receipts",
         "treatment": "special_rate",
         "rate": 0.01225
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by an establishment whose receipts from food it prepares for immediate consumption exceed 80% of its total receipts (restaurants, fast food, cafés, delis), other than through a vending machine",
         "treatment": "taxable"
       }
@@ -359,11 +366,13 @@
     "summary": "Cold prepared food sold to go by a store was taxed at Missouri's reduced 1.225% state rate when the seller's prepared-food receipts were 80% or less of its total, and at the full rate when over 80%.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Cold food the store prepared, sold to go, sold by a seller whose receipts from food it prepares for immediate consumption are 80% or less of its total receipts",
         "treatment": "special_rate",
         "rate": 0.01225
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by an establishment whose receipts from food it prepares for immediate consumption exceed 80% of its total receipts (restaurants, fast food, cafés, delis), other than through a vending machine",
         "treatment": "taxable"
       }
@@ -510,11 +519,13 @@
     "summary": "A cold prepared platter sold to go was taxed at Missouri's reduced 1.225% state rate when the seller's prepared-food receipts were 80% or less of its total, and at the full rate when over 80%.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "A cold prepared tray sold to go, sold by a seller whose receipts from food it prepares for immediate consumption are 80% or less of its total receipts",
         "treatment": "special_rate",
         "rate": 0.01225
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by an establishment whose receipts from food it prepares for immediate consumption exceed 80% of its total receipts (restaurants, fast food, cafés, delis), other than through a vending machine",
         "treatment": "taxable"
       }
@@ -563,11 +574,13 @@
     "summary": "A cold sandwich sold to go was taxed at Missouri's reduced 1.225% state rate when the seller's prepared-food receipts were 80% or less of its total, and at the full rate when over 80%.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "A cold sandwich sold to go, sold by a seller whose receipts from food it prepares for immediate consumption are 80% or less of its total receipts",
         "treatment": "special_rate",
         "rate": 0.01225
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by an establishment whose receipts from food it prepares for immediate consumption exceed 80% of its total receipts (restaurants, fast food, cafés, delis), other than through a vending machine",
         "treatment": "taxable"
       }
@@ -767,10 +780,12 @@
     "summary": "In Missouri, programming that adapts canned software to a customer's equipment or processes is taxable as part of the software sale, while separately stated new interfaces or custom reports are not.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Changes adapting the canned software to the customer's equipment or business processes, as part of a taxable canned-software sale",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "New interfaces with other software or custom reports not provided by the canned software, separately stated",
         "treatment": "exempt"
       }
@@ -798,10 +813,12 @@
     "summary": "Canned software is taxable in Missouri when delivered on a tangible medium and not taxable when delivered by electronic download.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "physical"}]},
         "when": "Delivered on a tangible medium (disk, CD-ROM, tape), including license fees and mandatory maintenance tied to it",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "download_only"}]},
         "when": "Delivered only by electronic download",
         "treatment": "exempt"
       }
@@ -1071,10 +1088,12 @@
     "summary": "Missouri taxes ordinary tangible-property rental receipts when the lessor did not pay tax on its purchase; receipts are exempt when tax was paid on that purchase.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"lessorPaidPurchaseTax": false}]},
         "when": "Lessor did not pay tax when purchasing the rented goods",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"lessorPaidPurchaseTax": true}]},
         "when": "Lessor paid tax when purchasing the rented goods",
         "treatment": "exempt"
       }
@@ -1146,10 +1165,12 @@
     "summary": "Missouri exempts embroidery on customer-supplied products, while fabrication or production labor is taxable even if separately stated.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Embroidery on products supplied by the customer",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Work constitutes fabrication or production labor",
         "treatment": "taxable"
       }

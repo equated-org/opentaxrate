@@ -67,10 +67,12 @@
   "summary": "A separately stated transportation, shipping or postage charge for taxable goods is not taxed in Nevada; handling, crating or packing charges are taxed even if separately stated.",
   "conditions": [
    {
+    "resolve": {"kind": "facts", "match": [{"includesHandlingOrPacking": false}]},
     "when": "The charge is only for transportation, shipping or postage",
     "treatment": "exempt"
    },
    {
+    "resolve": {"kind": "facts", "match": [{"includesHandlingOrPacking": true}]},
     "when": "The charge is, or includes, handling, packaging, crating or packing (e.g. 'shipping and handling')",
     "treatment": "taxable"
    }
@@ -252,10 +254,12 @@
   "summary": "Bakery items sold without utensils are exempt in Nevada, unless the seller's prepared-food sales exceed 75% and it makes utensils available, when they are deemed sold with utensils and taxable.",
   "conditions": [
    {
+    "resolve": {"kind": "choice", "topic": "bakery"},
     "when": "The seller's prepared-food share (NAC 372.607) is over 75% and it makes utensils available, e.g. at a kiosk or common area",
     "treatment": "taxable"
    },
    {
+    "resolve": {"kind": "choice", "topic": "bakery"},
     "when": "The seller's prepared-food share is 75% or less and it doesn't hand the buyer a utensil",
     "treatment": "exempt"
    }
@@ -304,18 +308,22 @@
   "summary": "Cold deli food is taxable in Nevada when the seller combined it and sells it by the item, or provides utensils; food only cut or repackaged, or sold unheated by weight or volume without utensils, is exempt.",
   "conditions": [
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Food the seller combined and sells by the piece or package (a packaged salad, a wrap), or that is sold with utensils the seller provides",
     "treatment": "taxable"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Food the seller only cut, repackaged or pasteurized (sliced meat or cheese, cut fruit), sold without utensils",
     "treatment": "exempt"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Food the seller combined but sells unheated by weight or volume as a single item (deli salad by the pound), without utensils",
     "treatment": "exempt"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Heated by the seller (a rotisserie chicken from the warmer)",
     "treatment": "taxable"
    }
@@ -358,30 +366,37 @@
   "summary": "Cold deli food is taxable in Nevada when the seller combined it and sells it by the item, or is deemed to provide utensils; food only cut or repackaged, sold unheated by weight or volume without utensils, or labeled four or more servings, is exempt.",
   "conditions": [
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Food the seller combined and sells by the piece or package (a packaged salad, a wrap), or that is sold with utensils the seller provides",
     "treatment": "taxable"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Food the seller only cut, repackaged or pasteurized (sliced meat or cheese, cut fruit), sold without utensils",
     "treatment": "exempt"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Food the seller combined but sells unheated by weight or volume as a single item (deli salad by the pound), without utensils",
     "treatment": "exempt"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Heated by the seller (a rotisserie chicken from the warmer)",
     "treatment": "taxable"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "A single item labeled with four or more servings per container, where the seller keeps the required records",
     "treatment": "exempt"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "The seller's prepared-food share is over 75% and it makes utensils available (deemed sold with utensils)",
     "treatment": "taxable"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "The seller's prepared-food share is 75% or less and it neither hands over a utensil nor sells food that needs a plate, bowl or cup (e.g. salad bar) (not deemed sold with utensils)",
     "treatment": "exempt"
    }
@@ -556,10 +571,12 @@
   "summary": "A party tray is taxable in Nevada when it holds food the seller combined or comes with utensils; a tray of food the seller only cut or repackaged, without utensils, is exempt.",
   "conditions": [
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "The tray holds food the seller combined (sandwiches, mixed salads), or is sold with plates, forks or napkins the seller provides",
     "treatment": "taxable"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "The seller only cut, sliced or repackaged the meat, cheese, fruit or vegetables on it and provides no utensils",
     "treatment": "exempt"
    }
@@ -597,18 +614,22 @@
   "summary": "A party tray is taxable in Nevada when it holds food the seller combined or is deemed sold with utensils; a tray of food only cut or repackaged without utensils, or one labeled four or more servings, is exempt.",
   "conditions": [
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "The tray holds food the seller combined (sandwiches, mixed salads), or is sold with plates, forks or napkins the seller provides",
     "treatment": "taxable"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "The seller only cut, sliced or repackaged the meat, cheese, fruit or vegetables on it and provides no utensils",
     "treatment": "exempt"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Sold as a single item labeled with four or more servings per container, where the seller keeps the required records",
     "treatment": "exempt"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "The seller's prepared-food share is over 75% and it makes utensils available",
     "treatment": "taxable"
    }
@@ -736,18 +757,22 @@
   "summary": "Before June 21, 2017: food a Nevada seller combined for the buyer to cook was taxable prepared food unless it contained raw meat, fish, poultry or eggs requiring cooking, or was sold unheated by weight or volume, without utensils.",
   "conditions": [
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Two or more ingredients combined by the seller and sold as a single item, none of them raw animal food requiring cooking (e.g. an unbaked cheese or vegetable pizza), not sold by weight or volume",
     "treatment": "taxable"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Contains raw eggs, fish, meat or poultry requiring cooking by the consumer to prevent food-borne illness (raw kebabs, stuffed raw meat), sold without utensils",
     "treatment": "exempt"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Sold unheated by weight or volume as a single item, without utensils",
     "treatment": "exempt"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Sold with eating utensils provided by the seller",
     "treatment": "taxable"
    }
@@ -796,10 +821,12 @@
   "summary": "Food a Nevada seller assembled for the buyer to cook (take-and-bake pizza, raw kebabs, a meal kit) is exempt food when sold without eating utensils, and taxable when the seller provides utensils.",
   "conditions": [
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Sold without eating utensils provided by the seller, and it ordinarily requires cooking (not just reheating) by the buyer",
     "treatment": "exempt"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Sold with eating utensils provided by the seller (plate, fork, napkin)",
     "treatment": "taxable"
    }
@@ -852,10 +879,12 @@
   "summary": "Food a Nevada seller assembled for the buyer to cook (take-and-bake pizza, raw kebabs, a meal kit) is exempt food when sold without eating utensils, unless the seller's prepared-food share exceeds 75% and it makes utensils available, when it is deemed sold with utensils and taxable.",
   "conditions": [
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Sold with eating utensils the seller provides, or the seller's prepared-food share (NAC 372.607) is over 75% and it makes utensils available, e.g. at a kiosk or common area",
     "treatment": "taxable"
    },
    {
+    "resolve": {"kind": "choice", "topic": "preparation"},
     "when": "Sold without utensils (the seller's prepared-food share is 75% or less, or over 75% without making utensils available), and it ordinarily requires cooking (not just reheating) by the buyer",
     "treatment": "exempt"
    }
@@ -1036,10 +1065,12 @@
   "summary": "Prewritten software on a disk or other tangible medium is taxable in Nevada; the same software delivered electronically or by load and leave is not.",
   "conditions": [
    {
+    "resolve": {"kind": "facts", "match": [{"softwareDelivery": "physical"}]},
     "when": "Delivered on tangible storage media (disk, USB drive) the buyer receives",
     "treatment": "taxable"
    },
    {
+    "resolve": {"kind": "facts", "match": [{"softwareDelivery": "download_only"}, {"softwareDelivery": "load_and_leave"}]},
     "when": "Downloaded or otherwise delivered electronically, or by load and leave",
     "treatment": "exempt"
    }
@@ -1158,10 +1189,12 @@
   "summary": "Nevada lessors elect to pay sales tax on the property’s purchase cost or collect tax on rental receipts; ordinary short- and long-term equipment rentals use the same election.",
   "conditions": [
    {
+    "resolve": {"kind": "facts", "match": [{"rentalTaxBasis": "receipts"}]},
     "when": "Lessor elects tax measured by gross lease/rental charges, including the default when no timely cost election is made",
     "treatment": "taxable"
    },
    {
+    "resolve": {"kind": "facts", "match": [{"rentalTaxBasis": "acquisition"}]},
     "when": "Lessor timely elects to pay tax on acquisition cost rather than rental receipts",
     "treatment": "exempt"
    }
@@ -1189,10 +1222,12 @@
   "summary": "Nevada exempts separately stated repair and reconditioning labor; unseparated labor is taxable when substantial parts/materials are supplied.",
   "conditions": [
    {
+    "resolve": {"kind": "choice", "topic": "repair"},
     "when": "Substantial parts/materials are furnished and labor/service charges are not separately stated",
     "treatment": "taxable"
    },
    {
+    "resolve": {"kind": "choice", "topic": "repair"},
     "when": "Repair labor separately stated from parts and materials",
     "treatment": "exempt"
    }

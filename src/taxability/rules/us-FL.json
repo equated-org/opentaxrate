@@ -40,14 +40,17 @@
     "summary": "A separately stated delivery charge on taxable goods is taxable in Florida when the buyer can't avoid it, and not taxable when the buyer could avoid it (pick up, own carrier, choice of shipping) or the goods are sold F.O.B. origin.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "The buyer could avoid the charge by its own decision: it could pick the goods up, arrange its own carrier, or choose F.O.B. origin instead",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "The goods are sold F.O.B. origin (title passes at shipment), or the records don't show where title passes (presumed F.O.B. origin)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "The seller requires the delivery and sells F.O.B. destination, so the buyer can't avoid the charge",
         "treatment": "taxable"
       }
@@ -117,10 +120,12 @@
     "summary": "Separately stated postage on taxable goods is taxable in Florida when the seller mandates mailing F.O.B. destination, and not taxable when the buyer could avoid it or the goods are sold F.O.B. origin.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "The buyer could avoid the charge (pick up, or choose another shipping method or F.O.B. origin), or the goods are sold F.O.B. origin or the records don't show where title passes",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "The seller mandates shipping by mail F.O.B. destination, so the buyer can't avoid the charge",
         "treatment": "taxable"
       }
@@ -153,10 +158,12 @@
     "summary": "A separately stated delivery charge (seller's vehicle, courier, F.O.B. destination) is taxable in Florida when the seller requires it, and not taxable when the buyer could avoid it.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "The buyer could avoid the charge by its own decision: pick up, arrange its own carrier, or choose F.O.B. origin instead",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "The seller requires the delivery and the buyer can't avoid the charge",
         "treatment": "taxable"
       }
@@ -275,18 +282,22 @@
     "summary": "Bakery items are exempt from a bakery or store without eating facilities, or sold to go; taxable when sold for eating at a bakery's tables or by a restaurant.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a bakery, pastry shop or grocery for consumption off the premises, not as a hot prepared food product",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a bakery, pastry shop or like establishment as a hot prepared food product: heated or toasted by the seller, or kept warm by a heat source (not merely still warm from the initial baking), with or without eating facilities",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold for consumption on the premises of a bakery with eating facilities",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "bakery"},
         "when": "Sold by a restaurant, lunch counter, cafeteria or like place",
         "treatment": "taxable"
       }
@@ -339,18 +350,22 @@
     "summary": "Cold food a store prepares is taxable when sold for immediate consumption; food only sliced, or prepared elsewhere and sold sealed, stays exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Prepared by the seller and sold for immediate consumption (single servings, salad bar, with utensils)",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Seafood the store cooked or smoked itself (steamed shrimp, smoked fish), sold ready to eat",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only sliced into smaller portions (deli meats and cheeses by weight)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Prepared off the premises and sold in its original sealed container",
         "treatment": "exempt"
       }
@@ -449,14 +464,17 @@
     "summary": "A party platter is taxable when it holds sandwiches or food the seller prepared for immediate consumption, and exempt when it holds only sliced meats, cheeses or food sold in sealed containers.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sandwich platters, or food the seller prepared and sold for immediate consumption",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Only sliced meats, cheeses or similar products arranged by the seller, not otherwise prepared",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a restaurant or caterer",
         "treatment": "taxable"
       }
@@ -538,10 +556,12 @@
     "summary": "Food a Florida store assembles for the buyer to cook at home is exempt as a food product; the same item sold in or by a restaurant is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold by a grocery or other store not operating as a restaurant, for cooking by the buyer away from the seller's premises (raw food kits, meal kits, take-and-bake pizza)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "preparation"},
         "when": "Sold in or by a restaurant, lunch counter, cafeteria, hotel, tavern or like place of business (e.g. unbaked pizza from a licensed restaurant)",
         "treatment": "taxable"
       }
@@ -655,10 +675,12 @@
     "summary": "Canned software is taxable on a tangible medium and exempt when only downloaded.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "physical"}]},
         "when": "Supplied on a disk or other tangible medium",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"softwareDelivery": "download_only"}]},
         "when": "Only downloaded electronically",
         "treatment": "exempt"
       }
@@ -731,10 +753,12 @@
     "summary": "Clothing and footwear are generally taxable; baby and toddler clothing and shoes marketed for children ages five and younger are permanently exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "baby and toddler clothing, apparel and shoes primarily intended for and marketed for children ages 5 and younger (sizes 5T and smaller, shoes 13T and smaller are presumed qualifying)",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "other clothing and footwear",
         "treatment": "taxable"
       }
@@ -795,10 +819,12 @@
     "summary": "Protective and sport gear is generally taxable; bicycle helmets marketed for youth are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "a bicycle helmet marketed for youth",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "other protective or sport equipment",
         "treatment": "taxable"
       }
@@ -831,10 +857,12 @@
     "summary": "Protective and sport gear is generally taxable; all bicycle helmets and qualifying life jackets are exempt.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "a bicycle helmet, or a US Coast Guard approved personal flotation device intended to be worn by a person to provide buoyancy in water",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "clothing"},
         "when": "other protective or sport equipment",
         "treatment": "taxable"
       }
@@ -926,14 +954,17 @@
     "summary": "Repairs with any incorporated parts or materials are taxable in full; documented labor-only repairs are exempt, with listed taxable work such as clothing alterations.",
     "conditions": [
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Repairer supplies any parts or materials incorporated into or attached to the item, even if labor is separately stated",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Documented labor-only repair with no incorporated or attached materials, other than work specifically listed as taxable",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "research", "reason": "statutory_scope"},
         "when": "Clothing alterations or repairs; furniture refinishing, restoration or upholstering; mattress renovation, lubrication service or flat-tire repair",
         "treatment": "taxable"
       }
@@ -986,10 +1017,12 @@
     "summary": "Laundry and dry cleaning are exempt from general sales tax; plain car washes are exempt, but a wash that applies a protective coating is taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Laundry or dry cleaning; plain car wash with only detergent or water softener",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "service"},
         "when": "Car wash applying wax, silicones or another protective film or coating; cleaning where lubrication occurs",
         "treatment": "taxable"
       }
@@ -1049,10 +1082,12 @@
     "summary": "Florida exempts grocery tubs larger than one pint. Pints and frozen novelties are taxable, even in multipacks.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "A tub larger than one pint, sold as a grocery item",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "A pint, small cup, cone, popsicle, frozen fruit bar or other novelty, individually or in a multipack",
         "treatment": "taxable"
       }
@@ -1100,10 +1135,12 @@
     "summary": "Florida exempts dry tea sold as groceries and taxes ready-to-drink tea in cans or similar containers.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Dry tea, including herbal tea",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Liquid tea in a can, bottle or similar container",
         "treatment": "taxable"
       }

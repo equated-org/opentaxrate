@@ -35,14 +35,17 @@
     "summary": "Delivery charges for taxable goods are taxable when the seller delivers in its own or leased vehicles; separately billed common-carrier or postal charges paid by the buyer are not.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "The seller delivers in its own or leased equipment, or arranges delivery by means other than a common carrier or the Postal Service",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "Delivery by common carrier or U.S. Postal Service, billed as a separate, identifiable item (not lumped into 'shipping and handling')",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "shipping"},
         "when": "Delivery by common carrier or U.S. Postal Service, with the transportation charge combined with other charges into one 'shipping and handling' or 'postage and handling' charge",
         "treatment": "taxable"
       }
@@ -575,10 +578,12 @@
     "summary": "Prepared food is taxed at the full 4% state rate when hot, and at the reduced 3% food rate when sold cold.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold hot (heated above room temperature) or ready to eat hot",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold cold, for consumption off the seller's premises",
         "treatment": "special_rate",
         "rate": 0.03
@@ -618,10 +623,12 @@
     "summary": "Prepared food is taxed at the full 4% state rate when hot, and at the reduced 2% food rate when sold cold.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold hot (heated above room temperature) or ready to eat hot",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold cold, for consumption off the seller's premises",
         "treatment": "special_rate",
         "rate": 0.02
@@ -661,10 +668,12 @@
     "summary": "During the May-June 2026 suspension, hot prepared food stayed taxable at 4% while cold (SNAP-eligible) food was free of state tax.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold hot (heated above room temperature) or ready to eat hot",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold cold, for consumption off the seller's premises",
         "treatment": "exempt"
       }
@@ -697,10 +706,12 @@
     "summary": "Prepared food is taxed at the full 4% state rate when hot, and at the reduced 2% food rate when sold cold.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold hot (heated above room temperature) or ready to eat hot",
         "treatment": "taxable"
       },
       {
+        "resolve": {"kind": "choice", "topic": "food_sale"},
         "when": "Sold cold, for consumption off the seller's premises",
         "treatment": "special_rate",
         "rate": 0.02
@@ -2489,10 +2500,12 @@
     "summary": "Software programming for one customer is a nontaxable professional service when separately stated from any software sold or licensed with it.",
     "conditions": [
       {
+        "resolve": {"kind": "facts", "match": [{"programmingSeparatelyStated": true}]},
         "when": "The programming (development or modification) charge is separately stated from software sold or licensed",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "facts", "match": [{"programmingSeparatelyStated": false}]},
         "when": "The programming is not separately stated from software sold or licensed in the same transaction",
         "treatment": "taxable"
       }
@@ -2970,10 +2983,12 @@
     "summary": "Repair labor restoring customers’ existing goods is exempt when separated from parts; bundled parts and labor are taxable.",
     "conditions": [
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "repair or alteration restores existing goods to original usefulness; labor is separately billed from any repair parts",
         "treatment": "exempt"
       },
       {
+        "resolve": {"kind": "choice", "topic": "repair"},
         "when": "parts and repair labor are combined without separation on the invoice",
         "treatment": "taxable"
       }
