@@ -1,19 +1,38 @@
 <script lang="ts">
+	import { followHash } from '$lib/docs/anchors';
 	import DocsFilter from '$lib/docs/DocsFilter.svelte';
 	import type { MappingRow } from '../../../../../src/taxability/matrix-mapping';
 
 	let { data } = $props();
 
-	/** Each Streamlined section's rows (+page.server.ts). */
+	/** Each Streamlined section's rows (+page.server.ts): the rows with a
+	 *  named code first, in one table; the rest by section, collapsed. */
 	const SECTIONS = $derived(data.sections);
 	const ROWS = $derived(SECTIONS.flatMap((s) => s.rows));
+	const MAPPED = $derived(ROWS.filter((r) => r.relation !== 'none'));
+	const UNMAPPED = $derived(
+		SECTIONS.map((s) => ({ section: s.section, rows: s.rows.filter((r) => r.relation === 'none') })).filter((s) => s.rows.length)
+	);
 	const count = (relation: MappingRow['relation']) => ROWS.filter((r) => r.relation === relation).length;
-	const sectionId = (section: string) => 'sst-' + section.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
 	let query = $state('');
 	const words = $derived(query.trim().toLowerCase().split(/\s+/).filter(Boolean));
 	const matches = (r: MappingRow) => words.every((w) => `${r.reference} ${r.label} ${r.code} ${r.named ?? ''}`.toLowerCase().includes(w));
 	const shown = $derived(ROWS.filter(matches).length);
+	const mappedShown = $derived(MAPPED.filter(matches).length);
+
+	/** Which sections are open: all closed in the prerendered page; a search
+	 *  opens the ones that match, and clearing it closes them. */
+	let opened = $state<Record<string, boolean>>({});
+	// Only when the search changes, so a section opened by hand or by a link stays open.
+	let searched = '';
+	$effect(() => {
+		const key = words.join(' ');
+		if (key === searched) return;
+		searched = key;
+		opened = Object.fromEntries(UNMAPPED.map((s) => [s.section, !!key && s.rows.some(matches)]));
+	});
+	$effect(() => followHash((details) => (details.open = true)));
 
 	/** OpenTaxRate, Streamlined definition, Stripe Tax, TaxJar, Avalara; * is
 	 *  the nearest code where the provider has no exact match. */
@@ -47,75 +66,43 @@
 
 <h1>Code mapping</h1>
 <p class="lead">
-	Already classify products with Streamlined reference numbers or another provider's tax codes? Find the OpenTaxRate code to
-	send as <code>code</code>. The named codes and their definitions are on <a class="link" href="/docs/taxability">Taxability codes</a>.
+	Translate the product codes you already use into OpenTaxRate codes. What each code covers is on
+	<a class="link" href="/docs/taxability">Taxability codes</a>.
 </p>
 
-<h2 id="streamlined">Streamlined reference numbers</h2>
+<DocsFilter bind:value={query} label="Search Streamlined numbers" placeholder="Number, product or code" {shown} total={ROWS.length} />
+
+<h2 id="streamlined">Streamlined numbers with a named code</h2>
 <p>
-	The Streamlined Sales Tax taxability matrix numbers each product its member states report on. Every row below is accepted by
-	<code>code</code>: send its named code where it has one, else <code>sst.</code> and the number (<code>sst.20030</code>), which
-	answers by that row's own rules.
+	<span class="tag exact">Exact</span> The number has a named code of its own ({count('exact')}).
+	<span class="tag broader ml-2">Broader</span> The named code's definition contains the product but covers more, and a state can
+	treat the product apart from it; <code>sst.</code> and the number is the more specific code ({count('broader')}).
 </p>
-<dl class="relations">
-	<div><dt><span class="tag exact">Exact</span></dt><dd>The row has a named code of its own ({count('exact')} rows).</dd></div>
-	<div>
-		<dt><span class="tag broader">Broader</span></dt>
-		<dd>
-			The named code's definition contains this product, but covers more. A state can treat the product apart from it, so
-			the <code>sst.</code> code is the more specific one to send ({count('broader')} rows).
-		</dd>
-	</div>
-	<div>
-		<dt><span class="tag">None</span></dt>
-		<dd>No named code clearly contains it; send the <code>sst.</code> code ({count('none')} rows).</dd>
-	</div>
-</dl>
-
-<nav class="mt-5 flex flex-wrap gap-2" aria-label="Streamlined sections">
-	{#each SECTIONS as s (s.section)}
-		<a class="chip !py-1 !text-[13px]" href="#{sectionId(s.section)}">{s.section}</a>
-	{/each}
-</nav>
-<DocsFilter bind:value={query} label="Search Streamlined rows" placeholder="Number, product or code" {shown} total={ROWS.length} />
-
-{#each SECTIONS as s (s.section)}
-	{@const visible = s.rows.filter(matches).length}
-	<section aria-labelledby={sectionId(s.section)} hidden={!visible}>
-		<h3 id={sectionId(s.section)}>{s.section} <span class="range">{s.rows[0].reference}–{s.rows[s.rows.length - 1].reference}</span></h3>
-		<table class="map">
-			<thead><tr><th>Number</th><th>Streamlined product</th><th>Send</th><th>Named code</th></tr></thead>
-			<tbody>
-				{#each s.rows as r (r.reference)}
-					<tr id="sst-{r.reference}" hidden={!matches(r)}>
-						<td class="font-num">{r.reference}</td>
-						<td>{r.label}</td>
-						<td><code>{r.code}</code></td>
-						<td><span class="named">
-							{#if r.relation === 'exact'}
-								<span class="tag exact">Exact</span>
-							{:else if r.relation === 'broader'}
-								<span class="tag broader">Broader</span>
-								<a class="link" href="/docs/taxability#{r.named}"><code>{r.named}</code></a>
-							{:else}
-								<span class="tag">None</span>
-							{/if}
-						</span></td>
-					</tr>
-				{/each}
-			</tbody>
-		</table>
-	</section>
-{/each}
-{#if words.length && !shown}
-	<p>No Streamlined row matches “{query.trim()}”.</p>
-{/if}
+<table class="map" hidden={!mappedShown}>
+	<thead><tr><th>Number</th><th>Streamlined product</th><th>Our code</th><th>Relation</th></tr></thead>
+	<tbody>
+		{#each MAPPED as r (r.reference)}
+			<tr id="sst-{r.reference}" hidden={!matches(r)}>
+				<td class="font-num">{r.reference}</td>
+				<td>{r.label}</td>
+				<td><a class="link" href="/docs/taxability#{r.named}"><code>{r.named}</code></a></td>
+				<td>
+					{#if r.relation === 'exact'}
+						<span class="tag exact">Exact</span>
+					{:else}
+						<span class="tag broader">Broader</span> <span class="specific">or <code>{r.code}</code></span>
+					{/if}
+				</td>
+			</tr>
+		{/each}
+	</tbody>
+</table>
+{#if words.length && !mappedShown}<p>None of these match.</p>{/if}
 
 <h2 id="providers">Stripe Tax, TaxJar and Avalara</h2>
 <p>
-	The named codes' definitions follow the Streamlined Sales Tax Library of Definitions, which 24 states have written into their
-	law. Where a state tests differently, the difference is in the rule's <code>conditions</code>, not a different code. If you
-	already have another provider's product tax code, translate it with this table.
+	The named codes follow the Streamlined Library of Definitions, which 24 states have written into their law; where a state
+	tests differently, the difference is in the rule's <code>conditions</code>, not a different code.
 </p>
 <div class="overflow-x-auto">
 	<table class="providers">
@@ -134,24 +121,38 @@
 	</table>
 </div>
 <p>
-	* The nearest code; that provider has no exact match. For alcohol each provider splits beer, wine and spirits: the beer code
-	is shown, and its wine and spirits codes map the same way.
+	* The nearest code; that provider has no exact match. For alcohol the beer code is shown; the wine and spirits codes map the
+	same way.
 </p>
 
+<h2 id="unmapped">Streamlined products without a named code</h2>
+<p>
+	No named code covers these {count('none')} products: send <code>sst.</code> and the number (<code>sst.61010</code>), which answers
+	by that product's own rules.
+</p>
+<div class="groups">
+	{#each UNMAPPED as s (s.section)}
+		{@const visible = s.rows.filter(matches).length}
+		<details bind:open={opened[s.section]} hidden={!visible}>
+			<summary>{s.section} <span class="count">({words.length ? `${visible} of ${s.rows.length}` : s.rows.length})</span></summary>
+			<table class="plain">
+				<tbody>
+					{#each s.rows as r (r.reference)}
+						<tr id="sst-{r.reference}" hidden={!matches(r)}>
+							<td><code>{r.code}</code></td>
+							<td>{r.label}</td>
+						</tr>
+					{/each}
+				</tbody>
+			</table>
+		</details>
+	{/each}
+</div>
+{#if words.length && !shown}
+	<p>No Streamlined number matches “{query.trim()}”.</p>
+{/if}
+
 <style>
-	.relations {
-		margin-top: 1rem;
-		display: grid;
-		gap: 0.5rem;
-		font-size: 14px;
-		color: var(--text-2);
-		line-height: 1.6;
-	}
-	.relations div {
-		display: grid;
-		grid-template-columns: 5.5rem minmax(0, 1fr);
-		gap: 0.75rem;
-	}
 	.tag {
 		display: inline-block;
 		border: 1px solid var(--border-strong);
@@ -170,50 +171,58 @@
 		border-color: var(--text-2);
 		color: var(--text-2);
 	}
-	.range {
-		margin-left: 0.4rem;
+	.specific {
+		font-size: 13px;
+		color: var(--text-muted);
+		white-space: nowrap;
+	}
+	tr[hidden],
+	table[hidden],
+	details[hidden] {
+		display: none;
+	}
+	tr {
+		scroll-margin-top: 96px;
+	}
+	tr:target td {
+		background: var(--accent-soft);
+	}
+	.groups {
+		margin-top: 1rem;
+		border-top: 1px solid var(--border-strong);
+	}
+	.groups details {
+		border-bottom: 1px solid var(--border);
+	}
+	summary {
+		cursor: pointer;
+		padding: 0.7rem 0;
+		font-weight: 500;
+	}
+	.count {
 		font-size: 13px;
 		font-weight: 400;
 		color: var(--text-muted);
 	}
-	.named {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.25rem 0.5rem;
+	.plain {
+		margin-top: 0;
+		margin-bottom: 0.75rem;
 	}
-	.map tr[hidden] {
-		display: none;
+	.plain td {
+		padding-top: 0.4rem;
+		padding-bottom: 0.4rem;
 	}
-	.map tr {
-		scroll-margin-top: 96px;
+	.providers {
+		min-width: 44rem;
 	}
-	.map tr:target td {
-		background: var(--accent-soft);
-	}
-	/* The same columns in every section. */
-	@media (min-width: 640px) {
-		.map {
-			table-layout: fixed;
-		}
-		.map th:nth-child(1) {
-			width: 4.5rem;
-		}
-		.map th:nth-child(3) {
-			width: 11rem;
-		}
-		.map th:nth-child(4) {
-			width: 15rem;
-		}
-	}
-	/* A phone stacks each row: the number and product, then what to send. */
+	/* A phone stacks each mapped row: the number and product, then the code and relation. */
 	@media (max-width: 639px) {
 		.map thead {
 			display: none;
 		}
-		.map tr {
+		.map tr:not([hidden]) {
 			display: grid;
-			grid-template-columns: 3.5rem minmax(0, 1fr);
+			grid-template-columns: 3.5rem auto minmax(0, 1fr);
 			gap: 0.15rem 0.5rem;
 			border-bottom: 1px solid var(--border);
 			padding: 0.6rem 0;
@@ -222,14 +231,11 @@
 			border: 0;
 			padding: 0;
 		}
+		.map td:nth-child(2) {
+			grid-column: 2 / 4;
+		}
 		.map td:nth-child(3) {
 			grid-column: 2;
 		}
-		.map td:nth-child(4) {
-			grid-column: 2;
-		}
-	}
-	.providers {
-		min-width: 44rem;
 	}
 </style>
