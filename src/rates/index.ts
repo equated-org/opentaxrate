@@ -38,7 +38,7 @@ import { californiaIndexedOn, californiaIndexedRate, californiaLocationIds, cali
 import { marginProbes, stateLookup, stateLookupAt } from "./state-lookups.js";
 import { and, desc, eq, gte, lte } from "drizzle-orm";
 import { db } from "../db/client.js";
-import { salesTaxJurisdictionRates } from "../db/schema.js";
+import { taxRates } from "../db/schema.js";
 import { describeParts } from "./names.js";
 import { reportingFor, type Reporting } from "./reporting.js";
 import { isProvince, postalCode, provinceParts, PROVINCES } from "./canada.js";
@@ -438,17 +438,17 @@ async function california(query: AddressRateQuery, date: string): Promise<Engine
 /** The state's own rate on the date, from its loaded rate table (Alaska: 0). */
 async function loadedStateRate(state: string, date: string): Promise<number> {
   const [row] = await db
-    .select({ rate: salesTaxJurisdictionRates.rate })
-    .from(salesTaxJurisdictionRates)
+    .select({ rate: taxRates.rate })
+    .from(taxRates)
     .where(
       and(
-        eq(salesTaxJurisdictionRates.state, state),
-        eq(salesTaxJurisdictionRates.type, "45"),
-        lte(salesTaxJurisdictionRates.startsOn, date),
-        gte(salesTaxJurisdictionRates.endsOn, date),
+        eq(taxRates.state, state),
+        eq(taxRates.type, "45"),
+        lte(taxRates.startsOn, date),
+        gte(taxRates.endsOn, date),
       ),
     )
-    .orderBy(desc(salesTaxJurisdictionRates.startsOn))
+    .orderBy(desc(taxRates.startsOn))
     .limit(1);
   if (!row) throw new RateError(`This service hasn't loaded ${state}'s state rate.`, 502);
   return Number(row.rate);

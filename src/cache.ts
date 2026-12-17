@@ -54,6 +54,7 @@ export function answerKey(q: RateQuery & { date: string }, include: string[]): s
     (q.zip ?? "").replace("-", ""),
     q.date,
     [...include].sort().join("+"),
+    ...(q.site ? [`site:${q.site}`] : []),
     // Only with codes, so keys without any are unchanged.
     ...(q.codes?.length ? [[...q.codes].sort().join(",")] : []),
     ...(q.facts ? [`facts:${JSON.stringify(q.facts, Object.keys(q.facts).sort())}`] : []),

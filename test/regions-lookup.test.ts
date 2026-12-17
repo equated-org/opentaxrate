@@ -46,3 +46,23 @@ describe("regional lookup integration", () => {
     expect(locator).toHaveBeenCalledTimes(1);
   });
 });
+
+it("reuses a point for an explicit on-site sale and never carries it to another request", async () => {
+  const policy = await import("../src/taxability/index.js");
+  const geography = await import("../src/taxability/geography.js");
+  const rules = policy.ruleSet([{
+    tax:"WA:additional:example",code:"goods.general",from:"2020-01-01",fromIs:"effective",
+    treatment:"special_rate",rate:0.01,summary:"Sample",conditions:[],citations:[]
+  }]);
+  rules.areaVersion = "batch";
+  vi.spyOn(policy,"loadRules").mockResolvedValue(rules);
+  const match = vi.spyOn(geography,"matchSellerAreas").mockResolvedValue(new Map([["seller",new Map()]]));
+  locator.mockResolvedValueOnce(point).mockResolvedValueOnce(null);
+  vi.spyOn(addressRates,"at").mockImplementationOnce(async q => { await q.locate!(); return rate; }).mockResolvedValue(rate);
+  const sale = {...query,site:"seller" as const,codes:["goods.general" as const]};
+  await lookUpRate(sale);
+  await lookUpRate({...sale,street:"A different address"});
+  await lookUpRate({...sale,site:undefined});
+  expect(match).toHaveBeenCalledExactlyOnceWith(query.date,"batch",[expect.objectContaining({lon:point.lon,lat:point.lat})]);
+  expect(locator).toHaveBeenCalledTimes(2);
+});

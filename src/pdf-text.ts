@@ -81,7 +81,7 @@ export interface TextCrop {
   answers: Array<{ model: string; firstLine?: number; lastLine?: number; unusable?: string }>;
 }
 
-/** Where extracted texts are kept: beside artifacts/sources. */
+/** Where extracted texts are kept: beside artifacts/raw-sources. */
 export const textDir = () => path.join(path.dirname(sourcesRoot()), "evidence-text");
 
 const isPdf = (bytes: Uint8Array) => Buffer.from(bytes.subarray(0, 1024)).toString("latin1").includes("%PDF-");
@@ -158,7 +158,7 @@ export function pdfText(sha256: string, file: string): PdfText | null {
   return text;
 }
 
-/** Every PDF in artifacts/sources, older copies in previous/ included, by
+/** Every PDF in artifacts/raw-sources, older copies in previous/ included, by
  *  its SHA-256: for the scripts that read a kept text's PDF again. */
 export function pdfFilesByHash(root = sourcesRoot()): Map<string, string> {
   const found = new Map<string, string>();

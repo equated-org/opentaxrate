@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { and, eq, inArray, like, sql } from 'drizzle-orm';
 import { db, client } from '../src/db/client.js';
-import { salesTaxAreas, salesTaxZipRanges, salesTaxDataReleases, salesTaxShapes, salesTaxJurisdictionRates, salesTaxJurisdictions, taxSourceSnapshots } from '../src/db/schema.js';
+import { taxJurisdictionSets, taxZipRanges, salesTaxDataReleases, rateBoundaries, taxRates, taxJurisdictions, taxSourceSnapshots } from '../src/db/schema.js';
 import { loadEvidence } from '../src/ingest/supplemental.js';
 import { indexVerifiedPolygons } from '../src/ingest/verify-polygons.js';
 import { californiaIndexedRate } from '../src/rates/california.js';
@@ -23,11 +23,11 @@ beforeAll(async()=>{
 });
 afterAll(async()=>{
   vi.unstubAllGlobals();
-  await db.delete(salesTaxAreas).where(and(eq(salesTaxAreas.state,'CA'),eq(salesTaxAreas.districts,'tac:TEST-TAC')));
-  await db.delete(salesTaxShapes).where(and(eq(salesTaxShapes.state,'CA'),like(salesTaxShapes.fips,'held:ca-tax-history:%')));
-  await db.delete(salesTaxJurisdictionRates).where(and(eq(salesTaxJurisdictionRates.state,'CA'),eq(salesTaxJurisdictionRates.code,'TEST-TAC')));
-  await db.delete(salesTaxJurisdictions).where(and(eq(salesTaxJurisdictions.state,'CA'),eq(salesTaxJurisdictions.code,'TEST-TAC')));
-  await db.delete(salesTaxAreas).where(eq(salesTaxAreas.state,'ZZ'));
+  await db.delete(taxJurisdictionSets).where(and(eq(taxJurisdictionSets.state,'CA'),eq(taxJurisdictionSets.districts,'tac:TEST-TAC')));
+  await db.delete(rateBoundaries).where(and(eq(rateBoundaries.state,'CA'),like(rateBoundaries.fips,'held:ca-tax-history:%')));
+  await db.delete(taxRates).where(and(eq(taxRates.state,'CA'),eq(taxRates.code,'TEST-TAC')));
+  await db.delete(taxJurisdictions).where(and(eq(taxJurisdictions.state,'CA'),eq(taxJurisdictions.code,'TEST-TAC')));
+  await db.delete(taxJurisdictionSets).where(eq(taxJurisdictionSets.state,'ZZ'));
   if(ids.length) await db.delete(taxSourceSnapshots).where(inArray(taxSourceSnapshots.id,ids));
   await client.end();
 });
@@ -57,9 +57,9 @@ describe('verified polygons in existing lookup tables',()=>{
   });
   it('reruns safely and keeps raw evidence out of lookup dependencies',async()=>{
     await indexVerifiedPolygons({states:['CA'],log:()=>{}});
-    expect((await db.select().from(salesTaxShapes).where(and(eq(salesTaxShapes.state,'CA'),eq(salesTaxShapes.name,'CDTFA tax area TEST-TAC'))))).toHaveLength(1);
+    expect((await db.select().from(rateBoundaries).where(and(eq(rateBoundaries.state,'CA'),eq(rateBoundaries.name,'CDTFA tax area TEST-TAC'))))).toHaveLength(1);
     // The tax area is an ordinary area built by verification, its district the TAC.
-    expect(await db.select().from(salesTaxAreas).where(and(eq(salesTaxAreas.state,'CA'),eq(salesTaxAreas.districts,'tac:TEST-TAC')))).toHaveLength(1);
+    expect(await db.select().from(taxJurisdictionSets).where(and(eq(taxJurisdictionSets.state,'CA'),eq(taxJurisdictionSets.districts,'tac:TEST-TAC')))).toHaveLength(1);
     // Removing downloaded evidence doesn't remove verified ordinary-table data.
     const [current] = await db.select().from(taxSourceSnapshots).where(eq(taxSourceSnapshots.id,ids[0]));
     await db.delete(taxSourceSnapshots).where(eq(taxSourceSnapshots.id,current.id));
@@ -73,14 +73,14 @@ describe('verified polygons in existing lookup tables',()=>{
   });
   it('narrows candidates and automatically removes polygons when areas are rebuilt',async()=>{
     const id=99099999;
-    await db.insert(salesTaxAreas).values({id,state:'ZZ',districts:''});
-    await db.execute(sql`insert into sales_tax_shapes(state,kind,fips,name,geom,file,area_id,starts_on,ends_on)
+    await db.insert(taxJurisdictionSets).values({id,state:'ZZ',districts:''});
+    await db.execute(sql`insert into rate_boundaries(state,kind,fips,name,geom,file,area_id,starts_on,ends_on)
       values('ZZ','district','area:fixture','fixture',st_multi(st_geomfromtext('POLYGON((-120 38,-119 38,-119 39,-120 39,-120 38))',4326)),'fixture',${id},'2026-10-01','2026-12-31')`);
     expect(await indexedTaxAreas('ZZ',[id],point,'2026-10-21')).toMatchObject({status:'verified',areas:[id]});
     expect(await indexedTaxAreas('ZZ',[123],point,'2026-10-21')).toMatchObject({status:'verified',areas:[]});
     expect(await indexedTaxAreas('ZZ',[id],point,'2027-01-01')).toBeNull();
     expect(await indexedTaxAreas('ZZ',[id],{...point,lon:-119.00001},'2026-10-21')).toMatchObject({status:'near_edge',held:false});
-    await db.delete(salesTaxAreas).where(eq(salesTaxAreas.id,id));
+    await db.delete(taxJurisdictionSets).where(eq(taxJurisdictionSets.id,id));
     expect(await indexedTaxAreas('ZZ',[id],point,'2026-10-21')).toBeNull();
   });
   it('asks neither geocoder nor live service for an uncovered past California date',async()=>{

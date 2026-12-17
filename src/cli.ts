@@ -8,24 +8,25 @@ import { indexVerifiedPolygons } from "./ingest/verify-polygons.js";
  *                                 download and load each state's newest data
  *   ingest [STATE...] [--source ID] [--dir D]
  *                                 index supplemental polygons
+ *   ingest --kind boundaries [--year YYYY] [--no-fetch] | --geojson FILE
  *   ingest --kind taxability [--dir D] [--no-fetch]
- *                                 load the taxability rules (src/taxability/rules) and archive their cited pages
+ *                                 load the taxability rules and archive their cited pages
  *   ingest --kind class-rates [STATE...] [--dir D]
  *                                 load the class rates (restaurant, grocery) from the files the loaded rates came from
- *   rate STATE "street" "city" [zip] [date] [--include regions] [--code CODES] [--describe TEXT]
+ *   rate STATE "street" "city" [zip] [date] [--include regions] [--site seller] [--code CODES] [--describe TEXT]
  *                                 look one address up, and how each CODES sale is taxed there
  *   taxability score [--files] [--cases DIR] [--list | --gate] [--describe [--out FILE]]
- *                                 the loaded taxability rules against the agencies' own cases (artifacts/taxability/evals);
+ *                                 the loaded taxability rules against the agencies' own cases;
  *                                 --describe sends each case's facts as describe=, with and without its code
  *                                 (--half A|B: one deterministic half of the cases)
  *   taxability compiled STATE CODE [PART_CODE]
  *                                 the compiled rule table for a place and code: each chain its parts ask, and its dated segments
- *   taxability fetch [--out DIR]  download every cited and watched page again; report what changed (sources.txt, sources.json)
+ *   taxability fetch --out DIR    download every cited and watched page again; report what changed (sources.txt, sources.json)
  *   taxability file URL PATH      file a page downloaded by hand in the archive, under its URL
  *   taxability file-answer URL PATH [--method M] [--body-file F] [--from P]
  *                                 file a saved lookup answer (a POST or query) under its request, dated by the file's time
- *   taxability verify [--since REF] [--dir D]
- *                                 the rules changed since REF (default origin/main): each citation archived and its quote on the page
+ *   taxability verify --since DIR [--dir D]
+ *                                 check citations for rules added or changed since the supplied baseline directory
  *   evidence                      upload every source copy the evidence archive lacks, and its catalog (src/evidence.ts)
  *   check --cases file.csv        published cases against the lookup
  *                                 (columns state,street,city,zip,date,expected)
@@ -45,6 +46,11 @@ const [command, ...args] = process.argv.slice(2);
 const flag = (name: string) => {
   const at = args.indexOf(name);
   return at >= 0 ? args[at + 1] : undefined;
+};
+const requiredDirectory = (name: string) => {
+  const dir = flag(name);
+  if (!dir?.trim() || dir.startsWith("--")) throw new Error(`${name} requires a directory`);
+  return dir;
 };
 const positional = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1].startsWith("--") && args[i - 1] !== "--force"));
 
@@ -77,6 +83,14 @@ async function main() {
       const states = positional.map((s) => s.toUpperCase());
       for (const state of states) if (!STATE_FIPS[state]) throw new Error(`Unknown state ${state}`);
       const kind = flag("--kind") ?? "polygons";
+      if (kind === "boundaries") {
+        if (states.length) throw Error("Boundary editions cover all states");
+        const { ingestBoundaries, ingestDistricts } = await import("./ingest/boundaries.js");
+        const file = flag("--geojson");
+        if (file) return ingestDistricts(file);
+        await ingestBoundaries(flag("--year") ?? "2026", args.includes("--no-fetch"));
+        return;
+      }
       if (kind === "taxability") {
         const { loadTaxabilityRules } = await import("./taxability/ingest.js");
         await loadTaxabilityRules({ dir: flag("--dir"), fetch: !args.includes("--no-fetch") });
@@ -87,7 +101,7 @@ async function main() {
         await refreshClassRates({ states, dir: flag("--dir") });
         return;
       }
-      if (kind !== "polygons") throw new Error("--kind is polygons (the default), taxability or class-rates");
+      if (kind !== "polygons") throw new Error("--kind is polygons (the default), taxability, boundaries or class-rates");
       const source = flag("--source");
       if (source && ![...SUPPLEMENTAL_POLYGONS.map((s) => s.id), "wa-loccode_public", "wa-cities", "wa-ptba", "wa-rta", "mn-tax-areas"].includes(source))
         throw new Error(`Unknown supplemental source ${source}`);
@@ -102,17 +116,18 @@ async function main() {
       const include = (flag("--include") ?? "").split(",");
       const codes = parseCodes(flag("--code") ?? "");
       if ("unknown" in codes) throw new Error(`--code "${codes.unknown}" isn't one of: ${Object.keys(TAX_CODES).join(", ")}`);
+      if (args.includes("--site") && flag("--site") !== "seller") throw Error("--site takes seller");
       const describe = flag("--describe");
       if (describe && codes.codes.length > 1) throw new Error("--describe names one item: give it alone, or beside one code.");
       if (describe !== undefined && (!describe.trim() || describe.trim().length > 200)) throw new Error("--describe takes 1 to 200 characters, as the API does.");
-      console.log(JSON.stringify(await lookUpRate({ state, street, city, zip, date, codes: codes.codes, ...(describe ? { describe } : {}) }, { regions: include.includes("regions") }), null, 2));
+      console.log(JSON.stringify(await lookUpRate({ state, street, city, zip, date, site: flag("--site") ? "seller" : undefined, codes: codes.codes, ...(describe ? { describe } : {}) }, { regions: include.includes("regions") }), null, 2));
       return;
     }
     case "taxability": {
       if (positional[0] === "fetch") {
+        const out = requiredDirectory("--out");
         const { fetchTaxabilitySources, describeSourceChecks } = await import("./taxability/fetch.js");
         const { mkdirSync, writeFileSync } = await import("node:fs");
-        const out = flag("--out") ?? `artifacts/maintenance/taxability-${new Date().toISOString().slice(0, 10)}`;
         const checks = await fetchTaxabilitySources();
         const report = describeSourceChecks(checks);
         mkdirSync(out, { recursive: true });
@@ -146,13 +161,13 @@ async function main() {
         return;
       }
       if (positional[0] === "verify") {
+        const baseline = requiredDirectory("--since");
         const { verifyChangedRules } = await import("./taxability/fetch.js");
-        const ref = flag("--since") ?? "origin/main";
-        const { changed, removed, problems } = verifyChangedRules(ref, flag("--dir"));
-        console.log(`${changed.length} rules added or changed since ${ref}${changed.length ? ":" : "."}`);
+        const { changed, removed, problems } = verifyChangedRules(baseline, flag("--dir"));
+        console.log(`${changed.length} rules added or changed since ${baseline}${changed.length ? ":" : "."}`);
         for (const c of changed) console.log(`  ${c}`);
         if (removed.length) {
-          console.log(`${removed.length} rules removed since ${ref}; a person approves removals:`);
+          console.log(`${removed.length} rules removed since ${baseline}; a person approves removals:`);
           for (const r of removed) console.log(`  ${r}`);
           process.exitCode = 1;
         }

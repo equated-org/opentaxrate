@@ -8,7 +8,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { inArray, sql } from "drizzle-orm";
 import { client, db } from "../src/db/client.js";
-import { salesTaxDataReleases, salesTaxJurisdictionRates, salesTaxJurisdictions, salesTaxShapes } from "../src/db/schema.js";
+import { salesTaxDataReleases, taxRates, taxJurisdictions, rateBoundaries } from "../src/db/schema.js";
 import { loadGeoState } from "../src/ingest/load.js";
 import { geoRateAt } from "../src/rates/map.js";
 import { PARAMS } from "../src/params.js";
@@ -22,7 +22,7 @@ const rate = (type: string, code: string, rate: number) => ({ type, code, rate, 
 const nearLine = { lon: 1.0001, lat: 1, accuracy: "rooftop" as const };
 
 async function clear() {
-  for (const table of [salesTaxJurisdictionRates, salesTaxJurisdictions, salesTaxShapes, salesTaxDataReleases])
+  for (const table of [taxRates, taxJurisdictions, rateBoundaries, salesTaxDataReleases])
     await db.delete(table).where(inArray(table.state, ["XL"]));
 }
 

@@ -2,9 +2,9 @@
 
 [← Maintenance](cron.md) · [Benchmarks](../benchmarks.md)
 
-The prompt for redrawing the benchmark. It runs before the monthly tax-rate
-update (`pnpm rates maintain cron`), does the monthly fresh check every
-time, and redraws the whole benchmark once a quarter. The output is data
+The prompt for redrawing the benchmark. It runs before the fortnightly tax-rate
+update (`pnpm rates maintain cron`), runs the fresh check every
+14 days, and redraws the whole benchmark once a quarter. The output is data
 in the standard layout; the scripts that draw and label it are written for
 the run in `artifacts/`, not committed.
 
@@ -36,7 +36,7 @@ and backed up with the benchmark (`pnpm bench restore` if it's missing):
   never in the repository. Commit only `bench/benchmark.json` and docs.
 - Never publish an eval split.
 
-## Every month: the fresh check
+## Fresh check every 14 days
 
 1. Draw about 300 new random addresses, about 6 a state, deduplicated
    against every set in `artifacts/bench/pool/sets/`.
@@ -47,7 +47,7 @@ and backed up with the benchmark (`pnpm bench restore` if it's missing):
    its bench: `DATABASE_URL=<the run's database> pnpm bench split
    fresh-<run> fresh-<run>`, and write the score line to
    `artifacts/maintenance/<run>/fresh.txt`. The maintenance bench reports it
-   beside dev, history and boundary; it isn't a gate, since every month's
+   beside dev, history and boundary; it isn't a gate, since every run’s
    sample is new.
 
 ## Every quarter: redraw the benchmark

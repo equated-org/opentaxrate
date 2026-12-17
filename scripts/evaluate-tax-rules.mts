@@ -12,9 +12,9 @@ const day = (date: string, offset: number) => new Date(Date.parse(date) + offset
 function fixture(tax: string): { state: string; parts: RatePart[] } {
   const key = parseTaxKey(tax)!;
   const state = key.state ?? "AB";
-  const local = key.scope === "local" || key.scope === "part";
+  const local = key.scope === "local" || key.scope === "part" || key.scope === "additional";
   let code = state + (local ? ":local" : ":state");
-  if (key.scope === "part") code = key.part;
+  if (key.scope === "part" || key.scope === "additional") code = key.part;
   if (key.scope === "federal") code = "CA:GST";
   if (key.scope === "hst") code = "CA:HST";
   if (key.scope === "provincial") code = tax;
@@ -41,8 +41,11 @@ for (const row of rows) {
     const expected = source.treatment;
     const rate = expectedRate(source);
     const input = fixture(tax);
-    const answer = taxabilityOf(input, code, date, rules);
-    const [actual] = answer.taxes;
+    const areas = parseTaxKey(tax)?.scope === "additional" ? new Map([[tax, "inside" as const]]) : undefined;
+    const answer = taxabilityOf(input, code, date, rules, areas);
+    const index = parseTaxKey(tax)?.scope === "additional" ? answer.taxes.findIndex((g) => g.tax === tax) : 0;
+    assert(index >= 0, `Missing ${tax} for ${code} on ${date}`);
+    const actual = answer.taxes[index];
     // A narrower exception can turn a broad answer into a choice. Verify
     // that the remaining kinds still get the original treatment and rate.
     const residual = actual.rule?.conditions.find(c => caseWordsOf(c)?.residualOf === code);
@@ -55,13 +58,13 @@ for (const row of rows) {
     const conditions = actual.rule?.conditions ?? [];
     assert(conditions.length >= source.conditions.length, `Missing cases for ${tax} ${code} on ${date}`);
     for (const choice of conditions) {
-      const settled = settleCases(answer, input.parts, new Map([[0, choice]]));
+      const settled = settleCases(answer, input.parts, new Map([[index, choice]]));
       const target = expectedRate(choice);
       // A local special rate without a number or a class cannot be selected.
       const ok = target === null
-        ? settled.taxes[0] === actual && settled.rate === answer.rate
-        : settled.taxes[0].treatment === choice.treatment && settled.rate === target;
-      console.log(JSON.stringify({ tax, code, date, when: choice.when, expected: choice.treatment, rate: target, actualRate: settled.rate, pass: ok }));
+        ? settled.taxes[index] === actual && settled.rate === answer.rate
+        : settled.taxes[index].treatment === choice.treatment && settled.taxes[index].rate === target && (answer.taxes.length > 1 || settled.rate === target);
+      console.log(JSON.stringify({ tax, code, date, when: choice.when, expected: choice.treatment, rate: target, actualRate: settled.taxes[index].rate, pass: ok }));
       choices++;
       if (!ok) failures++;
     }

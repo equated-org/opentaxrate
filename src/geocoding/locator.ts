@@ -16,7 +16,7 @@ export async function insideTypedCity(a: AddressToLocate, p: LocatedPoint): Prom
   if (!a.city.trim()) return "no outline";
   const rows = await db.execute<{ inside: boolean }>(sql`
     select st_covers(geom, st_setsrid(st_point(${p.lon}, ${p.lat}), 4326)) as inside
-    from sales_tax_shapes where state = ${a.state}
+    from rate_boundaries where state = ${a.state}
       and kind in ('place', 'cousub') and ends_on = '9999-12-31'
       and regexp_replace(upper(name), '[^A-Z0-9]', '', 'g') = ${a.city.toUpperCase().replace(/[^A-Z0-9]/g, "")}`);
   if (!rows.length) return "no outline";
@@ -46,7 +46,7 @@ export async function insideTypedArea(a: AddressToLocate, p: LocatedPoint) {
  *  those are loaded for places with a rate of their own. */
 async function insideRatedTown(a: AddressToLocate, p: LocatedPoint) {
   const [row] = await db.execute<{ inside: boolean }>(sql`
-    select exists (select 1 from sales_tax_shapes where state = ${a.state} and kind in ('place', 'cousub')
+    select exists (select 1 from rate_boundaries where state = ${a.state} and kind in ('place', 'cousub')
       and ends_on = '9999-12-31' and st_covers(geom, st_setsrid(st_point(${p.lon}, ${p.lat}), 4326))) as inside`);
   return Boolean(row?.inside);
 }

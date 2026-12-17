@@ -1,7 +1,7 @@
 /**
  * Each source's own jurisdiction ids: loaded (the Streamlined boundary
  * file's composite SER code onto its area, a source's names and ids into
- * sales_tax_jurisdictions beside the rates, both replaced with the next
+ * tax_jurisdictions beside the rates, both replaced with the next
  * load), and given to an answer's parts. Runs on a *_test database, as Vermont (Streamlined) and "XJ" (a
  * map-read state no other test uses).
  */
@@ -9,14 +9,14 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { inArray, sql } from "drizzle-orm";
 import { client, db } from "../src/db/client.js";
 import {
-  salesTaxAreas,
-  salesTaxClassRates,
+  taxJurisdictionSets,
+  taxClassRates,
   salesTaxDataReleases,
-  salesTaxJurisdictionRates,
-  salesTaxJurisdictions,
-  salesTaxShapes,
-  salesTaxStreetRanges,
-  salesTaxZipRanges,
+  taxRates,
+  taxJurisdictions,
+  rateBoundaries,
+  taxStreetRanges,
+  taxZipRanges,
 } from "../src/db/schema.js";
 import { loadGeoState, loadSstState } from "../src/ingest/load.js";
 import { describeParts } from "../src/rates/names.js";
@@ -26,14 +26,14 @@ const STATES = ["VT", "XJ"];
 
 async function clear() {
   for (const table of [
-    salesTaxStreetRanges,
-    salesTaxZipRanges,
-    salesTaxJurisdictionRates,
-    salesTaxJurisdictions,
-    salesTaxAreas,
-    salesTaxShapes,
+    taxStreetRanges,
+    taxZipRanges,
+    taxRates,
+    taxJurisdictions,
+    taxJurisdictionSets,
+    rateBoundaries,
     salesTaxDataReleases,
-    salesTaxClassRates,
+    taxClassRates,
   ])
     await db.delete(table).where(inArray(table.state, STATES));
 }
@@ -64,12 +64,12 @@ describe("loading a Streamlined state", () => {
     });
     expect(counts).toMatchObject({ rates: 2, jurisdictions: 1, streets: 3, areas: 2 });
 
-    const areas = await db.select().from(salesTaxAreas).where(inArray(salesTaxAreas.state, ["VT"]));
+    const areas = await db.select().from(taxJurisdictionSets).where(inArray(taxJurisdictionSets.state, ["VT"]));
     expect(areas.map((a) => a.ids).sort((a, b) => Object.keys(a).length - Object.keys(b).length)).toEqual([
       {},
       { "Composite SER Code": "01726" },
     ]);
-    expect(await db.select().from(salesTaxJurisdictions).where(inArray(salesTaxJurisdictions.state, ["VT"]))).toEqual([
+    expect(await db.select().from(taxJurisdictions).where(inArray(taxJurisdictions.state, ["VT"]))).toEqual([
       { state: "VT", type: "01", code: "10675", name: "BURLINGTON", ids: { "Town Code": "035" }, file: "VTR-fixture" },
     ]);
   });
@@ -80,7 +80,7 @@ describe("loading a Streamlined state", () => {
       rates: { name: "VTR-fixture-2", lines: RATES },
       boundaries: { name: "VTB-fixture-2", lines: [street("", "10675")] },
     });
-    expect(await db.select().from(salesTaxJurisdictions).where(inArray(salesTaxJurisdictions.state, ["VT"]))).toEqual([]);
+    expect(await db.select().from(taxJurisdictions).where(inArray(taxJurisdictions.state, ["VT"]))).toEqual([]);
   });
 });
 
@@ -99,7 +99,7 @@ describe("loading a map-read state", () => {
 
   it("stores each jurisdiction's name and ids with the rates, verbatim", async () => {
     expect(await loadGeoState("XJ", data("MONTGOMERY"))).toMatchObject({ rates: 2, jurisdictions: 1 });
-    const [row] = await db.select().from(salesTaxJurisdictions).where(inArray(salesTaxJurisdictions.state, ["XJ"]));
+    const [row] = await db.select().from(taxJurisdictions).where(inArray(taxJurisdictions.state, ["XJ"]));
     expect(row).toEqual({
       state: "XJ",
       type: "01",
@@ -112,7 +112,7 @@ describe("loading a map-read state", () => {
 
   it("replaces them on the next load", async () => {
     await loadGeoState("XJ", data(null));
-    expect(await db.select().from(salesTaxJurisdictions).where(inArray(salesTaxJurisdictions.state, ["XJ"]))).toEqual([]);
+    expect(await db.select().from(taxJurisdictions).where(inArray(taxJurisdictions.state, ["XJ"]))).toEqual([]);
   });
 });
 
@@ -132,7 +132,7 @@ describe("describing an answer's parts", () => {
       files: { rates: "taxrates.csv" },
     });
     // A Census outline for a part the source doesn't name.
-    await db.insert(salesTaxShapes).values({
+    await db.insert(rateBoundaries).values({
       state: "XJ",
       kind: "place",
       fips: "63000",
@@ -157,7 +157,7 @@ describe("describing an answer's parts", () => {
 
   it("gives each part its class rates in force on the date, and none where it has none", async () => {
     const row = { state: "XJ", type: "01", code: "63000", source: "fixture" };
-    await db.insert(salesTaxClassRates).values([
+    await db.insert(taxClassRates).values([
       { ...row, class: "restaurant", rate: "0.039000", startsOn: "2020-01-01", endsOn: "2025-12-31" },
       { ...row, class: "restaurant", rate: "0.041000", startsOn: "2026-01-01", endsOn: "9999-12-31" },
       { ...row, class: "grocery", rate: "0.025000", startsOn: "2020-01-01", endsOn: "9999-12-31" },
@@ -176,7 +176,7 @@ describe("describing an answer's parts", () => {
 
   it("gives a part whose class rate turns on a case its cases, in place of one rate", async () => {
     const row = { state: "XJ", type: "x", code: "0605000", class: "grocery", startsOn: "2026-01-01", endsOn: "9999-12-31", source: "fixture" };
-    await db.insert(salesTaxClassRates).values([
+    await db.insert(taxClassRates).values([
       { ...row, rate: "0.002500", appliesWhen: "Liable for the district's tax" },
       { ...row, rate: "0.000000", appliesWhen: "Not liable for it" },
     ]);

@@ -203,16 +203,16 @@
 <ul>
 <li><code>latestSstFiles(dir?)</code>: lists <code>streamlinedsalestax.org/ratesandboundry/Rates/</code> and <code>/Boundary/</code> (or <code>dir</code>, recursively), parses names like <code>OHB2026Q4SEP17.zip</code> with <code>FILE_NAME</code>, keeps the newest per state and kind by year, quarter, month and day.</li>
 <li><code>sstFileLines(file)</code>: async lines from a URL or path, unzipping <code>.zip</code> while streaming (fflate <code>Unzip</code>), so a 400 MB boundary file is never held whole.</li>
-<li><code>archive.ts</code> keeps every input under <code>artifacts/sources/</code> (<code>sourcesRoot</code>), filed by URL (<code>sourcePath</code>): <code>&lt;host&gt;/&lt;path&gt;/&lt;file&gt;</code>, a query or POST in <code>&lt;path&gt;/&lt;16-hex id&gt;/</code> with <code>url.txt</code>. Changed contents move the old copy to <code>previous/&lt;date&gt;-&lt;id&gt;-&lt;name&gt;</code>; <code>sources/manifest.jsonl</code> has a line per fetch; a POST's line keeps the body's first 2,000 characters and <code>bodySha256</code>, the whole body's hash (<code>url.txt</code> keeps the body whole). <code>KNOWN-BAD.md</code> lists kept captures that aren't their page (refusals, error answers, fragments), which the evidence catalog marks <code>bad</code>; <code>UNINDEXED.md</code> lists files with no manifest line, and why. Downloads (<code>downloadedChunks</code>), live answers (<code>archiveResponse</code>, gzipped: <code>fetchLayer</code> pages, Louisiana's lookup pages keyed by parish and period, the TTR service's POSTs keyed by body, New Mexico's service metadata, the Streamlined and TIGER listings) and files read from <code>--dir</code> (<code>keepLocalCopy</code>, under the URL they come from) all land there; hand-written tables' <code>publications</code> are fetched only to be kept. A saved file is read back first (<code>savedDownload</code>): always for a name matching <code>EDITION</code>, otherwise while younger than <code>OPENTAXRATE_DOWNLOAD_MAX_AGE_HOURS</code> (24; 0 never); a saved <code>.zip</code> not starting with <code>PK</code> is moved to <code>previous/</code> (never deleted) and fetched again. <code>scripts/backup-sources.sh</code> snapshots the folder with restic to R2. A commit holds <code>&lt;destination&gt;.commit-lock</code> (made with <code>open("wx")</code>; one older than ten minutes is taken over), so two writers to one place, in one process or two, never overwrite a copy either reported archived. A request is its method and body: a bodyless POST (<code>fileAnswer</code>, <code>taxability file-answer --method POST</code>) gets a folder and manifest <code>method</code> of its own, and an empty body is told from none. Readers never trust a manifest path: <code>sourceHashes</code> hashes every file once (cached in <code>&lt;artifacts&gt;/cache/source-hashes.json</code> by path, size, mtime, ctime and inode), <code>holding</code> gives each entry a file that really holds its SHA-256 (its own path, else the copy moved to <code>previous/</code>), and <code>copiesByUrl</code>, <code>archivedByUrl</code> and the evidence catalog order each URL's observations by capture time and keep a run of identical bytes once, at its earliest time (<code>captureRuns</code>: A, B, A stays three).</li>
+<li><code>archive.ts</code> keeps every input under <code>artifacts/raw-sources/</code> (<code>sourcesRoot</code>), filed by URL (<code>sourcePath</code>): <code>&lt;host&gt;/&lt;path&gt;/&lt;file&gt;</code>, a query or POST in <code>&lt;path&gt;/&lt;16-hex id&gt;/</code> with <code>url.txt</code>. Changed contents move the old copy to <code>previous/&lt;date&gt;-&lt;id&gt;-&lt;name&gt;</code>; <code>sources/manifest.jsonl</code> has a line per fetch; a POST's line keeps the body's first 2,000 characters and <code>bodySha256</code>, the whole body's hash (<code>url.txt</code> keeps the body whole). <code>KNOWN-BAD.md</code> lists kept captures that aren't their page (refusals, error answers, fragments), which the evidence catalog marks <code>bad</code>; <code>UNINDEXED.md</code> lists files with no manifest line, and why. Downloads (<code>downloadedChunks</code>), live answers (<code>archiveResponse</code>, gzipped: <code>fetchLayer</code> pages, Louisiana's lookup pages keyed by parish and period, the TTR service's POSTs keyed by body, New Mexico's service metadata, the Streamlined and TIGER listings) and files read from <code>--dir</code> (<code>keepLocalCopy</code>, under the URL they come from) all land there; hand-written tables' <code>publications</code> are fetched only to be kept. A saved file is read back first (<code>savedDownload</code>): always for a name matching <code>EDITION</code>, otherwise while younger than <code>OPENTAXRATE_DOWNLOAD_MAX_AGE_HOURS</code> (24; 0 never); a saved <code>.zip</code> not starting with <code>PK</code> is moved to <code>previous/</code> (never deleted) and fetched again. <code>scripts/backup-sources.sh</code> snapshots the folder with restic to R2. A commit holds <code>&lt;destination&gt;.commit-lock</code> (made with <code>open("wx")</code>; one older than ten minutes is taken over), so two writers to one place, in one process or two, never overwrite a copy either reported archived. A request is its method and body: a bodyless POST (<code>fileAnswer</code>, <code>taxability file-answer --method POST</code>) gets a folder and manifest <code>method</code> of its own, and an empty body is told from none. Readers never trust a manifest path: <code>sourceHashes</code> hashes every file once (cached in <code>&lt;artifacts&gt;/cache/source-hashes.json</code> by path, size, mtime, ctime and inode), <code>holding</code> gives each entry a file that really holds its SHA-256 (its own path, else the copy moved to <code>previous/</code>), and <code>copiesByUrl</code>, <code>archivedByUrl</code> and the evidence catalog order each URL's observations by capture time and keep a run of identical bytes once, at its earliest time (<code>captureRuns</code>: A, B, A stays three).</li>
 <li><code>latestTigerFiles(stateFips, dir?)</code>: <code>tl_&lt;year&gt;_us_county</code> plus <code>tl_&lt;year&gt;_&lt;fips&gt;_place</code> and <code>_cousub</code> per state, from <code>www2.census.gov/geo/tiger/TIGER&lt;year&gt;/</code>. The year is the newest local county zip, else the newest year whose county file answers a <code>HEAD</code>.</li>
 </ul>
 <h2 id="loading-load-ts">Loading (<code>load.ts</code>)</h2>
 <h3 id="loadsststate-files-statefiles"><code>loadSstState(files: StateFiles)</code></h3>
 <p>One <code>client.begin</code> transaction per state:</p>
 <ol>
-<li><code>DELETE</code> the state's rows from <code>sales_tax_street_ranges</code>, <code>sales_tax_zip_ranges</code>, <code>sales_tax_jurisdiction_rates</code>, <code>sales_tax_jurisdictions</code>, <code>sales_tax_areas</code>.</li>
-<li><code>COPY sales_tax_jurisdiction_rates</code> from <code>parseRateLine</code>, then insert <code>files.jurisdictions?.()</code> (Missouri's workbook ids; the Streamlined files give none) in batches of 500.</li>
-<li>Stream boundaries through <code>files.parseBoundary ?? parseBoundaryLine</code>. Each distinct <code>county|place|districts|JSON of ids</code> gets an area id <code>Number(fips) * 1_000_000 + counter</code>. Street rows <code>COPY</code> into <code>sales_tax_street_ranges</code> in ~1 MB batches; ZIP rows wait in memory (one connection runs one COPY at a time).</li>
+<li><code>DELETE</code> the state's rows from <code>tax_street_ranges</code>, <code>tax_zip_ranges</code>, <code>tax_rates</code>, <code>tax_jurisdictions</code>, <code>tax_jurisdiction_sets</code>.</li>
+<li><code>COPY tax_rates</code> from <code>parseRateLine</code>, then insert <code>files.jurisdictions?.()</code> (Missouri's workbook ids; the Streamlined files give none) in batches of 500.</li>
+<li>Stream boundaries through <code>files.parseBoundary ?? parseBoundaryLine</code>. Each distinct <code>county|place|districts|JSON of ids</code> gets an area id <code>Number(fips) * 1_000_000 + counter</code>. Street rows <code>COPY</code> into <code>tax_street_ranges</code> in ~1 MB batches; ZIP rows wait in memory (one connection runs one COPY at a time).</li>
 <li><code>COPY</code> ZIP ranges, then areas.</li>
 <li>Upsert both files into <code>sales_tax_data_releases</code> on <code>(state, kind)</code>.</li>
 </ol>
@@ -228,6 +228,7 @@
 <h2 id="tiger-tiger-ts">TIGER (<code>tiger.ts</code>)</h2>
 <p><code>readTigerZip(zip, kind, stateFips)</code> reads the <code>.shp</code> and <code>.dbf</code> in a TIGER zip into <code>Shape { kind, stateFips, fips, name, rings, bbox }</code>, merging a town split across counties into one shape. <code>STATE_FIPS</code> maps every state and DC to its FIPS. <code>contains(shape, p)</code> tests a point against in-memory rings (odd ring count), used before shapes are in PostGIS (adapters such as Texas).</p>
 <h2 id="tables-schema-ts">Tables (<code>schema.ts</code>)</h2>
+<p><code>src/db/schema.ts</code> re-exports the tables for Drizzle Kit and application code. The definitions live in <code>src/db/schema/</code>, grouped by runtime data, address ranges, rates, geography and taxability.</p>
 <div class="scroll"><table class="grid-table">
 <thead>
 <tr>
@@ -238,9 +239,9 @@
 </thead>
 <tbody>
 <tr>
-<td><code>taxability_rules</code></td>
-<td><code>tax</code>, <code>code</code>, <code>starts_on</code> (primary key), <code>ends_on</code>, <code>from_is</code>, <code>treatment</code> (<code>taxable</code>, <code>special_rate</code>, <code>exempt</code>, <code>zero_rated</code>, <code>conditional</code>, <code>follows</code>), <code>rate</code> (a special rate), <code>base</code> (the share of the charge taxed, 0 &lt; base &lt; 1, on a taxable or special-rate rule; migration 0017), <code>rate_class</code> (on a special-rate rule in place of <code>rate</code>: each part at its own rate for that class, <code>sales_tax_class_rates</code>; migration 0019), <code>follows</code>, <code>summary</code>, <code>conditions jsonb</code> (each case may carry its own <code>rate</code> or <code>rateClass</code>, and <code>base</code>), <code>citations jsonb</code>, <code>notes</code>, <code>file</code>. Checks require a citation, conditions on a conditional rule, <code>rate</code> or <code>rate_class</code> (never both) exactly on a special rate, <code>base</code> only as a fraction on a taxed rule, and <code>follows</code> exactly when the treatment says so; an exclusion constraint (<code>btree_gist</code>) keeps one tax and code's date ranges from overlapping</td>
-<td><code>loadTaxabilityRules</code> (<code>src/taxability/ingest.ts</code>), from <code>src/taxability/rules/*.json</code>, replacing the table whole; read once per process by <code>loadRules</code></td>
+<td><code>product_tax_rules</code></td>
+<td><code>tax</code>, <code>code</code>, <code>starts_on</code> (primary key), <code>ends_on</code>, <code>from_is</code>, <code>treatment</code> (<code>taxable</code>, <code>special_rate</code>, <code>exempt</code>, <code>zero_rated</code>, <code>conditional</code>, <code>follows</code>), <code>rate</code> (a special rate), <code>base</code> (the share of the charge taxed, 0 &lt; base &lt; 1, on a taxable or special-rate rule; migration 0017), <code>rate_class</code> (on a special-rate rule in place of <code>rate</code>: each part at its own rate for that class, <code>tax_class_rates</code>; migration 0019), <code>follows</code>, <code>summary</code>, <code>conditions jsonb</code> (each case may carry its own <code>rate</code> or <code>rateClass</code>, and <code>base</code>), <code>citations jsonb</code>, <code>notes</code>, <code>file</code>. Checks require a citation, conditions on a conditional rule, <code>rate</code> or <code>rate_class</code> (never both) exactly on a special rate, <code>base</code> only as a fraction on a taxed rule, and <code>follows</code> exactly when the treatment says so; an exclusion constraint (<code>btree_gist</code>) keeps one tax and code's date ranges from overlapping</td>
+<td><code>loadTaxabilityRules</code> (<code>src/taxability/ingest.ts</code>), from <code>artifacts/taxability-rules/*.json</code>, replacing the table whole; read once per process by <code>loadRules</code></td>
 </tr>
 <tr>
 <td><code>sales_tax_data_releases</code></td>
@@ -248,43 +249,53 @@
 <td>every loader</td>
 </tr>
 <tr>
-<td><code>sales_tax_areas</code></td>
+<td><code>tax_jurisdiction_sets</code></td>
 <td><code>id</code> (loader-given), <code>state</code>, <code>county</code>, <code>place</code>, <code>districts</code> (sorted <code>type:code</code> pairs), <code>ids jsonb</code> (the boundary file's ids for the whole combination: <code>{"Composite SER Code": "01726"}</code> for WA, KS's <code>ABIC1</code>, <code>{"Jurisdiction Code": …}</code> for Missouri; <code>{}</code> when blank); unique <code>(state, county, place, districts, ids)</code></td>
 <td><code>loadSstState</code></td>
 </tr>
 <tr>
-<td><code>sales_tax_street_ranges</code></td>
+<td><code>tax_street_ranges</code></td>
 <td><code>state</code>, <code>street_key</code>, <code>house_low/high</code>, <code>house_text</code>, <code>parity</code>, <code>unit_low/high</code>, <code>city</code>, <code>zip5</code>, <code>starts_on</code>, <code>ends_on</code>, <code>area_id</code>; indexes on <code>(state, street_key)</code>, <code>(state, zip5)</code></td>
 <td><code>loadSstState</code></td>
 </tr>
 <tr>
-<td><code>sales_tax_zip_ranges</code></td>
+<td><code>tax_zip_ranges</code></td>
 <td><code>state</code>, <code>zip5</code>, <code>plus4_low/high</code>, <code>kind</code> (<code>zip4</code> or <code>zip5</code>), dates, <code>area_id</code></td>
 <td><code>loadSstState</code></td>
 </tr>
 <tr>
-<td><code>sales_tax_jurisdiction_rates</code></td>
+<td><code>tax_rates</code></td>
 <td><code>state</code>, <code>type</code>, <code>code</code>, <code>rate numeric(8,6)</code>, <code>rate_interstate</code>, <code>food_drug_rate</code>, <code>food_drug_rate_interstate</code> (Streamlined only, else null), dates</td>
 <td><code>loadSstState</code>, <code>loadGeoState</code></td>
 </tr>
 <tr>
-<td><code>sales_tax_class_rates</code></td>
+<td><code>tax_class_rates</code></td>
 <td><code>state</code>, <code>type</code>, <code>code</code> (a rate row's key), <code>class</code> (<code>restaurant</code> or <code>grocery</code>, <code>RATE_CLASSES</code> in <code>src/rates/types.ts</code>), <code>rate numeric(8,6)</code> (the part's own rate on that class; an Alabama <code>0c</code> difference row may be negative, like its general one), <code>starts_on</code>, <code>ends_on</code>, <code>applies_when</code> (<code>''</code>, or the case the rate applies in, beside the other case's row), <code>source</code> (the file and the publisher's key, e.g. <code>AZ TPT_RATETABLE_ALL_11012026 and earlier, business codes 011 + 111</code>); index on <code>(state, type, code)</code>, unique on <code>(state, type, code, class, starts_on, applies_when)</code>; migration 0019. No row for a part, class and date means no class rate, never the general one. Read only onto parts as <code>classRates</code>, or <code>classCases</code> for case rows; the general rate never reads it. See <a href="#class-rates">class rates</a></td>
 <td><code>loadClassRates</code> (<code>src/ingest/class-rates.ts</code>), the state's rows replaced in one transaction; a row whose <code>type:code</code> no loaded general rate has is left out, with a warning</td>
 </tr>
 <tr>
-<td><code>sales_tax_jurisdictions</code></td>
+<td><code>tax_jurisdictions</code></td>
 <td>primary key <code>(state, type, code)</code>, the rate rows' key; <code>name</code> as the publisher writes it (null when it gives none); <code>ids jsonb</code>, the source's identifying columns by their own names, values verbatim, a rate summed from several source rows listing each value comma-separated; <code>file</code>, the rates' release. Only for a <code>type:code</code> some rate row has; a refusal row (<code>maybe</code>) has none. See the table below.</td>
 <td><code>loadSstState</code> (Missouri), <code>loadGeoState</code></td>
 </tr>
 <tr>
-<td><code>sales_tax_shapes</code></td>
+<td><code>geo_boundaries</code></td>
+<td>One outline per state, kind, region and start date. The <code>purpose</code> column distinguishes rate outlines from reference geography. Both keep their source, geometry and effective dates.</td>
+<td>Rate loaders through the view below, reference loaders through <code>ingestBoundaries</code> and district imports</td>
+</tr>
+<tr>
+<td><code>tax_boundary_links</code></td>
+<td>A tax and mapping version select a state, kind and region. An exclusion subtracts a region from the covered area.</td>
+<td><code>installAreaLinks</code></td>
+</tr>
+<tr>
+<td><code>rate_boundaries</code> (view)</td>
 <td><code>state</code>, <code>kind</code> (<code>county</code>, <code>place</code>, <code>cousub</code>, <code>district</code>), <code>fips</code>, <code>name</code>, <code>geom geometry(MultiPolygon, 4326)</code> with GiST index, <code>file</code>, <code>starts_on</code>, <code>ends_on</code> (the edition's dates in force); unique <code>(state, kind, fips, starts_on)</code></td>
 <td><code>loadGeoState</code>, <code>loadTigerShapes</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>The <code>file</code> column on shapes tells the two loaders apart: TIGER files start with <code>tl_</code>.</p>
+<p>The writable view exposes only <code>purpose = rate</code>. It calls the region identifier <code>fips</code> and the source <code>file</code>. TIGER files start with <code>tl_</code>.</p>
 <h3 id="jurisdiction-ids">What each source stores as names and ids</h3>
 <p>Each adapter keeps the columns that say which jurisdiction a rate is and who runs it, keyed by the source's own field names (<code>GeoStateData.jurisdictions</code>, <code>StateFiles.jurisdictions</code>, <code>LocalRate.title</code> and <code>.ids</code> for tables). A Census FIPS is never an id: it's already the code.</p>
 <div class="scroll"><table class="grid-table">
@@ -303,8 +314,10 @@
 </tbody>
 </table></div>
 
+<p id="taxability-geography"><code>pnpm ingest --kind boundaries</code> imports dated TIGER/Line state, county, place and county subdivision editions into <code>geo_boundaries</code>. Use <code>--geojson FILE</code> for a publisher district. Each region retains its source and file digest. These shapes never add a general rate.</p>
+<p>Taxability ingest loads <code>areas.json</code> into <code>tax_boundary_links</code> and pins the mapping version on additional rules in one transaction. Each ID selects a dated sales tax shape or shared region. Multiple inclusion outlines for one tax form a union. A link marked <code>excluded</code> removes a matching location from that tax. An unavailable exclusion or uncertain edge leaves an otherwise included location unresolved. <code>pnpm taxability:geo</code> checks the loaded mapping against the policy package and runs the geographic examples.</p>
 <h3 id="class-rates">Class rates (<code>class-rates.ts</code>)</h3>
-<p>Some states publish a part's rate on a class of sale beside its general rate, in the same files: the class rates. They are loaded as data, dated like the general rates, into <code>sales_tax_class_rates</code>, after the general rates and keyed to them; the general rows and their stacking are untouched. Each reader takes the files its state's loaded rates came from, through the archive (<code>savedDownload</code>), and the loaded rates themselves (<code>LoadedRates</code>).</p>
+<p>Some states publish a part's rate on a class of sale beside its general rate, in the same files: the class rates. They are loaded as data, dated like the general rates, into <code>tax_class_rates</code>, after the general rates and keyed to them; the general rows and their stacking are untouched. Each reader takes the files its state's loaded rates came from, through the archive (<code>savedDownload</code>), and the loaded rates themselves (<code>LoadedRates</code>).</p>
 <div class="scroll"><table class="grid-table">
 <thead><tr><th>State</th><th>Class</th><th>From</th><th>On which parts</th></tr></thead>
 <tbody>

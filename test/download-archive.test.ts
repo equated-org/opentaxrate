@@ -155,11 +155,11 @@ describe("keeping every version", () => {
     expect(saved.map((f) => path.basename(f)).sort()).toEqual([expect.stringMatching(/^\d{4}-\d{2}-\d{2}-\w{8}-taxrates\.csv$/), "taxrates.csv"]);
     expect(await readFile(saved.find((f) => f.includes("previous"))!, "utf8")).toBe("v1");
     expect(await readFile(saved.find((f) => !f.includes("previous"))!, "utf8")).toBe("v2");
-    const manifest = (await readFile(path.join(directory, "sources", "manifest.jsonl"), "utf8")).trim().split("\n").map((l) => JSON.parse(l));
+    const manifest = (await readFile(path.join(directory, "raw-sources", "manifest.jsonl"), "utf8")).trim().split("\n").map((l) => JSON.parse(l));
     expect(manifest).toHaveLength(3);
     expect(manifest[2]).toMatchObject({ url, bytes: 2, previous: expect.stringContaining("previous/") });
     expect(manifest[1].previous).toBeUndefined();
-    expect(saved.find((f) => !f.includes("previous"))).toBe(path.join(directory, "sources", "revenue.example", "taxrates.csv"));
+    expect(saved.find((f) => !f.includes("previous"))).toBe(path.join(directory, "raw-sources", "revenue.example", "taxrates.csv"));
   });
 
   it("keeps a live answer gzipped, keyed by what a POST asked", async () => {
@@ -179,9 +179,9 @@ describe("the sources layout", () => {
     await downloadedBytes("https://www2.census.example/geo/tiger/TIGER2026/COUNTY/tl_2026_us_county.zip", new Response("zip"));
     await archiveResponse({ url: "https://gis.example/rest/services/Layer/FeatureServer/1/query?where=1%3D1&resultOffset=0" }, "{}", "Layer-1-0.geojson");
     const saved = (await files(directory)).map((f) => path.relative(directory, f));
-    expect(saved).toContain("sources/www2.census.example/geo/tiger/TIGER2026/COUNTY/tl_2026_us_county.zip");
+    expect(saved).toContain("raw-sources/www2.census.example/geo/tiger/TIGER2026/COUNTY/tl_2026_us_county.zip");
     const page = saved.find((f) => f.endsWith("Layer-1-0.geojson.gz"))!;
-    expect(page).toMatch(/^sources\/gis\.example\/rest\/services\/Layer\/FeatureServer\/1\/query\/[0-9a-f]{16}\/Layer-1-0\.geojson\.gz$/);
+    expect(page).toMatch(/^raw-sources\/gis\.example\/rest\/services\/Layer\/FeatureServer\/1\/query\/[0-9a-f]{16}\/Layer-1-0\.geojson\.gz$/);
     expect(await readFile(path.join(directory, path.dirname(page), "url.txt"), "utf8")).toMatch(/resultOffset=0/);
   });
 
@@ -191,7 +191,7 @@ describe("the sources layout", () => {
     await writeFile(path.join(local, "taxrates.csv"), "local");
     vi.stubGlobal("fetch", vi.fn());
     expect(new TextDecoder().decode(await fetchFile("https://revenue.example/data/taxrates.csv", local))).toBe("local");
-    expect(await readFile(path.join(directory, "sources", "revenue.example", "data", "taxrates.csv"), "utf8")).toBe("local");
+    expect(await readFile(path.join(directory, "raw-sources", "revenue.example", "data", "taxrates.csv"), "utf8")).toBe("local");
     expect(fetch).not.toHaveBeenCalled();
     await rm(local, { recursive: true, force: true });
   });

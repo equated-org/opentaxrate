@@ -1,7 +1,7 @@
 /**
- * Loads the taxability rules: the reviewed files (rules/*.json, checked by
- * readRuleFiles) into `taxability_rules`, with every page they cite filed
- * in the raw-source archive (artifacts/sources), so the evidence is backed
+ * Loads the taxability rules: the reviewed files (artifacts/taxability-rules/*.json, checked by
+ * readRuleFiles) into `product_tax_rules`, with every page they cite filed
+ * in the raw-source archive (artifacts/raw-sources), so the evidence is backed
  * up and versioned with the rest.
  *
  * The table is replaced whole, in one transaction, so a load is all or
@@ -10,14 +10,15 @@
  * it; a page that can't be fetched is reported, never a reason to drop its
  * rule.
  */
+import { bindings, installAreaLinks } from "./geography.js";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { db } from "../db/client.js";
-import { salesTaxJurisdictionRates, taxabilityRules } from "../db/schema.js";
+import { taxRates, productTaxRules } from "../db/schema.js";
 import { eq, sql } from "drizzle-orm";
 import { copiesByUrl, downloadedBytes, sourcesRoot } from "../ingest/archive.js";
 import { challenged, evidenceLink, pdfParagraphs, fileName, pageText, politeFetch, quoteOnPage, trustListedIntermediates } from "./fetch.js";
-import { parseTaxKey, readRuleFiles, type Citation } from "./rules/index.js";
+import { RULES_DIR, parseTaxKey, readRuleFiles, type Citation } from "./rules/index.js";
 import { SELF_COLLECTED } from "./self-collected.js";
 import { pageOf } from "../pdf-text.js";
 import { documentText, findMark, hasTextView, markLink, pinnedCopy } from "../evidence-text.js";
@@ -90,9 +91,14 @@ function pinned(citations: Citation[], copies: ReturnType<typeof copiesByUrl>, t
   });
 }
 
-/** Replaces `taxability_rules` with the rules in `dir`. */
+/** Replaces `product_tax_rules` with the rules in `dir`. */
 export async function loadTaxabilityRules(options: { dir?: string; fetch?: boolean } = {}) {
   const { rules, files } = readRuleFiles(options.dir);
+  if (!rules.length) throw Error("Empty policy package");
+  const taxes = new Set(rules.filter((r) => parseTaxKey(r.tax)?.scope === "additional").map((r) => r.tax));
+  const areas = taxes.size ? bindings.parse(JSON.parse(readFileSync(path.join(options.dir ?? RULES_DIR, "areas.json"), "utf8"))) : [];
+  const mapped = new Set(areas.flatMap((a) => a.taxes));
+  if (mapped.size !== taxes.size || [...taxes].some((t) => !mapped.has(t))) throw Error("Area mappings and additional taxes disagree");
   const missing = await archiveEvidence(rules.flatMap((r) => r.citations.map((c) => c.url)), { fetch: options.fetch });
   // Read once per file: many rules cite one page.
   const copies = copiesByUrl();
@@ -102,11 +108,15 @@ export async function loadTaxabilityRules(options: { dir?: string; fetch?: boole
     return texts.get(file)!;
   };
   await db.transaction(async (tx) => {
-    await tx.delete(taxabilityRules);
+    const previous = await tx.selectDistinct({ file: productTaxRules.file }).from(productTaxRules);
+    for (const row of previous) if (!files.some((f) => f.file === row.file)) throw Error("Missing policy file " + row.file);
+    const version = areas.length ? await installAreaLinks(areas, tx) : null;
+    await tx.delete(productTaxRules);
     for (let i = 0; i < rules.length; i += 500)
-      await tx.insert(taxabilityRules).values(
+      await tx.insert(productTaxRules).values(
         rules.slice(i, i + 500).map((r) => ({
           tax: r.tax,
+          areaVersion: taxes.has(r.tax) ? version : null,
           code: r.code,
           startsOn: r.from,
           endsOn: r.to ?? "9999-12-31",
@@ -143,14 +153,15 @@ async function unknownParts(taxes: string[]): Promise<string[]> {
   const unknown: string[] = [];
   for (const tax of new Set(taxes)) {
     const key = parseTaxKey(tax);
-    if (key?.scope !== "part") continue;
+    if (key?.scope !== "part" && key?.scope !== "additional") continue;
     const { state } = key;
+    if (!key.part) continue;
     const at = key.part.indexOf(":");
     const [type, code] = [key.part.slice(0, at), key.part.slice(at + 1)];
     const [row] = await db
-      .select({ any: sql<number>`count(*)::int`, part: sql<number>`count(*) filter (where ${salesTaxJurisdictionRates.type} = ${type} and ${salesTaxJurisdictionRates.code} = ${code})::int` })
-      .from(salesTaxJurisdictionRates)
-      .where(eq(salesTaxJurisdictionRates.state, state));
+      .select({ any: sql<number>`count(*)::int`, part: sql<number>`count(*) filter (where ${taxRates.type} = ${type} and ${taxRates.code} = ${code})::int` })
+      .from(taxRates)
+      .where(eq(taxRates.state, state));
     if (row.any > 0 && row.part === 0) unknown.push(tax);
   }
   return unknown;

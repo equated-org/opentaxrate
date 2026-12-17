@@ -14,7 +14,7 @@
  */
 import { and, eq, gte, inArray, lte } from "drizzle-orm";
 import { db } from "../../db/client.js";
-import { salesTaxStreetRanges } from "../../db/schema.js";
+import { taxStreetRanges } from "../../db/schema.js";
 import { parseStreet, type StreetParts } from "../../address.js";
 import { normalizeCity } from "../places.js";
 import { betweenAreas } from "./between.js";
@@ -78,7 +78,7 @@ export async function findStreet(q: StreetQuery): Promise<StreetFound | null> {
 export async function listedInZip(q: StreetQuery & { zip5: string }): Promise<boolean> {
   const parsed = parseStreet(q.street);
   if (!parsed) return true;
-  const r = salesTaxStreetRanges;
+  const r = taxStreetRanges;
   const keys = [parsed.streetKey, ...(parsed.alternates ?? []).map((a) => a.streetKey)];
   const [row] = await db
     .select({ key: r.streetKey })

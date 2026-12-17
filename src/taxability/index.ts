@@ -37,19 +37,20 @@
  *   compile.ts      the rules resolved into the table the lookup reads:
  *                   chains of keys, codes, dated segments
  *   rules/          the reviewed rule files (one per place), the watch list
- *                   and certificates the monthly fetch uses, and the table
+ *                   and certificates the fortnightly fetch uses, and the table
  *                   loader the lookup reads (index.ts)
- *   ingest.ts       files → checked → taxability_rules, cited pages archived
- *   fetch.ts        the monthly re-download of cited and watched pages
+ *   ingest.ts       files → checked → product_tax_rules, cited pages archived
+ *   fetch.ts        the fortnightly re-download of cited and watched pages
  *   evaluate.ts     the benchmark: the rules against the agencies' examples
  */
 import type { AddressRate, RatePart } from "../rates/index.js";
 import { TAX_CODES, type TaxCode } from "./codes.js";
 import { extendOutcomes } from "./outcomes.js";
 import { decide, decisionInput, shownCondition, type SaleFacts } from "./decisions.js";
-import { caseWordsOf, compiledOf, differs, keysFor } from "./compile.js";
+import { caseWordsOf, compiledOf, differs, keysFor, type TaxAreas } from "./compile.js";
 import { loadRules as loadRuleSet, type Condition, type Rule, type RuleSet, type PartTreatment } from "./rules/index.js";
 import { matrixEvidence } from "./matrix.js";
+import { SELF_COLLECTED } from "./self-collected.js";
 
 export { TAX_CODES, isTaxCode, parentOf, subcodesOf, type TaxCode } from "./codes.js";
 export { ruleSet, type Rule, type RuleSet, type PartTreatment, type Citation, type Condition } from "./rules/index.js";
@@ -67,7 +68,7 @@ export interface TaxGroup {
   /** What the rule covers: "NY", "CA:GST/HST", "ON/CA:HST", "BC:PST"; "*"
    *  for a nontaxable line, which no rule decides. */
   tax: string;
-  /** The codes of the parts, as in the answer's `parts`. */
+  /** General parts this rule decides. An additional product tax has none. */
   parts: string[];
   treatment: PartTreatment | "not_researched";
   /** What these parts add to the sale's rate; null when conditional or
@@ -132,6 +133,7 @@ const NOT_A_SALE: ShownRule = {
  *  lacks the class's rate: never the general rate instead. Added part by
  *  part, rounded at each step after the first. */
 function rateOf(k: Pick<Rule, "rate" | "rateClass" | "base"> & { treatment: string }, parts: RatePart[]): number | null {
+  if (k.treatment === "conditional") return null;
   const base = k.base ?? 1;
   const shareOf = (part: RatePart, i: number): number | null => {
     if (k.treatment === "taxable") return part.rate * base;
@@ -140,7 +142,7 @@ function rateOf(k: Pick<Rule, "rate" | "rateClass" | "base"> & { treatment: stri
       return own === undefined ? null : own * base;
     }
     if (k.treatment === "special_rate") return k.rate === undefined ? null : i ? 0 : k.rate * base;
-    return k.treatment === "conditional" ? null : 0;
+    return 0;
   };
   let sum: number | null = null;
   for (const [i, part] of parts.entries()) {
@@ -154,14 +156,16 @@ function rateOf(k: Pick<Rule, "rate" | "rateClass" | "base"> & { treatment: stri
 const round = (n: number) => Math.round(n * 1e6) / 1e6;
 
 /** How `code` is taxed in `answer` on `date`. */
-export function taxabilityOf(answer: Pick<AddressRate, "state" | "parts">, code: TaxCode, date: string, rules: RuleSet): Taxability {
-  return evaluate(answer, code, date, rules);
+type Sale = Pick<AddressRate, "state" | "parts"> & { taxAreas?: TaxAreas };
+
+export function taxabilityOf(answer: Sale, code: TaxCode, date: string, rules: RuleSet, areas: TaxAreas | undefined = answer.taxAreas): Taxability {
+  return evaluate({ ...answer, taxAreas: areas }, code, date, rules);
 }
 
 /** Internal opt-in path. Group numbers refer to answer.taxes. Never apply
  * a child's predicates to the combined cases of a broader product. */
 export function taxabilityWithFacts(
-  answer: Pick<AddressRate, "state" | "parts">, code: TaxCode, date: string, rules: RuleSet,
+  answer: Sale, code: TaxCode, date: string, rules: RuleSet,
   input: { facts?: SaleFacts; choices?: Record<string, string> } = {},
 ) {
   const parsed = decisionInput.parse(input);
@@ -187,19 +191,19 @@ export function taxabilityWithFacts(
 }
 
 function evaluate(
-  answer: Pick<AddressRate, "state" | "parts">, code: TaxCode, date: string, rules: RuleSet,
+  answer: Sale, code: TaxCode, date: string, rules: RuleSet,
   onConditional?: (group: number, rule: Rule, classCases: boolean) => void,
 ): Taxability {
   // Not a sale: no rule is consulted, every part in one group.
   if (code === "nontaxable")
     return { treatment: "not_taxed", rate: 0, taxes: answer.parts.length ? [{ tax: "*", parts: answer.parts.map((p) => p.code), treatment: "not_a_sale", rate: 0, rule: NOT_A_SALE }] : [] };
   const state = answer.state.toUpperCase();
+  const compiled = compiledOf(rules);
   // Parts grouped by the rule that decided them, in the order the parts
   // come; a part with no rule is its own group.
-  const groups = new Map<string, TaxGroup>();
-  const members = new Map<string, { rule: Rule | null; parts: RatePart[] }>();
+  const groups = new Map<string, { tax: string; rule: Rule | null; classCases?: boolean; parts: RatePart[] }>();
   for (const part of answer.parts) {
-    const found = compiledOf(rules).ruleFor(state, part, code, date);
+    const found = compiled.ruleFor(state, part, code, date);
     // A rule naming a class answers only for a part with that class's rate,
     // or conditionally on the cases its rate turns on (classCases).
     const cases = found?.treatment === "special_rate" && found.rateClass && rateOf(found, [part]) === null ? part.classCases?.[found.rateClass] : undefined;
@@ -212,26 +216,26 @@ function evaluate(
     // A part conditional on its own class cases is a group of its own.
     const key = rule ? `${rule.tax}/${rule.from}/${rule.treatment}${cases?.length ? `/${part.code}` : ""}` : `?${broadest}`;
     const group = groups.get(key);
-    if (group) {
-      group.parts.push(part.code);
-      members.get(key)!.parts.push(part);
-      continue;
-    }
-    members.set(key, { rule, parts: [part] });
-    if (!rule) groups.set(key, { tax: broadest, parts: [part.code], treatment: "not_researched", rate: null, rule: null });
-    else {
-      const { tax, code: _code, notes: _notes, follows: _follows, treatment, ...rest } = rule;
-      if (treatment === "conditional") {
-        onConditional?.(groups.size, rule, Boolean(cases?.length));
-        rest.conditions = rule.conditions.map(shownCondition);
-      }
-      const decided = treatment as PartTreatment;
-      groups.set(key, { tax, parts: [part.code], treatment: decided, rate: null, rule: { ...rest, treatment: decided } });
-    }
+    if (group) group.parts.push(part);
+    else groups.set(key, { tax: rule?.tax ?? broadest, rule, parts: [part], classCases: Boolean(cases?.length) });
   }
-  // The first part's rule rates the group, as it is shown.
-  for (const [key, { rule, parts }] of members) if (rule) groups.get(key)!.rate = rateOf(rule, parts);
-  const result = answerOf([...groups.values()], answer.parts);
+  // A matching part establishes location only. The extra tax contributes
+  // its own increment, without charging or replacing that part again.
+  for (const extra of compiled.additionalFor(state, answer.parts, code, date, answer.taxAreas)) {
+    groups.set(extra.tax, { ...extra, parts: [] });
+  }
+  const taxes = Array.from(groups.values(), ({ tax, rule, parts, classCases }, index): TaxGroup => {
+    const codes = parts.map((p) => p.code);
+    if (!rule) return { tax, parts: codes, treatment: "not_researched", rate: null, rule: null };
+    const { tax: _tax, code: _code, notes: _notes, follows: _follows, treatment, ...rest } = rule;
+    if (treatment === "follows") throw new Error(`Unresolved rule for ${tax}`);
+    if (treatment === "conditional") {
+      onConditional?.(index, rule, Boolean(classCases));
+      rest.conditions = rule.conditions.map(shownCondition);
+    }
+    return { tax, parts: codes, treatment, rate: rateOf(rule, parts), rule: { ...rest, treatment } };
+  });
+  const result = answerOf(taxes, answer.parts);
   if (result.treatment === "not_researched") {
     const evidence = matrixEvidence(state, code, date);
     if (evidence) result.matrix = evidence;
@@ -417,7 +421,7 @@ export function reopenCases(t: Taxability, parts: RatePart[], reopen: Set<number
 }
 
 /** One entry per code asked. */
-export function taxabilityByCode(answer: Pick<AddressRate, "state" | "parts">, codes: TaxCode[], date: string, rules: RuleSet, facts?: SaleFacts): Record<string, Taxability> {
+export function taxabilityByCode(answer: Sale, codes: TaxCode[], date: string, rules: RuleSet, facts?: SaleFacts): Record<string, Taxability> {
   return Object.fromEntries(codes.map((code) => [code, taxabilityWithFacts(answer, code, date, rules, { facts }).answer]));
 }
 
@@ -432,4 +436,29 @@ export function parseCodes(text: string): { codes: TaxCode[] } | { unknown: stri
  *  nontaxable always. For /v1/coverage. */
 export function researchedCodes(state: string, parts: RatePart[], date: string, rules: RuleSet): TaxCode[] {
   return (Object.keys(TAX_CODES) as TaxCode[]).filter((code) => taxabilityOf({ state, parts }, code, date, rules).treatment !== "not_researched");
+}
+
+/** Classification of an ordinary US sales-tax layer, independent of its
+ * percentage. A state question need not resolve a city boundary. A local
+ * question without a part must hold for every possible local rule chain.
+ * This cannot decide a combined rate, separately imposed taxes or exemptions
+ * requiring facts about the sale. */
+export function uniformBaseTreatment(
+  state: string, layer: "state" | "local", code: TaxCode, date: string, rules: RuleSet,
+): "taxable" | "exempt" | "zero_rated" | null {
+  const compiled = compiledOf(rules);
+  const treatment = (part: string) => {
+    const r = compiled.ruleFor(state, {kind: layer === "state" ? "state" : "city", code: part, rate: 0}, code, date);
+    if (!r || r.conditions.length || r.base !== undefined) return null;
+    return r.treatment === "taxable" || r.treatment === "exempt" || r.treatment === "zero_rated" ? r.treatment : null;
+  };
+  const ordinary = treatment(state + ":" + layer);
+  if (!ordinary || layer === "state") return ordinary;
+  const prefix = state + ":local:";
+  const exceptions = new Set(Object.keys(SELF_COLLECTED[state]?.parts ?? {}));
+  for (const chain of compiled.chains) {
+    for (const key of chain) if (key.startsWith(prefix)) exceptions.add(key.slice(prefix.length));
+  }
+  for (const part of exceptions) if (treatment(part) !== ordinary) return null;
+  return ordinary;
 }

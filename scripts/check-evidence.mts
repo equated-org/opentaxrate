@@ -3,7 +3,7 @@
  * archive makes (docs/data.md#evidence); the script prints every check with
  * its count and each failure, and exits 1 if any check fails.
  *
- *   npx tsx scripts/check-evidence.mts            # local checks (artifacts/sources)
+ *   npx tsx scripts/check-evidence.mts            # local checks (artifacts/raw-sources)
  *   npx tsx scripts/check-evidence.mts --public-citations  # public cited copies and highlights
  *   npx tsx scripts/check-evidence.mts --public   # also: every copy is on evidence.opentaxrate.com
  *
@@ -11,13 +11,13 @@
  * Checks:
  *   1. every taxability citation has an archived copy
  *   2. every citation's quote is on one of its copies
- *   3. every watched page (src/taxability/rules/watch.json) has a copy
- *   4. every benchmark case's source has a copy (<artifacts>/taxability/evals
+ *   3. every watched page (artifacts/taxability-rules/watch.json) has a copy
+ *   4. every benchmark case's source has a copy (<artifacts>/taxability-research/evals
  *      and evals-holdout, plus local product examples when present)
- *   5. no cited page's only copies are known-bad captures (artifacts/sources/KNOWN-BAD.md)
+ *   5. no cited page's only copies are known-bad captures (artifacts/raw-sources/KNOWN-BAD.md)
  *   6. every manifest entry's bytes are archived: a file with its SHA-256
  *      and its recorded size, at its path or moved aside to previous/
- *   7. every file in artifacts/sources is in the manifest (sidecars and
+ *   7. every file in artifacts/raw-sources is in the manifest (sidecars and
  *      files listed in UNINDEXED.md aside)
  *   8. every POSTed answer is keyed by its whole request: a body cut short
  *      in the manifest has its whole body (bodySha256, or a url.txt that is
@@ -29,7 +29,7 @@
  *  10. every quote cited on a PDF is on one of its pages
  *  11. no quote rests on a scan unread by a person: a quote cited on a page
  *      whose copy is a scanned PDF and that no copy's text layer has must be
- *      listed in src/taxability/rules/read-off-scans.json ({ url, quote, by,
+ *      listed in artifacts/taxability-rules/read-off-scans.json ({ url, quote, by,
  *      on }), read off the scan by a person; a machine transcription
  *      (<sha256>.machine.json) never counts
  *  12. every benchmark case's source quote is on one of that source's copies
@@ -47,7 +47,7 @@ import { copiesByUrl, holding, manifestEntries, sourceHashes, sourcesRoot } from
 import { buildCatalog, catalogKey, requestBody, sidecarBody } from "../src/evidence.js";
 import { markedText, pinnedCopy, quoteId, updateEvidenceTexts } from "../src/evidence-text.js";
 import { EVIDENCE, pageText, quoteOnPage } from "../src/taxability/fetch.js";
-import { readRuleFiles } from "../src/taxability/rules/index.js";
+import { RULES_DIR, readRuleFiles } from "../src/taxability/rules/index.js";
 import { pageOf, pdfText, textDir } from "../src/pdf-text.js";
 
 const repo = path.resolve(import.meta.dirname, "..");
@@ -77,7 +77,7 @@ const badHashes = new Set(
 );
 // Quotes a person read off a scanned PDF (the quote check can't read a
 // scan, and never reads its machine transcription).
-const readOffScansFile = path.join(repo, "src/taxability/rules/read-off-scans.json");
+const readOffScansFile = path.join(RULES_DIR, "read-off-scans.json");
 const readOffScans = new Set(
   (existsSync(readOffScansFile) ? (JSON.parse(readFileSync(readOffScansFile, "utf8")) as Array<{ url: string; quote: string; by: string; on: string }>) : [])
     .filter((r) => r.by && r.on)
@@ -140,7 +140,7 @@ for (const r of rules)
 
 // 3: the watch list.
 const watched = check("3. every watched page has a copy");
-for (const w of JSON.parse(readFileSync(path.join(repo, "src/taxability/rules/watch.json"), "utf8")) as Array<{ url: string }>) {
+for (const w of JSON.parse(readFileSync(path.join(RULES_DIR, "watch.json"), "utf8")) as Array<{ url: string }>) {
   watched.checked++;
   if (!copies.has(w.url)) watched.failures.push(w.url);
 }
@@ -163,14 +163,14 @@ const walk = (dir: string) => {
         }
   }
 };
-for (const corpus of ["taxability/evals", "taxability/evals-holdout"]) {
+for (const corpus of ["taxability-research/evals", "taxability-research/evals-holdout"]) {
   const dir = path.join(artifacts, corpus);
   // A corpus that isn't there is a failure, never a pass with nothing checked.
   if (!existsSync(dir)) cases.failures.push(`${dir} is missing (restore it: pnpm bench restore)`);
   else walk(dir);
 }
 for (const folder of ["examples-2026-12", "examples-followup"]) {
-  const examples = path.join(artifacts, "taxability", folder);
+  const examples = path.join(artifacts, "taxability-research", folder);
   if (existsSync(examples)) walk(examples);
 }
 for (const u of caseUrls) {
@@ -197,7 +197,7 @@ for (const e of manifest) {
 }
 
 // 7: every file is in the manifest.
-const indexed = check("7. every file in artifacts/sources is in the manifest");
+const indexed = check("7. every file in artifacts/raw-sources is in the manifest");
 const unindexedListed = existsSync(path.join(root, "UNINDEXED.md")) ? readFileSync(path.join(root, "UNINDEXED.md"), "utf8") : "";
 const manifestHashes = new Set(manifest.map((e) => e.sha256));
 for (const [rel, h] of hashes.hashOf) {

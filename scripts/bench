@@ -9,7 +9,8 @@
 #   scripts/bench split SPLIT [NAME] [PARAMS]  any labelled split, e.g. a new random sample (r3)
 #   scripts/bench boundary [NAME] [PARAMS]     points near lines, no geocoding (MARGIN=15)
 #   scripts/bench all [NAME] [PARAMS]          dev, history and boundary, one line each
-#   scripts/bench taxability [--files] [--cases DIR] [--list | --gate]          the taxability rules against the agencies' own examples (artifacts/taxability/evals)
+#   scripts/bench regions                     offline regional rule and boundary checks for the US and Canada
+#   scripts/bench taxability [--files] [--cases DIR] [--list | --gate]          the taxability rules against the agencies' own examples (artifacts/taxability-research/evals)
 #   scripts/bench taxability --describe        the same with each case's facts as describe=, with and without its code
 #   scripts/bench compare NAME BASE [SET]      what changed between two runs (SET: dev, eval, history, boundary, or a split)
 #   scripts/bench cost                         geocoder dollars recorded so far
@@ -17,8 +18,8 @@
 #   scripts/bench export [OUT]                 the public dev dataset (bench/benchmark.json's version) into OUT
 #   scripts/bench publish                      export into the dataset repository, tag v<version>, release it
 #   scripts/bench fetch                        download that version's release into artifacts/bench
-#   scripts/bench backup                       every input to restic: scripts/rates backup (sources and bench tags)
-#   scripts/bench restore                      add them back from restic, keeping files already here
+#   scripts/bench backup                       every input to restic: scripts/rates backup (sources, policy, research and bench tags)
+#   scripts/bench restore                      restore benchmarks and research, keeping files already here
 #
 # NAME names the run (default: run-<time>); its answers go under
 # artifacts/tuning/NAME (address sets) and artifacts/bench/boundary/*/runs
@@ -73,8 +74,9 @@ case "$command" in
     trial "$split" "$name" "${3:-}" ;;
   boundary)
     boundary "$(name_or_default "${1:-}")" "${2:-}" ;;
+  regions) pnpm exec tsx scripts/bench-regions.mts ;;
   taxability)
-    # --describe asks Jev for cases its cache (artifacts/taxability/describe-picks.json) lacks.
+    # --describe asks Jev for cases its cache (artifacts/taxability-research/describe-picks.json) lacks.
     TYPESAFE_API_KEY=${TYPESAFE_API_KEY:-$(grep -s '^TYPESAFE_API_KEY=' .env | cut -d= -f2-)}
     export TYPESAFE_API_KEY
     npx tsx src/cli.ts taxability score "$@" ;;
@@ -141,12 +143,13 @@ case "$command" in
     tmp=artifacts/.bench-restore
     rm -rf "$tmp"
     BACKUP_TAG=bench scripts/backup-sources.sh --restore "$tmp"
+    BACKUP_TAG=research scripts/backup-sources.sh --restore "$tmp"
     # The snapshot keeps the absolute paths it was taken from.
-    for dir in bench tuning taxability; do
+    for dir in bench tuning taxability-research; do
       found=$(find "$tmp" -type d -path "*/artifacts/$dir" -prune | head -1)
       [ -n "$found" ] && cp -rn "$found" artifacts/
     done
     rm -rf "$tmp"
-    echo "Restored the newest bench snapshot into artifacts/ (existing files kept)." ;;
+    echo "Restored the newest bench and research snapshots into artifacts/ (existing files kept)." ;;
   *) usage ;;
 esac

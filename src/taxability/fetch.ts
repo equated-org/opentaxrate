@@ -1,9 +1,9 @@
 /**
- * The monthly look for news (docs/maintenance/taxability.md):
+ * The fortnightly look for news (docs/maintenance/taxability.md):
  * fetchTaxabilitySources downloads every page a rule cites and every page
- * on the watch list (rules/watch.json: each agency's notices and bulletin
+ * on the watch list (each agency's notices and bulletin
  * indexes) again, files the new copies in the raw-source archive
- * (artifacts/sources, where a changed page keeps its older copy), and
+ * (where a changed page keeps its older copy), and
  * reports what changed in their text and which cited quotes are gone.
  *
  * Pages are compared as text (pageText), so a new timestamp isn't news,
@@ -17,10 +17,10 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import tls from "node:tls";
 import { copiesByUrl, downloadedBytes, sourcesRoot } from "../ingest/archive.js";
-import { readRuleFiles, RULE_FILE, RULES_DIR } from "./rules/index.js";
+import { readRuleFiles, RULES_DIR } from "./rules/index.js";
 
 export const WATCH_FILE = path.join(RULES_DIR, "watch.json");
-const INTERMEDIATES_FILE = path.join(RULES_DIR, "intermediates.pem");
+const INTERMEDIATES_FILE = new URL("../../../src/taxability/rules/intermediates.pem", import.meta.url).pathname;
 
 const BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 OpenTaxRate";
 
@@ -599,35 +599,13 @@ export function describeSourceChecks(checks: SourceCheck[]): string {
   return lines.join("\n") + "\n";
 }
 
-/**
- * The rules added or changed since `ref` (a git revision), each checked
- * the way a reviewer would: every citation quotes its page, the page is in
- * the archive, and the quote is on it. What an unattended run must pass
- * before a rule change goes to main (docs/maintenance/taxability.md);
- * an empty list of problems means it may.
- */
-export function verifyChangedRules(ref: string, dir = RULES_DIR): { changed: string[]; removed: string[]; problems: string[] } {
+/** Compare two rule directories and check changed citations against archived pages. */
+export function verifyChangedRules(baseline: string, dir = RULES_DIR): { changed: string[]; removed: string[]; problems: string[] } {
   const key = (r: { tax: string; code: string; from: string }) => `${r.tax} ${r.code} ${r.from}`;
   const before = new Map<string, string>();
-  // A ref that can't be read is an error, not "every rule is new": that
-  // would pass with no removal reported.
-  const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "pipe"] });
-  try {
-    git("rev-parse", "--verify", "--quiet", `${ref}^{commit}`);
-  } catch {
-    throw new Error(`${ref} isn't a commit this repository has.`);
-  }
-  // ref:path reads from the repository's root, wherever this runs.
-  const relative = path.relative(git("rev-parse", "--show-toplevel").trim(), RULES_DIR);
-  let listed = "";
-  try {
-    listed = git("ls-tree", "--name-only", `${ref}:${relative}`);
-  } catch {
-    // The folder isn't at ref (before the rules moved here): every rule is new.
-  }
-  for (const file of listed.split("\n").filter((f) => RULE_FILE.test(f)))
-    for (const r of JSON.parse(git("show", `${ref}:${relative}/${file}`)) as Array<{ tax: string; code: string; from: string }>)
-      before.set(key(r), canonical(r));
+  const previous = readRuleFiles(baseline).rules;
+  if (!previous.length || path.resolve(baseline) === path.resolve(dir)) throw Error("Expected a separate, populated policy baseline");
+  for (const { file, ...rule } of previous) before.set(key(rule), canonical(rule));
   const { rules } = readRuleFiles(dir);
   const copies = copiesByUrl();
   const root = sourcesRoot();

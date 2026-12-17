@@ -6,6 +6,13 @@ Local polygon acquisition verified on 2026-10-22: **22 supplemental feeds / 6,91
 
 OpenTaxRate answers **an address's general rate on a date**, and, given a `code` for what was sold, **whether that kind of sale is taxed there**: the rate on that sale, or an explicit `conditional` or `not_researched`. The codes, the dated and cited rules and the resolver are in `src/taxability/`; the benchmark is `pnpm bench taxability` ([benchmarks](benchmarks.md)). A code describes the thing sold, never the buyer: exemptions that follow the customer, sourcing, caps and holidays remain outside the lookup. Matching a rate is still different from matching the tax due on an order. Transaction parity needs the same line items, seller/customer facts, sourcing rules and rounding as the comparison service. It must be measured against comparable transaction-calculation endpoints, not a ZIP-rate endpoint.
 
+A product can also trigger a [separate local tax](context/api.html#additional-taxes).
+For example, a Chicago restaurant sale can involve both the restaurant tax
+and the MPEA food and beverage tax. The general address rate stays the same.
+Read the product’s own rate and check its conditions. Coverage varies by
+product, date and locality. A local tax without a matching jurisdiction
+identifier or a reviewed rule can still be absent.
+
 ## What ingestion now stores
 
 `pnpm refresh` and `pnpm ingest` acquire supplemental polygons, validate them against dated codes and rates, and load verified data into the existing lookup tables. To run only that phase:
@@ -22,11 +29,11 @@ Use `--dir` for saved input files, or `OPENTAXRATE_DOWNLOAD_DIR` for the downloa
 
 | Table | Contents | Used to calculate the returned rate? |
 | --- | --- | --- |
-| `sales_tax_jurisdiction_rates` | Dated general rates; SST also provides interstate and food/drug rate columns | Yes; food/drug columns do **not** establish whether an item qualifies or is exempt |
-| `sales_tax_shapes` | Verified lookup geometry, including supplements; native tax areas have effective dates and an SST area reference where applicable | Yes |
+| `tax_rates` | Dated general rates; SST also provides interstate and food/drug rate columns | Yes; food/drug columns do **not** establish whether an item qualifies or is exempt |
+| `rate_boundaries` | Verified lookup geometry, including supplements; native tax areas have effective dates and an SST area reference where applicable | Yes |
 | `tax_source_snapshots` | Content hash, publisher URL, state, observation time and source metadata | Acquisition/reconciliation evidence |
 | `tax_source_features` | Downloaded polygons and original identifiers/attributes, linked to immutable snapshots | Ingestion evidence only; lookup reads verified ordinary-table data |
-| `taxability_rules` | Dated, cited taxability rules from the reviewed files in `src/taxability/rules` ([data maintenance](data.md#taxability-rules)) | Only for `code=`: whether that kind of sale is taxed; never the general rate |
+| `product_tax_rules` | Dated, cited taxability rules from the reviewed files in `artifacts/taxability-rules` ([data maintenance](data.md#taxability-rules)) | Only for `code=`: whether that kind of sale is taxed; never the general rate |
 
 Published SST matrices cover the **24 member states**, not all 50 states and DC. They are useful research sources, not a complete national rules engine. Blank answers, missing local coverage, and unsupported categories must never be interpreted as exempt. The removed experimental importer is not a supported command; `pnpm ingest --kind rules` and `--kind all` are rejected. A database constraint also rejects the experimental policy snapshots, including writes from an older running importer.
 

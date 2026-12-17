@@ -2,7 +2,7 @@
  * Class rates: a part's rate on a class of sale its publisher rates apart
  * from the general sale (RATE_CLASSES in rates/types.ts), read from the
  * same published files as the general rates and stored beside them in
- * sales_tax_class_rates, keyed by the same "type:code", dated like them.
+ * tax_class_rates, keyed by the same "type:code", dated like them.
  * The lookup only reads them onto parts (rates/names.ts) for taxability
  * rules that name a class; the general rate never reads them.
  *
@@ -24,7 +24,7 @@
  */
 import { and, eq } from "drizzle-orm";
 import { db } from "../db/client.js";
-import { salesTaxClassRates, salesTaxDataReleases, salesTaxJurisdictionRates } from "../db/schema.js";
+import { taxClassRates, salesTaxDataReleases, taxRates } from "../db/schema.js";
 import type { RateClass } from "../rates/types.js";
 import { alabamaClasses } from "./states/alabama.js";
 import { arizonaClasses } from "./states/arizona.js";
@@ -39,7 +39,7 @@ export interface ClassRateRow {
   startsOn: string;
   endsOn: string;
   /** Where the rate applies only in one case, beside another case's row,
-   *  that case as the publisher states it (sales_tax_class_rates.applies_when). */
+   *  that case as the publisher states it (tax_class_rates.applies_when). */
   appliesWhen?: string;
   /** The file and the publisher's key for the class it was read from. */
   source: string;
@@ -65,14 +65,14 @@ export const CLASS_RATE_SOURCES: ClassRateSource[] = [arizonaClasses, alabamaCla
 async function loadedRates(state: string): Promise<LoadedRates> {
   const rates = await db
     .select({
-      type: salesTaxJurisdictionRates.type,
-      code: salesTaxJurisdictionRates.code,
-      rate: salesTaxJurisdictionRates.rate,
-      startsOn: salesTaxJurisdictionRates.startsOn,
-      endsOn: salesTaxJurisdictionRates.endsOn,
+      type: taxRates.type,
+      code: taxRates.code,
+      rate: taxRates.rate,
+      startsOn: taxRates.startsOn,
+      endsOn: taxRates.endsOn,
     })
-    .from(salesTaxJurisdictionRates)
-    .where(eq(salesTaxJurisdictionRates.state, state));
+    .from(taxRates)
+    .where(eq(taxRates.state, state));
   const [release] = await db
     .select({ file: salesTaxDataReleases.file })
     .from(salesTaxDataReleases)
@@ -90,9 +90,9 @@ export async function loadClassRates(state: string, rows: ClassRateRow[], loaded
   // A difference row (Alabama's county rate inside a city, 0c) may be negative.
   for (const r of kept) if (!(r.rate > -1 && r.rate < 1) || r.endsOn < r.startsOn) throw new Error(`${state}: a bad class rate ${JSON.stringify(r)}`);
   await db.transaction(async (tx) => {
-    await tx.delete(salesTaxClassRates).where(eq(salesTaxClassRates.state, state));
+    await tx.delete(taxClassRates).where(eq(taxClassRates.state, state));
     for (let i = 0; i < kept.length; i += 500)
-      await tx.insert(salesTaxClassRates).values(
+      await tx.insert(taxClassRates).values(
         kept.slice(i, i + 500).map((r) => ({ state, type: r.type, code: r.code, class: r.class, rate: String(Math.round(r.rate * 1e6) / 1e6), startsOn: r.startsOn, endsOn: r.endsOn, appliesWhen: r.appliesWhen ?? "", source: r.source })),
       );
   });

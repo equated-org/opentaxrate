@@ -18,8 +18,8 @@ import { pipeline } from "node:stream/promises";
 import { client, db } from "../db/client.js";
 import {
   salesTaxDataReleases,
-  salesTaxJurisdictionRates,
-  salesTaxJurisdictions,
+  taxRates,
+  taxJurisdictions,
 } from "../db/schema.js";
 import type { GeoStateData, JurisdictionRow } from "./states/index.js";
 import { eq, sql } from "drizzle-orm";
@@ -73,10 +73,10 @@ export async function loadGeoState(state: string, data: GeoStateData) {
   const shapes = [...merged.values()];
   await db.transaction(async (tx) => {
     await tx
-      .delete(salesTaxJurisdictionRates)
-      .where(eq(salesTaxJurisdictionRates.state, state));
+      .delete(taxRates)
+      .where(eq(taxRates.state, state));
     for (let i = 0; i < data.rates.length; i += 500)
-      await tx.insert(salesTaxJurisdictionRates).values(
+      await tx.insert(taxRates).values(
         data.rates.slice(i, i + 500).map((r) => ({
           state,
           type: r.type,
@@ -86,17 +86,17 @@ export async function loadGeoState(state: string, data: GeoStateData) {
           endsOn: r.endsOn,
         })),
       );
-    await tx.delete(salesTaxJurisdictions).where(eq(salesTaxJurisdictions.state, state));
+    await tx.delete(taxJurisdictions).where(eq(taxJurisdictions.state, state));
     for (let i = 0; i < data.jurisdictions.length; i += 500)
-      await tx.insert(salesTaxJurisdictions).values(
+      await tx.insert(taxJurisdictions).values(
         data.jurisdictions.slice(i, i + 500).map((j) => ({ state, ...j, file: data.files.rates })),
       );
     const file = data.files.boundaries ?? data.files.rates;
     if (shapes.some((d) => d.startsOn || d.endsOn)) {
       // The source's own dated history replaces what was loaded.
-      await tx.execute(sql`delete from sales_tax_shapes s where s.state = ${state} and s.file not like 'tl\\_%'`);
+      await tx.execute(sql`delete from rate_boundaries s where s.state = ${state} and s.file not like 'tl\\_%'`);
       for (let i = 0; i < shapes.length; i += 20)
-        await tx.execute(sql`insert into sales_tax_shapes (state, kind, fips, name, geom, file, starts_on, ends_on) values ${sql.join(
+        await tx.execute(sql`insert into rate_boundaries (state, kind, fips, name, geom, file, starts_on, ends_on) values ${sql.join(
           shapes.slice(i, i + 20).map((d) => sql`(${state}, ${d.kind}, ${d.fips}, ${d.name}, ${geometryOf(d.rings)}, ${file},
             ${d.startsOn ?? "0001-01-01"}, ${d.endsOn ?? "9999-12-31"})`),
           sql`, `,
@@ -153,9 +153,9 @@ export async function loadTigerShapes(
 async function namedPlaces(states: string[]) {
   const rows = await db.execute<{ state: string; code: string }>(sql`
     select state, split_part(split_part(code, '@', 1), '>', 1) as code
-      from sales_tax_jurisdiction_rates where state in ${states}
+      from tax_rates where state in ${states}
     union
-    select state, place from sales_tax_areas where place is not null and state in ${states}`);
+    select state, place from tax_jurisdiction_sets where place is not null and state in ${states}`);
   return new Set(rows.map((r) => `${r.state}:${r.code}`));
 }
 
@@ -166,11 +166,11 @@ export async function loadSstState(files: StateFiles) {
 
   await client.begin(async (sql) => {
     for (const table of [
-      "sales_tax_street_ranges",
-      "sales_tax_zip_ranges",
-      "sales_tax_jurisdiction_rates",
-      "sales_tax_jurisdictions",
-      "sales_tax_areas",
+      "tax_street_ranges",
+      "tax_zip_ranges",
+      "tax_rates",
+      "tax_jurisdictions",
+      "tax_jurisdiction_sets",
     ])
       await sql`DELETE FROM ${sql(table)} WHERE state = ${files.state}`;
 
@@ -193,14 +193,14 @@ export async function loadSstState(files: StateFiles) {
       }
     };
     await copy(
-      await sql`COPY sales_tax_jurisdiction_rates (state, type, code, rate, rate_interstate, food_drug_rate, food_drug_rate_interstate, starts_on, ends_on) FROM STDIN`.writable(),
+      await sql`COPY tax_rates (state, type, code, rate, rate_interstate, food_drug_rate, food_drug_rate_interstate, starts_on, ends_on) FROM STDIN`.writable(),
       rateRows(),
     );
     const jurisdictions = files.jurisdictions?.() ?? [];
     counts.jurisdictions = jurisdictions.length;
     for (let i = 0; i < jurisdictions.length; i += 500)
       await sql`
-        INSERT INTO sales_tax_jurisdictions (state, type, code, name, ids, file)
+        INSERT INTO tax_jurisdictions (state, type, code, name, ids, file)
         SELECT ${files.state}, j.type, j.code, j.name, j.ids, ${files.rates.name}
           FROM jsonb_to_recordset(${JSON.stringify(jurisdictions.slice(i, i + 500))}::jsonb)
             AS j(type text, code text, name text, ids jsonb)`;
@@ -253,11 +253,11 @@ export async function loadSstState(files: StateFiles) {
       if (batch) yield batch;
     };
     await copy(
-      await sql`COPY sales_tax_street_ranges (state, street_key, street, pre_directional, suffix, post_directional, house_low, house_high, house_text, parity, unit_low, unit_high, city, zip5, plus4, starts_on, ends_on, area_id) FROM STDIN`.writable(),
+      await sql`COPY tax_street_ranges (state, street_key, street, pre_directional, suffix, post_directional, house_low, house_high, house_text, parity, unit_low, unit_high, city, zip5, plus4, starts_on, ends_on, area_id) FROM STDIN`.writable(),
       streetRows(),
     );
     await copy(
-      await sql`COPY sales_tax_zip_ranges (state, zip5, plus4_low, plus4_high, kind, starts_on, ends_on, area_id) FROM STDIN`.writable(),
+      await sql`COPY tax_zip_ranges (state, zip5, plus4_low, plus4_high, kind, starts_on, ends_on, area_id) FROM STDIN`.writable(),
       zips,
     );
 
@@ -268,7 +268,7 @@ export async function loadSstState(files: StateFiles) {
     });
     counts.areas = areas.length;
     await copy(
-      await sql`COPY sales_tax_areas (id, state, county, place, districts, ids) FROM STDIN`.writable(),
+      await sql`COPY tax_jurisdiction_sets (id, state, county, place, districts, ids) FROM STDIN`.writable(),
       areas,
     );
 
@@ -358,7 +358,7 @@ async function writeEdition(
   shapes: Array<{ state: string; kind: string; fips: string; name: string; rings: Shape["rings"]; file: string }>,
   from: string,
 ) {
-  const [{ first }] = await tx.execute<{ first: boolean }>(sql`select not exists (select 1 from sales_tax_shapes s where ${scope}) as first`);
+  const [{ first }] = await tx.execute<{ first: boolean }>(sql`select not exists (select 1 from rate_boundaries s where ${scope}) as first`);
   await tx.execute(sql`create temp table edition (state text, kind text, fips text, name text,
     geom geometry(MultiPolygon, 4326), file text, same boolean not null default false) on commit drop`);
   for (let i = 0; i < shapes.length; i += 20)
@@ -367,15 +367,15 @@ async function writeEdition(
       sql`, `,
     )}`);
   const open = sql`s.ends_on = '9999-12-31' and s.state = e.state and s.kind = e.kind and s.fips = e.fips`;
-  await tx.execute(sql`update edition e set same = true from sales_tax_shapes s
+  await tx.execute(sql`update edition e set same = true from rate_boundaries s
     where ${scope} and ${open} and st_orderingequals(s.geom, e.geom)`);
-  await tx.execute(sql`update sales_tax_shapes s set name = e.name, file = e.file from edition e
+  await tx.execute(sql`update rate_boundaries s set name = e.name, file = e.file from edition e
     where ${scope} and ${open} and e.same`);
   const replaced = sql`${scope} and s.ends_on = '9999-12-31'
     and not exists (select 1 from edition e where ${open} and e.same)`;
-  await tx.execute(sql`delete from sales_tax_shapes s where ${replaced} and s.starts_on >= ${from}`);
-  await tx.execute(sql`update sales_tax_shapes s set ends_on = ${from}::date - 1 where ${replaced}`);
-  await tx.execute(sql`insert into sales_tax_shapes (state, kind, fips, name, geom, file, starts_on)
+  await tx.execute(sql`delete from rate_boundaries s where ${replaced} and s.starts_on >= ${from}`);
+  await tx.execute(sql`update rate_boundaries s set ends_on = ${from}::date - 1 where ${replaced}`);
+  await tx.execute(sql`insert into rate_boundaries (state, kind, fips, name, geom, file, starts_on)
     select state, kind, fips, name, geom, file, ${first ? "0001-01-01" : from}::date from edition where not same`);
   await tx.execute(sql`drop table edition`);
 }

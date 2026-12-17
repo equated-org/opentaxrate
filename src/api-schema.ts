@@ -199,8 +199,8 @@ export const TaxabilitySchema = z
     taxes: z.array(
       z
         .object({
-          tax: z.string().openapi({ description: "What the rule covers: a state (every part there), CA:GST/HST, a province's HST change (ON/CA:HST), a provincial tax (BC:PST), or * for a nontaxable line.", example: "NY" }),
-          parts: z.array(z.string()).openapi({ description: "The codes of the answer's parts this rule decides; together the entries cover every part once." }),
+          tax: z.string().openapi({ description: "What the rule covers: a state, a local rule, an additional product tax (IL:additional:x:0160001:restaurant), CA:GST/HST, a province's HST change (ON/CA:HST), a provincial tax (BC:PST), or * for a nontaxable line.", example: "NY" }),
+          parts: z.array(z.string()).openapi({ description: "The codes of the answer's parts this rule decides; together the entries cover every part once. An additional product tax has an empty array and contributes its own rate." }),
           treatment: z.enum([...TREATMENTS, "not_researched"]),
           rate: z.number().nullable().openapi({ description: "What these parts add to the sale's rate; null when conditional or not researched." }),
           rule: TaxabilityRuleSchema.nullable().openapi({ description: "Null only when not researched." }),
@@ -375,6 +375,7 @@ export const RateQuerySchema = z.object({
     description: `What was sold, one or more codes separated by commas, from: ${Object.keys(TAX_CODES).join(", ")}. Adds taxability to the answer, one entry per code; an unknown code is a 400.`,
     example: "food.catering,nontaxable",
   }),
+  site: z.literal("seller").optional().openapi({ description: "For on-site sales, confirm this address is the seller's premises for additional taxes." }),
   facts: z.string().max(2000).optional().openapi({
     description: "JSON object of known sale facts for one code, without describe. Omit unknown fields. See outcomes[].facts and outcomes[].anyOf.",
     example: '{"use":"business","businessBuyer":true}',

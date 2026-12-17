@@ -1,5 +1,5 @@
 /**
- * The public evidence archive: every file in artifacts/sources (each
+ * The public evidence archive: every file in artifacts/raw-sources (each
  * download refresh and taxability ingest filed, older versions included),
  * mirrored unchanged to an R2 bucket under its SHA-256, and a catalog of
  * which URL each copy was fetched from, when, and which rules cite it.
@@ -22,7 +22,7 @@
  * characters, so a long body is taken from the line's bodySha256, or read
  * back from the query folder's url.txt when it is that request's
  * (catalogKey). A capture listed
- * in artifacts/sources/KNOWN-BAD.md (an error page, a rejected download, a
+ * in artifacts/raw-sources/KNOWN-BAD.md (an error page, a rejected download, a
  * fragment) carries `bad`, saying what it is instead.
  *
  * Content-addressed, so a citation pinned to a hash always means the same

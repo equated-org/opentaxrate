@@ -17,7 +17,7 @@ describe("/v1/openapi.json", () => {
     const spec = await response.json();
     expect(spec.openapi).toBe("3.1.0");
     const rate = spec.paths["/v1/rate"].get;
-    expect(rate.parameters.map((p: { name: string }) => p.name)).toEqual(["address", "state", "street", "city", "zip", "date", "code", "facts", "describe", "include"]);
+    expect(rate.parameters.map((p: { name: string }) => p.name)).toEqual(["address", "state", "street", "city", "zip", "date", "code", "site", "facts", "describe", "include"]);
     expect(Object.keys(rate.responses)).toEqual(["200", "400", "401", "402", "403", "422", "429", "502", "504"]);
     expect(rate.responses["200"].content["application/json"].schema).toEqual({ $ref: "#/components/schemas/AddressRate" });
     expect(spec.paths["/v1/coverage"].get.responses["200"]).toBeDefined();

@@ -3,14 +3,14 @@
 import { and, eq, gte, inArray, like, lte } from "drizzle-orm";
 import { PARAMS } from "../params.js";
 import { db } from "../db/client.js";
-import { salesTaxAreas, salesTaxJurisdictionRates, salesTaxJurisdictions, salesTaxShapes } from "../db/schema.js";
+import { taxJurisdictionSets, taxRates, taxJurisdictions, rateBoundaries } from "../db/schema.js";
 import { RANGE_POLYGON_SOURCES, rangePolygonPrefix, type RangePolygonState } from "../range-polygon-sources.js";
 import { marginOf, type LocatedPoint } from "../geocoding/types.js";
 import { traceOutline, type Trace } from "./types.js";
 import { WHOLE_CODE_TYPE } from "../coverage.js";
 import { isHeld, outlinesAt, padAround, type NearbyOutline } from "./shapes.js";
 
-type Area = typeof salesTaxAreas.$inferSelect;
+type Area = typeof taxJurisdictionSets.$inferSelect;
 
 /** A known non-containing requirement excludes a candidate. An unindexed
  * requirement cannot exclude it, even if the layer has no shapes nearby. */
@@ -57,18 +57,18 @@ export async function rangePolygonAreas(
   // A boundary snapshot must not be projected backward onto earlier sales.
   if (date < source.from) return null;
   const prefix = rangePolygonPrefix(state);
-  const legacy = await db.select({ fips: salesTaxShapes.fips, file: salesTaxShapes.file }).from(salesTaxShapes)
-    .where(and(eq(salesTaxShapes.state, state), like(salesTaxShapes.fips, `${prefix}%`)));
+  const legacy = await db.select({ fips: rateBoundaries.fips, file: rateBoundaries.file }).from(rateBoundaries)
+    .where(and(eq(rateBoundaries.state, state), like(rateBoundaries.fips, `${prefix}%`)));
   if (!legacy.length || legacy.some((s) => s.file !== source.file)) return null;
   const known = new Set(legacy.map((s) => s.fips));
   const margin = marginOf(point);
   const rows = await outlinesAt(state, point, date, "zones", padAround(point));
   if (!rows.some((s) => s.inside)) return null;
-  const areas = await db.select().from(salesTaxAreas).where(and(eq(salesTaxAreas.state, state), inArray(salesTaxAreas.id, areaIds)));
+  const areas = await db.select().from(taxJurisdictionSets).where(and(eq(taxJurisdictionSets.state, state), inArray(taxJurisdictionSets.id, areaIds)));
   let selected: number[] | null;
   if (state === "MO") {
-    const jurisdictions = await db.select({ code: salesTaxJurisdictions.code, ids: salesTaxJurisdictions.ids })
-      .from(salesTaxJurisdictions).where(and(eq(salesTaxJurisdictions.state, state), eq(salesTaxJurisdictions.type, WHOLE_CODE_TYPE)));
+    const jurisdictions = await db.select({ code: taxJurisdictions.code, ids: taxJurisdictions.ids })
+      .from(taxJurisdictions).where(and(eq(taxJurisdictions.state, state), eq(taxJurisdictions.type, WHOLE_CODE_TYPE)));
     selected = missouriPolygonCandidates(areas, new Map(jurisdictions.map((j) => [j.code, j.ids])), known,
       new Set(rows.filter((s) => s.inside).map((s) => s.fips)));
   } else {
@@ -97,9 +97,9 @@ export async function rangePolygonAreas(
  *  is read as the county without a town. */
 async function mayLevy(state: string, town: string, date: string) {
   if (town.startsWith("97")) return true;
-  const rows = await db.select({ code: salesTaxJurisdictionRates.code }).from(salesTaxJurisdictionRates)
-    .where(and(eq(salesTaxJurisdictionRates.state, state), like(salesTaxJurisdictionRates.code, `${town.slice(0, 4)}%`),
-      lte(salesTaxJurisdictionRates.startsOn, date), gte(salesTaxJurisdictionRates.endsOn, date)));
+  const rows = await db.select({ code: taxRates.code }).from(taxRates)
+    .where(and(eq(taxRates.state, state), like(taxRates.code, `${town.slice(0, 4)}%`),
+      lte(taxRates.startsOn, date), gte(taxRates.endsOn, date)));
   return rows.some((r) => /^\d{5}$/.test(r.code));
 }
 

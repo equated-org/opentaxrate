@@ -9,7 +9,7 @@
  * accepted code is the case's (exact), broader or narrower than it, some
  * other code (wrong, even where its tax happens to agree), or none.
  *
- * The picker's answers are kept in a JSON file under artifacts/taxability
+ * The picker's answers are kept in a JSON file under artifacts/taxability-research
  * (cachedPicker), so a rerun asks nothing new and gives the same numbers;
  * without TYPESAFE_API_KEY it replays that file only. Tune on the dev
  * cases; score the held-out cases once, with everything frozen.
@@ -24,7 +24,7 @@ import { loadCases, OUTCOMES, partsAt, scoreAnswer, type Outcome, type Scored } 
 
 /** OPENTAXRATE_DESCRIBE_PICKS moves it, for a worktree tuning on its own
  *  copy (merge it back after). */
-export const PICKS_FILE = process.env.OPENTAXRATE_DESCRIBE_PICKS || new URL("../../artifacts/taxability/describe-picks.json", import.meta.url).pathname;
+export const PICKS_FILE = process.env.OPENTAXRATE_DESCRIBE_PICKS || new URL("../../artifacts/taxability-research/describe-picks.json", import.meta.url).pathname;
 
 export interface DescribedScore extends Scored {
   mode: "code" | "text";
@@ -75,7 +75,7 @@ export async function scoreDescribed(rules: RuleSet, options: { dir?: string; pi
     for (const mode of ["code", "text"] as const) {
       const results = await inBatches(cases, 6, async (c) => {
         if (!isTaxCode(c.code)) throw new Error(`${c.id}: unknown code ${c.code}`);
-        const parts = partsAt(c.place, c.date, c.localCode);
+        const parts = c.parts ?? partsAt(c.place, c.date, c.localCode);
         const t = await describedTaxability({ state: c.place, parts }, { ...(mode === "code" ? { code: c.code } : {}), text: c.facts }, c.date, rules, picker, second);
         const { interpreted, needs, ...answer } = t;
         const scored = scoreAnswer(c, parts, answer);

@@ -1,13 +1,13 @@
 /**
  * The taxability rules scored against cases taken from the agencies' own
- * worked examples and statements (artifacts/taxability/evals/**.json), each with the
+ * worked examples and statements (artifacts/taxability-research/evals/**.json), each with the
  * sentence that settles it. The cases were written apart from the rules,
  * so a rule and its test don't share a reading.
  *
  * A case expects an outcome per tax it names: `sales` for a US sale as a
  * whole, `state` and `local` where a state's local taxes treat the code
- * differently, `federal` and `provincial` in Canada, and `rate` where a
- * rebate sets the sale's rate. It is right when every one comes out as
+ * differently, `federal` and `provincial` in Canada, and `rate` for an
+ * exact combined rate including additional product taxes. It is right when every one comes out as
  * the source says; wrong when a tax is charged that the source says isn't,
  * or the reverse; "kind" when the tax due agrees but zero-rated and exempt
  * are swapped; declined when a rule turns on facts the code doesn't fix;
@@ -30,6 +30,8 @@ export interface TaxabilityCase {
   place: string;
   /** Part code for a named US municipality, e.g. Juneau 00:ttr686. */
   localCode?: string;
+  /** Explicit general-rate fixture for numeric tests of additional taxes. */
+  parts?: RatePart[];
   date: string;
   code: string;
   facts: string;
@@ -51,7 +53,7 @@ export interface Scored {
 
 /** The cases live outside the repository with the other benchmark sets
  *  (artifacts/, git-ignored, backed up by `pnpm bench backup`). */
-const DEFAULT_DIR = new URL("../../artifacts/taxability/evals", import.meta.url).pathname;
+const DEFAULT_DIR = new URL("../../artifacts/taxability-research/evals", import.meta.url).pathname;
 
 /** Range states whose files carry only the state's rate: no local sales
  *  taxes (read from the loaded rates, 2026-10-30). */
@@ -98,7 +100,7 @@ const WORST: Outcome[] = ["wrong", "kind", "not_researched", "declined", "right"
 
 export function scoreCase(c: TaxabilityCase, rules: RuleSet): Scored {
   if (!isTaxCode(c.code)) throw new Error(`${c.id}: unknown code ${c.code}`);
-  const parts = partsAt(c.place, c.date, c.localCode);
+  const parts = c.parts ?? partsAt(c.place, c.date, c.localCode);
   return scoreAnswer(c, parts, taxabilityOf({ state: c.place, parts }, c.code, c.date, rules));
 }
 
@@ -119,8 +121,11 @@ export function scoreAnswer(c: TaxabilityCase, parts: RatePart[], t: Taxability)
     outcomes.push(WORST.find((o) => each.includes(o)) ?? "right");
     got.push(`sales ${parts.map((p) => treatmentOf(t, p.code)).join("/")}`);
   }
-  expect("state", treatmentOf(t, `${c.place}:state`), e.state);
-  expect("local", treatmentOf(t, c.localCode ?? `${c.place}:local`), e.local);
+  const statePart = parts.find(p => p.kind === "state");
+  expect("state", treatmentOf(t, statePart?.code ?? `${c.place}:state`), e.state);
+  const local = c.localCode ? [c.localCode] : parts.filter(p => p.kind !== "state").map(p => p.code);
+  if (local.length === 0) expect("local", "not_researched", e.local);
+  for (const part of local) expect("local", treatmentOf(t, part), e.local);
   const federal = parts.find((p) => p.code === "CA:GST" || p.code === "CA:HST");
   const provincial = parts.find((p) => /:(PST|QST|RST)$/.test(p.code));
   if (e.federal && !federal) throw new Error(`${c.id}: ${c.place} has no federal tax`);

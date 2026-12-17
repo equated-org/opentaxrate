@@ -12,8 +12,8 @@ const rules = ruleSet(readRuleFiles().rules as Rule[]);
 const date = "2026-12-16";
 
 describe("state product examples", () => {
-  it.runIf(existsSync("artifacts/taxability/examples-2026-12"))("scores the local examples separately from the held-out benchmark", () => {
-    const scores = scoreTaxability(rules, "artifacts/taxability/examples-2026-12");
+  it.runIf(existsSync("artifacts/taxability-research/examples-2026-12"))("scores the local examples separately from the held-out benchmark", () => {
+    const scores = scoreTaxability(rules, "artifacts/taxability-research/examples-2026-12");
     expect(scores.length).toBeGreaterThanOrEqual(184);
     expect(new Set(scores.map(s => s.case.id)).size).toBe(scores.length);
     for (const { case: c, outcome } of scores) {

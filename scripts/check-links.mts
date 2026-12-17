@@ -4,8 +4,8 @@
 //
 // Collects links from the built site (client/build: run `pnpm --dir client
 // build` first), docs/**/*.{html,md}, README.md, the citations in
-// src/taxability/rules/{us,ca}-*.json (and, with --db, the `archived` links
-// the API returns, from taxability_rules.citations), and the evidence
+// artifacts/taxability-rules/{us,ca}-*.json (and, with --db, the `archived` links
+// the API returns, from product_tax_rules.citations), and the evidence
 // archive's index and capture pages. Internal links are resolved on disk;
 // the rest are fetched: HEAD, then GET when HEAD fails, with a browser
 // User-Agent and redirects followed, one request a second to a host.
@@ -241,7 +241,7 @@ for (const f of docs) {
 }
 
 // The rule files' citations.
-const rulesDir = path.join(ROOT, "src/taxability/rules");
+const rulesDir = process.env.OPENTAXRATE_POLICY_DIR || path.join(ROOT, "artifacts/taxability-rules");
 for (const f of readdirSync(rulesDir).filter((f) => /^(us|ca)-.*\.json$/.test(f))) {
   for (const r of JSON.parse(readFileSync(path.join(rulesDir, f), "utf8")) as Array<{ tax: string; code: string; citations: Array<{ url: string }> }>)
     for (const c of r.citations) {
@@ -252,7 +252,7 @@ for (const f of readdirSync(rulesDir).filter((f) => /^(us|ca)-.*\.json$/.test(f)
 // The API's citations (archived links included), from a release database.
 const pinnedHashes = new Set<string>();
 if (DB) {
-  const rows = execFileSync("psql", [DB, "-Atc", "select c::text from taxability_rules, jsonb_array_elements(citations) c"], { encoding: "utf8", maxBuffer: 1 << 28 }).trim().split("\n");
+  const rows = execFileSync("psql", [DB, "-Atc", "select c::text from product_tax_rules, jsonb_array_elements(citations) c"], { encoding: "utf8", maxBuffer: 1 << 28 }).trim().split("\n");
   const today = new Date().toISOString().slice(0, 10).replaceAll("-", "");
   for (const row of rows.filter(Boolean)) {
     const c = JSON.parse(row) as { url: string; archived?: string };

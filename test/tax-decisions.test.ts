@@ -180,3 +180,24 @@ it("never drops a required tax from independent previews after a fact excludes a
   expect(mixed.outcomes).toBeUndefined();
   expect(mixed.independent).toBeUndefined();
 });
+
+it("keeps Chicago restaurant eligibility separate from the MPEA district", () => {
+  const restaurant = "IL:additional:x:0160001:restaurant";
+  const mpea = "IL:additional:x:0160001:mpea";
+  const meal = "food.prepared.dine_in";
+  const site = {
+    ...place("IL"),
+    taxAreas: new Map([[restaurant, "inside"], [mpea, "inside"]] as const),
+  };
+  const { pending } = taxabilityWithFacts(site, meal, date, rules);
+  const question = pending.find(p => p.decision.kind === "choice")?.decision;
+  if (question?.kind !== "choice") throw new Error("Missing restaurant question");
+  const selected = { choices: { [question.id]: question.options[0].id } };
+  const result = taxabilityWithFacts(site, meal, date, rules, selected);
+  expect(result.answer.taxes.find(t => t.tax === restaurant)?.rate).toBe(0.005);
+  expect(result.pending).toMatchObject([{ decision: { kind: "jurisdiction", reason: "local_rule" } }]);
+  expect(result.answer.rate).toBeNull();
+  const outside = { ...site, taxAreas: new Map([[restaurant, "outside"], [mpea, "outside"]] as const) };
+  expect(taxabilityWithFacts(outside, meal, date, rules).answer.taxes.map(t => t.tax)).toEqual(["IL"]);
+  expect(() => taxabilityWithFacts(outside, meal, date, rules, selected)).toThrow("Unknown taxability question");
+});

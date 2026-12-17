@@ -23,7 +23,7 @@ import { contains, readTigerZip } from "../tiger.js";
 import { STATE_FIPS } from "../../coverage.js";
 import { eq } from "drizzle-orm";
 import { db } from "../../db/client.js";
-import { salesTaxJurisdictionRates } from "../../db/schema.js";
+import { taxRates } from "../../db/schema.js";
 import { ringsOf, bboxOf, shiftDay } from "./sources.js";
 import { archiveResponse } from "../archive.js";
 import { createHash } from "node:crypto";
@@ -101,9 +101,9 @@ async function fetchState(service: Service, dir?: string): Promise<GeoStateData>
     const post = (path: string, body: unknown) => request(service.host, path, body);
     const today = new Date().toISOString().slice(0, 10);
     const stored = await db
-      .selectDistinct({ code: salesTaxJurisdictionRates.code })
-      .from(salesTaxJurisdictionRates)
-      .where(eq(salesTaxJurisdictionRates.state, service.state));
+      .selectDistinct({ code: taxRates.code })
+      .from(taxRates)
+      .where(eq(taxRates.state, service.state));
     const discovered = await discoverIds(service, today, dir);
     const placeIds = [
       ...new Set([

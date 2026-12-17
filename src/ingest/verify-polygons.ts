@@ -7,7 +7,7 @@
  */
 import { and, desc, eq, sql } from "drizzle-orm";
 import { db } from "../db/client.js";
-import { salesTaxAreas, salesTaxJurisdictionRates, salesTaxJurisdictions, salesTaxShapes, taxSourceFeatures, taxSourceSnapshots } from "../db/schema.js";
+import { taxJurisdictionSets, taxRates, taxJurisdictions, rateBoundaries, taxSourceFeatures, taxSourceSnapshots } from "../db/schema.js";
 import { rateAreas } from "../rates/ranges.js";
 import { isBuiltArea, BUILT_AREA_BASE } from "../rates/range-polygons.js";
 import { HELD_PREFIX } from "../rates/shapes.js";
@@ -107,15 +107,15 @@ const positiveParts = (parts: Array<{ code: string; rate: number }>) => new Map(
 const sameParts = (a: Map<string, number>, b: Map<string, number>) => a.size === b.size && [...a].every(([k, v]) => b.has(k) && close(v, b.get(k)!));
 
 async function activeAreas(state: string, date: string) {
-  return db.execute<{ id: number }>(sql`select area_id as id from sales_tax_zip_ranges
+  return db.execute<{ id: number }>(sql`select area_id as id from tax_zip_ranges
     where state=${state} and ${date} between starts_on and ends_on
-    union select area_id from sales_tax_street_ranges where state=${state} and ${date} between starts_on and ends_on`);
+    union select area_id from tax_street_ranges where state=${state} and ${date} between starts_on and ends_on`);
 }
 
 /** Reload legacy area rows that predate retention of Washington SER codes.
  * Reusing a file name must not hide a required parser/schema upgrade. */
 async function ensureWashingtonIds(log: (line: string) => void) {
-  const [{ count }] = await db.execute<{ count: string }>(sql`select count(*) as count from sales_tax_areas where state='WA' and ids ? 'Composite SER Code'`);
+  const [{ count }] = await db.execute<{ count: string }>(sql`select count(*) as count from tax_jurisdiction_sets where state='WA' and ids ? 'Composite SER Code'`);
   if (Number(count)) return;
   const files = (await latestSstFiles()).filter(f => f.state === "WA");
   const r = files.find(f => f.kind === "rates"), b = files.find(f => f.kind === "boundaries");
@@ -126,12 +126,12 @@ async function ensureWashingtonIds(log: (line: string) => void) {
 
 async function ratePeriods(state: string, from: string, to: string) {
   const rows = await db.execute<{ day: string }>(sql`select distinct day::text from (
-    select starts_on as day from sales_tax_jurisdiction_rates where state=${state}
-    union select ends_on+1 from sales_tax_jurisdiction_rates where state=${state}
-    union select starts_on from sales_tax_zip_ranges where state=${state}
-    union select ends_on+1 from sales_tax_zip_ranges where state=${state}
-    union select starts_on from sales_tax_street_ranges where state=${state}
-    union select ends_on+1 from sales_tax_street_ranges where state=${state}
+    select starts_on as day from tax_rates where state=${state}
+    union select ends_on+1 from tax_rates where state=${state}
+    union select starts_on from tax_zip_ranges where state=${state}
+    union select ends_on+1 from tax_zip_ranges where state=${state}
+    union select starts_on from tax_street_ranges where state=${state}
+    union select ends_on+1 from tax_street_ranges where state=${state}
     ) dates where day>${from}::date and day<=${to}::date order by day`);
   const cuts = [from, ...rows.map(r => r.day), shiftDay(to, 1)];
   return cuts.slice(0, -1).map((day, i) => ({ from: day, to: shiftDay(cuts[i + 1], -1) }));
@@ -196,13 +196,13 @@ export async function indexVerifiedPolygons({ states = [], log = console.log }:
       } else if (!releaseKey) reason = "No dated rate/boundary release loaded";
       else {
         const features = await db.select({ id: taxSourceFeatures.featureId, a: taxSourceFeatures.attributes }).from(taxSourceFeatures).where(eq(taxSourceFeatures.snapshotId, s.id));
-        const areas = await db.select().from(salesTaxAreas).where(eq(salesTaxAreas.state, s.state));
+        const areas = await db.select().from(taxJurisdictionSets).where(eq(taxJurisdictionSets.state, s.state));
         const byId = new Map(areas.map(a => [a.id, a]));
         for (const period of await ratePeriods(s.state, window.from, window.to)) {
           const ids = (await activeAreas(s.state, period.from)).map(a => a.id);
           const rated = ids.length ? await rateAreas(s.state, STATE_FIPS[s.state], ids, period.from) : [];
           const statePart = rated[0]?.parts.find(p => p.kind === "state");
-          const rateRows = await db.select().from(salesTaxJurisdictionRates).where(and(eq(salesTaxJurisdictionRates.state, s.state), sql`${period.from} between starts_on and ends_on`));
+          const rateRows = await db.select().from(taxRates).where(and(eq(taxRates.state, s.state), sql`${period.from} between starts_on and ends_on`));
           const rates = new Map(rateRows.map(r => [`${r.type}:${r.code}`, Number(r.rate)]));
           for (const f of features) {
             const a = f.a;
@@ -311,15 +311,15 @@ async function storeVerifiedPolygons(s: Snapshot, checks: FeatureChecks, window:
     // Prevent source replacement racing an SST rebuild: the existing area
     // FK cascades deletions and this lock keeps validation/promotion ordered.
     if (s.state !== "CA") {
-      await tx.execute(sql`lock table sales_tax_areas in share row exclusive mode`);
+      await tx.execute(sql`lock table tax_jurisdiction_sets in share row exclusive mode`);
       const [release] = await tx.execute<{key:string|null}>(sql`select md5(string_agg(kind||':'||file||':'||loaded_at::text,'|' order by kind)) as key from sales_tax_data_releases where state=${s.state}`);
       if (release.key !== releaseKey) throw new Error(`${s.state}: source rates changed during indexing; retry ingestion`);
     }
-    const inWindow = sql`${salesTaxShapes.startsOn} <= ${window.to} and ${salesTaxShapes.endsOn} >= ${window.from}`;
-    await tx.delete(salesTaxShapes).where(and(eq(salesTaxShapes.state,s.state),sql`(${salesTaxShapes.fips} like ${prefix+'%'} or ${salesTaxShapes.fips} like ${markers+'%'}) and ${inWindow}`));
+    const inWindow = sql`${rateBoundaries.startsOn} <= ${window.to} and ${rateBoundaries.endsOn} >= ${window.from}`;
+    await tx.delete(rateBoundaries).where(and(eq(rateBoundaries.state,s.state),sql`(${rateBoundaries.fips} like ${prefix+'%'} or ${rateBoundaries.fips} like ${markers+'%'}) and ${inWindow}`));
     // California's tax areas were once indexed as "tac:" outlines of no area.
-    if (s.state === "CA") await tx.delete(salesTaxShapes).where(and(eq(salesTaxShapes.state,"CA"),sql`${salesTaxShapes.fips} like 'tac:%'`));
-    if (s.state === "CA") await tx.delete(salesTaxJurisdictionRates).where(and(eq(salesTaxJurisdictionRates.state,"CA"),eq(salesTaxJurisdictionRates.type,"tac"),sql`starts_on <= ${window.to} and ends_on >= ${window.from}`));
+    if (s.state === "CA") await tx.delete(rateBoundaries).where(and(eq(rateBoundaries.state,"CA"),sql`${rateBoundaries.fips} like 'tac:%'`));
+    if (s.state === "CA") await tx.delete(taxRates).where(and(eq(taxRates.state,"CA"),eq(taxRates.type,"tac"),sql`starts_on <= ${window.to} and ends_on >= ${window.from}`));
     const periods = [...new Set(Object.values(checks).flat().map(p => `${p.from}|${p.to}`))];
     for (const span of periods) {
       const [from,to] = span.split('|');
@@ -337,10 +337,10 @@ async function storeVerifiedPolygons(s: Snapshot, checks: FeatureChecks, window:
           const built = await builtArea(tx, "CA", { county: null, place: null, districts: `tac:${code}` });
           if (built === null) { counts.unreachable++; blocked.push(feature); continue; }
           if (built.created) counts.builtAreas++;
-          await tx.insert(salesTaxJurisdictionRates).values({state:"CA",type:"tac",code,rate:String(p!.rate),startsOn:from,endsOn:to});
-          await tx.insert(salesTaxJurisdictions).values({state:"CA",type:"tac",code,name:`CDTFA tax area ${code}`,ids:{TAC_txt:code},file})
-            .onConflictDoUpdate({target:[salesTaxJurisdictions.state,salesTaxJurisdictions.type,salesTaxJurisdictions.code],set:{file}});
-          await tx.execute(sql`insert into sales_tax_shapes(state,kind,fips,name,geom,file,area_id,starts_on,ends_on)
+          await tx.insert(taxRates).values({state:"CA",type:"tac",code,rate:String(p!.rate),startsOn:from,endsOn:to});
+          await tx.insert(taxJurisdictions).values({state:"CA",type:"tac",code,name:`CDTFA tax area ${code}`,ids:{TAC_txt:code},file})
+            .onConflictDoUpdate({target:[taxJurisdictions.state,taxJurisdictions.type,taxJurisdictions.code],set:{file}});
+          await tx.execute(sql`insert into rate_boundaries(state,kind,fips,name,geom,file,area_id,starts_on,ends_on)
             select 'CA','district',${`area:${built.id}:${from}`},${`CDTFA tax area ${code}`},geom,${file},${built.id},${from},${to}
             from tax_source_features where snapshot_id=${s.id} and feature_id=${feature}`);
         }
@@ -357,13 +357,13 @@ async function storeVerifiedPolygons(s: Snapshot, checks: FeatureChecks, window:
           for (const id of ids) byArea.set(id, [...(byArea.get(id) ?? []), feature]);
         }
         for (const [id,features] of byArea)
-          await tx.execute(sql`insert into sales_tax_shapes(state,kind,fips,name,geom,file,area_id,starts_on,ends_on)
+          await tx.execute(sql`insert into rate_boundaries(state,kind,fips,name,geom,file,area_id,starts_on,ends_on)
             select ${s.state},'district',${`area:${id}:${from}`},${`${s.state} tax area ${id}`},st_multi(st_collectionextract(st_unaryunion(st_collect(geom)),3)),${file},${id},${from},${to}
             from tax_source_features where snapshot_id=${s.id} and feature_id in (select jsonb_array_elements_text(${JSON.stringify(features)}::jsonb))
             having not st_isempty(st_collectionextract(st_unaryunion(st_collect(geom)),3))`);
       }
       if (blocked.length) {
-        const inserted = await tx.execute(sql`insert into sales_tax_shapes(state,kind,fips,name,geom,file,starts_on,ends_on)
+        const inserted = await tx.execute(sql`insert into rate_boundaries(state,kind,fips,name,geom,file,starts_on,ends_on)
           select ${s.state},'district',${markers}||feature_id||${`:${from}`},${`${s.source} feature `}||feature_id||' (tax not verified)',geom,${file},${from},${to}
           from tax_source_features where snapshot_id=${s.id} and feature_id in (select jsonb_array_elements_text(${JSON.stringify(blocked)}::jsonb))
           returning fips`);
@@ -371,8 +371,8 @@ async function storeVerifiedPolygons(s: Snapshot, checks: FeatureChecks, window:
       }
     }
     // A built combination no outline holds any longer is gone with it.
-    await tx.execute(sql`delete from sales_tax_areas a where a.state=${s.state} and a.id % 1000000 > ${BUILT_AREA_BASE}
-        and not exists (select 1 from sales_tax_shapes x where x.area_id=a.id)`);
+    await tx.execute(sql`delete from tax_jurisdiction_sets a where a.state=${s.state} and a.id % 1000000 > ${BUILT_AREA_BASE}
+        and not exists (select 1 from rate_boundaries x where x.area_id=a.id)`);
   });
   return counts;
 }
@@ -381,13 +381,13 @@ async function storeVerifiedPolygons(s: Snapshot, checks: FeatureChecks, window:
  * An equivalent area the boundary files list but no ZIP names on the date
  * couldn't be reached from a ZIP's candidates, so the feature stays held. */
 async function builtArea(tx: Tx, state: string, c: Combination): Promise<{ id: number; created: boolean } | null> {
-  const [same] = await tx.execute<{id:number}>(sql`select id from sales_tax_areas where state=${state}
+  const [same] = await tx.execute<{id:number}>(sql`select id from tax_jurisdiction_sets where state=${state}
     and county is not distinct from ${c.county} and place is not distinct from ${c.place} and districts=${c.districts} order by id limit 1`);
   if (same) return isBuiltArea(Number(same.id)) ? { id: Number(same.id), created: false } : null;
   const base = Number(STATE_FIPS[state]) * 1_000_000;
   const [{ id }] = await tx.execute<{id:number}>(sql`select coalesce(max(id), ${base + BUILT_AREA_BASE}) + 1 as id
-    from sales_tax_areas where id > ${base + BUILT_AREA_BASE} and id < ${base + 1_000_000}`);
-  await tx.insert(salesTaxAreas).values({ id: Number(id), state, county: c.county, place: c.place, districts: c.districts });
+    from tax_jurisdiction_sets where id > ${base + BUILT_AREA_BASE} and id < ${base + 1_000_000}`);
+  await tx.insert(taxJurisdictionSets).values({ id: Number(id), state, county: c.county, place: c.place, districts: c.districts });
   return { id: Number(id), created: true };
 }
 

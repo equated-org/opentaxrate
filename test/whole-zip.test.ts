@@ -8,7 +8,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { inArray, like, sql } from "drizzle-orm";
 import { client, db } from "../src/db/client.js";
-import { salesTaxDataReleases, salesTaxJurisdictionRates, salesTaxJurisdictions, salesTaxShapes, zipAreas } from "../src/db/schema.js";
+import { salesTaxDataReleases, taxRates, taxJurisdictions, rateBoundaries, zipAreas } from "../src/db/schema.js";
 import { loadGeoState } from "../src/ingest/load.js";
 import { geometryOf } from "../src/ingest/geometry.js";
 import { geoRateAt } from "../src/rates/map.js";
@@ -21,7 +21,7 @@ const square = (x0: number, y0: number, x1: number, y1: number) => ({
 const rate = (type: string, code: string, rate: number) => ({ type, code, rate, startsOn: "2020-01-01", endsOn: "9999-12-31" });
 
 async function clear() {
-  for (const table of [salesTaxJurisdictionRates, salesTaxJurisdictions, salesTaxShapes, salesTaxDataReleases])
+  for (const table of [taxRates, taxJurisdictions, rateBoundaries, salesTaxDataReleases])
     await db.delete(table).where(inArray(table.state, ["XZ"]));
   await db.delete(zipAreas).where(like(zipAreas.zip5, "998%"));
 }

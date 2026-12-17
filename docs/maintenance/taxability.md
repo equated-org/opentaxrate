@@ -1,20 +1,24 @@
 # Taxability rule maintenance
 
-[← Maintenance](cron.md) · Rules: `src/taxability/rules/` · Watch list: `src/taxability/rules/watch.json` · [Data maintenance](../data.md#taxability-rules)
+[← Maintenance](cron.md) · Rules: `artifacts/taxability-rules/` · Watch list: `artifacts/taxability-rules/watch.json` · [Data maintenance](../data.md#taxability-rules)
 
-This is the taxability part of the monthly maintenance run ([cron.md](cron.md),
+This is the taxability part of the 14-day maintenance run ([cron.md](cron.md),
 step 1b). It keeps the rules behind the API's `code=` current: it downloads
 every page a rule cites and every page on the watch list again, finds what
-changed, looks for new guidance, and updates the rules. A change that
-passes mechanical gates (`pnpm rates maintain taxability-check`: every
-changed rule's quote is on its archived page, the files load, the tests
-pass, no benchmark case newly wrong) goes to `main` and into the
-month's release; anything short of them goes to a pull request for a
-human, and the release keeps `main`'s rules.
+changed, looks for new guidance, and updates the rules. Run the checks below before publishing.
+Keep edited rules and watch lists in the private policy backup. If a
+gate fails, retain the draft separately and restore the accepted package.
+
+On each run, review the [local levy register](sources.md#local-levy-register).
+Check all changed pages, missing quotes, blocked downloads and replacement
+editions. Record a blocked fetch as unresolved. Archive a readable copy
+from the agency before applying a change. Recheck county and city overlap,
+town exclusions and known sunset dates. Refresh the public catalog with
+`pnpm taxability:index` after a verified change.
 
 Read first: `CLAUDE.md`, [data maintenance](../data.md#taxability-rules),
-`src/taxability/codes.ts` (what each code covers), `src/taxability/rules/*.json`
-(the rules) and `src/taxability/rules/watch.json` (the pages watched for news).
+`src/taxability/codes.ts` (what each code covers), `artifacts/taxability-rules/*.json`
+(the rules) and `artifacts/taxability-rules/watch.json` (the pages watched for news).
 
 Every page read while researching rules is filed in the archive, cited or
 not ([cron.md](cron.md), Rules): the public archive shows what a rule was
@@ -30,7 +34,7 @@ weighed against, not only what it cites.
 - When the evidence can't settle a treatment, the rule says `conditional`
   with the facts it turns on, or the rule isn't written; never guess, and
   never fall back to the general rate.
-- Never open `artifacts/taxability/evals/` to write or change a rule: the
+- Never open `artifacts/taxability-research/evals/` to write or change a rule: the
   cases are the test. You may run `pnpm bench taxability`; when a case scores
   wrong, read the page it cites (`--list` names the case), and decide from
   the page, not from the case.
@@ -51,8 +55,8 @@ It verifies the product references and reproduces the marks in
 Eight related categories already have codes whose definitions may differ.
 The other references have their own entries in `matrix-products.ts`.
 When updating the snapshot, retain historical evidence and review the
-applicable dates in `matrix.ts`. Add cited examples under `artifacts/taxability/examples-2026-12`
-and score them with `pnpm bench taxability --files --cases artifacts/taxability/examples-2026-12`.
+applicable dates in `matrix.ts`. Add cited examples under `artifacts/taxability-research/examples-2026-12`
+and score them with `pnpm bench taxability --files --cases artifacts/taxability-research/examples-2026-12`.
 The standard check runs the example tests before checking the private evals.
 `pnpm exec tsx scripts/check-evidence.mts` checks the archived source and
 quotation of each local example alongside the private case sources.
@@ -77,6 +81,20 @@ rate is charged are in the [API note](../context/api.html#code); where class
 rates come from is in the [refresh note](../context/refresh.html#class-rates).
 Here, what to do:
 
+- **A separate tax on a product** uses
+  `XX:additional:<tag>` or a legacy `XX:additional:<part code>:<tag>`. For example,
+  `IL:additional:x:0160001:restaurant` identifies Chicago's restaurant
+  tax. Use a stable tag and a dated row for each exact product. A fixed
+  `special_rate` gives the increment alone. A conditional rule lists
+  increments as `special_rate` and non-applicable cases as `exempt`.
+  Use separate tags for taxes that can stack. Map the tax in
+  [areas.json](../../evidence/taxability/README.md) to the reviewed outlines.
+  A levy may span multiple rate parts. If a smaller area qualifies, encode
+  that condition explicitly until a verified polygon is available.
+  Never infer membership from the postal city. Before the earliest
+  verified date, or on a broader product with only a narrower rule,
+  the additional tax remains unresearched. See the
+  [response example](../context/api.html#additional-taxes).
 - **One city's or county's own rule**: key it `"XX:local:<part code>"`,
   the part's `code` in a rate answer (`pnpm rate CO "200 E Colfax Ave"
   Denver 80203` shows Denver's city part as `01:ttr17`), never its name.
@@ -165,15 +183,28 @@ population):
   IDOR's files (they list locations), so groceries there are not
   researched. In the Metro East district, a rule whose case is "the
   location's grocery rate" (cold deli food, premade sandwiches) lists no
-  outcomes, as that rate is itself two cases. Chicago's 3% soft drink tax, 0.5% restaurant tax and the 1%
-  MPEA food and beverage tax aren't in the rate data.
-- **Minnesota**: Minneapolis's 3% Downtown restaurant tax (an area smaller
-  than the city, not a part) isn't in the rate data, nor are St. Cloud's
-  (no city part in the answer), Mankato's and other cities' food and
-  beverage taxes (DOR fact sheet 164S). Duluth's 2.25% food and beverage
-  tax has rules on Duluth's city part for food served or sold by bars and
-  restaurants (conditional on the seller's $100,000 in yearly sales); its
-  hot food and catering aren't settled.
+  outcomes, as that rate is itself two cases. Chicago now has conditional
+  restaurant and MPEA rules for dine-in, cold restaurant takeout and soft
+  drinks. Soft drinks also have a packaging condition. Check the seller's
+  location for MPEA. Other prepared food codes still need review.
+- **Minnesota** has separate dine-in and cold restaurant takeout rules
+  for Detroit Lakes, Mankato, Marshall, North Mankato and Proctor.
+  Minneapolis has conditional downtown and live entertainment taxes.
+  St. Cloud lacks a city part. Check DOR fact sheet 164S for remaining
+  cities and products. Duluth's existing city rule handles the seller's
+  annual threshold. Hot food and catering remain open there.
+- **Dine-in restaurant meals** have separate 1% rules in Wake County,
+  NC (`00:183`), Aberdeen, SD (`01:00100`) and Medina, ND (`01:51860`).
+  Check Wake County's return for the adopted rate and the state law for
+  scope. The county's transit part is separate. Medina's notice gives
+  January 1, 2026 as the effective date. The Wake and Aberdeen rules
+  start on the earliest day verified here. Verify takeout, lodging and
+  special venues separately before extending the product list.
+- **Other special taxes** include Little Rock's prepared food tax on
+  dine-in and cold restaurant meals, Philadelphia's on-premises liquor
+  tax and Milwaukee County's conditional exposition tax on those meals,
+  soft drinks and candy. Check other products and applicable dates
+  separately.
 - **Utah**: the restaurant tax before 2026-10-01 (only the 2026 Q4 chart
   is archived), and on the other prepared-food codes (cold deli food,
   platters, bakery items sold by a restaurant).
@@ -187,7 +218,7 @@ pnpm rates maintain taxability     # artifacts/maintenance/<run>/taxability/sour
 ```
 
 Every cited page and every watched page is downloaded again and filed in
-`artifacts/sources/` (a changed page keeps its older copy in `previous/`).
+`artifacts/raw-sources/` (a changed page keeps its older copy in `previous/`).
 A dated Wayback Machine snapshot never changes, so it is read from the
 archive instead; a dropped connection is retried twice before a page
 counts as failed.
@@ -325,8 +356,8 @@ pnpm rates maintain taxability-check    # loads the rules into this run's databa
 The check loads the rule files into this run's database and files any newly
 cited page in the archive. It runs `scripts/check-tax-decisions.mts --loaded`
 to compare every stored condition with the reviewed file and replay the
-decisions. It checks every rule changed since `origin/main`
-(`npx tsx src/cli.ts taxability verify`: each citation quotes its page, the page is
+decisions. It checks every rule changed since the run’s `policy-before` snapshot
+(`npx tsx src/cli.ts taxability verify --since "$dir/policy-before"`: each citation quotes its page, the page is
 archived, the quote is on it; a removed rule fails, for a person to
 approve), runs the regression suite including `test/tax-decisions.test.ts`, and scores the benchmark against
 the accepted run's: the wrong count can't rise, and no case may be newly
@@ -336,18 +367,9 @@ themselves changed since the accepted run, it stops: a person reviews the
 new scores and re-accepts. It ends with `taxability changes pass`, or stops
 naming what failed.
 
-- **It passes** (unattended, `MAINT_AUTO_PUBLISH=yes`; attended, with the
-  human's approval): commit the rule and watch-list changes, with a message
-  listing each change (place, code, old and new treatment, from when, the
-  page), to go to `main` with the release log in step 4 of
-  [cron.md](cron.md). The release this run publishes carries them.
-- **It fails, or something can't be settled**: put the changes on a branch,
-  `taxability-<run>`, push it and open a pull request (`gh pr create`) whose
-  body lists each change and the page and sentence it rests on, then what
-  failed or what you couldn't settle. Put `main`'s rule files back
-  (`git checkout origin/main -- src/taxability/rules`) and load them
-  (`DATABASE_URL=<run database> pnpm ingest --kind taxability`), so the
-  release carries what `main` has.
+- On success run `pnpm taxability:index` and include the public catalog with the release log. The private policy package is part of the Restic backup.
+- On failure keep the draft for review, restore the run’s `policy-before` directory as `artifacts/taxability-rules`, and reload the accepted rules before releasing. Record the failed checks and source pages.
+
 
 A watch-list change alone (a new page to watch, a new session's bills page)
 needs no gate beyond the files loading.
@@ -363,7 +385,7 @@ and publish needs one.
 ## Adding a code
 
 A new code (clothing and alcohol; rental and service.goods, November 2026) is researched for every
-place at once, outside the monthly run:
+place at once, outside the scheduled run:
 
 - Define it in `src/taxability/codes.ts` with what it includes and excludes,
   name it in `client/src/lib/codes.ts`, and point any broader definition
@@ -372,14 +394,13 @@ place at once, outside the monthly run:
   draft names its pages, downloaded. Nothing in a draft is trusted: every
   page read (cited or not, but not a block page) is filed with `npx tsx
   src/cli.ts taxability file URL PATH`, every quote is checked against its
-  copy (`taxability verify --since main`), and every treatment is read
+  copy (`taxability verify --since DIR`), and every treatment is read
   against its quote before the rule is appended.
 - A price limit is a condition naming the amount. Where only the part of
   the price above it is taxed (Massachusetts's $175, Rhode Island's $250),
   the cases say so ("the first $175 ... exempt", "the part above $175 ...
   taxable"), for the caller to split the line.
-- A tax beside the sales tax (a liquor gross receipts or excise tax) is
-  named in the summary and not modelled. A tax charged instead of the
+- Model a separate charge with a reviewed additional key and area binding when the evidence establishes both. A tax charged instead of the
   sales tax is the rule's treatment: exempt, with the other tax named,
   except where the place's existing rules already model it as the rate
   (Vermont's, New Hampshire's and Rhode Island's meals taxes, which reach

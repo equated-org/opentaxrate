@@ -3,7 +3,7 @@ import path from "node:path";
 import { defineConfig } from "vitest/config";
 
 // client/ is its own app with its own tests and dependencies. Tests never
-// write into the real artifacts/sources.
+// write into the real artifacts/raw-sources.
 export default defineConfig({
   test: {
     include: ["test/**/*.test.ts"],

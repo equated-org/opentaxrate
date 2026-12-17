@@ -3,8 +3,7 @@
 # repository in R2; unchanged files are deduplicated.
 # Usage: scripts/backup-sources.sh [dir...]
 #        scripts/backup-sources.sh --restore DIR   the newest BACKUP_TAG snapshot into DIR
-# BACKUP_TAG tags the snapshot (default sources; the benchmark's is bench,
-# from `pnpm bench backup`), so one repository holds both, apart.
+# BACKUP_TAG selects sources (default), policy, research or bench.
 # Set R2_ACCOUNT_ID, OPENTAXRATE_R2_ACCESS_KEY_ID,
 # OPENTAXRATE_R2_SECRET_ACCESS_KEY and OPENTAXRATE_RESTIC_PASSWORD in your environment.
 # OPENTAXRATE_RESTIC_REPOSITORY overrides the default source-backup repository.
@@ -23,10 +22,10 @@ echo "Backing up to $RESTIC_REPOSITORY"
 
 if [ "${1:-}" = --restore ]; then
   target=${2:?--restore needs a folder}
-  restic restore latest --tag "${BACKUP_TAG:-sources}" --target "$target"
+  restic restore "${3:-latest}" --tag "${BACKUP_TAG:-sources}" --target "$target"
   exit
 fi
-[ $# -gt 0 ] || set -- artifacts/sources
+[ $# -gt 0 ] || set -- artifacts/raw-sources
 for dir in "$@"; do [ -d "$dir" ] || { echo "No folder at $dir" >&2; exit 1; }; done
 
 restic cat config > /dev/null 2>&1 || restic init

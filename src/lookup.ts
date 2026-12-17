@@ -13,6 +13,10 @@ import { EVERY_PROVIDER, type ProviderPolicy } from "./access.js";
 import { JEV_PRICE, toMicros, type AccountBudget } from "./credits.js";
 import { jevChoice, type StreetPicker } from "./rates/streets/jev.js";
 import { regionsAt, type Regions } from "./regions.js";
+import { matchSellerAreas } from "./taxability/geography.js";
+import { validPoint, marginOf } from "./geocoding/types.js";
+import { compiledOf } from "./taxability/compile.js";
+import type { TaxAreas } from "./taxability/compile.js";
 import type { LocatedPoint, Locate } from "./geocoding/types.js";
 import type { SaleFacts } from "./taxability/decisions.js";
 import { loadRules, taxabilityByCode, type Taxability, type TaxCode } from "./taxability/index.js";
@@ -32,6 +36,7 @@ export interface RateQuery {
   /** What was sold, one or more codes; adds how each is taxed there
    *  (taxability/). */
   codes?: TaxCode[];
+  site?: "seller";
   facts?: SaleFacts;
   /** What was sold, in plain words, alone or beside one code
    *  (taxability/describe.ts). */
@@ -81,13 +86,30 @@ export async function lookUpRate(q: RateQuery, options: LookupOptions = {}): Pro
   );
   try {
     const general = await found;
+    const placement: Locate = () => lastPoint ? Promise.resolve(lastPoint) : locate();
+    const rules = q.describe || q.codes?.length ? await loadRules() : undefined;
+    let areas: TaxAreas | undefined;
+    if (rules?.areaVersion) {
+      // A delivery address alone cannot establish seller membership.
+      areas = new Map();
+      const relevant = q.describe
+        ? [...rules.keys()].some(k => k.startsWith(state + ":additional:"))
+        : q.codes?.some(code => compiledOf(rules).additionalFor(state, [], code, date, areas).length);
+      if (q.site === "seller" && relevant) {
+        const p = await placement();
+        if (p && validPoint(p)) {
+          const hits = await matchSellerAreas(date, rules.areaVersion, [{id:"seller",state,lat:p.lat,lon:p.lon,margin:marginOf(p)}]);
+          areas = hits.get("seller")!;
+        }
+      }
+    }
     const rate: LookupResult = q.describe
-      ? { ...general, taxability: await describedEntry(general, q.describe, q.codes?.[0], date, policy, budget) }
+      ? { ...general, taxability: await describedEntry(Object.assign({}, general, { taxAreas: areas }), q.describe, q.codes?.[0], date, policy, budget) }
       : q.codes?.length
-        ? { ...general, taxability: taxabilityByCode(general, q.codes, date, await loadRules(), q.facts) }
+        ? { ...general, taxability: taxabilityByCode({ ...general, taxAreas: areas }, q.codes, date, rules!, q.facts) }
         : general;
     if (!options.regions) return rate;
-    const regions = await regionsAt(state, date, () => lastPoint ? Promise.resolve(lastPoint) : locate());
+    const regions = await regionsAt(state, date, placement);
     return { ...rate, regions };
   } finally {
     if (trace) await drawOutlines(state, trace, date);

@@ -14,6 +14,7 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json ./
 COPY migrations ./migrations
+COPY src/taxability/rules/intermediates.pem ./src/taxability/rules/
 USER node
 EXPOSE 8080
 ENTRYPOINT ["node", "dist/cli.js"]

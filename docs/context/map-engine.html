@@ -168,7 +168,7 @@
 </ol>
 <p>With a trace, every shape from step 2 is recorded (<code>traceOutline</code>, <code>types.ts</code>) before any refusal in step 4, so a refused address still shows its lines. After step 5, <code>rateOf</code> collects in <code>levying</code> the shapes whose rows it added, and those outlines get <code>levies: true</code>. The trace never changes the answer.</p>
 <h2 id="levy-types">Levy types</h2>
-<p>Rows are <code>(type, code)</code> in <code>sales_tax_jurisdiction_rates</code>. <code>leviesOf(shape, rates)</code> picks which types a shape can carry: counties <code>00</code>, <code>rc</code>; places and county subdivisions <code>01</code>, <code>01x</code>, <code>x</code>, <code>0c</code>; districts any other type with their code.</p>
+<p>Rows are <code>(type, code)</code> in <code>tax_rates</code>. <code>leviesOf(shape, rates)</code> picks which types a shape can carry: counties <code>00</code>, <code>rc</code>; places and county subdivisions <code>01</code>, <code>01x</code>, <code>x</code>, <code>0c</code>; districts any other type with their code.</p>
 <div class="scroll"><table class="grid-table">
 <thead>
 <tr>

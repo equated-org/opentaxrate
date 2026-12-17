@@ -7,9 +7,7 @@
 <p align="center">
   <a href="https://opentaxrate.com"><strong>Website · Try a lookup</strong></a> ·
   <a href="#quick-start">Self-host</a> ·
-  <a href="docs/configuration.md">Configuration</a> ·
-  <a href="docs/state-coverage.html">Coverage</a> ·
-  <a href="docs/benchmarks.md">Benchmarks</a>
+  <a href="#documentation">Documentation</a>
 </p>
 
 <p align="center">
@@ -17,39 +15,52 @@
   <a href="docs/state-coverage.html"><img src="https://img.shields.io/badge/coverage-US%20%2B%20Canada-2ea44f?style=flat-square" alt="Coverage: US + Canada"></a>
 </p>
 
-Look up a street address and date to get the combined sales tax rate, jurisdiction breakdown, and source. OpenTaxRate uses published government data and explicitly declines lookups it cannot settle.
+OpenTaxRate looks up sales tax by street address and date across the US and Canada.
+It returns the combined rate, a breakdown by jurisdiction, and the sources behind it.
 
-- **Address-level:** state-published address ranges and geographic tax boundaries.
-- **Verifiable:** published sources, dated rates, and benchmarks against official answers.
-- **Explicit uncertainty:** ambiguous lookups return `422`; missing data is never treated as zero.
-- **Open source:** MIT licensed. Self-host with PostgreSQL + PostGIS; paid geocoders are optional.
+- **Address-level accuracy** — Street ranges and tax boundaries distinguish addresses in the same ZIP code.
+- **Verifiable sources** — Rates come from tax agencies and are checked against official answers.
+- **Explicit uncertainty** — If an address needs confirmation, the API returns `422` instead of guessing.
+- **Open source** — Self-host with PostgreSQL and PostGIS under the [MIT license](LICENSE).
 
-General sales tax rates, with lookup methods for all 50 states and DC, and Canada's provinces and territories. See [coverage and limits](docs/state-coverage.html).
+## Examples
 
-**Product coverage** varies by jurisdiction and date. Supply `code` for a researched item rate. A conditional or unresearched answer leaves that rate null. Buyer exemptions, holidays, sourcing, nexus and filing remain outside the lookup. See [tax-rule scope](docs/tax-rules.md).
+Both examples use **90 W Broad St, Columbus, Ohio**. Responses are shortened.
 
-## Why street addresses matter
+### Look up the sales tax rate
 
-ZIP codes cross tax boundaries. A single ZIP-level rate cannot distinguish addresses subject to different rates within that ZIP.[^boundaries]
+```http
+GET /v1/rate?address=90+W+Broad+St+Columbus+OH+43215&date=2026-12-04
+```
 
-OpenTaxRate combines state address ranges, tax-area polygons, and dated rates. See [how it works](docs/architecture.html) and [where the data comes from](docs/maintenance/sources.md).
+```json
+{ "rate": 0.08, "stateRate": 0.0575, "localRate": 0.0225 }
+```
 
-[^boundaries]: Stripe's engineering team [illustrates this with two nearby houses](https://stripe.dev/blog/how-we-built-it-jurisdiction-resolution-for-stripe-tax) in the same ZIP but different counties, and describes resolving addresses against geographic boundaries.
+The combined **8%** includes 5.75% state tax and 2.25% local tax. Omit `date` for today's rate.
 
-## Benchmarks
+### Taxability
 
-| Test | Correct | Wrong | Declined |
-|---|---:|---:|---:|
-| Development · 2026-10-23 | 5,301 / 5,317 | 4 | 12 |
-| Held-out comparison · 2026-10-22 | 275 / 277 | 0 | 2 |
+Add one or more product codes to see how the rate changes with what you sell.
 
-Combined-rate results against official answers.[^bench] See [methodology and how to run the benchmarks](docs/benchmarks.md).
+```http
+GET /v1/rate?address=90+W+Broad+St+Columbus+OH+43215&date=2026-12-04&code=goods.general,food.grocery,food.prepared.dine_in
+```
 
-[^bench]: Development addresses guide improvements. The separate held-out comparison uses `evalA`, with geocoding providers and no live state lookup. Public development datasets: [opentaxrate-bench](https://github.com/equated-org/opentaxrate-bench). Held-out sets and recorded geocodes remain private. Scoring exceptions and historical limits are documented in the methodology.
+```json
+{
+  "rate": 0.08,
+  "taxability": {
+    "goods.general":         { "rate": 0.08 },
+    "food.grocery":          { "rate": 0 },
+    "food.prepared.dine_in": { "rate": 0.08 }
+  }
+}
+```
 
-## Kept up to date
+Use each item's `rate` directly. Here, the tax on $100 is **$0 for groceries** and **$8 for a dine-in meal**.
 
-The rate data is refreshed every month from each state's published files. A scheduled run picks up new editions, rebuilds the data, and checks it against the states' own answers; a release is published only if it passes. Every release is listed with what changed on the [data releases](https://opentaxrate.com/docs/releases) page. See [maintenance runs](docs/maintenance/cron.md).
+If the rules need more details or the item hasn’t been researched, its `rate` is `null`.
 
 ## Quick start
 
@@ -57,78 +68,31 @@ The rate data is refreshed every month from each state's published files. A sche
 git clone https://github.com/equated-org/opentaxrate.git && cd opentaxrate
 cp .env.example .env
 docker compose up -d
-docker compose run --rm refresh OH TX WA
+docker compose run --rm refresh OH
 ```
 
-The API runs on `localhost:8080`. Omit the state codes to load every state (~45 minutes, ~5 GB), or [install a snapshot](docs/data.md#snapshots-and-releases).
+Try the Ohio lookup locally.
 
 ```bash
-curl -G localhost:8080/v1/rate \
-  --data-urlencode state=OH --data-urlencode "street=90 W Broad St" \
-  --data-urlencode city=Columbus --data-urlencode zip=43215
+curl 'http://localhost:8080/v1/rate?address=90+W+Broad+St+Columbus+OH+43215&date=2026-12-04'
 ```
 
-Responses include `rate` (a decimal: `0.08` = 8%), `parts`, `match`, and `source`. Add `date=YYYY-MM-DD` for a historical rate or `include=trace` for lookup details.
-
-## API and CLI
-
-| Endpoint | Purpose |
-|---|---|
-| `GET /v1/rate` | Rate by `state`, `street`, `city`, `zip` (or one-line `address`), and optional `date` |
-| `GET /v1/coverage` | Loaded states and source files |
-| `GET /v1/openapi.json` | The OpenAPI 3.1 spec for the two above, generated from `src/api-schema.ts` |
-| `GET /v1/suggest?q=` | Address autocomplete, when configured |
-| `GET /health` | Database health |
-
-Rate lookups return `400` for invalid input, `422` when confirmation is needed, and `502` when state data is missing.
-
-```bash
-docker compose run --rm api rate OH "90 W Broad St" Columbus 43215
-docker compose run --rm api check --cases cases.csv
-docker compose run --rm refresh [STATE...] [--force]
-```
-
-## Configuration
-
-Edit `.env` locally; keep production settings in the server’s `deploy/.env`. Restart the API after changes.
-
-See the [configuration guide](docs/configuration.md) for geocoders, limits, keys, and accounts. Available settings are listed in [.env.example](.env.example) and [deploy/.env.example](deploy/.env.example).
-
-## Coverage and limits
-
-Uses published SST/state address ranges, PostGIS boundaries, and California’s live CDTFA lookup. Historical coverage varies by state; SST and Missouri generally go back to 2020.
-
-This is the general sales tax rate. Use `code` for item treatment. Buyer exemptions, item caps, sourcing rules and tribal taxes are outside scope. Missing boundaries or conflicting placements can require confirmation. See [state coverage](docs/state-coverage.html) for specifics.
-
-## Hosted API
-
-Hosted lookups are $1.95 per 1,000 at [opentaxrate.com](https://opentaxrate.com). The MIT-licensed code can also be self-hosted; hosting and any external geocoding costs depend on your configuration.
-
-## Development
-
-Requires Node 22+ and pnpm.
-
-```bash
-pnpm install
-cp .env.example .env # first setup only
-export DATABASE_URL=postgres://opentaxrate:opentaxrate@localhost:5433/opentaxrate
-docker compose up -d db
-pnpm migrate
-pnpm refresh OH
-pnpm test
-pnpm dev
-```
+The refresh above loads Ohio rates. For item rates, [install a data release](docs/data.md#snapshots-and-releases) or [load the taxability rules](evidence/taxability/README.md).
 
 ## Documentation
 
-- [Architecture](docs/architecture.html) — lookup engines, tables, and stacking rules
-- [Data maintenance](docs/data.md) — refresh, downloads, and snapshots
-- [Benchmarks](docs/benchmarks.md) — the benchmark sets and how to benchmark a change
-- [Self-hosted geocoders](docs/self-hosted-geocoders.html)
-- [Web client](client/README.md)
+### Look up a rate
 
-## Sources and license
+Use the [API or CLI](docs/context/api.html) to query an address. For a specific item, choose a [product code](src/taxability/codes.ts) and check [which tax rules apply](docs/tax-rules.md).
 
-Rates come from state tax offices and [Streamlined Sales Tax](https://www.streamlinedsalestax.org/ratesandboundry/). [Census TIGER/Line](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html) supplies reference geography, not tax rates. See the [source overview](docs/maintenance/sources.md) for source roles, editions, and historical limits. Provider terms apply; see [configuration](docs/configuration.md#geocoding). **Not tax advice:** verify the sources returned with each rate.
+### Check coverage and accuracy
 
-[MIT License](LICENSE). Use, modify, and run it for your business, including as a hosted service.
+See [which locations and dates are covered](docs/state-coverage.html), trace rates to their [government sources](docs/maintenance/sources.md), and review [benchmarks against official answers](docs/benchmarks.md).
+
+### Run your own instance
+
+[Configure the service](docs/configuration.md), [keep the data up to date](docs/data.md), and see what changed in each [data release](https://opentaxrate.com/docs/releases).
+
+### Contribute to OpenTaxRate
+
+[Set up a development environment](docs/development.md), learn [how the lookup engine works](docs/architecture.html), or [run the web client](client/README.md).

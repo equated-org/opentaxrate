@@ -16,6 +16,7 @@ const q = { state: "tx", street: "1100  Congress Ave.", city: "Austin", zip: "78
 describe("the key", () => {
   it("is the same however the address is typed, and differs by date and include", () => {
     const key = answerKey(q, []);
+    expect(answerKey({ ...q, site: "seller" }, [])).not.toBe(key);
     expect(answerKey({ ...q, state: "TX", street: "1100 CONGRESS AVE", city: " austin " }, [])).toBe(key);
     expect(answerKey({ ...q, date: "2026-10-22" }, [])).not.toBe(key);
     expect(answerKey(q, ["trace"])).not.toBe(key);

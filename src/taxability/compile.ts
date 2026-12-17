@@ -66,10 +66,14 @@ export interface Segment {
   rule: Rule | null;
 }
 
-/** The compiled table. */
+/** Seller membership by tax identifier for a single dated lookup. */
+export type TaxAreas = ReadonlyMap<string, "inside" | "outside" | "unknown">;
+
 export interface CompiledRules {
   /** The rule deciding `part` for `code` on `date`. */
   ruleFor(state: string, part: RatePart, code: TaxCode, date: string): Rule | null;
+  /** Separate taxes triggered by a jurisdiction and this exact product. */
+  additionalFor(state: string, parts: RatePart[], code: TaxCode, date: string, areas?: TaxAreas): { tax: string; rule: Rule | null }[];
   /** The chain `part` asks. */
   chainOf(state: string, part: Pick<RatePart, "kind" | "code">): string[];
   /** The segments for a chain and code (compiled on first use for a chain
@@ -168,16 +172,18 @@ const NARROWER = new Map(CODES.map((code) => [code, CODES.filter((c) => c.starts
  *  can change its answer. */
 const RELATED = new Map(CODES.map((code) => [code, CODES.filter((c) => c === code || code.startsWith(`${c}.`) || c.startsWith(`${code}.`))]));
 
+function beforeVerification(rules: RuleSet, key: string, code: TaxCode, date: string): boolean {
+  const first = rules.get(`${key}|${code}`)?.[0];
+  return first !== undefined && date < first.from && first.fromIs === "earliest_verified";
+}
+
 /** How the rules decide on one day. See the top of this file. */
 function resolverOn(rules: RuleSet, date: string) {
   const own = (key: string, code: TaxCode) => ruleOn(rules, key, code, date);
   /** Researched only from a later day (fromIs "earliest_verified"): before
    *  it, how the code was treated isn't known, so it isn't inherited from a
    *  broader rule either. */
-  const unknown = (key: string, code: TaxCode) => {
-    const first = rules.get(`${key}|${code}`)?.[0];
-    return first !== undefined && date < first.from && first.fromIs === "earliest_verified";
-  };
+  const unknown = (key: string, code: TaxCode) => beforeVerification(rules, key, code, date);
 
   /** `key`'s own rule for `code` or its nearest broader code; "unknown"
    *  where a code on the way is researched only from a later day. */
@@ -418,8 +424,26 @@ function compile(rules: RuleSet): CompiledRules {
   // tax's, and every key a rule follows.
   const chains = new Map<string, string[]>();
   const add = (chain: string[]) => chain.length && chains.set(chain.join(" "), chain);
+  // Index only products with an additional tax. Remember ancestors too:
+  // a broad answer must not hide a tax on one of its narrower products.
+  type Additional = { part: string; codes: TaxCode[] };
+  const additional = new Map<string, Map<string, Additional>>();
+  for (const list of rules.values()) {
+    const { tax, code } = list[0];
+    const key = parseTaxKey(tax);
+    if (key?.scope !== "additional") continue;
+    for (let c: TaxCode | null = code; c; c = parentOf(c)) {
+      const id = `${key.state}|${c}`;
+      const byTax = additional.get(id) ?? new Map<string, Additional>();
+      const entry = byTax.get(tax) ?? { part: key.part, codes: [] };
+      entry.codes.push(code);
+      byTax.set(tax, entry);
+      additional.set(id, byTax);
+    }
+  }
   for (const key of keys) {
     const t = parseTaxKey(key);
+    if (t?.scope === "additional") continue;
     if (!t?.state || t.scope === "hst" || t.scope === "provincial") add([key]);
     else {
       const s = t.state;
@@ -434,6 +458,22 @@ function compile(rules: RuleSet): CompiledRules {
   resolvers = new Map();
 
   return {
+    additionalFor(state, parts, code, date, areas) {
+      const found: { tax: string; rule: Rule | null }[] = [];
+      const byTax = additional.get(`${state}|${code}`);
+      if (!byTax) return found;
+      for (const [tax, { part, codes }] of byTax) {
+        // Explicit seller geography supersedes the general rate parts. A missing
+        // observation cannot establish that the seller is outside.
+        const membership = areas ? areas.get(tax) ?? "unknown" : !part ? "unknown" : parts.some((p) => p.code === part) ? "inside" : "outside";
+        if (membership === "outside") continue;
+        const rule = ruleOn(rules, tax, code, date);
+        // Before the first verified date the evidence cannot establish zero.
+        const relevant = (c: TaxCode) => beforeVerification(rules, tax, c, date) || ruleOn(rules, tax, c, date);
+        if (rule || codes.some(relevant)) found.push({ tax, rule: membership === "inside" ? rule : null });
+      }
+      return found;
+    },
     ruleFor: (state, part, code, date) => ownCases(lookup(chainOf(state, part), code, date)),
     chainOf,
     segments: (chain, code) => (chain.length ? entry(chain, code).segments : [{ rule: null }]),

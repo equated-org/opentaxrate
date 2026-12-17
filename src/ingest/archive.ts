@@ -3,13 +3,13 @@
  * from, kept so any load can be rebuilt and checked later, and so a file is
  * downloaded once. Nothing else goes here.
  *
- *   artifacts/sources/<host>/<path>/<file>           the newest copy, where its URL says
- *   artifacts/sources/<host>/<path>/<query id>/...   one per query or POST to that path,
+ *   artifacts/raw-sources/<host>/<path>/<file>           the newest copy, where its URL says
+ *   artifacts/raw-sources/<host>/<path>/<query id>/...   one per query or POST to that path,
  *                                                    with url.txt saying what was asked
  *   .../previous/<date>-<id>-<file>                  older contents, when they changed
- *   artifacts/sources/manifest.jsonl                 one line per fetch
- *   artifacts/sources/KNOWN-BAD.md, UNINDEXED.md     kept files that aren't their page; files no line names
- *   artifacts/sources/GAPS.md                        inputs known of but not obtained, and what was searched
+ *   artifacts/raw-sources/manifest.jsonl                 one line per fetch
+ *   artifacts/raw-sources/KNOWN-BAD.md, UNINDEXED.md     kept files that aren't their page; files no line names
+ *   artifacts/raw-sources/GAPS.md                        inputs known of but not obtained, and what was searched
  *
  * Files read from a local folder (--dir) are copied in under the URL they
  * would have come from. A file is read back instead of downloaded again
@@ -33,9 +33,9 @@ interface Request {
 /** The request's method: as given, else POST with a body and GET without. */
 const requestMethod = (request: Request) => (request.method ? request.method.toUpperCase() : request.body === undefined ? "GET" : "POST");
 
-/** artifacts/sources, or sources/ under OPENTAXRATE_DOWNLOAD_DIR. */
+/** artifacts/raw-sources, or raw-sources/ under OPENTAXRATE_DOWNLOAD_DIR. */
 export const sourcesRoot = () =>
-  path.join(process.env.OPENTAXRATE_DOWNLOAD_DIR || path.join(process.cwd(), "artifacts"), "sources");
+  path.join(process.env.OPENTAXRATE_DOWNLOAD_DIR || path.join(process.cwd(), "artifacts"), "raw-sources");
 
 /** A path segment safe on any disk. */
 const safe = (segment: string) => {
@@ -339,11 +339,11 @@ export function waybackCapture(url: string): { original: string; at: string } | 
   return { original, at: `${m[1]}-${m[2]}-${m[3]}T${m[4] ?? "00"}:${m[5] ?? "00"}:${m[6] ?? "00"}Z` };
 }
 
-/** A file in artifacts/sources that is a copy, not bookkeeping: the
+/** A file in artifacts/raw-sources that is a copy, not bookkeeping: the
  *  manifest, a download still being written, a commit's lock. */
 const isCopyFile = (name: string) => name !== "manifest.jsonl" && !name.endsWith(".partial") && !name.endsWith(COMMIT_LOCK);
 
-/** The SHA-256 and size of every file under artifacts/sources (relative
+/** The SHA-256 and size of every file under artifacts/raw-sources (relative
  *  paths), and the files holding each hash: what each path really holds
  *  now, whatever the manifest says was put there. */
 export interface SourceHashes {

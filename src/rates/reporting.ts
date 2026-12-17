@@ -4,7 +4,7 @@
  * (self-collected cities, a remote sellers' program). A directory, the same
  * for every address in a state; the codes a return files the tax under are
  * each part's `ids` and the answer's `locationIds`, as the state's own data
- * gives them (names.ts, sales_tax_jurisdictions). `locationKey` names the
+ * gives them (names.ts, tax_jurisdictions). `locationKey` names the
  * `locationIds` key a state's return files a location under, so a caller
  * reads it without knowing the state; the value itself is never changed
  * (Washington's four-digit Location Code is added beside the padded SER code).

@@ -34,7 +34,7 @@ A response's `source` names the data used; `match` describes the lookup method. 
 | Sources found but not loaded, and why | `SOURCE_ACQUISITION_GAPS` in `src/ingest/supplemental-sources.ts` | none |
 | Official answers used to check the data | the labellers in `artifacts/bench/oracles` and `artifacts/bench/reference` (see [bench-refresh.md](bench-refresh.md)) | the bench |
 
-Every input a refresh reads is archived under `artifacts/sources/`
+Every input a refresh reads is archived under `artifacts/raw-sources/`
 (see [data maintenance](../data.md#raw-sources-and-backups)).
 
 ## Watch list
@@ -67,9 +67,9 @@ What to check for a new edition, and when it usually appears.
 A change announced for a future date belongs in the data as soon as it is
 published: rows carry their own dates.
 
-The taxability rules have their own watch list, `src/taxability/rules/watch.json`
+The taxability rules have their own watch list, `artifacts/taxability-rules/watch.json`
 (each agency's notices and bulletin indexes), and their own step in the
-monthly run: [taxability.md](taxability.md). Every page a rule cites is kept,
+14-day run in [taxability.md](taxability.md). Every page a rule cites is kept,
 as fetched and under its SHA-256, in the public evidence archive at
 <https://evidence.opentaxrate.com> (`evidence/worker.js`, uploaded by
 `opentaxrate evidence`): `/url?u=<url>` lists every capture of a page, and
@@ -125,3 +125,45 @@ Ingestion and validation can share an official source. See [benchmark methodolog
    [state coverage](../state-coverage.html), and benchmark before and after.
 5. A source found but not loadable goes in `SOURCE_ACQUISITION_GAPS` with
    the reason.
+
+### Product geography
+
+The [2026 TIGER/Line archive](https://www2.census.gov/geo/tiger/TIGER2026/) supplies STATE and COUNTY nationally and PLACE and COUSUB for each state and DC. Keep full GEOIDs, including county digits for subdivisions. Census editions use January 1 of the vintage year as the reference date. Check local evidence before assigning a tax to any reference outline.
+
+The [2025 Census national places file](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip)
+provides one internal point per place, including census-designated places. The
+[2026 Oregon TIGER/Line place file](https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_41_place.zip)
+provides a reference outline for the [Ashland meals tax](https://ashlandoregon.gov/244/Business-Registration-Transient-Lodging-).
+A Census outline alone cannot establish the legal tax boundary.
+
+The [Chicago Public Library locations dataset](https://data.cityofchicago.org/resource/x8fc-8rcq.json)
+provides address points for local development tests. These are hypothetical
+sales at known coordinates. Library records supply no tax or eligibility labels.
+
+### Independent regional benchmark inputs
+
+[AddressNC](https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0)
+provides points, county names and county FIPS codes around Wake County.
+The [enabling legislation](https://www.ncleg.gov/enactedlegislation/sessionlaws/html/1991-1992/sl1991-594.html)
+and [county return](https://s3.us-west-1.amazonaws.com/wakegov.com.if-us-west-1/s3fs-public/documents/2025-06/PFB_Coupon_0.pdf)
+supply the scope and increment for the ordinary restaurant example.
+Store the raw address query snapshots in the private benchmark archive.
+
+## Local levy register
+
+Check every 14 days. The fetcher reads `artifacts/taxability-rules/watch.json`
+and all citation URLs. Inspect replacement links on index pages even if
+an earlier PDF remains unchanged. Preserve the dated bytes and the older
+rule interval. Check location and effective date independently.
+
+| Area | Official sources | Review on each run |
+|---|---|---|
+| Indiana | [DOR rate table](https://www.in.gov/dor/i-am-a/business-corp/food-and-beverage-tax/) and [business guide](https://www.in.gov/dor/files/dor-fab-business-guide.pdf) | Compare Carmel, Hamilton County and Marion County separately. Verify the sum where both city and county apply. |
+| Ocean City | [Worcester County](https://worcestermd.gov/departments/treasurer/foodbev) | Check the resort area and excluded sales. |
+| St. Cloud | [Local information](https://www.revenue.state.mn.us/guide/local-tax-information), [notices](https://www.revenue.state.mn.us/local-sales-tax-notices) and [Special Local Taxes](https://www.revenue.state.mn.us/sites/default/files/2026-11/164s-2027-1st-quarter.pdf) | Check the newest quarterly guide and verify food separately from liquor across county lines. |
+| Kansas City, MO | [Finance FAQ](https://www.kcmo.gov/city-hall/departments/finance/tax-home/tax-faqs) | Verify city limits, preparation and delivery conditions. |
+| Booneville | [Mississippi DOR](https://www.dor.ms.gov/business/sales-and-use-tax/tourism-and-economic-development-taxes) | Check legislative extensions before the July 1, 2029 repeal. If blocked, retain the last verified copy and review manually. |
+| Charleston | [Hospitality tax](https://www.charleston-sc.gov/145/Hospitality-Tax) | Verify municipal limits and taxable receipts. |
+| Fairfax County | [County guidance](https://www.fairfaxcounty.gov/taxes/business/foodandbeverage) | Recheck Clifton, Herndon and Vienna exclusions. Fairfax and Falls Church are independent cities. |
+| Ashland and Chicago | [Ashland](https://ashlandoregon.gov/244/Business-Registration-Transient-Lodging-) and [Illinois MPEA](https://tax.illinois.gov/research/taxinformation/sales/mpea.html) | Check the meals scope and any new district map. City membership alone does not establish MPEA eligibility. |
+| Nebraska | [Occupation taxes](https://revenue.nebraska.gov/government/occupation-taxes) | Check local adoption and whether a passed-on charge enters the taxable base. Never substitute a flat statewide surcharge. |

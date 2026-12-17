@@ -138,7 +138,7 @@ export function californiaLocationIds(tac: string): Record<string, string> {
  *  date: without one the address needn't be placed to look for one. */
 export async function californiaIndexedOn(date: string) {
   const [row] = await db.execute<{ indexed: boolean }>(sql`
-    select exists (select 1 from sales_tax_shapes where state = 'CA'
+    select exists (select 1 from rate_boundaries where state = 'CA'
       and (area_id is not null or fips like ${`${HELD_PREFIX}%`}) and ${date} between starts_on and ends_on) as indexed`);
   return Boolean(row?.indexed);
 }
@@ -163,8 +163,8 @@ export async function californiaIndexedRate(point: LocatedPoint, date: string, t
   if (found.status === "near_edge") return { status: "near_edge", held: found.held };
   if (found.status === "unresolved" || !found.areas.length) return { status: "unresolved" };
   const rows = await db.execute<{ code: string; rate: string }>(sql`
-    select r.code, r.rate from sales_tax_areas a
-    join sales_tax_jurisdiction_rates r on r.state = 'CA' and r.type = 'tac' and a.districts = 'tac:' || r.code
+    select r.code, r.rate from tax_jurisdiction_sets a
+    join tax_rates r on r.state = 'CA' and r.type = 'tac' and a.districts = 'tac:' || r.code
       and ${date} between r.starts_on and r.ends_on
     where a.state = 'CA' and a.id in (${sql.join(found.areas.map((id) => sql`${id}`), sql`, `)})`);
   const rated = new Set(rows.map((r) => `${r.code}|${Number(r.rate)}`));

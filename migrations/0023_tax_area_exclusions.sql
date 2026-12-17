@@ -1,0 +1,1 @@
+ALTER TABLE "taxability_area_links" ADD COLUMN "excluded" boolean DEFAULT false NOT NULL;

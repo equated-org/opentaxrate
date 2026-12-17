@@ -91,7 +91,7 @@ export async function outlinesAt(
            st_covers(s.geom, p.g) as inside,
            st_distance(b.edge::geography, p.g::geography) as edge_m,
            st_x(b.foot) as foot_lon, st_y(b.foot) as foot_lat
-    from sales_tax_shapes s
+    from rate_boundaries s
     cross join p
     cross join lateral (
       select st_boundary(s.geom) as edge,
@@ -116,7 +116,7 @@ export async function outlinesAt(
 /** The outlines in force on `date` holding a point, as "kind:fips". */
 export async function shapesHolding(state: string, p: Point, date: string): Promise<Set<string>> {
   const rows = await db.execute<{ kind: string; fips: string }>(sql`
-    select kind, fips from sales_tax_shapes
+    select kind, fips from rate_boundaries
     where state = ${state} and fips not like ${`${HELD_PREFIX}%`} and ${date} between starts_on and ends_on
       and st_covers(geom, st_setsrid(st_point(${p.lon}, ${p.lat}), 4326))`);
   return new Set(rows.map((r) => `${r.kind}:${r.fips}`));
@@ -143,7 +143,7 @@ export async function outlineGeometry(
     with box as (
       select st_envelope(st_buffer(st_setsrid(st_point(${p.lon}, ${p.lat}), 4326)::geography, ${metres})::geometry) as g)
     select s.kind, s.fips, st_asgeojson(c.g, 5) as geojson
-    from sales_tax_shapes s
+    from rate_boundaries s
     cross join box
     cross join lateral (
       select st_collectionextract(st_makevalid(st_simplifypreservetopology(

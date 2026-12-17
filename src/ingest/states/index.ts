@@ -19,7 +19,7 @@ export interface GeoRateRow {
 }
 
 /** One jurisdiction a rate row names, as its source describes it (see
- *  salesTaxJurisdictions): its name and identifying columns, keyed by the
+ *  taxJurisdictions): its name and identifying columns, keyed by the
  *  source's own column name, values verbatim. A rate summed from several
  *  source rows gives each row's value, comma-separated. */
 export interface JurisdictionRow {

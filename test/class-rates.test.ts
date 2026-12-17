@@ -12,13 +12,13 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { illinoisClasses } from "../src/ingest/states/illinois.js";
 import { utahClasses } from "../src/ingest/states/utah.js";
 
-const CHART = path.join(process.cwd(), "artifacts/sources/files.tax.utah.gov/tax/salestax/rate/26q4simple.xlsx");
+const CHART = path.join(process.cwd(), "artifacts/raw-sources/files.tax.utah.gov/tax/salestax/rate/26q4simple.xlsx");
 
 describe.skipIf(!existsSync(CHART))("Utah's restaurant rates", () => {
   const saved = process.env.OPENTAXRATE_DOWNLOAD_DIR;
   beforeAll(() => {
     const root = mkdtempSync(path.join(tmpdir(), "otr-ut-"));
-    const dir = path.join(root, "sources/files.tax.utah.gov/tax/salestax/rate");
+    const dir = path.join(root, "raw-sources/files.tax.utah.gov/tax/salestax/rate");
     mkdirSync(dir, { recursive: true });
     copyFileSync(CHART, path.join(dir, "26q4simple.xlsx"));
     // The next quarter's chart: the same rates, in effect from January 1, 2027.

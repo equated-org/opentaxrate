@@ -15,7 +15,7 @@
  * and Lava Hot Springs' with 2032; Ketchum's base rate is on the November
  * 2026 ballot, so those need the results read before 2027. Each city's
  * page or ordinance is a publication below, so the monthly refresh files
- * it again and reports a change (artifacts/sources/GAPS.md: what isn't online).
+ * it again and reports a change (artifacts/raw-sources/GAPS.md: what isn't online).
  */
 import { stateTable } from "./tables.js";
 

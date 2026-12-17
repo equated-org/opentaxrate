@@ -50,7 +50,7 @@ result as a sanity check, not a held-out score.
 
 ## How to benchmark
 
-Requires Node 22+, pnpm, and the [local database setup](../README.md#development).
+Requires Node 22+, pnpm, and the [local database setup](development.md).
 Use a disposable local database: pulling a release replaces its tax data.
 
 ```bash
@@ -132,7 +132,7 @@ is [boundary/score.ts](../scripts/tuning/boundary/score.ts). See
 Run these from the repository root. The first two commands require the matching gitignored case directories.
 
 ```sh
-pnpm bench taxability --files --cases artifacts/taxability/examples-2026-12
+pnpm bench taxability --files --cases artifacts/taxability-research/examples-2026-12
 pnpm bench taxability --files
 pnpm bench taxability --gate
 ```
@@ -150,9 +150,9 @@ For the full rule replay and additional cited examples, run
 ```sh
 # Structural coverage and branch replay, independent of the agency examples
 pnpm exec tsx scripts/check-tax-decisions.mts
-mkdir -p artifacts/taxability
-pnpm exec tsx scripts/evaluate-tax-rules.mts > artifacts/taxability/rules.jsonl
-pnpm bench taxability --files --cases artifacts/taxability/examples-followup
+mkdir -p artifacts/taxability-research
+pnpm exec tsx scripts/evaluate-tax-rules.mts > artifacts/taxability-research/rules.jsonl
+pnpm bench taxability --files --cases artifacts/taxability-research/examples-followup
 ```
 
 The replay checks each rule's date boundaries, treatment, rate and choices
@@ -162,20 +162,28 @@ example files in ignored artifacts. The follow-up cases include examples
 derived from the same state forms as the rules. Keep their scores separate
 from the private benchmark.
 
+For a numeric product test, supply the exact general `parts` from the
+address response and set `expected.rate` to the combined item rate.
+Both the code and description benchmarks use these parts when provided.
+Record assumptions about seller eligibility or smaller districts in
+`facts`. A code-only lookup still declines when those facts are needed.
+Keep normalized component tests separate from actual address totals.
+A check for `sales: "taxed"` alone cannot catch a missing increment.
+
 For a municipal case, set `localCode` to the part code from the address
 response and set `expected.local`. Without a code the runner uses a generic
 local part where applicable. Use the address engine to verify the actual
 combined rate.
 
-`artifacts/taxability/evals/` holds one sale per case, taken from a tax
+`artifacts/taxability-research/evals/` holds one sale per case, taken from a tax
 agency's own worked example or statement, with the sentence that settles it
 quoted word for word: the code it falls under (`src/taxability/codes.ts`),
 the date, and what each tax does with it. `dev/` is the development set, one
 file per state, DC, province and territory; the top-level `us.json` and
 `canada.json` were the first cases written. Like the other sets it lives
 outside the repository and is backed up by `pnpm rates backup` (the rule
-research it was written against is beside it, in `artifacts/taxability/rules/`).
-The cases are written apart from the rules in `src/taxability/rules/` and
+research it was written against is beside it, in `artifacts/taxability-research/rules/`).
+The cases are written apart from the rules in `artifacts/taxability-rules/` and
 never read them, so a rule and its test can't share a misreading.
 
 `pnpm bench taxability` scores every case: *right* when every tax comes out
@@ -197,7 +205,7 @@ same way, twice: *code*, with the case's code, and *text*, with none, so the
 picker chooses the code as well. A text answer with no one code (candidates)
 counts as declined. The text run also counts the code step: the case's code,
 broader, narrower, listed among the candidates, none, or another code. Jev's
-answers are kept in `artifacts/taxability/describe-picks.json` by
+answers are kept in `artifacts/taxability-research/describe-picks.json` by
 (model, instructions, options, text), so a rerun asks nothing new and gives
 the same numbers; without `TYPESAFE_API_KEY` the file is replayed alone.
 Each mode is reported over all cases and over the API-valid slice
@@ -212,7 +220,7 @@ file (a worktree tuning on its own copy; merge it back after), and the last
 line counts the calls the cache didn't answer.
 Tune `describeCodeAccept` and `describeConditionAccept` (`src/params.ts`,
 `SETTINGS` as above via `OTR_PARAMS`) on the dev cases, keeping both runs at
-zero *wrong*; score `--cases artifacts/taxability/evals-holdout` once, with
+zero *wrong*; score `--cases artifacts/taxability-research/evals-holdout` once, with
 the prompts and thresholds frozen. The `facts` sentences restate an agency's
 example and often name the deciding fact, so they flatter the text step
 compared with a merchant's receipt line.
@@ -228,3 +236,77 @@ ho-qc-05: six bakery items read as fewer than six), the CT
 describe scores from then on are no longer a clean check of those three
 changes; a fresh held-out sample is needed for one.
 
+
+### Address and item checks
+
+For local replay, supply recorded address points to the rate engine and
+`matchSellerAreas` with the same date and uncertainty. Disable live state
+lookups and remote geocoding. Keep a fixed list of address, item, date,
+source and expectation before a trial. Count refusals against labelled
+coverage, and list cases without independent expectations separately.
+
+Report full numeric prices, ordinary tax-base decisions and individual
+local charges separately. A uniform base decision can be made without a
+settled address rate only when every relevant rule chain agrees. It never
+establishes a combined price. Repeating the same state form across cities
+checks routing but adds no independent legal evidence. Group by issuer,
+city and item to make repeated examples visible.
+
+Use `pnpm taxability:geo` after loading boundaries and policy. It checks
+the pinned database mapping, lists dated sources in
+`artifacts/taxability-research/geography/links.json`, verifies citations and scores
+the saved positive and negative examples. The place-by-product grid checks
+routing separately. A place point cannot establish every address in a city.
+The additional-tax cases in `artifacts/taxability-research/additional-taxes/{cases,components}`
+are code-only checks using supplied rate parts, without seller coordinates.
+
+### Regional checks across countries
+
+Run `pnpm bench regions` against a migrated local database with the
+archived evidence and private benchmarks restored. The script prepares
+expectations before loading the database. It never reads the authoring
+package. It writes `checks.jsonl` and `summary.json` in
+`artifacts/taxability-research/regions/`.
+
+- The US and Canadian cases use the separately authored development
+  examples. Each cited passage must match a checksum-verified agency
+  document. A quote match establishes provenance. It cannot establish
+  that the scenario was interpreted correctly. Some documents also
+  support the rules. These are development examples, not a blind holdout.
+- Additional code-only cases use the supplied rate parts. Missing seller
+  coordinates limit what can be established about a separate levy.
+- For Wake County the AddressNC county and county FIPS determine membership.
+  An ordinary, taxable, on-site restaurant meal is simulated at each distinct
+  point. The county return supplies the increment. Only the Wake charge
+  is scored. The general part is a fixture. Distance to the loaded outline
+  groups results by proximity and never determines the expected answer.
+  Three conflicting locations were excluded before scoring. Count declines
+  against coverage. These locations concentrate on one county and give no
+  nationwide estimate. The data include only successfully retrieved features.
+- Each private `regions/sources/nc-*.json` has a matching `.meta` file
+  containing its SHA-256 and public query URL. Keep the files together.
+  The source snapshot is part of the research backup. `pairs.py` groups the
+  results into disjoint pairs across the county line within 100 metres
+  of each other. A pair is a slice of the data, not an extra test.
+
+Earlier rule-derived and synthetic probes remain diagnostics only.
+`pnpm taxability:geo` and `scripts/evaluate-tax-rules.mts` check internal
+consistency. Do not combine those totals with source-backed results.
+
+For a paired comparison on the private address sample, run the following
+after `pnpm taxability:geo`. Both runs reuse the same saved general-rate answers.
+
+```sh
+runner=artifacts/taxability-research/addresses-1000/run.mts
+pnpm exec tsx "$runner" same-parts foundation --parts-only
+pnpm exec tsx "$runner" same-geo foundation
+```
+
+Compare the two summary files only when the input digests match. Count
+unresolved rows against the labeled total and exclude unlabeled rows.
+
+The on-site meal comparison replays nine previously labeled scenarios with
+2025 Census Gazetteer points. It keeps the original general parts, facts and
+totals. It measures seller-area routing against the supplied base. Each
+scenario also appears in the code-only audit, so report the two views
+separately. An internal point is a location probe, not a restaurant address.

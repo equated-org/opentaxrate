@@ -8,7 +8,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { client, db } from "../src/db/client.js";
-import { salesTaxDataReleases, salesTaxJurisdictionRates, salesTaxJurisdictions, salesTaxShapes } from "../src/db/schema.js";
+import { salesTaxDataReleases, taxRates, taxJurisdictions, rateBoundaries } from "../src/db/schema.js";
 import { loadGeoState } from "../src/ingest/load.js";
 import { geoRateAt } from "../src/rates/map.js";
 
@@ -38,12 +38,12 @@ const edition = (from: string, city: ReturnType<typeof square>, district: boolea
 });
 const at = (lon: number, lat: number) => ({ lon, lat, accuracy: "rooftop" as const });
 const rows = () =>
-  db.select({ kind: salesTaxShapes.kind, fips: salesTaxShapes.fips, startsOn: salesTaxShapes.startsOn, endsOn: salesTaxShapes.endsOn })
-    .from(salesTaxShapes).where(eq(salesTaxShapes.state, "XK"))
-    .orderBy(salesTaxShapes.kind, salesTaxShapes.fips, salesTaxShapes.startsOn);
+  db.select({ kind: rateBoundaries.kind, fips: rateBoundaries.fips, startsOn: rateBoundaries.startsOn, endsOn: rateBoundaries.endsOn })
+    .from(rateBoundaries).where(eq(rateBoundaries.state, "XK"))
+    .orderBy(rateBoundaries.kind, rateBoundaries.fips, rateBoundaries.startsOn);
 
 async function clear() {
-  for (const table of [salesTaxJurisdictionRates, salesTaxJurisdictions, salesTaxShapes, salesTaxDataReleases])
+  for (const table of [taxRates, taxJurisdictions, rateBoundaries, salesTaxDataReleases])
     await db.delete(table).where(inArray(table.state, ["XK"]));
 }
 
@@ -114,8 +114,8 @@ describe("a lookup on a date", () => {
     // The district's outline ended 2026-06-30: after it, nothing says the
     // address is in it.
     expect((await geoRateAt("XK", at(1.5, 1.6), "2026-08-01")).rate).toBe(0.05);
-    const [district] = await db.select().from(salesTaxShapes)
-      .where(and(eq(salesTaxShapes.state, "XK"), eq(salesTaxShapes.fips, "D1")));
+    const [district] = await db.select().from(rateBoundaries)
+      .where(and(eq(rateBoundaries.state, "XK"), eq(rateBoundaries.fips, "D1")));
     expect(district.endsOn).toBe("2026-06-30");
   });
 });

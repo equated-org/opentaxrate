@@ -54,8 +54,8 @@ import { and, eq, gte, inArray, lte, sql } from "drizzle-orm";
 import { db } from "../db/client.js";
 import {
   salesTaxDataReleases,
-  salesTaxJurisdictionRates,
-  salesTaxShapes,
+  taxRates,
+  rateBoundaries,
 } from "../db/schema.js";
 import { RateError } from "../errors.js";
 import { sameBreakdown, traceOutline, type Breakdown, type RatePart, type Trace, type TracedOutline } from "./types.js";
@@ -88,7 +88,7 @@ const PJ_METRES = 4_828;
 const PJ_NEAR_METRES = 2_414;
 
 type Shape = PlacedShape;
-type RateRow = typeof salesTaxJurisdictionRates.$inferSelect;
+type RateRow = typeof taxRates.$inferSelect;
 
 export async function geoRateAt(
   state: string,
@@ -246,15 +246,15 @@ export async function geoRateAt(
 async function ratesOn(state: string, date: string) {
   const rows = await db
     .select()
-    .from(salesTaxJurisdictionRates)
+    .from(taxRates)
     .where(
       and(
-        eq(salesTaxJurisdictionRates.state, state),
-        lte(salesTaxJurisdictionRates.startsOn, date),
-        gte(salesTaxJurisdictionRates.endsOn, date),
+        eq(taxRates.state, state),
+        lte(taxRates.startsOn, date),
+        gte(taxRates.endsOn, date),
       ),
     )
-    .orderBy(salesTaxJurisdictionRates.startsOn);
+    .orderBy(taxRates.startsOn);
   return new Map(rows.map((r) => [`${r.type}:${r.code}`, r]));
 }
 
@@ -278,7 +278,7 @@ async function wholeZipRate(
   const widened = sql`(select st_buffer(geom::geography, ${PARAMS.zipMarginMetres})::geometry as g from zip_areas where zip5 = ${zip5})`;
   const rows = await db.execute<{ kind: Shape["kind"]; fips: string; name: string; area: number; holds: boolean }>(sql`
     select s.kind, s.fips, s.name, st_area(s.geom) as area, st_covers(s.geom, z.g) as holds
-    from sales_tax_shapes s cross join ${widened} z
+    from rate_boundaries s cross join ${widened} z
     where s.state = ${state} and ${date} between s.starts_on and s.ends_on and st_intersects(s.geom, z.g)`);
   if (!rows.length) return null;
   // All of it in the state: its counties together hold it. Which county
@@ -287,7 +287,7 @@ async function wholeZipRate(
   // zipAreaGapSquareMetres of the area left uncovered still counts as held.
   const [within] = await db.execute<{ held: boolean | null }>(sql`
     select st_area(st_difference(z.g, st_union(s.geom))::geography) <= ${PARAMS.zipAreaGapSquareMetres} as held
-    from sales_tax_shapes s cross join ${widened} z
+    from rate_boundaries s cross join ${widened} z
     where s.state = ${state} and s.kind = 'county' and ${date} between s.starts_on and s.ends_on and st_intersects(s.geom, z.g)
     group by z.g`);
   if (!within?.held) return null;
@@ -296,7 +296,7 @@ async function wholeZipRate(
   if (typedCity) {
     const [named] = await db.execute<{ reaches: boolean | null }>(sql`
       select bool_or(st_intersects(s.geom, z.g)) as reaches
-      from sales_tax_shapes s cross join ${widened} z
+      from rate_boundaries s cross join ${widened} z
       where s.state = ${state} and s.kind in ('place', 'cousub') and ${date} between s.starts_on and s.ends_on
         and regexp_replace(upper(s.name), '[^A-Z0-9]', '', 'g') = ${typedCity}`);
     if (named?.reaches === false) return null;
@@ -358,7 +358,7 @@ async function sameTotalAcross(
     with z as (select st_buffer(geom::geography, ${PARAMS.zipMarginMetres})::geometry as g from zip_areas where zip5 = ${zip5}),
     s as (
       select key, geom, g, st_area(g::geography) as reach from (
-        select s.kind || ':' || s.fips as key, s.geom, st_intersection(s.geom, z.g) as g from sales_tax_shapes s, z
+        select s.kind || ':' || s.fips as key, s.geom, st_intersection(s.geom, z.g) as g from rate_boundaries s, z
         where s.state = ${state} and ${date} between s.starts_on and s.ends_on and (s.kind || ':' || s.fips) in ${keys}
           and st_intersects(s.geom, z.g)) clipped),
     edges as (select st_union(e) as e from (select st_boundary(g) as e from s union all select st_boundary(g) from z) b),
@@ -400,7 +400,7 @@ async function ratedOnlyLater(state: string, date: string, holding: Shape[], par
   const exclusive = parts.find((p) => p.code.startsWith("x:"))?.code.slice(2);
   const fips = holding.map((s) => s.fips);
   const rows = await db.execute<{ type: string; code: string; from: string }>(sql`
-    select type, code, min(starts_on)::text as from from sales_tax_jurisdiction_rates
+    select type, code, min(starts_on)::text as from from tax_rates
     where state = ${state} and starts_on = ${listed}
       and (split_part(code, '@', 1) in ${fips} or split_part(code, '>', 2) in ${fips})
     group by type, code order by 3`);
@@ -561,9 +561,9 @@ const pct = (rate: number) => `${+(rate * 100).toFixed(4)}%`;
 
 async function hasRows(state: string, type: string) {
   const [row] = await db
-    .select({ code: salesTaxJurisdictionRates.code })
-    .from(salesTaxJurisdictionRates)
-    .where(and(eq(salesTaxJurisdictionRates.state, state), eq(salesTaxJurisdictionRates.type, type)))
+    .select({ code: taxRates.code })
+    .from(taxRates)
+    .where(and(eq(taxRates.state, state), eq(taxRates.type, type)))
     .limit(1);
   return Boolean(row);
 }
@@ -575,15 +575,15 @@ export async function districtNamed(state: string, city: string, date: string): 
   if (!(await releaseFiles(state)).length) return "unloaded";
   const code = districtCode(city);
   const [row] = await db
-    .select({ code: salesTaxJurisdictionRates.code })
-    .from(salesTaxJurisdictionRates)
-    .where(and(eq(salesTaxJurisdictionRates.state, state), inArray(salesTaxJurisdictionRates.type, ["no", "rt"]),
-      eq(salesTaxJurisdictionRates.code, code), lte(salesTaxJurisdictionRates.startsOn, date), gte(salesTaxJurisdictionRates.endsOn, date)));
+    .select({ code: taxRates.code })
+    .from(taxRates)
+    .where(and(eq(taxRates.state, state), inArray(taxRates.type, ["no", "rt"]),
+      eq(taxRates.code, code), lte(taxRates.startsOn, date), gte(taxRates.endsOn, date)));
   if (!row) return null;
   const [outline] = await db
-    .select({ fips: salesTaxShapes.fips })
-    .from(salesTaxShapes)
-    .where(and(eq(salesTaxShapes.state, state), eq(salesTaxShapes.kind, "district"), eq(salesTaxShapes.fips, code)))
+    .select({ fips: rateBoundaries.fips })
+    .from(rateBoundaries)
+    .where(and(eq(rateBoundaries.state, state), eq(rateBoundaries.kind, "district"), eq(rateBoundaries.fips, code)))
     .limit(1);
   return { outlined: Boolean(outline) };
 }

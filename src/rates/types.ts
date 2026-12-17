@@ -16,7 +16,7 @@ export interface RatePart {
   byType?: RatesByType;
   /** This part's rate on a class of sale its publisher rates apart from the
    *  general sale (RATE_CLASSES), on the answer's date, where one is loaded
-   *  (sales_tax_class_rates): Glendale, Arizona's city restaurant rate
+   *  (tax_class_rates): Glendale, Arizona's city restaurant rate
    *  3.9% beside its 2.9% retail rate. Absent for a class with none loaded;
    *  never filled in from the general rate. Read by taxability rules that
    *  name a class (rateClass), never by the general rate. */

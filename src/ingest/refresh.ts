@@ -17,7 +17,7 @@
  */
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "../db/client.js";
-import { salesTaxDataReleases, salesTaxShapes, zipAreas, zipStreetNames } from "../db/schema.js";
+import { salesTaxDataReleases, rateBoundaries, zipAreas, zipStreetNames } from "../db/schema.js";
 import { latestSstFiles, latestTigerAddressFiles, latestTigerFiles, sstFileLines, ZIP_AREA_FILE, zipAreaFile } from "./downloads.js";
 import { loadZipAreas, statesWithoutZipAreas } from "./zip-areas.js";
 import { loadStreetNames } from "./street-names.js";
@@ -94,10 +94,10 @@ export async function refreshAddressRates({ states = [], dir, force = false, log
   for (const state of Object.keys(RANGE_POLYGON_SOURCES) as RangePolygonState[]) {
     if (!wanted(state)) continue;
     const source = RANGE_POLYGON_SOURCES[state];
-    const existing = await db.select({ file: salesTaxShapes.file }).from(salesTaxShapes)
+    const existing = await db.select({ file: rateBoundaries.file }).from(rateBoundaries)
       .where(and(
-        eq(salesTaxShapes.state, state),
-        eq(salesTaxShapes.file, source.file),
+        eq(rateBoundaries.state, state),
+        eq(rateBoundaries.file, source.file),
       )).limit(1);
     if (!force && existing.length) {
       log(`${state}: ${source.file} already loaded`);
@@ -131,7 +131,7 @@ export async function refreshAddressRates({ states = [], dir, force = false, log
 
   const shapeStates = [...Object.keys(RANGE_FIPS), ...GEO_STATES.map((g) => g.state)].filter(wanted);
   const loadedShapes = new Set(
-    (await db.selectDistinct({ state: salesTaxShapes.state, file: salesTaxShapes.file }).from(salesTaxShapes)).map(
+    (await db.selectDistinct({ state: rateBoundaries.state, file: rateBoundaries.file }).from(rateBoundaries)).map(
       (r) => `${r.state}:${r.file}`,
     ),
   );
@@ -151,7 +151,7 @@ export async function refreshAddressRates({ states = [], dir, force = false, log
   // kept depends on the counties loaded, so not until all of them are.
   const geoStates = GEO_STATES.map((g) => g.state);
   const counties = new Set(
-    (await db.selectDistinct({ state: salesTaxShapes.state }).from(salesTaxShapes).where(eq(salesTaxShapes.kind, "county"))).map((r) => r.state),
+    (await db.selectDistinct({ state: rateBoundaries.state }).from(rateBoundaries).where(eq(rateBoundaries.kind, "county"))).map((r) => r.state),
   );
   const missing = geoStates.filter((s) => !counties.has(s));
   const [zipLoaded] = await db.select({ file: zipAreas.file }).from(zipAreas).limit(1);

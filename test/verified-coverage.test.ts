@@ -9,7 +9,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { and, eq, inArray, like, sql } from 'drizzle-orm';
 import { client, db } from '../src/db/client.js';
 import {
-  salesTaxAreas, salesTaxDataReleases, salesTaxJurisdictionRates, salesTaxShapes, salesTaxZipRanges, taxSourceSnapshots,
+  taxJurisdictionSets, salesTaxDataReleases, taxRates, rateBoundaries, taxZipRanges, taxSourceSnapshots,
 } from '../src/db/schema.js';
 import { loadEvidence } from '../src/ingest/supplemental.js';
 import { combination, indexVerifiedPolygons } from '../src/ingest/verify-polygons.js';
@@ -43,28 +43,28 @@ const declined = async (where: { lon: number; lat: number }, date?: string) => {
 };
 const index = () => indexVerifiedPolygons({ states: ['MN'], log: () => {} });
 const evidence = async (list = features) => snapshots.push((await loadEvidence(source, list, { quarter: '2026Q4' })).id);
-const shapes = () => db.select({ fips: salesTaxShapes.fips, areaId: salesTaxShapes.areaId, startsOn: salesTaxShapes.startsOn })
-  .from(salesTaxShapes).where(and(eq(salesTaxShapes.state, 'MN'), sql`${salesTaxShapes.file} not like 'tl\\_%'`));
-const builtAreas = async () => (await db.select({ id: salesTaxAreas.id }).from(salesTaxAreas).where(eq(salesTaxAreas.state, 'MN')))
+const shapes = () => db.select({ fips: rateBoundaries.fips, areaId: rateBoundaries.areaId, startsOn: rateBoundaries.startsOn })
+  .from(rateBoundaries).where(and(eq(rateBoundaries.state, 'MN'), sql`${rateBoundaries.file} not like 'tl\\_%'`));
+const builtAreas = async () => (await db.select({ id: taxJurisdictionSets.id }).from(taxJurisdictionSets).where(eq(taxJurisdictionSets.state, 'MN')))
   .map((a) => a.id).filter(isBuiltArea);
 const setDistrictRate = async (startsOn: string | null) => {
-  await db.delete(salesTaxJurisdictionRates).where(and(eq(salesTaxJurisdictionRates.state, 'MN'), eq(salesTaxJurisdictionRates.code, '99001')));
-  if (startsOn) await db.insert(salesTaxJurisdictionRates).values({ state: 'MN', type: '63', code: '99001', rate: '.02', startsOn, endsOn: span.endsOn });
+  await db.delete(taxRates).where(and(eq(taxRates.state, 'MN'), eq(taxRates.code, '99001')));
+  if (startsOn) await db.insert(taxRates).values({ state: 'MN', type: '63', code: '99001', rate: '.02', startsOn, endsOn: span.endsOn });
 };
 const releases = () => db.insert(salesTaxDataReleases).values([
   { state: 'MN', kind: 'rates', file: 'MN-fixture-rates', rows: 4 }, { state: 'MN', kind: 'boundaries', file: 'MN-fixture-boundaries', rows: 2 },
 ]).onConflictDoNothing();
 const areas = async () => {
-  await db.insert(salesTaxAreas).values([{ id: A, state: 'MN', county: '109', districts: '' }, { id: B, state: 'MN', county: '111', districts: '' }]).onConflictDoNothing();
-  await db.delete(salesTaxZipRanges).where(eq(salesTaxZipRanges.state, 'MN'));
-  await db.insert(salesTaxZipRanges).values([A, B].map((areaId) => ({ state: 'MN', zip5: '55999', plus4Low: 0, plus4High: 9999, kind: 'zip5', areaId, ...span })));
+  await db.insert(taxJurisdictionSets).values([{ id: A, state: 'MN', county: '109', districts: '' }, { id: B, state: 'MN', county: '111', districts: '' }]).onConflictDoNothing();
+  await db.delete(taxZipRanges).where(eq(taxZipRanges.state, 'MN'));
+  await db.insert(taxZipRanges).values([A, B].map((areaId) => ({ state: 'MN', zip5: '55999', plus4Low: 0, plus4High: 9999, kind: 'zip5', areaId, ...span })));
 };
 
 async function clean() {
-  await db.delete(salesTaxShapes).where(eq(salesTaxShapes.state, 'MN'));
-  await db.delete(salesTaxZipRanges).where(eq(salesTaxZipRanges.state, 'MN'));
-  await db.delete(salesTaxAreas).where(eq(salesTaxAreas.state, 'MN'));
-  await db.delete(salesTaxJurisdictionRates).where(eq(salesTaxJurisdictionRates.state, 'MN'));
+  await db.delete(rateBoundaries).where(eq(rateBoundaries.state, 'MN'));
+  await db.delete(taxZipRanges).where(eq(taxZipRanges.state, 'MN'));
+  await db.delete(taxJurisdictionSets).where(eq(taxJurisdictionSets.state, 'MN'));
+  await db.delete(taxRates).where(eq(taxRates.state, 'MN'));
   await db.delete(salesTaxDataReleases).where(eq(salesTaxDataReleases.state, 'MN'));
   await db.delete(taxSourceSnapshots).where(eq(taxSourceSnapshots.source, 'mn-tax-areas'));
 }
@@ -76,7 +76,7 @@ beforeAll(async () => {
 });
 beforeEach(async () => {
   await clean();
-  await db.insert(salesTaxJurisdictionRates).values([
+  await db.insert(taxRates).values([
     { state: 'MN', type: '45', code: '27', rate: '.06875', ...span },
     { state: 'MN', type: '00', code: '109', rate: '.00125', ...span },
     { state: 'MN', type: '00', code: '111', rate: '.00625', ...span },
@@ -85,7 +85,7 @@ beforeEach(async () => {
   await areas();
   // Census county outlines: the ordinary map's fallback.
   for (const [fips, x] of [['109', -120], ['111', -119]] as const)
-    await db.execute(sql`insert into sales_tax_shapes(state,kind,fips,name,geom,file)
+    await db.execute(sql`insert into rate_boundaries(state,kind,fips,name,geom,file)
       values('MN','county',${fips},${`County ${fips}`},st_multi(st_geomfromtext(${`POLYGON((${x} 38,${x + 1} 38,${x + 1} 39,${x} 39,${x} 38))`},4326)),'tl_fixture')`);
 });
 afterAll(async () => {
@@ -150,7 +150,7 @@ describe('a district no boundary-file area includes', () => {
     await evidence();
     await index();
     // The loader replaces a state's areas: their outlines go by cascade, held coverage stays.
-    await db.delete(salesTaxAreas).where(eq(salesTaxAreas.state, 'MN'));
+    await db.delete(taxJurisdictionSets).where(eq(taxJurisdictionSets.state, 'MN'));
     expect((await shapes()).filter((s) => s.fips.startsWith('held:'))).toHaveLength(1);
     expect((await shapes()).some((s) => s.fips.startsWith('area:'))).toBe(false);
     // No release loaded: nothing can be validated, and nothing indexed is dropped.
@@ -199,6 +199,6 @@ describe('combination', () => {
 
 it('consults nothing before ingestion', async () => {
   expect(await indexedTaxAreas('MN', [A], { ...at.district, accuracy: 'rooftop' }, '2026-10-21')).toBeNull();
-  expect(await db.select().from(salesTaxShapes).where(and(eq(salesTaxShapes.state, 'MN'), like(salesTaxShapes.fips, 'held:%')))).toEqual([]);
+  expect(await db.select().from(rateBoundaries).where(and(eq(rateBoundaries.state, 'MN'), like(rateBoundaries.fips, 'held:%')))).toEqual([]);
   expect(await db.select().from(taxSourceSnapshots).where(inArray(taxSourceSnapshots.id, snapshots))).toEqual([]);
 });

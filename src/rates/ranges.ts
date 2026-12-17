@@ -22,11 +22,11 @@
 import { and, eq, gte, inArray, lte, sql } from "drizzle-orm";
 import { db } from "../db/client.js";
 import {
-  salesTaxAreas,
+  taxJurisdictionSets,
   salesTaxDataReleases,
-  salesTaxJurisdictionRates,
-  salesTaxShapes,
-  salesTaxStreetRanges,
+  taxRates,
+  rateBoundaries,
+  taxStreetRanges,
 } from "../db/schema.js";
 import { parseStreet } from "../address.js";
 import { RateError } from "../errors.js";
@@ -416,8 +416,8 @@ async function mapAreas(
 ): Promise<number[] | "near_edge"> {
   const areas = await db
     .select()
-    .from(salesTaxAreas)
-    .where(inArray(salesTaxAreas.id, areaIds));
+    .from(taxJurisdictionSets)
+    .where(inArray(taxJurisdictionSets.id, areaIds));
   const candidatePlaces = [
     ...new Set(areas.map((a) => a.place).filter((p): p is string => !!p)),
   ];
@@ -428,13 +428,13 @@ async function mapAreas(
   let unoutlined = new Set<string>();
   if (candidatePlaces.length) {
     const outlined = await db
-      .selectDistinct({ fips: salesTaxShapes.fips })
-      .from(salesTaxShapes)
+      .selectDistinct({ fips: rateBoundaries.fips })
+      .from(rateBoundaries)
       .where(
         and(
-          eq(salesTaxShapes.state, state),
-          inArray(salesTaxShapes.kind, ["place", "cousub"]),
-          inArray(salesTaxShapes.fips, candidatePlaces),
+          eq(rateBoundaries.state, state),
+          inArray(rateBoundaries.kind, ["place", "cousub"]),
+          inArray(rateBoundaries.fips, candidatePlaces),
         ),
       );
     const have = new Set(outlined.map((o) => o.fips));
@@ -492,8 +492,8 @@ export async function rateAreas(
 ) {
   const areas = await db
     .select()
-    .from(salesTaxAreas)
-    .where(inArray(salesTaxAreas.id, areaIds));
+    .from(taxJurisdictionSets)
+    .where(inArray(taxJurisdictionSets.id, areaIds));
   const codes = new Set([fips]);
   for (const a of areas) {
     if (a.county) codes.add(a.county);
@@ -502,16 +502,16 @@ export async function rateAreas(
   }
   const rateRows = await db
     .select()
-    .from(salesTaxJurisdictionRates)
+    .from(taxRates)
     .where(
       and(
-        eq(salesTaxJurisdictionRates.state, state),
-        inArray(salesTaxJurisdictionRates.code, [...codes]),
-        lte(salesTaxJurisdictionRates.startsOn, date),
-        gte(salesTaxJurisdictionRates.endsOn, date),
+        eq(taxRates.state, state),
+        inArray(taxRates.code, [...codes]),
+        lte(taxRates.startsOn, date),
+        gte(taxRates.endsOn, date),
       ),
     )
-    .orderBy(salesTaxJurisdictionRates.startsOn);
+    .orderBy(taxRates.startsOn);
   // A later start wins where a file overlaps two spans.
   const rates = new Map(rateRows.map((r) => [`${r.type}:${r.code}`, r]));
   const find = (type: string, code: string) => {
@@ -578,7 +578,7 @@ export async function rateAreas(
   });
 }
 
-function byTypeOf(row: typeof salesTaxJurisdictionRates.$inferSelect): RatesByType {
+function byTypeOf(row: typeof taxRates.$inferSelect): RatesByType {
   const optional = (r: string | null) => (r === null ? null : Number(r));
   return {
     general: Number(row.rate),
@@ -640,15 +640,15 @@ async function refusal(
 async function citiesOf(state: string, areaIds: number[]) {
   const rows = await db
     .selectDistinct({
-      areaId: salesTaxStreetRanges.areaId,
-      city: salesTaxStreetRanges.city,
+      areaId: taxStreetRanges.areaId,
+      city: taxStreetRanges.city,
     })
-    .from(salesTaxStreetRanges)
+    .from(taxStreetRanges)
     .where(
       and(
-        eq(salesTaxStreetRanges.state, state),
-        inArray(salesTaxStreetRanges.areaId, areaIds),
-        sql`${salesTaxStreetRanges.city} <> ''`,
+        eq(taxStreetRanges.state, state),
+        inArray(taxStreetRanges.areaId, areaIds),
+        sql`${taxStreetRanges.city} <> ''`,
       ),
     )
     .limit(50);
@@ -681,7 +681,7 @@ async function rangeAt(
 ): Promise<{ trace: NonNullable<Trace["range"]>; zip4: string | null } | undefined> {
   const street = parseStreet(line);
   if (!street || street.house === null || !areaIds.length) return undefined;
-  const r = salesTaxStreetRanges;
+  const r = taxStreetRanges;
   const [row] = await db
     .select()
     .from(r)

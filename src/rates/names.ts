@@ -1,6 +1,6 @@
 /**
  * Names each part of a rate and gives its ids, as the state's own data
- * describes it (sales_tax_jurisdictions, keyed by the part's "type:code"):
+ * describes it (tax_jurisdictions, keyed by the part's "type:code"):
  * the publisher's name and every identifying column it publishes, keyed by
  * its own column names and unchanged (Alabama's Locality Code, a Texas TAID).
  * A part with no row there takes the name an engine gave it, else the
@@ -9,13 +9,13 @@
  * its name; most Streamlined districts stay unnamed.
  *
  * On a date, each part also gets the rates its publisher gives it for a
- * class of sale (sales_tax_class_rates, by the same "type:code"), as
+ * class of sale (tax_class_rates, by the same "type:code"), as
  * `classRates`, where any is in force; a part with none has no
  * `classRates`.
  */
 import { and, eq, gte, inArray, lte, or } from "drizzle-orm";
 import { db } from "../db/client.js";
-import { salesTaxClassRates, salesTaxJurisdictions, salesTaxShapes } from "../db/schema.js";
+import { taxClassRates, taxJurisdictions, rateBoundaries } from "../db/schema.js";
 import { STATES } from "../geocoding/providers/match.js";
 import type { ClassCases, ClassRates, RateClass, RatePart } from "./types.js";
 
@@ -37,14 +37,14 @@ const keyOf = (p: RatePart) => {
 async function classRatesOn(state: string, keys: Array<{ type: string; code: string }>, date: string): Promise<Map<string, { rates?: ClassRates; cases?: ClassCases }>> {
   const rows = keys.length
     ? await db
-        .select({ type: salesTaxClassRates.type, code: salesTaxClassRates.code, class: salesTaxClassRates.class, rate: salesTaxClassRates.rate, when: salesTaxClassRates.appliesWhen })
-        .from(salesTaxClassRates)
+        .select({ type: taxClassRates.type, code: taxClassRates.code, class: taxClassRates.class, rate: taxClassRates.rate, when: taxClassRates.appliesWhen })
+        .from(taxClassRates)
         .where(
           and(
-            eq(salesTaxClassRates.state, state),
-            lte(salesTaxClassRates.startsOn, date),
-            gte(salesTaxClassRates.endsOn, date),
-            or(...keys.map((k) => and(eq(salesTaxClassRates.type, k.type), eq(salesTaxClassRates.code, k.code)))),
+            eq(taxClassRates.state, state),
+            lte(taxClassRates.startsOn, date),
+            gte(taxClassRates.endsOn, date),
+            or(...keys.map((k) => and(eq(taxClassRates.type, k.type), eq(taxClassRates.code, k.code)))),
           ),
         )
     : [];
@@ -67,12 +67,12 @@ export async function describeParts(state: string, parts: RatePart[], date?: str
   const classes = date ? await classRatesOn(state, keys, date) : new Map<string, { rates?: ClassRates; cases?: ClassCases }>();
   const rows = keys.length
     ? await db
-        .select({ type: salesTaxJurisdictions.type, code: salesTaxJurisdictions.code, name: salesTaxJurisdictions.name, ids: salesTaxJurisdictions.ids })
-        .from(salesTaxJurisdictions)
+        .select({ type: taxJurisdictions.type, code: taxJurisdictions.code, name: taxJurisdictions.name, ids: taxJurisdictions.ids })
+        .from(taxJurisdictions)
         .where(
           and(
-            eq(salesTaxJurisdictions.state, state),
-            or(...keys.map((k) => and(eq(salesTaxJurisdictions.type, k.type), eq(salesTaxJurisdictions.code, k.code)))),
+            eq(taxJurisdictions.state, state),
+            or(...keys.map((k) => and(eq(taxJurisdictions.type, k.type), eq(taxJurisdictions.code, k.code)))),
           ),
         )
     : [];
@@ -82,9 +82,9 @@ export async function describeParts(state: string, parts: RatePart[], date?: str
   const unnamed = parts.filter((p) => p.kind !== "state" && p.name == null && !described.get(p.code)?.name);
   const shapes = unnamed.length
     ? await db
-        .select({ kind: salesTaxShapes.kind, fips: salesTaxShapes.fips, name: salesTaxShapes.name })
-        .from(salesTaxShapes)
-        .where(and(eq(salesTaxShapes.state, state), inArray(salesTaxShapes.fips, [...new Set(unnamed.map(codeOf))])))
+        .select({ kind: rateBoundaries.kind, fips: rateBoundaries.fips, name: rateBoundaries.name })
+        .from(rateBoundaries)
+        .where(and(eq(rateBoundaries.state, state), inArray(rateBoundaries.fips, [...new Set(unnamed.map(codeOf))])))
     : [];
   const outlined = new Map(shapes.map((s) => [`${s.kind}:${s.fips}`, s.name.trim()]));
   const nameOf = (p: RatePart): string | null => {

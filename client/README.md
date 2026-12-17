@@ -16,7 +16,7 @@ The browser talks to three services directly:
 This app is standalone. It has its own `package.json` and lockfile, and the
 API's Docker build ignores it. It reads shared definitions from `../src`, all at
 build time, so the client must be built from a full checkout: the taxability
-rule files (`../src/taxability/rules/{us,ca}-*.json`), which `/sources`
+rule files (`../artifacts/taxability-rules/{us,ca}-*.json`), which `/sources`
 reduces to the pages they cite; the code list (`../src/taxability/codes.ts`)
 for `/docs/taxability`, the shared Streamlined item labels in `matrix-products.ts` for the picker, and the `TaxCode` type, which `src/lib/codes.ts`
 checks its names against. `src/lib/offline-originals.json` lists the cited
@@ -154,7 +154,7 @@ pnpm showcase --check   # every example still shows what its chip says, on the l
 pnpm showcase           # the same, then rewrite showcase-aurora.json
 ```
 
-The check runs in the [monthly maintenance](../docs/maintenance/cron.md). When
+The check runs in the [fortnightly maintenance](../docs/maintenance/cron.md). When
 it fails, pick new examples rather than changing what the chips claim. The map
 images are screenshots of the first slide's live result, light and dark.
 

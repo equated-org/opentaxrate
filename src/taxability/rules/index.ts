@@ -1,8 +1,8 @@
 /**
- * The rules, in their two forms. The reviewed files beside this one
+ * The rules, in their two forms. The reviewed files in artifacts/taxability-rules
  * (us-NY.json, ca-BC.json, ca-federal.json: one per place), read and
  * checked by readRuleFiles, are what people edit and what ingest loads.
- * The table `taxability_rules` is what a release carries and the resolver
+ * The table `product_tax_rules` is what a release carries and the resolver
  * reads: every row, once per process, indexed by tax and code. A data
  * release replaces the table and restarts the API, so the copy here is
  * never stale for long.
@@ -16,6 +16,11 @@
  *                  `parts` (Denver's city tax): where one jurisdiction
  *                  sets its own base or rate; the other local parts keep
  *                  "CO:local" or "CO";
+ *   "IL:additional:meal" a separate levy with its own area mapping;
+ *   "IL:additional:x:0160001:restaurant"
+ *                  a separate tax on this exact product when the answer
+ *                  contains the Chicago part. Its rate adds to the sale;
+ *                  it never replaces the rate of the part.
  *   "CO:administered"
  *                  the state part and the local taxes the state
  *                  administers, never a self-collected home-rule city's
@@ -32,17 +37,16 @@
  */
 import { resolution, validDecisions, type Resolution } from "../decisions.js";
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { z } from "zod";
 import { db } from "../../db/client.js";
-import { taxabilityRules } from "../../db/schema.js";
+import { productTaxRules } from "../../db/schema.js";
 import { parentOf, TAX_CODES, type TaxCode } from "../codes.js";
 import { RATE_CLASSES, type RateClass } from "../../rates/types.js";
 
-/** This folder in the source tree, also from a build in dist/: the files
- *  aren't compiled, and only ingest and the tests read them. */
-export const RULES_DIR = new URL("../../../src/taxability/rules/", import.meta.url).pathname;
+/** Authoring and test inputs only. Serving reads PostgreSQL. */
+export const RULES_DIR = process.env.OPENTAXRATE_POLICY_DIR || new URL("../../../artifacts/taxability-rules/", import.meta.url).pathname;
 
 /** special_rate: taxed at the rule's own `rate` instead of the part's general rate
  *  (a state's lower rate on groceries). */
@@ -119,7 +123,7 @@ export interface Rule {
 }
 
 /** The rules by `${tax}|${code}`, each list in date order. */
-export type RuleSet = Map<string, Rule[]>;
+export type RuleSet = Map<string, Rule[]> & { areaVersion?: string };
 
 export function ruleSet(rules: Rule[]): RuleSet {
   const set: RuleSet = new Map();
@@ -139,9 +143,9 @@ let loaded: Promise<RuleSet> | null = null;
 export function loadRules(): Promise<RuleSet> {
   loaded ??= db
     .select()
-    .from(taxabilityRules)
+    .from(productTaxRules)
     .then((rows) =>
-      ruleSet(
+      Object.assign(ruleSet(
         rows.map((r) => ({
           tax: r.tax,
           code: r.code as TaxCode,
@@ -158,7 +162,7 @@ export function loadRules(): Promise<RuleSet> {
           citations: r.citations,
           ...(r.notes ? { notes: r.notes } : {}),
         })),
-      ),
+      ), { areaVersion: rows.find(r => r.areaVersion)?.areaVersion ?? undefined }),
     )
     .catch((error) => {
       loaded = null;
@@ -172,6 +176,7 @@ export function loadRules(): Promise<RuleSet> {
  *  part warnings and the resolver's scopes. */
 export type TaxKey =
   | { scope: "all" | "state" | "local" | "administered"; state: string }
+  | { scope: "additional"; state: string; part: string }
   | { scope: "part"; state: string; part: string }
   | { scope: "federal" | "hst" | "provincial"; state?: string };
 
@@ -180,6 +185,8 @@ export function parseTaxKey(tax: string): TaxKey | null {
   if (tax === "CA:GST/HST") return { scope: "federal" };
   if ((m = /^([A-Z]{2})\/CA:(GST|HST)$/.exec(tax))) return { scope: "hst", state: m[1] };
   if ((m = /^([A-Z]{2}):(PST|QST|RST)$/.exec(tax))) return { scope: "provincial", state: m[1] };
+  if ((m = /^([A-Z]{2}):additional:[a-z][a-z0-9_-]*$/.exec(tax))) return { scope: "additional", state: m[1], part: "" };
+  if ((m = /^([A-Z]{2}):additional:([A-Za-z0-9._-]+:[A-Za-z0-9._-]+):[a-z][a-z0-9_-]*$/.exec(tax))) return { scope: "additional", state: m[1], part: m[2] };
   // A part code is its type and code ("01:ttr17").
   if ((m = /^([A-Z]{2}):local:([A-Za-z0-9._-]+:[A-Za-z0-9._-]+)$/.exec(tax))) return { scope: "part", state: m[1], part: m[2] };
   if ((m = /^([A-Z]{2})(?::(local|state|administered))?$/.exec(tax))) return { scope: (m[2] as "local" | "state" | "administered" | undefined) ?? "all", state: m[1] };
@@ -200,7 +207,7 @@ const rateClass = z.enum(RATE_CLASSES);
 const RuleFile = z.array(
   z
     .object({
-      tax: z.string().refine((t) => parseTaxKey(t) !== null, "not a tax key: XX, XX:state, XX:local, XX:administered, XX:local:<part code>, CA:GST/HST, XX/CA:HST or XX:PST"),
+      tax: z.string().refine((t) => parseTaxKey(t) !== null, "not a tax key: XX, XX:state, XX:local, XX:administered, XX:local:<part code>, XX:additional:<part code>:<tag>, CA:GST/HST, XX/CA:HST or XX:PST"),
       code: z.enum(Object.keys(TAX_CODES) as [keyof typeof TAX_CODES]).refine((c) => c !== "nontaxable", "nontaxable is never a rule"),
       from: day,
       to: day.optional(),
@@ -222,6 +229,12 @@ const RuleFile = z.array(
       notes: z.string().optional(),
     })
     .strict()
+    .refine((r) => {
+      if (parseTaxKey(r.tax)?.scope !== "additional") return true;
+      // No general part supplies this tax's rate, even when a case is selected.
+      return (r.treatment === "conditional" || (r.treatment === "special_rate" && r.rate !== undefined))
+        && r.conditions.every((c) => c.treatment === "exempt" ? c.rate === undefined : c.treatment === "special_rate" && c.rate !== undefined);
+    }, "additional taxes need explicit rates or exempt cases")
     .refine((r) => !r.to || r.to >= r.from, "to is before from")
     .refine((r) => (r.treatment === "follows") === Boolean(r.follows), "follows is set exactly when treatment is follows")
     // Only a province's HST follows the federal base. A US local rule that
@@ -238,11 +251,12 @@ export type RuleRow = z.infer<typeof RuleFile>[number] & { file: string };
 
 /** Every rule in `dir`, checked; throws naming every problem found. */
 export function readRuleFiles(dir = RULES_DIR): { rules: RuleRow[]; files: Array<{ file: string; rules: number; sha256: string }> } {
+  if (!existsSync(dir)) throw Error("Missing taxability data at " + dir + ". Restore the policy snapshot before ingest or file-based tests.");
   const problems: string[] = [];
   const rules: RuleRow[] = [];
   const files: Array<{ file: string; rules: number; sha256: string }> = [];
   // One file per place (us-NY.json, ca-BC.json, ca-federal.json); watch.json
-  // beside them is the monthly fetch's, not rules.
+  // beside them is the fortnightly fetch's, not rules.
   for (const file of readdirSync(dir).filter((f) => RULE_FILE.test(f)).sort()) {
     const text = readFileSync(path.join(dir, file), "utf8");
     const parsed = RuleFile.safeParse(JSON.parse(text));

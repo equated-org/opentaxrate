@@ -15,7 +15,7 @@ afterEach(async () => {
 async function setup() {
   root = await mkdtemp(path.join(tmpdir(), "opentaxrate-evidence-"));
   vi.stubEnv("OPENTAXRATE_DOWNLOAD_DIR", root);
-  return path.join(root, "sources");
+  return path.join(root, "raw-sources");
 }
 
 const url = "https://lookup.example/api/v1/rates.byPlace";
