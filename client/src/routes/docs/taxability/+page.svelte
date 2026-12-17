@@ -139,6 +139,11 @@
 	differently, that difference is in the rule's <code>conditions</code>, not a different code. If you already have a product tax
 	code from another provider, translate it with this table.
 </p>
+<p>
+	If you already send Streamlined product references, <code>code</code> also takes them as <code>sst.</code> and the
+	five-digit reference number, and they answer as before. They aren't listed here; <code>GET /v1/products</code> gives each
+	listed code's <code>sstReference</code>.
+</p>
 <table>
 	<thead><tr><th>OpenTaxRate</th><th>Streamlined definition</th><th>Stripe Tax</th><th>TaxJar</th><th>Avalara</th></tr></thead>
 	<tbody>
@@ -152,7 +157,7 @@
 <h2 id="coverage">Coverage</h2>
 <p>
 	Every state, DC and every Canadian province and territory has some researched rules. Coverage varies by product,
-	date and local tax. The picker also includes product definitions from the
+	date and local tax. Some codes follow product definitions in the
 	<a class="link" href="https://sst.streamlinedsalestax.org/otm">Streamlined state matrices</a>.
 	When a rate is unknown, <code>matrix</code> can link to the state's published entry. Its mark may have
 	exceptions or require more facts. Use the item's <code>rate</code> only when it is a number.

@@ -27,6 +27,8 @@ describe("/v1/openapi.json", () => {
     const code = rate.parameters.find((p: { name: string }) => p.name === "code");
     for (const c of ["goods.general", "clothing", "clothing.accessories", "clothing.equipment", "clothing.other", "alcohol", "alcohol.off_premises", "alcohol.on_premises", "rental", "service.goods", "service.goods.repair", "service.goods.cleaning", "service.goods.other", "nontaxable"])
       expect(code.description, c).toContain(c);
+    // Named codes only: Streamlined sst.NNNNN codes are accepted but not enumerated.
+    expect(JSON.stringify(spec)).not.toMatch(/sst\.\d/);
   });
 });
 

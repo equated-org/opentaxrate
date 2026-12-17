@@ -252,6 +252,12 @@ export const PRODUCTS = {
   70014: ["sst.70014", "Other enclosures marketed for firearm storage"],
 } as const;
 
+/** Whether a code is listed publicly: every code but a raw Streamlined row
+ *  ("sst.30050"), which is still accepted and answers the same, for callers
+ *  who already use one, but isn't listed or offered. Here, beside the rows,
+ *  so the client can import it without the server's code list. */
+export const isPublicCode = (code: string) => !code.startsWith("sst.");
+
 type Product = (typeof PRODUCTS)[keyof typeof PRODUCTS];
 type ProductCode = Product[0];
 

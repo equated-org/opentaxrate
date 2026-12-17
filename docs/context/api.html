@@ -188,7 +188,7 @@
 </tr>
 <tr>
 <td><code>GET /v1/products</code></td>
-<td>Lists each accepted code, description and exact SST reference. <code>sstReference</code> is null when there is no direct match.</td>
+<td>Lists each named code, description and exact SST reference. <code>sstReference</code> is null when there is no direct match. Raw Streamlined <code>sst.NNNNN</code> codes are accepted everywhere a code is and answer the same, but this list, the picker, the docs, the OpenAPI enumerations and coverage's <code>taxabilityCodes</code> leave them out (<code>isPublicCode</code> in <code>src/taxability/codes.ts</code>); <code>/v1/products/{code}</code> still answers for one.</td>
 <td>200, 401</td>
 </tr>
 <tr>

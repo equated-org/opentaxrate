@@ -60,7 +60,7 @@ import { PARSE_HINT, parseAddress } from "./address-text.js";
 import { AddressRateSchema, CoverageSchema, ErrorSchema, ProductDetailSchema, ProductSchema, RateQuerySchema } from "./api-schema.js";
 import { parseFacts, productFacts, type SaleFacts } from "./taxability/facts.js";
 import { sstReference } from "./taxability/matrix.js";
-import { isTaxCode, loadRules, parseCodes, researchedCodes, subcodesOf, TAX_CODES, type Taxability, type TaxCode } from "./taxability/index.js";
+import { isPublicCode, isTaxCode, loadRules, parseCodes, publicDescription, PUBLIC_CODES, researchedCodes, subcodesOf, type Taxability, type TaxCode } from "./taxability/index.js";
 import { isProvince, provinceParts } from "./rates/canada.js";
 
 const query = RateQuerySchema;
@@ -135,7 +135,7 @@ app.get(rateRoute.path, async (c) => {
   if (!parsed.success) return badRequest(usage);
   const { include: includeParam, address, code, describe, facts: rawFacts, ...fields } = parsed.data;
   const codes = code ? parseCodes(code) : { codes: [] };
-  if ("unknown" in codes) return badRequest(`code "${codes.unknown}" isn't one of: ${Object.keys(TAX_CODES).join(", ")}.`);
+  if ("unknown" in codes) return badRequest(`code "${codes.unknown}" isn't one of: ${PUBLIC_CODES.join(", ")} (or a Streamlined sst.NNNNN code).`);
   let facts: SaleFacts | undefined;
   if (rawFacts !== undefined) {
     if (codes.codes.length !== 1 || describe) return badRequest("Send facts with exactly one code and without describe.");
@@ -316,15 +316,16 @@ const prune = () => pruneRequests().catch((error) => console.error(error));
 setTimeout(prune, 60_000).unref();
 setInterval(prune, 86_400_000).unref();
 
-const product = (code: TaxCode) => ({ code, description: TAX_CODES[code], sstReference: sstReference(code) });
-const products = (Object.keys(TAX_CODES) as TaxCode[]).map(product);
+const product = (code: TaxCode) => ({ code, description: publicDescription(code), sstReference: sstReference(code) });
+// Named codes only; /v1/products/{code} still answers for an sst.NNNNN code.
+const products = PUBLIC_CODES.map(product);
 
 app.openapi(createRoute({
   method: "get",
   path: "/v1/products",
   operationId: "listProducts",
   summary: "Supported product codes and their exact SST references",
-  responses: { 200: json(z.array(ProductSchema), "All accepted codes."), 401: refusal("Invalid key.") },
+  responses: { 200: json(z.array(ProductSchema), "Every named code. Streamlined sst.NNNNN codes are accepted too but not listed."), 401: refusal("Invalid key.") },
 }), c => c.json(products, 200));
 
 app.openapi(createRoute({
@@ -371,7 +372,7 @@ app.openapi(coverageRoute, async (c) => {
   return c.json(
     ADDRESS_RATE_STATES.map((state) => ({
       state,
-      taxabilityCodes: rules ? researchedCodes(state, partsOf(state), today, rules) : [],
+      taxabilityCodes: rules ? researchedCodes(state, partsOf(state), today, rules).filter(isPublicCode) : [],
       method: addressRates.method(state),
       geocoders: geocoderCoverage(policyFor(c.var.access)),
       regionSources: regionSourcesFor(state),

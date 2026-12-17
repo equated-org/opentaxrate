@@ -40,7 +40,7 @@ import { lookUpRate } from "./lookup.js";
 import { refreshSupplemental } from "./ingest/supplemental.js";
 import { STATE_FIPS } from "./coverage.js";
 import { SUPPLEMENTAL_POLYGONS } from "./ingest/supplemental-sources.js";
-import { parseCodes, TAX_CODES } from "./taxability/index.js";
+import { parseCodes, PUBLIC_CODES } from "./taxability/index.js";
 
 const [command, ...args] = process.argv.slice(2);
 const flag = (name: string) => {
@@ -115,7 +115,7 @@ async function main() {
       const [state, street, city, zip, date] = positional;
       const include = (flag("--include") ?? "").split(",");
       const codes = parseCodes(flag("--code") ?? "");
-      if ("unknown" in codes) throw new Error(`--code "${codes.unknown}" isn't one of: ${Object.keys(TAX_CODES).join(", ")}`);
+      if ("unknown" in codes) throw new Error(`--code "${codes.unknown}" isn't one of: ${PUBLIC_CODES.join(", ")} (or a Streamlined sst.NNNNN code)`);
       if (args.includes("--site") && flag("--site") !== "seller") throw Error("--site takes seller");
       const describe = flag("--describe");
       if (describe && codes.codes.length > 1) throw new Error("--describe names one item: give it alone, or beside one code.");
@@ -184,7 +184,7 @@ async function main() {
         const [, place, code, partCode] = positional;
         if (!place || !code) throw new Error("taxability compiled STATE CODE [PART_CODE]");
         const { isTaxCode, loadRules, compiledOf } = await import("./taxability/index.js");
-        if (!isTaxCode(code)) throw new Error(`${code} isn't a code: ${Object.keys(TAX_CODES).join(", ")}`);
+        if (!isTaxCode(code)) throw new Error(`${code} isn't a code: ${PUBLIC_CODES.join(", ")} (or a Streamlined sst.NNNNN code)`);
         const { isProvince, provinceParts } = await import("./rates/canada.js");
         const { SELF_COLLECTED, selfCollected } = await import("./taxability/self-collected.js");
         const state = place.toUpperCase();

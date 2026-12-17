@@ -53,7 +53,7 @@ import { loadRules as loadRuleSet, type Condition, type Rule, type RuleSet, type
 import { matrixEvidence } from "./matrix.js";
 import { SELF_COLLECTED } from "./self-collected.js";
 
-export { TAX_CODES, isTaxCode, parentOf, subcodesOf, type TaxCode } from "./codes.js";
+export { TAX_CODES, PUBLIC_CODES, isPublicCode, isTaxCode, parentOf, publicDescription, subcodesOf, type TaxCode } from "./codes.js";
 export { ruleSet, type Rule, type RuleSet, type PartTreatment, type Citation, type Condition } from "./rules/index.js";
 export { caseWordsOf, compiledOf, type CaseWords, type CompiledRules, type Segment } from "./compile.js";
 

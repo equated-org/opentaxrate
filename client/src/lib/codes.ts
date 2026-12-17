@@ -4,11 +4,13 @@
  * its parent. The full definitions are on /docs/taxability.
  *
  * Supplemental labels come from the shared product catalog. The state
- * forms stay on the server. `satisfies` below makes a server code
+ * forms stay on the server. CODE_GROUPS, what the picker offers, holds only
+ * the public codes (isPublicCode); a Streamlined sst.NNNNN code still has a
+ * name here, so a link or an answer that names one reads. `satisfies` below makes a server code
  * without a name here, or a name for a code the server lacks, a type error
  * in `pnpm check`.
  */
-import { MATRIX_GROUPS, PRODUCTS } from '../../../src/taxability/matrix-products';
+import { isPublicCode, MATRIX_GROUPS, PRODUCTS } from '../../../src/taxability/matrix-products';
 import type { TaxCode } from '../../../src/taxability/codes';
 
 type Group = { group: string; codes: Array<[code: TaxCode, name: string]> };
@@ -119,11 +121,16 @@ type Named = (typeof GROUPS)[number]['codes'][number][0];
 
 const pairs = (GROUPS as Group[]).flatMap((g) => g.codes);
 
-export const CODE_GROUPS: Array<{ group: string; codes: Array<[code: string, name: string]> }> = GROUPS;
+export const CODE_GROUPS: Array<{ group: string; codes: Array<[code: string, name: string]> }> = (GROUPS as Group[])
+	.map(({ group, codes }) => ({ group, codes: codes.filter(([code]) => isPublicCode(code)) }))
+	.filter((g) => g.codes.length);
 
 const NAMES = new Map<string, string>(pairs);
 const REFERENCES = new Map<string, string>(Object.entries(PRODUCTS).map(([ref, [code]]) => [code, ref]));
+const BY_REFERENCE = new Map<string, string>(Object.entries(PRODUCTS).map(([ref, [code]]) => [ref, code]));
 export const matrixReference = (code: string) => REFERENCES.get(code);
+/** The code a typed code or Streamlined reference number names, listed or not. */
+export const codeFor = (typed: string) => (NAMES.has(typed) ? typed : BY_REFERENCE.get(typed));
 
 /** A code's short name, else the code. */
 export const codeName = (code: string) => NAMES.get(code) ?? code;

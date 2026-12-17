@@ -16,7 +16,7 @@
  * of the listed kinds. It answers by the broad code's own rule, so a
  * caller who knows the sale is none of them gets a settled rate.
  */
-import { MATRIX_CODES } from "./matrix-products.js";
+import { isPublicCode, MATRIX_CODES } from "./matrix-products.js";
 
 export const TAX_CODES = {
   ...MATRIX_CODES,
@@ -101,6 +101,14 @@ export const TAX_CODES = {
 export type TaxCode = keyof typeof TAX_CODES;
 
 export const isTaxCode = (code: string): code is TaxCode => Object.hasOwn(TAX_CODES, code);
+
+export { isPublicCode };
+/** The codes the public listings show (isPublicCode): every named code. */
+export const PUBLIC_CODES = (Object.keys(TAX_CODES) as TaxCode[]).filter(isPublicCode);
+
+/** A code's definition as published: without the "(Streamlined definition
+ * NNNNN)" the rules' wording carries; the reference is a field of its own. */
+export const publicDescription = (code: TaxCode) => TAX_CODES[code].replace(/ \(Streamlined definition \d+\)\.$/, ".");
 
 /** The code a code narrows ("food.prepared" for "food.prepared.hot"), or null. */
 export function parentOf(code: TaxCode): TaxCode | null {

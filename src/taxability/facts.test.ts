@@ -42,14 +42,15 @@ async function get(path: string) {
   return res.json();
 }
 
-it("lists every legacy code and maps each exact SST reference in both directions", async () => {
-  const products: Array<{ code: string; sstReference: number | null }> = await get("/v1/products");
-  expect(products.map(p => p.code)).toEqual(Object.keys(TAX_CODES));
-  const mapped = products.filter(p => p.sstReference !== null);
-  expect(mapped).toHaveLength(Object.keys(PRODUCTS).length);
-  for (const [ref, [code]] of Object.entries(PRODUCTS))
-    expect(mapped.find(p => p.code === code)?.sstReference).toBe(Number(ref));
-  expect((await get("/v1/products/hygiene.child_diaper")).sstReference).toBe(20011);
+it("lists only named codes, keeps their SST references and still answers for an sst code", async () => {
+  const products: Array<{ code: string; description: string; sstReference: number | null }> = await get("/v1/products");
+  expect(products.map(p => p.code)).toEqual(Object.keys(TAX_CODES).filter(c => !c.startsWith("sst.")));
+  for (const p of products) expect(p.description, p.code).not.toMatch(/Streamlined definition/);
+  const named = Object.entries(PRODUCTS).filter(([, [code]]) => !code.startsWith("sst."));
+  expect(products.filter(p => p.sstReference !== null)).toHaveLength(named.length);
+  for (const [ref, [code]] of named)
+    expect(products.find(p => p.code === code)?.sstReference).toBe(Number(ref));
+  expect(await get("/v1/products/hygiene.child_diaper")).toMatchObject({ sstReference: 20011, description: "Children's diapers." });
   expect((await get("/v1/products/sst.52080")).sstReference).toBe(52080);
   expect((await get("/v1/products/software.prewritten")).sstReference).toBeNull();
   expect((await get("/v1/products/food.prepared")).subcodes).toContain("food.prepared.hot");

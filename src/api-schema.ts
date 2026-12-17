@@ -9,7 +9,7 @@
 import { z } from "@hono/zod-openapi";
 import { RATE_ERROR_CODES } from "./errors.js";
 import { saleFacts } from "./taxability/decisions.js";
-import { TAX_CODES } from "./taxability/codes.js";
+import { PUBLIC_CODES } from "./taxability/codes.js";
 
 const rate = (description: string, example = 0.1055) => z.number().openapi({ description, example });
 
@@ -354,7 +354,7 @@ export const AddressRateSchema = z
     source: z.string().openapi({ description: "The files or service the rate came from, and the date." }),
     reporting: ReportingSchema.nullable(),
     taxability: z.record(z.string(), TaxabilitySchema).optional().openapi({
-      description: `With code=: one entry per code asked, keyed by the code (${Object.keys(TAX_CODES).join(", ")}). With describe= and no code: one entry keyed by the text as sent.`,
+      description: `With code=: one entry per code asked, keyed by the code (${PUBLIC_CODES.join(", ")}, or a Streamlined sst.NNNNN code). With describe= and no code: one entry keyed by the text as sent.`,
     }),
     regions: RegionsSchema.optional(),
     trace: TraceSchema.optional(),
@@ -391,7 +391,7 @@ export const RateQuerySchema = z.object({
     .optional()
     .openapi({ description: "YYYY-MM-DD; today when absent.", example: "2026-10-22" }),
   code: z.string().max(300).optional().openapi({
-    description: `What was sold, one or more codes separated by commas, from: ${Object.keys(TAX_CODES).join(", ")}. Adds taxability to the answer, one entry per code; an unknown code is a 400.`,
+    description: `What was sold, one or more codes separated by commas, from: ${PUBLIC_CODES.join(", ")}. A Streamlined sst.NNNNN code is accepted too. Adds taxability to the answer, one entry per code; an unknown code is a 400.`,
     example: "food.catering,nontaxable",
   }),
   site: z.literal("seller").optional().openapi({ description: "For on-site sales, confirm this address is the seller's premises for additional taxes." }),
@@ -423,7 +423,7 @@ export const CoverageSchema = z
         }),
       ),
       regionSources: z.array(z.object({ id: z.string(), kind: z.enum(REGION_KINDS), type: z.string(), note: z.string() })),
-      taxabilityCodes: z.array(z.string()).openapi({ description: "The codes with a researched rule here today, for code=; others answer not_researched." }),
+      taxabilityCodes: z.array(z.string()).openapi({ description: "The named codes with a researched rule here today, for code=; others answer not_researched. Streamlined sst.NNNNN codes aren't listed." }),
       files: z.array(z.object({ kind: z.enum(["rates", "boundaries"]), file: z.string(), rows: z.number(), loadedAt: z.string() })),
     }),
   )

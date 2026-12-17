@@ -1,6 +1,6 @@
-import { CODE_GROUPS, depth, matrixReference } from '../codes';
+import { CODE_GROUPS, codeFor, codeName, depth, matrixReference } from '../codes';
 
-export const topics: Record<string, string[]> = {
+const TOPICS: Record<string, string[]> = {
 	'Food & drink': ['Food', 'Food and supplements', 'Alcohol'],
 	'Goods & clothing': ['Goods', 'Computers', 'Clothing', 'Apparel', 'Safety and storage'],
 	'Software & digital': ['Software', 'Digital downloads', 'Software contracts'],
@@ -10,6 +10,9 @@ export const topics: Record<string, string[]> = {
 	'Delivery & fees': ['Delivery', 'Other'],
 	'Phone & internet': ['Telecommunications']
 };
+// A topic whose groups have no listed code (Streamlined rows only) isn't offered.
+const listed = new Set(CODE_GROUPS.map(g => g.group));
+export const topics = Object.fromEntries(Object.entries(TOPICS).filter(([, groups]) => groups.some(g => listed.has(g))));
 
 /** Everyday words a buyer may type that the short name and code lack. */
 const WORDS: Record<string, string> = {
@@ -90,8 +93,10 @@ export function menu(query: string, topic: string, references: string, rules: Se
 	}
 	// An exact code or row number should always be directly selectable.
 	if (raw) {
-		const exact = [...groups, ...extra].flatMap(g => g.items)
-			.find(i => i.code === raw || matrixReference(i.code) === raw);
+		const code = codeFor(raw);
+		// A code or row number that isn't listed (sst.NNNNN) is still taken when typed exactly.
+		const exact = [...groups, ...extra].flatMap(g => g.items).find(i => i.code === code)
+			?? (code ? { code, name: codeName(code), indent: 0, reference: !rules.has(code) } : undefined);
 		if (exact) groups.unshift({ group: 'Exact match', items: [{ ...exact, indent: 0 }] });
 		if (exact) for (const g of [...groups.slice(1), ...extra]) g.items = g.items.filter(i => i !== exact);
 	}
