@@ -111,7 +111,7 @@
         "quote": "35.IV.2.03 revised effective August 3, 2026"
       }
     ],
-    "notes": "2026-08-03 is the date of the rule version archived; the earlier text wasn't read, though the treatment appears long-standing. Delivery of goods taxed at 5% (groceries) presumably takes the goods' rate (DOR rates page: transportation charges at the 'same rate as property being shipped'), unverified for seller-billed delivery. delivery.exempt_goods is not written: no official statement found."
+    "notes": "The prior rule effective 2018-12-01 also included seller delivery charges in gross proceeds. Delivery of goods taxed at 5% (groceries) presumably takes the goods' rate (DOR rates page: transportation charges at the 'same rate as property being shipped'), unverified for seller-billed delivery. delivery.exempt_goods is not written: no official statement found."
   },
   {
     "tax": "MS",
@@ -1098,5 +1098,27 @@
       }
     ],
     "notes": "Date is the printed revision effective date of laundry chapter, used as earliest verified. Car-wash chapter is undated and uses existing MS undated-source convention. Staffed manual and mixed manual/automatic washes are taxable. General MS state/local convention follows existing rules."
+  },
+  {
+    "tax": "MS",
+    "code": "delivery.taxable_goods",
+    "from": "2018-12-01",
+    "to": "2026-08-02",
+    "fromIs": "effective",
+    "treatment": "taxable",
+    "summary": "Delivery billed by the seller of taxable goods was included in taxable gross proceeds, even on a separate invoice line.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Mississippi Administrative Code 35.IV.2.03.100, December 2018 revision",
+        "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000159c.pdf",
+        "quote": "This includes any charges made by the seller for delivery of property sold to the purchaser even though such amounts are separately stated on the seller's invoice apart from the sales price of the property."
+      },
+      {
+        "title": "Mississippi Administrative Code 35.IV.2.03, revision history",
+        "url": "https://www.sos.ms.gov/adminsearch/ACCode/00000159c.pdf",
+        "quote": "35.IV.2.03 revised effective December 1, 2018"
+      }
+    ]
   }
 ]

@@ -437,5 +437,164 @@
       }
     ],
     "notes": "Earliest verified date here is the archived capture. City and borough taxes are separate; no AK:local rule is inferred."
+  },
+  {
+    "tax": "AK:local:00:ttr686",
+    "code": "food.grocery",
+    "fromIs": "effective",
+    "treatment": "exempt",
+    "summary": "Juneau exempts essential groceries bought for home consumption.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Juneau, Procedure 444, Essential Food Sales Tax Exemption",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/444-Essential-Food-Exemption1.pdf",
+        "quote": "only foods or food products for home consumption are eligible for the essential food exemption."
+      },
+      {
+        "title": "Juneau Sales Tax Office, November 2025 notice",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/HOT-TOPIC-Essential-Food.pdf",
+        "quote": "It will apply to sales made on or after November 20, 2025, and should be reflected in merchant reporting beginning in the 4th Quarter 2025."
+      }
+    ],
+    "from": "2025-11-20"
+  },
+  {
+    "tax": "AK:local:00:ttr686",
+    "code": "food.prepared.dine_in",
+    "fromIs": "effective",
+    "treatment": "taxable",
+    "summary": "Juneau taxes restaurant meals eaten on the premises.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Juneau, Procedure 444, Essential Food Sales Tax Exemption",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/444-Essential-Food-Exemption1.pdf",
+        "quote": "Foods or food products purchased from a restaurant are purchased “ready for immediate consumption,” regardless of where they are actually consumed, and as such would be subject to the CBJ Sales Tax."
+      },
+      {
+        "title": "Juneau Sales Tax Office, November 2025 notice",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/HOT-TOPIC-Essential-Food.pdf",
+        "quote": "It will apply to sales made on or after November 20, 2025, and should be reflected in merchant reporting beginning in the 4th Quarter 2025."
+      }
+    ],
+    "from": "2025-11-20"
+  },
+  {
+    "tax": "AK:local:00:ttr686",
+    "code": "food.prepared.cold_restaurant",
+    "fromIs": "effective",
+    "treatment": "taxable",
+    "summary": "Juneau taxes cold prepared meals from restaurants even when taken away.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Juneau, Procedure 444, Essential Food Sales Tax Exemption",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/444-Essential-Food-Exemption1.pdf",
+        "quote": "Foods or food products purchased from a restaurant are purchased “ready for immediate consumption,” regardless of where they are actually consumed, and as such would be subject to the CBJ Sales Tax."
+      },
+      {
+        "title": "Juneau Sales Tax Office, November 2025 notice",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/HOT-TOPIC-Essential-Food.pdf",
+        "quote": "It will apply to sales made on or after November 20, 2025, and should be reflected in merchant reporting beginning in the 4th Quarter 2025."
+      }
+    ],
+    "from": "2025-11-20"
+  },
+  {
+    "tax": "AK:local:00:ttr686",
+    "code": "food.prepared.hot",
+    "fromIs": "effective",
+    "treatment": "taxable",
+    "summary": "Juneau taxes hot prepared meals.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Juneau, Procedure 444, Essential Food Sales Tax Exemption",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/444-Essential-Food-Exemption1.pdf",
+        "quote": "any food or food product for home consumption except alcoholic beverages, tobacco, hot foods, or hot food products ready for immediate consumption."
+      },
+      {
+        "title": "Juneau Sales Tax Office, November 2025 notice",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/HOT-TOPIC-Essential-Food.pdf",
+        "quote": "It will apply to sales made on or after November 20, 2025, and should be reflected in merchant reporting beginning in the 4th Quarter 2025."
+      }
+    ],
+    "from": "2025-11-20"
+  },
+  {
+    "tax": "AK:local:00:ttr686",
+    "code": "food.prepared.sandwich",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Juneau exempts cold sandwiches for home consumption but taxes restaurant sandwiches.",
+    "conditions": [
+      {
+        "when": "Eligible food bought for home consumption from a grocery store",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Purchased from a restaurant or for immediate consumption on the premises",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Juneau, Procedure 444, Essential Food Sales Tax Exemption",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/444-Essential-Food-Exemption1.pdf",
+        "quote": "Prepared Sandwiches, Cold, for Home Consumption"
+      },
+      {
+        "title": "Juneau Sales Tax Office, November 2025 notice",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/HOT-TOPIC-Essential-Food.pdf",
+        "quote": "It will apply to sales made on or after November 20, 2025, and should be reflected in merchant reporting beginning in the 4th Quarter 2025."
+      },
+      {
+        "title": "Juneau, Procedure 444, Essential Food Sales Tax Exemption",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/444-Essential-Food-Exemption1.pdf",
+        "quote": "Foods or food products purchased from a restaurant are purchased “ready for immediate consumption,” regardless of where they are actually consumed, and as such would be subject to the CBJ Sales Tax."
+      }
+    ],
+    "from": "2025-11-20"
+  },
+  {
+    "tax": "AK:local:00:ttr686",
+    "code": "food.candy",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Juneau exempts candy for home consumption but taxes purchases from restaurants.",
+    "conditions": [
+      {
+        "when": "Eligible food bought for home consumption from a grocery store",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Purchased from a restaurant or for immediate consumption on the premises",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Juneau, Procedure 444, Essential Food Sales Tax Exemption",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/444-Essential-Food-Exemption1.pdf",
+        "quote": "only foods or food products for home consumption are eligible for the essential food exemption."
+      },
+      {
+        "title": "Juneau, Procedure 444, Essential Food Sales Tax Exemption",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/444-Essential-Food-Exemption1.pdf",
+        "quote": "Candy"
+      },
+      {
+        "title": "Juneau Sales Tax Office, November 2025 notice",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/HOT-TOPIC-Essential-Food.pdf",
+        "quote": "It will apply to sales made on or after November 20, 2025, and should be reflected in merchant reporting beginning in the 4th Quarter 2025."
+      },
+      {
+        "title": "Juneau, Procedure 444, Essential Food Sales Tax Exemption",
+        "url": "https://juneau.org/wp-content/uploads/gravity_forms/22-7ff2ee940870648f1475ee0f927da631/2025/11/444-Essential-Food-Exemption1.pdf",
+        "quote": "Foods or food products purchased from a restaurant are purchased “ready for immediate consumption,” regardless of where they are actually consumed, and as such would be subject to the CBJ Sales Tax."
+      }
+    ],
+    "from": "2025-11-20"
   }
 ]

@@ -18,7 +18,9 @@ it('keeps every code reachable exactly once from the eight topics', () => {
 it('keeps exact codes searchable and labels reference results', () => {
 	for (const group of CODE_GROUPS)
 		for (const [code] of group.codes) expect(rows(code)[0].code).toBe(code);
-	expect(rows('30050')[0]).toMatchObject({ code: 'sst.30050', reference: true });
+	expect(rows('30050')[0]).toMatchObject({ code: 'sst.30050', reference: false });
+	expect(rows('61000')[0]).toMatchObject({ code: 'sst.61000', reference: true });
+	expect(rows('', 'Health & personal care').length).toBeLessThan(24);
 	expect(rows('laptop')[0]).toMatchObject({ code: 'goods.computer', reference: false });
 	expect(rows('software download')[0].code).toBe('software.prewritten');
 	expect(rows('chips')[0].code).toBe('food.snack');

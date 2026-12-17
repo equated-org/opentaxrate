@@ -57,6 +57,13 @@ The standard check runs the example tests before checking the private evals.
 `pnpm exec tsx scripts/check-evidence.mts` checks the archived source and
 quotation of each local example alongside the private case sources.
 
+For medical and software exemptions, verify the exact product, prescription,
+payer, delivery method and contract terms against the cited row and statute.
+Review comments and narrower rows for exceptions. Tennessee's state exemption
+alone cannot settle its local taxes. Use the [rule replay](../benchmarks.md#taxability)
+to check all dates and choices after updating rules. Verify municipal cases
+with the specific address part code and a control outside the jurisdiction.
+
 ## One jurisdiction's own rules
 
 How a part picks its rule (the keys, most specific first) and how a class

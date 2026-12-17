@@ -2204,5 +2204,1391 @@
       }
     ],
     "from": "2026-12-16"
+  },
+  {
+    "tax": "KS",
+    "code": "sst.51100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Medical oxygen for people, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 51100 · KSA 79-3606(p)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"51100\",\"Medical oxygen for human use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.51325",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "OTC oral medicine, personal use with prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 51325 · K.S.A. 79-3606(p)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"51325\",\"Oral healthcare products for human use that are over-the-counter drugs for human use sold to an individual for personal use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52030 · KAR 92-19-77",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52030\",\"Durable medical equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52050 · KAR 92-19-76, 92-19-77",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52050\",\"Durable medical equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52090 · KAR 92-19-77",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52090\",\"Durable medical equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52110 · KAR 92-19-76, 92-19-77",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52110\",\"Durable medical equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52140",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52140 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52140\",\"Oxygen delivery equipment, not for home use, with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52150",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52150 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52150\",\"Oxygen delivery equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52160",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52160 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52160\",\"Oxygen delivery equipment, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52170",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52170 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52170\",\"Oxygen delivery equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52180",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52180 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52180\",\"Oxygen delivery equipment, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52200 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52200\",\"Oxygen delivery equipment for home use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52210 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52210\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52220 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52220\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52230 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52230\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52240 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52240\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52260 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52260\",\"Kidney dialysis equipment, not for home use, with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52270",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52270 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52270\",\"Kidney dialysis equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52280 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52280\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52290",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52290 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52290\",\"Kidney dialysis equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52300 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52300\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52320",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52320 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52320\",\"Kidney dialysis equipment for home use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52330 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52330\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52340 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52340\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52350 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52350\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52360 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52360\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52380",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52380 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52380\",\"Enteral feeding systems, not for home use, with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52390",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52390 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52390\",\"Enteral feeding systems, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52400",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52400 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52400\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52410",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52410 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52410\",\"Enteral feeding systems, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52420",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52420 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52420\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52440",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52440 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52440\",\"Enteral feeding systems for home use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52450",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52450 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52450\",\"Enteral feeding systems for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52460",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52460 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52460\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52470",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52470 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52470\",\"Enteral feeding systems for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.52480",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 52480 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"52480\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.53020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 53020 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"53020\",\"Mobility enhancing equipment with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.53030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 53030 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"53030\",\"Mobility enhancing equipment with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.53040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 53040 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"53040\",\"Mobility enhancing equipment with a prescription  reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.53050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 53050 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"53050\",\"Mobility enhancing equipment with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.53060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 53060 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"53060\",\"Mobility enhancing equipment with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54020 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54020\",\"Prosthetic devices with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54030 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54030\",\"Prosthetic devices with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54040 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54040\",\"Prosthetic devices with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54050 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54050\",\"Prosthetic devices with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54060 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54060\",\"Prosthetic devices with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54080 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54080\",\"Corrective eyeglasses with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54090 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54090\",\"Corrective eyeglasses with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54100 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54100\",\"Corrective eyeglasses with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54110 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54110\",\"Corrective eyeglasses with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54120 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54120\",\"Corrective eyeglasses with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54140",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54140 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54140\",\"Contact lenses with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54150",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54150 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54150\",\"Contact lenses with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54160",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54160 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54160\",\"Contact lenses with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54170",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54170 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54170\",\"Contact lenses with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54180",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54180 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54180\",\"Contact lenses with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54200 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54200\",\"Hearing aids with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54210 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54210\",\"Hearing aids with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54220 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54220\",\"Hearing aids with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54230 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54230\",\"Hearing aids with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54240 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54240\",\"Hearing aids with a prescription reimbursed by Medicaid.\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54260 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54260\",\"Dental prosthesis with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54270",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54270 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54270\",\"Dental prosthesis with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54280 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54280\",\"Dental prosthesis with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54290",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54290 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54290\",\"Dental prosthesis with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "KS",
+    "code": "sst.54300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KS row 54300 · KSA 79-3606(r)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978",
+        "quote": "\"54300\",\"Dental prosthesis with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "KS Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14930",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
   }
 ]

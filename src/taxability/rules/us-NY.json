@@ -2733,5 +2733,94 @@
         "quote": "Tioga County"
       }
     ]
+  },
+  {
+    "tax": "NY",
+    "code": "service.professional.design",
+    "from": "1990-06-01",
+    "to": "1995-11-30",
+    "fromIs": "effective",
+    "treatment": "taxable",
+    "summary": "Interior decorating and design services delivered in New York were subject to both state and local sales tax, including New York City.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NY DTF, TSB-A-03(35)S, quoting Notice N-90-16",
+        "url": "https://www.tax.ny.gov/pdf/advisory_opinions/sales/a03_35s.pdf",
+        "quote": "Beginning June 1, 1990, charges for interior decorating and design services relating to real property located in New York State and any interior decorating and design services delivered into New York State are subject to state and local sales and use tax."
+      },
+      {
+        "title": "NY DTF, TSB-M-95(13)S, New York City repeal",
+        "url": "https://www.tax.ny.gov/pdf/memos/sales/m95_13s.pdf",
+        "quote": "effective December 1, 1995, interior decorating and design services delivered in New York City are subject to tax at the rate of 4¼% (the 4% state tax and the ¼% Metropolitan Commuter Transportation District [MCTD] tax)."
+      }
+    ]
+  },
+  {
+    "tax": "NY",
+    "code": "service.professional.design",
+    "from": "1995-12-01",
+    "to": "2011-06-01",
+    "fromIs": "effective",
+    "treatment": "taxable",
+    "summary": "New York continued taxing interior decorating and design statewide after the city repealed its local tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "NY DTF, TSB-A-03(35)S, quoting Notice N-90-16",
+        "url": "https://www.tax.ny.gov/pdf/advisory_opinions/sales/a03_35s.pdf",
+        "quote": "Beginning June 1, 1990, charges for interior decorating and design services relating to real property located in New York State and any interior decorating and design services delivered into New York State are subject to state and local sales and use tax."
+      },
+      {
+        "title": "NY DTF, TSB-M-95(13)S, New York City repeal",
+        "url": "https://www.tax.ny.gov/pdf/memos/sales/m95_13s.pdf",
+        "quote": "effective December 1, 1995, interior decorating and design services delivered in New York City are subject to tax at the rate of 4¼% (the 4% state tax and the ¼% Metropolitan Commuter Transportation District [MCTD] tax)."
+      },
+      {
+        "title": "NY DTF, TSB-M-95(13)S, outside New York City",
+        "url": "https://www.tax.ny.gov/pdf/memos/sales/m95_13s.pdf",
+        "quote": "Elsewhere in the state, these services continue to be subject to tax at the combined state and local tax rate in effect in the taxing jurisdiction where delivered."
+      }
+    ]
+  },
+  {
+    "tax": "NY:local",
+    "code": "service.professional.design",
+    "from": "1995-12-01",
+    "to": "2011-06-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "The New York City local tax was repealed for separately stated design services. Other local taxes and the MCTD tax continued.",
+    "conditions": [
+      {
+        "when": "Local taxes outside New York City or the MCTD tax",
+        "treatment": "taxable"
+      },
+      {
+        "when": "New York City local tax, design services alone or separately itemized",
+        "treatment": "exempt"
+      },
+      {
+        "when": "New York City local tax, bundled without separate charges with taxable property or services",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "NY DTF, TSB-M-95(13)S, New York City repeal",
+        "url": "https://www.tax.ny.gov/pdf/memos/sales/m95_13s.pdf",
+        "quote": "effective December 1, 1995, interior decorating and design services delivered in New York City are subject to tax at the rate of 4¼% (the 4% state tax and the ¼% Metropolitan Commuter Transportation District [MCTD] tax)."
+      },
+      {
+        "title": "NY DTF, TSB-M-95(13)S, outside New York City",
+        "url": "https://www.tax.ny.gov/pdf/memos/sales/m95_13s.pdf",
+        "quote": "Elsewhere in the state, these services continue to be subject to tax at the combined state and local tax rate in effect in the taxing jurisdiction where delivered."
+      },
+      {
+        "title": "NY DTF, TSB-M-95(13)S, combined sales",
+        "url": "https://www.tax.ny.gov/pdf/memos/sales/m95_13s.pdf",
+        "quote": "If the charges are not separately stated, the entire charge, including the charge for interior decorating and design services will be subject to the total combined state and local tax in New York City"
+      }
+    ]
   }
 ]

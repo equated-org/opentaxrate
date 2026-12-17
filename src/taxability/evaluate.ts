@@ -28,6 +28,8 @@ type Expected = "taxed" | "zero_rated" | "not_taxed";
 export interface TaxabilityCase {
   id: string;
   place: string;
+  /** Part code for a named US municipality, e.g. Juneau 00:ttr686. */
+  localCode?: string;
   date: string;
   code: string;
   facts: string;
@@ -65,13 +67,15 @@ const STATE_RATE_ONLY = ["IN", "KY", "MI", "NJ", "RI"];
  *  rule charges is the location's loaded rate, which may be zero (an
  *  Illinois town with no local grocery tax), so it is scored as declined,
  *  as a rule conditional on the location would be. */
-export function partsAt(place: string, date: string): RatePart[] {
+export function partsAt(place: string, date: string, localCode?: string): RatePart[] {
+  if (localCode !== undefined && (isProvince(place) || !/^[A-Za-z0-9._-]+:[A-Za-z0-9._-]+$/.test(localCode) || localCode === `${place}:state` || /^[A-Z]{2}:(GST|HST|PST|QST|RST)$/.test(localCode)))
+    throw new Error(`Invalid local code for ${place}: ${localCode}`);
   if (isProvince(place)) return provinceParts(place, date);
   const one = statewideRate(place, date);
   const state: RatePart = { kind: "state", name: place, code: `${place}:state`, rate: one && "rate" in one && one.rate > 0 ? one.rate : 0.04 };
-  if (STATEWIDE_STATES.includes(place) || STATE_RATE_ONLY.includes(place)) return [state];
+  if (!localCode && (STATEWIDE_STATES.includes(place) || STATE_RATE_ONLY.includes(place))) return [state];
   const local = 0.02;
-  return [state, { kind: "city", name: `${place} local`, code: `${place}:local`, rate: local, classRates: Object.fromEntries(RATE_CLASSES.map((c) => [c, local])) }];
+  return [state, { kind: "city", name: `${place} local`, code: localCode ?? `${place}:local`, rate: local, classRates: Object.fromEntries(RATE_CLASSES.map((c) => [c, local])) }];
 }
 
 /** The treatment of the group holding a part; conditional where its rule
@@ -94,7 +98,7 @@ const WORST: Outcome[] = ["wrong", "kind", "not_researched", "declined", "right"
 
 export function scoreCase(c: TaxabilityCase, rules: RuleSet): Scored {
   if (!isTaxCode(c.code)) throw new Error(`${c.id}: unknown code ${c.code}`);
-  const parts = partsAt(c.place, c.date);
+  const parts = partsAt(c.place, c.date, c.localCode);
   return scoreAnswer(c, parts, taxabilityOf({ state: c.place, parts }, c.code, c.date, rules));
 }
 
@@ -116,7 +120,7 @@ export function scoreAnswer(c: TaxabilityCase, parts: RatePart[], t: Taxability)
     got.push(`sales ${parts.map((p) => treatmentOf(t, p.code)).join("/")}`);
   }
   expect("state", treatmentOf(t, `${c.place}:state`), e.state);
-  expect("local", treatmentOf(t, `${c.place}:local`), e.local);
+  expect("local", treatmentOf(t, c.localCode ?? `${c.place}:local`), e.local);
   const federal = parts.find((p) => p.code === "CA:GST" || p.code === "CA:HST");
   const provincial = parts.find((p) => /:(PST|QST|RST)$/.test(p.code));
   if (e.federal && !federal) throw new Error(`${c.id}: ${c.place} has no federal tax`);

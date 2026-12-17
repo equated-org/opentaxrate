@@ -1381,5 +1381,501 @@
       }
     ],
     "from": "2026-12-16"
+  },
+  {
+    "tax": "KY",
+    "code": "sst.51100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Medical oxygen for people, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 51100 · KRS 139.472(1)(c)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"51100\",\"Medical oxygen for human use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52050 · KRS 139.472(1)(i)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52050\",\"Durable medical equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52090 · KRS 139.472(1)(i)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52090\",\"Durable medical equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52110 · KRS 139.472(1)(i)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52110\",\"Durable medical equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52190",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52190 · KRS 139.472(1)(c)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52190\",\"Oxygen delivery equipment for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52200 · KRS 139.472(1)(c)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52200\",\"Oxygen delivery equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52210 · KRS 139.472(1)(c)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52210\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52220 · KRS 139.472(1)(c)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52220\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52230 · KRS 139.472(1)(c)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52230\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52240 · KRS 139.472(1)(c)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52240\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52270",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52270 · KRS 139.472(1)(i)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52270\",\"Kidney dialysis equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52290",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52290 · KRS 139.472(1)(i)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52290\",\"Kidney dialysis equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52410",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52410 · KRS 139.472(1)(i)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52410\",\"Enteral feeding systems, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.52470",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 52470 · KRS 139.472(1)(i)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"52470\",\"Enteral feeding systems for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.53020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 53020 · KRS 139.472(1)(h)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"53020\",\"Mobility enhancing equipment with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.53030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 53030 · KRS 139.472(1)(h)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"53030\",\"Mobility enhancing equipment with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.53040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 53040 · KRS 139.472(1)(h)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"53040\",\"Mobility enhancing equipment with a prescription  reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.53050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 53050 · KRS 139.472(1)(h)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"53050\",\"Mobility enhancing equipment with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.53060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 53060 · KRS 139.472(1)(h)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"53060\",\"Mobility enhancing equipment with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.54010",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 54010 · KRS 139.472(1)(f)&(g)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"54010\",\"Prosthetic devices without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.54020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 54020 · KRS 139.472(1)(f)&(g)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"54020\",\"Prosthetic devices with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.54030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 54030 · KRS 139.472(1)(f)&(g)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"54030\",\"Prosthetic devices with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.54040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 54040 · KRS 139.472(1)(f)&(g)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"54040\",\"Prosthetic devices with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.54050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 54050 · KRS 139.472(1)(f)&(g)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"54050\",\"Prosthetic devices with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.54060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 54060 · KRS 139.472(1)(f)&(g)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"54060\",\"Prosthetic devices with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.54190",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 54190 · KRS 139.472",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"54190\",\"Hearing aids without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.54200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 54200 · KRS 139.472",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"54200\",\"Hearing aids with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.54210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 54210 · KRS 139.472",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"54210\",\"Hearing aids with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.54220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 54220 · KRS 139.472",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"54220\",\"Hearing aids with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.54230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 54230 · KRS 139.472",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"54230\",\"Hearing aids with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "KY",
+    "code": "sst.54240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · KY row 54240 · KRS 139.472",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14965",
+        "quote": "\"54240\",\"Hearing aids with a prescription reimbursed by Medicaid.\",\"\",\"X\""
+      }
+    ]
   }
 ]

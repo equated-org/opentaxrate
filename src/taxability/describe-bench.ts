@@ -75,7 +75,7 @@ export async function scoreDescribed(rules: RuleSet, options: { dir?: string; pi
     for (const mode of ["code", "text"] as const) {
       const results = await inBatches(cases, 6, async (c) => {
         if (!isTaxCode(c.code)) throw new Error(`${c.id}: unknown code ${c.code}`);
-        const parts = partsAt(c.place, c.date);
+        const parts = partsAt(c.place, c.date, c.localCode);
         const t = await describedTaxability({ state: c.place, parts }, { ...(mode === "code" ? { code: c.code } : {}), text: c.facts }, c.date, rules, picker, second);
         const { interpreted, needs, ...answer } = t;
         const scored = scoreAnswer(c, parts, answer);

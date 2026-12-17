@@ -145,6 +145,26 @@ fingerprint and IDs of wrong answers. Compare it with the second command with
 stays comparable. Run `pnpm test test/product-matrix.test.ts` to assert the
 individual expected answers and refusals.
 
+For the full rule replay and additional cited examples, run
+
+```sh
+mkdir -p artifacts/taxability
+pnpm exec tsx scripts/evaluate-tax-rules.mts > artifacts/taxability/rules.jsonl
+pnpm bench taxability --files --cases artifacts/taxability/examples-followup
+```
+
+The replay checks each rule's date boundaries, treatment, rate and choices
+using nominal parts. It checks consistency with the stored rules. It cannot
+establish that a statute was interpreted correctly. Keep the JSONL and the
+example files in ignored artifacts. The follow-up cases include examples
+derived from the same state forms as the rules. Keep their scores separate
+from the private benchmark.
+
+For a municipal case, set `localCode` to the part code from the address
+response and set `expected.local`. Without a code the runner uses a generic
+local part where applicable. Use the address engine to verify the actual
+combined rate.
+
 `artifacts/taxability/evals/` holds one sale per case, taken from a tax
 agency's own worked example or statement, with the sentence that settles it
 quoted word for word: the code it falls under (`src/taxability/codes.ts`),

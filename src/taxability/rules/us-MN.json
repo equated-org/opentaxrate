@@ -1665,5 +1665,2714 @@
       }
     ],
     "from": "2026-12-16"
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30025",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Custom software download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 30025 · Minn. Rule 8130.9910, Subp. 2B",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30025\",\"Non-prewritten (custom) computer software delivered electronically\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30035",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Custom software installed without leaving media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 30035 · Minn. Rule 8130.9910, Subp. 2B",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30035\",\"Non-prewritten (custom) computer software delivered via load and leave\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mandatory maintenance, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 30230 · Minn. Rule 8130.9910, Subp. 2C",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30230\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) computer software\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mandatory maintenance, custom software by download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 30240 · Minn. Rule 8130.9910, Subp. 2C",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30240\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) software which is delivered electronically\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30250",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mandatory maintenance, custom software installed without media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 30250 · Minn. Rule 8130.9910, Subp. 2C",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30250\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) software which is  delivered via load and leave\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates only, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 30330 · Minn. Rule 8130.9910, Subp. 2C",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30330\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades with respect to the software\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates only, custom software by download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 30340 · Minn. Rule 8130.9910, Subp. 2C",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30340\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades delivered electronically with respect to the software\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates only, custom software installed without media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 30350 · Minn. Rule 8130.9910, Subp. 2C",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30350\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades delivered via load and leave with respect to the software\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional support only, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 30360 · Minn. Rule 8130.9910, Subp. 2C",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30360\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide support services to the software\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30370",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates and support, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 30370 · Minn. Rule 8130.9910, Subp. 2C",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30370\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that provide updates or upgrades and support services to the software\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30380",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates and support, custom software by download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 30380 · Minn. Rule 8130.9910, Subp. 2C",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30380\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that provide updates or upgrades delivered electronically and support services to the software\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.30390",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates and support, custom software installed without media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 30390 · Minn. Rule 8130.9910, Subp. 2C",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"30390\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software provide updates or upgrades delivered via load and leave and support services to the software\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.51090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Medical oxygen for people, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 51090 · Minn. Stat. 297A.67, Subd. 7(a)(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"51090\",\"Medical oxygen for human use without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.51100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Medical oxygen for people, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 51100 · Minn. Stat. 297A.67, Subd. 7(a)(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"51100\",\"Medical oxygen for human use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52030 · Minn. Stat. 297A.67, Subd. 7 and Minn. Stat. 297A.67, Subd. 7a,",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52030\",\"Durable medical equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52040 · Minn. Stat. 297A.67, Subd. 7 and Minn. Stat. 297A.67, Subd. 7a.",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52040\",\"Durable medical equipment, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52050 · Minn. Stat. 297A.67, Subd. 7 and Minn. Stat. 297A.67, Subd. 7a.",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52050\",\"Durable medical equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52060 · Minn. Stat. 297A.67, Subd. 7 and Minn. Stat. 297A.67, Subd. 7a,",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52060\",\"Durable medical equipment, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52070",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52070 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52070\",\"Durable medical equipment for home use without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52080 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52080\",\"Durable medical equipment for home use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52090 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52090\",\"Durable medical equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52100 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52100\",\"Durable medical equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52110 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52110\",\"Durable medical equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52120 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52120\",\"Durable medical equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52150",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52150 · Minn. Stat. 297A.67, Subd. 7 and Minn. Stat. 297A.67, Subd. 7a.",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52150\",\"Oxygen delivery equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52160",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52160 · Minn. Stat. 297A.67, Subd. 7 and Minn. Stat. 297A.67, Subd. 7a,",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52160\",\"Oxygen delivery equipment, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52170",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52170 · Minn. Stat. 297A.67, Subd. 7 and Minn. Stat. 297A.67, Subd. 7a,",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52170\",\"Oxygen delivery equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52180",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52180 · Minn. Stat. 297A.67, Subd. 7 and Minn. Stat. 297A.67, Subd. 7a,",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52180\",\"Oxygen delivery equipment, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52190",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52190 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52190\",\"Oxygen delivery equipment for home use without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52200 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52200\",\"Oxygen delivery equipment for home use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52210 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52210\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52220 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52220\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52230 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52230\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52240 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52240\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52250",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52250 · Minn. Stat. 297A.67, Subd. 7(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52250\",\"Kidney dialysis equipment, not for home use, without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52260 · Minn. Stat. 297A.67, Subd. 7(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52260\",\"Kidney dialysis equipment, not for home use, with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52270",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52270 · Minn. Stat. 297A.67, Subd. 7(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52270\",\"Kidney dialysis equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52280 · Minn. Stat. 297A.67, Subd. 7(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52280\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52290",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52290 · Minn. Stat. 297A.67, Subd. 7(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52290\",\"Kidney dialysis equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52300 · Minn. Stat. 297A.67, Subd. 7(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52300\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52310",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52310 · Minn. Stat. 297A.67, Subd. 7(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52310\",\"Kidney dialysis equipment for home use without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52320",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52320 · Minn. Stat. 297A.67, Subd. 7(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52320\",\"Kidney dialysis equipment for home use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52330 · Minn. Stat. 297A.67, Subd. 7(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52330\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52340 · Minn. Stat. 297A.67, Subd. 7(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52340\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52350 · Minn. Stat. 297A.67, Subd. 7(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52350\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52360 · Minn. Stat. 297A.67, Subd. 7(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52360\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52390",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52390 · Minn. Stat. 297A.67, Subd. 7 and Minn. Stat. 297A.67, Subd. 7a,",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52390\",\"Enteral feeding systems, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52400",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52400 · Minn. Stat. 297A.67, Subd. 7 and Minn. Stat. 297A.67, Subd. 7a,",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52400\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52410",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52410 · Minn. Stat. 297A.67, Subd. 7 and Minn. Stat. 297A.67, Subd. 7a,",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52410\",\"Enteral feeding systems, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52420",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52420 · Minn. Stat. 297A.67, Subd. 7 and Minn. Stat. 297A.67, Subd. 7a,",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52420\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52430",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52430 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52430\",\"Enteral feeding systems for home use without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52440",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52440 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52440\",\"Enteral feeding systems for home use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52450",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52450 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52450\",\"Enteral feeding systems for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52460",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52460 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52460\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52470",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52470 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52470\",\"Enteral feeding systems for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52480",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52480 · Minn. Stat. 297A.67, Subd. 7(a)(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52480\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52490",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Single-patient durable medical equipment repair parts — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52490 · Minn. Stat. 297A.67, Subd. 7(c)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52490\",\"Repair and replacement parts for durable medical equipment which are for single patient use\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52500",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52500 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52500\",\"Breast pump, not for home use, without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52501",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52501 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52501\",\"Breast pump, not for home use, with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52502",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52502 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52502\",\"Breast pump, not for home use, wiith a prescription paid by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52503",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52503 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52503\",\"Breast pump, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52504",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52504 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52504\",\"Breast pump, not for home use, with a prescription paid by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52505",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52505 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52505\",\"Breast pump, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52506",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52506 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52506\",\"Breast pump for home use without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52507",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52507 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52507\",\"Breast pump for home use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52508",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52508 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52508\",\"Breast pump for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52509",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52509 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52509\",\"Breast pump for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52510",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52510 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52510\",\"Breast pump for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52511",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52511 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52511\",\"Breast pump for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52512",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Single-patient breast pump repair parts — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52512 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52512\",\"Repair and replacement parts for breast pump which are for single patient use\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52515",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52515 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52515\",\"Breast pump collection and storage supplies, not for home use, without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52516",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52516 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52516\",\"Breast pump collection and storage supplies, not for home use, with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52517",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52517 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52517\",\"Breast pump collection and storage supplies, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52518",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52518 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52518\",\"Breast pump collection and storage supplies, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52519",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52519 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52519\",\"Breast pump collection and storage supplies, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52520",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52520 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52520\",\"Breast pump collection and storage supplies, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52521",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52521 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52521\",\"Breast pump collection and storage supplies for home use without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52522",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52522 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52522\",\"Breast pump collection and storage supplies for home use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52523",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52523 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52523\",\"Breast pump collection and storage supplies for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52524",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52524 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52524\",\"Breast pump collection and storage supplies for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52525",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52525 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52525\",\"Breast pump collection and storage supplies for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52526",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52526 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52526\",\"Breast pump collection and storage supplies for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52530",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52530 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52530\",\"Breast pump kit, not for home use, without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52531",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52531 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52531\",\"Breast pump kit, not for home use, with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52532",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52532 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52532\",\"Breast pump kit, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52534",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52534 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52534\",\"Breast pump kit, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52535",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52535 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52535\",\"Breast pump kit, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52536",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52536 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52536\",\"Breast pump kit, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52537",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52537 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52537\",\"Breast pump kit for home use without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52538",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52538 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52538\",\"Breast pump kit for home use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52539",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52539 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52539\",\"Breast pump kit for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52540",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52540 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52540\",\"Breast pump kit for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52541",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52541 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52541\",\"Breast pump kit for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52542",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52542 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52542\",\"Breast pump kit for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.52543",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Single-patient breast pump kit repair parts — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 52543 · Minn. Stat. 297A.67 Subd. 9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"52543\",\"Repair and replacement parts for breast pump kit which are for single patient use\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.53010",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 53010 · Minn. Stat. 297A.67, Subd. 7(a)(6)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"53010\",\"Mobility enhancing equipment without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.53020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 53020 · Minn. Stat. 297A.67, Subd. 7(a)(6)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"53020\",\"Mobility enhancing equipment with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.53030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 53030 · Minn. Stat. 297A.67, Subd. 7(a)(6)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"53030\",\"Mobility enhancing equipment with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.53040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 53040 · Minn. Stat. 297A.67, Subd. 7(a)(6)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"53040\",\"Mobility enhancing equipment with a prescription  reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.53050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 53050 · Minn. Stat. 297A.67, Subd. 7(a)(6)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"53050\",\"Mobility enhancing equipment with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.53060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 53060 · Minn. Stat. 297A.67, Subd. 7(a)(6)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"53060\",\"Mobility enhancing equipment with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54010",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54010 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54010\",\"Prosthetic devices without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54020 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54020\",\"Prosthetic devices with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54030 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54030\",\"Prosthetic devices with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54040 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54040\",\"Prosthetic devices with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54050 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54050\",\"Prosthetic devices with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54060 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54060\",\"Prosthetic devices with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54080 · Minn. Stat. 297A.67, Subd. 7(a)(7)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54080\",\"Corrective eyeglasses with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54090 · Minn. Stat. 297A.67, Subd. 7(a)(7)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54090\",\"Corrective eyeglasses with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54100 · Minn. Stat. 297A.67, Subd. 7(a)(7)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54100\",\"Corrective eyeglasses with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54110 · Minn. Stat. 297A.67, Subd. 7(a)(7)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54110\",\"Corrective eyeglasses with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54120 · Minn. Stat. 297A.67, Subd. 7(a)(7)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54120\",\"Corrective eyeglasses with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54140",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54140 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54140\",\"Contact lenses with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54150",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54150 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54150\",\"Contact lenses with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54160",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54160 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54160\",\"Contact lenses with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54170",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54170 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54170\",\"Contact lenses with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54180",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54180 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54180\",\"Contact lenses with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54190",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54190 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54190\",\"Hearing aids without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54200 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54200\",\"Hearing aids with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54210 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54210\",\"Hearing aids with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54220 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54220\",\"Hearing aids with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54230 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54230\",\"Hearing aids with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54240 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54240\",\"Hearing aids with a prescription reimbursed by Medicaid.\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54250",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54250 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54250\",\"Dental prosthesis without a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54260 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54260\",\"Dental prosthesis with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54270",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54270 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54270\",\"Dental prosthesis with a prescription paid for by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54280 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54280\",\"Dental prosthesis with a prescription reimbursed by Medicare\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54290",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54290 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54290\",\"Dental prosthesis with a prescription paid for by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
+  },
+  {
+    "tax": "MN",
+    "code": "sst.54300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MN row 54300 · Minn. Stat. 297A.67, Subd. 7(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14929",
+        "quote": "\"54300\",\"Dental prosthesis with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      },
+      {
+        "title": "MN Certificate of Compliance, matching local base, 302010",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14901",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ]
   }
 ]

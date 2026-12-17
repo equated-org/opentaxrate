@@ -3724,5 +3724,236 @@
       }
     ],
     "notes": "State and state-administered local scope only. New manufactured goods sold to customer are goods.general, rather than work-only service."
+  },
+  {
+    "tax": "CO:local:01:ttr93",
+    "code": "food.prepared.dine_in",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Fort Collins taxes meals served for consumption on site.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Fort Collins, Food and Drink, sales taxed at the full rate",
+        "url": "https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf",
+        "quote": "Food and drink sales taxed at 4.35%:"
+      },
+      {
+        "title": "Fort Collins, Food and Drink, sales taxed at the full rate",
+        "url": "https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf",
+        "quote": "Food and drink served in or furnished by restaurants, cafes, lunch counters, cafeterias, hotels, drugstores, social clubs, nightclubs, cabarets, resorts, snack bars, caterers, and other places at which prepared food or drink is regularly sold, including pushcarts, motor vehicles and other mobile facilities."
+      }
+    ],
+    "from": "2024-01-01"
+  },
+  {
+    "tax": "CO:local:01:ttr93",
+    "code": "food.prepared.cold_restaurant",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Fort Collins taxes cold prepared food sold by restaurants to go.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Fort Collins, Food and Drink, sales taxed at the full rate",
+        "url": "https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf",
+        "quote": "Food and drink sales taxed at 4.35%:"
+      },
+      {
+        "title": "Fort Collins, Food and Drink, sales taxed at the full rate",
+        "url": "https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf",
+        "quote": "Food and drink served in or furnished by restaurants, cafes, lunch counters, cafeterias, hotels, drugstores, social clubs, nightclubs, cabarets, resorts, snack bars, caterers, and other places at which prepared food or drink is regularly sold, including pushcarts, motor vehicles and other mobile facilities."
+      }
+    ],
+    "from": "2024-01-01"
+  },
+  {
+    "tax": "CO:local:01:ttr93",
+    "code": "food.prepared.hot",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Fort Collins taxes hot prepared food.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Fort Collins, Food and Drink, sales taxed at the full rate",
+        "url": "https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf",
+        "quote": "Food and drink sales taxed at 4.35%:"
+      },
+      {
+        "title": "Fort Collins, Food and Drink, sales taxed at the full rate",
+        "url": "https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf",
+        "quote": "Prepared food or food marketed for immediate consumption."
+      }
+    ],
+    "from": "2024-01-01"
+  },
+  {
+    "tax": "CO:local:01:ttr93",
+    "code": "food.prepared.sandwich",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Fort Collins taxes cold sandwiches at the general city rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Fort Collins, Food and Drink, sales taxed at the full rate",
+        "url": "https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf",
+        "quote": "Food and drink sales taxed at 4.35%:"
+      },
+      {
+        "title": "Fort Collins, Food and Drink, sales taxed at the full rate",
+        "url": "https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf",
+        "quote": "Cold sandwiches."
+      }
+    ],
+    "from": "2024-01-01"
+  },
+  {
+    "tax": "CO:local:01:ttr93",
+    "code": "food.prepared.platter",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Fort Collins taxes prepared deli trays at the general city rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Fort Collins, Food and Drink, sales taxed at the full rate",
+        "url": "https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf",
+        "quote": "Food and drink sales taxed at 4.35%:"
+      },
+      {
+        "title": "Fort Collins, Food and Drink, sales taxed at the full rate",
+        "url": "https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf",
+        "quote": "Deli trays."
+      }
+    ],
+    "from": "2024-01-01"
+  },
+  {
+    "tax": "CO:local:01:ttr93",
+    "code": "food.catering",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Fort Collins taxes food and drink furnished by caterers.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Fort Collins, Food and Drink, sales taxed at the full rate",
+        "url": "https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf",
+        "quote": "Food and drink sales taxed at 4.35%:"
+      },
+      {
+        "title": "Fort Collins, Food and Drink, sales taxed at the full rate",
+        "url": "https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf",
+        "quote": "Food and drink served in or furnished by restaurants, cafes, lunch counters, cafeterias, hotels, drugstores, social clubs, nightclubs, cabarets, resorts, snack bars, caterers, and other places at which prepared food or drink is regularly sold, including pushcarts, motor vehicles and other mobile facilities."
+      }
+    ],
+    "from": "2024-01-01"
+  },
+  {
+    "tax": "CO:local:01:ttr292",
+    "code": "food.prepared.dine_in",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Aurora taxes meals served for consumption on site.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Aurora, Food & Related Items, March 2024",
+        "url": "https://www.auroragov.org//Userfiles/DBFiles/server_1881137/202404/20207186/food_and_related_items.pdf",
+        "quote": "Food and Related Items Not Exempt from Aurora Sales Tax"
+      },
+      {
+        "title": "Aurora, Food & Related Items, March 2024",
+        "url": "https://www.auroragov.org//Userfiles/DBFiles/server_1881137/202404/20207186/food_and_related_items.pdf",
+        "quote": "All food and drink sold by the following establishments is taxable: restaurants, bars, hotels, snack shops, carryout shops, pushcarts, and other sellers where prepared food and drink is regularly sold, as specified in Section 130-156(4) of the Aurora Municipal Code."
+      }
+    ],
+    "from": "2024-03-31"
+  },
+  {
+    "tax": "CO:local:01:ttr292",
+    "code": "food.prepared.cold_restaurant",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Aurora taxes cold prepared food sold by restaurants to go.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Aurora, Food & Related Items, March 2024",
+        "url": "https://www.auroragov.org//Userfiles/DBFiles/server_1881137/202404/20207186/food_and_related_items.pdf",
+        "quote": "Food and Related Items Not Exempt from Aurora Sales Tax"
+      },
+      {
+        "title": "Aurora, Food & Related Items, March 2024",
+        "url": "https://www.auroragov.org//Userfiles/DBFiles/server_1881137/202404/20207186/food_and_related_items.pdf",
+        "quote": "All food and drink sold by the following establishments is taxable: restaurants, bars, hotels, snack shops, carryout shops, pushcarts, and other sellers where prepared food and drink is regularly sold, as specified in Section 130-156(4) of the Aurora Municipal Code."
+      }
+    ],
+    "from": "2024-03-31"
+  },
+  {
+    "tax": "CO:local:01:ttr292",
+    "code": "food.prepared.hot",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Aurora taxes hot prepared food.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Aurora, Food & Related Items, March 2024",
+        "url": "https://www.auroragov.org//Userfiles/DBFiles/server_1881137/202404/20207186/food_and_related_items.pdf",
+        "quote": "Food and Related Items Not Exempt from Aurora Sales Tax"
+      },
+      {
+        "title": "Aurora, Food & Related Items, March 2024",
+        "url": "https://www.auroragov.org//Userfiles/DBFiles/server_1881137/202404/20207186/food_and_related_items.pdf",
+        "quote": "Prepared food includes hot foods, or foods marketed to be heated on the premises, regardless of whether the food is immediately consumed."
+      }
+    ],
+    "from": "2024-03-31"
+  },
+  {
+    "tax": "CO:local:01:ttr292",
+    "code": "food.prepared.sandwich",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Aurora taxes cold sandwiches at the general city rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Aurora, Food & Related Items, March 2024",
+        "url": "https://www.auroragov.org//Userfiles/DBFiles/server_1881137/202404/20207186/food_and_related_items.pdf",
+        "quote": "are taxable if purchased with cash:"
+      },
+      {
+        "title": "Aurora, Food & Related Items, March 2024",
+        "url": "https://www.auroragov.org//Userfiles/DBFiles/server_1881137/202404/20207186/food_and_related_items.pdf",
+        "quote": "Cold/hot sandwiches"
+      }
+    ],
+    "from": "2024-03-31"
+  },
+  {
+    "tax": "CO:local:01:ttr292",
+    "code": "food.prepared.platter",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Aurora taxes prepared deli trays at the general city rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Aurora, Food & Related Items, March 2024",
+        "url": "https://www.auroragov.org//Userfiles/DBFiles/server_1881137/202404/20207186/food_and_related_items.pdf",
+        "quote": "are taxable if purchased with cash:"
+      },
+      {
+        "title": "Aurora, Food & Related Items, March 2024",
+        "url": "https://www.auroragov.org//Userfiles/DBFiles/server_1881137/202404/20207186/food_and_related_items.pdf",
+        "quote": "Deli trays"
+      }
+    ],
+    "from": "2024-03-31"
   }
 ]

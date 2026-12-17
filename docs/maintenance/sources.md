@@ -47,6 +47,7 @@ What to check for a new edition, and when it usually appears.
 | Streamlined rate and boundary files (24 states) | quarterly, about two months before the quarter | the listing at streamlinedsalestax.org/ratesandboundry; `latestSstFiles` picks the newest per state |
 | Missouri DOR rates and boundaries | quarterly, before the quarter | dor.mo.gov sales/use documents; old quarters move to `archived-reports` |
 | Texas Comptroller EDI rates, city rate sheet, SPD list, boundaries | quarterly | comptroller.texas.gov rate files; the `Sales_Tax_Boundaries` service names its quarter |
+| Municipal food rules | on amendment | [Juneau](https://juneau.org/finance/sales-tax/food-and-utility-exemptions), [Fort Collins](https://www.fortcollins.gov/files/sharedassets/city/v/1/financial-services/sales-tax/rules-and-regulations-documents/food-and-drink.pdf), [Aurora](https://www.auroragov.org//Userfiles/DBFiles/server_1881137/202404/20207186/food_and_related_items.pdf) |
 | Colorado and Alaska rate services | as jurisdictions change; dated | salestaxlookup.colorado.gov, alaska.atr.avalara.com (read whole each refresh) |
 | Minnesota tax areas | quarterly layer `locgnrl_sales_usetax_areas_<YYYYQn>` | the services9.arcgis.com listing (`MN_SERVICES`) |
 | Washington location codes | quarterly ZIPs | dor.wa.gov sales tax jurisdiction boundaries page |

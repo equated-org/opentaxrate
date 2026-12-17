@@ -1213,5 +1213,1397 @@
       }
     ],
     "from": "2026-12-16"
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30025",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Custom software download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 30025 · IC 6-2.5-1-24; IC 6-2.5-1-27; Sales Tax Information Bulletin No. 8, available at https://www.in.gov/dor/files/sib08.pdf",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30025\",\"Non-prewritten (custom) computer software delivered electronically\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30035",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Custom software installed without leaving media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 30035 · IC 6-2.5-1-24; IC 6-2.5-1-27; Sales Tax Information Bulletin No. 8, available at https://www.in.gov/dor/files/sib08.pdf",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30035\",\"Non-prewritten (custom) computer software delivered via load and leave\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mandatory maintenance, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 30230 · IC 6-2.5-1-14.5; IC 6-2.5-4-17",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30230\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) computer software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mandatory maintenance, custom software by download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 30240 · IC 6-2.5-1-14.5; IC 6-2.5-1-24; IC 6-2.5-4-17",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30240\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) software which is delivered electronically\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30250",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mandatory maintenance, custom software installed without media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 30250 · IC 6-2.5-1-14.5; IC 6-2.5-4-17",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30250\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) software which is  delivered via load and leave\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates only, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 30330 · Sales Tax Information Bulletin No. 2, available at https://www.in.gov/dor/files/sib02.pdf",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30330\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades with respect to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates only, custom software by download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 30340 · Sales Tax Information Bulletin No. 2, available at https://www.in.gov/dor/files/sib02.pdf",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30340\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades delivered electronically with respect to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates only, custom software installed without media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 30350 · Sales Tax Information Bulletin No. 2, available at https://www.in.gov/dor/files/sib02.pdf",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30350\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades delivered via load and leave with respect to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional support only, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 30360 · Sales Tax Information Bulletin No. 2, available at https://www.in.gov/dor/files/sib02.pdf",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30360\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30370",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates and support, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 30370 · Sales Tax Information Bulletin No. 2, available at https://www.in.gov/dor/files/sib02.pdf",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30370\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that provide updates or upgrades and support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30380",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates and support, custom software by download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 30380 · Sales Tax Information Bulletin No. 2, available at https://www.in.gov/dor/files/sib02.pdf",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30380\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that provide updates or upgrades delivered electronically and support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.30390",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates and support, custom software installed without media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 30390 · Sales Tax Information Bulletin No. 2, available at https://www.in.gov/dor/files/sib02.pdf",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"30390\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software provide updates or upgrades delivered via load and leave and support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.51090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Medical oxygen for people, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 51090 · IC 6-2.5-5-19",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"51090\",\"Medical oxygen for human use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.51100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Medical oxygen for people, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 51100 · IC 6-2.5-5-19",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"51100\",\"Medical oxygen for human use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.51325",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "OTC oral medicine, personal use with prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 51325 · IC 6-2.5-4-1; IC 6-2.5-5-19",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"51325\",\"Oral healthcare products for human use that are over-the-counter drugs for human use sold to an individual for personal use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.51345",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Non-OTC oral care, personal use with prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 51345 · IC 6-2.5-4-1; IC 6-2.5-5-19",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"51345\",\"Oral healthcare products for human use that are not over-the-counter drugs for human use sold to an individual for personal use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52020 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52020\",\"Durable medical equipment, not for home use, with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52030 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52030\",\"Durable medical equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52040 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52040\",\"Durable medical equipment, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52050 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52050\",\"Durable medical equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52060 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52060\",\"Durable medical equipment, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52080 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52080\",\"Durable medical equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52090 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52090\",\"Durable medical equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52100 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52100\",\"Durable medical equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52110 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52110\",\"Durable medical equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52120 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52120\",\"Durable medical equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52140",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52140 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52140\",\"Oxygen delivery equipment, not for home use, with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52150",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52150 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52150\",\"Oxygen delivery equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52160",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52160 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52160\",\"Oxygen delivery equipment, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52170",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52170 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52170\",\"Oxygen delivery equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52180",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52180 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52180\",\"Oxygen delivery equipment, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52200 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52200\",\"Oxygen delivery equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52210 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52210\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52220 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52220\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52230 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52230\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52240 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52240\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52260 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52260\",\"Kidney dialysis equipment, not for home use, with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52270",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52270 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52270\",\"Kidney dialysis equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52280 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52280\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52290",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52290 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52290\",\"Kidney dialysis equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52300 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52300\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52320",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52320 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52320\",\"Kidney dialysis equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52330 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52330\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52340 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52340\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52350 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52350\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52360 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52360\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52380",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52380 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52380\",\"Enteral feeding systems, not for home use, with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52390",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52390 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52390\",\"Enteral feeding systems, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52400",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52400 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52400\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52410",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52410 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52410\",\"Enteral feeding systems, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52420",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52420 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52420\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52440",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52440 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52440\",\"Enteral feeding systems for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52450",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52450 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52450\",\"Enteral feeding systems for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52460",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52460 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52460\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52470",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52470 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52470\",\"Enteral feeding systems for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52480",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52480 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52480\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.52490",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Single-patient durable medical equipment repair parts — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 52490 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"52490\",\"Repair and replacement parts for durable medical equipment which are for single patient use\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.53020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 53020 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"53020\",\"Mobility enhancing equipment with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.53030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 53030 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"53030\",\"Mobility enhancing equipment with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.53040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 53040 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"53040\",\"Mobility enhancing equipment with a prescription  reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.53050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 53050 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"53050\",\"Mobility enhancing equipment with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.53060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 53060 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"53060\",\"Mobility enhancing equipment with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54020 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54020\",\"Prosthetic devices with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54030 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54030\",\"Prosthetic devices with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54040 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54040\",\"Prosthetic devices with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54050 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54050\",\"Prosthetic devices with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54060 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54060\",\"Prosthetic devices with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54080 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54080\",\"Corrective eyeglasses with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54090 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54090\",\"Corrective eyeglasses with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54100 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54100\",\"Corrective eyeglasses with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54110 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54110\",\"Corrective eyeglasses with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54120 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54120\",\"Corrective eyeglasses with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54140",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54140 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54140\",\"Contact lenses with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54150",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54150 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54150\",\"Contact lenses with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54160",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54160 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54160\",\"Contact lenses with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54170",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54170 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54170\",\"Contact lenses with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54180",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54180 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54180\",\"Contact lenses with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54200 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54200\",\"Hearing aids with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54210 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54210\",\"Hearing aids with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54220 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54220\",\"Hearing aids with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54230 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54230\",\"Hearing aids with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54240 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54240\",\"Hearing aids with a prescription reimbursed by Medicaid.\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54260 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54260\",\"Dental prosthesis with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54270",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54270 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54270\",\"Dental prosthesis with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54280 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54280\",\"Dental prosthesis with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54290",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54290 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54290\",\"Dental prosthesis with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "IN",
+    "code": "sst.54300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · IN row 54300 · IC 6-2.5-5-18",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14921",
+        "quote": "\"54300\",\"Dental prosthesis with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
   }
 ]

@@ -1393,5 +1393,773 @@
       }
     ],
     "from": "2026-12-16"
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30025",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Custom software download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 30025 · UTA: MCL 205.94a(d); STA: MCL 205.54d(g)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30025\",\"Non-prewritten (custom) computer software delivered electronically\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30035",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Custom software installed without leaving media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 30035 · UTA: MCL 205.94a(d); STA: MCL 205.54d(g)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30035\",\"Non-prewritten (custom) computer software delivered via load and leave\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mandatory maintenance, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 30230 · UTA: MCL 205..94a(d); STA: MCL 205.54d(g)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30230\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) computer software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mandatory maintenance, custom software by download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 30240 · UTA: MCL 205.94a(d); STA: MCL 205.54d(g)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30240\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) software which is delivered electronically\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30250",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mandatory maintenance, custom software installed without media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 30250 · UTA: MCL 205.94a(d); STA: MCL 205.54d(g)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30250\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) software which is  delivered via load and leave\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates only, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 30330 · UTA: MCL 205.94a(d); STA: MCL 205.54d(g).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30330\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades with respect to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates only, custom software by download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 30340 · UTA: MCL 205.94a(d); STA: MCL 205.54d(g).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30340\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades delivered electronically with respect to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates only, custom software installed without media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 30350 · UTA: MCL 205.94a(d); STA: MCL 205.54d(g).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30350\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades delivered via load and leave with respect to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional support only, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 30360 · UTA: MCL 205.94a(d); STA: MCL 205.54d(g).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30360\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30370",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates and support, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 30370 · UTA: MCL 205.94a(d); STA: MCL 205.54d(g).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30370\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that provide updates or upgrades and support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30380",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates and support, custom software by download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 30380 · UTA: MCL 205.94a(d); STA: MCL 205.54d(g).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30380\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that provide updates or upgrades delivered electronically and support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.30390",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates and support, custom software installed without media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 30390 · UTA: MCL 205.94a(d); STA: MCL 205.54d(g).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"30390\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software provide updates or upgrades delivered via load and leave and support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.51100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Medical oxygen for people, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 51100 · UTA: MCL 205.94a(f); STA: MCL 205.54d(k)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"51100\",\"Medical oxygen for human use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52080 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52080\",\"Durable medical equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52090 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52090\",\"Durable medical equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52100 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52100\",\"Durable medical equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52110 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52110\",\"Durable medical equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52120 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52120\",\"Durable medical equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52200 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52200\",\"Oxygen delivery equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52210 · UTA: MCL 205.92b(i) and 205.94(1)(p); STA: MCL 205.51a(i) and 205.54a(1)(h).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52210\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52220 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52220\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52230 · UTA: MCL 205.92b(i) and 205.94(1)(p); STA: MCL 205.51a(i) and 205.54a(1)(h).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52230\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52240 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52240\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52320",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52320 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52320\",\"Kidney dialysis equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52330 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52330\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52340 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52340\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52350 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52350\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52360 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52360\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52440",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52440 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52440\",\"Enteral feeding systems for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52450",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52450 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52450\",\"Enteral feeding systems for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52460",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52460 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52460\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52470",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52470 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52470\",\"Enteral feeding systems for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.52480",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 52480 · UTA: MCL 205.92b(j) and 205.94(1)(p); STA: MCL 205.51a(j) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"52480\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.53020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 53020 · UTA: MCL 205.92b(m) and 205.94(1)(p); STA: MCL 205.51a(m) and 205.54a(1)(h).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"53020\",\"Mobility enhancing equipment with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.53030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 53030 · UTA: MCL 205.92b(m) and 205.94(1)(p); STA: MCL 205.51a(m) and 205.54a(1)(h).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"53030\",\"Mobility enhancing equipment with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.53040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 53040 · UTA: MCL 205.92b(m) and 205.94(1)(p); STA: MCL 205.51a(m) and 205.54a(1)(h).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"53040\",\"Mobility enhancing equipment with a prescription  reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.53050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 53050 · UTA: MCL 205.92b(m) and 205.94(1)(p); STA: MCL 205.51a(m) and 205.54a(1)(h).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"53050\",\"Mobility enhancing equipment with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.53060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 53060 · UTA: MCL 205.92b(m) and 205.94(1)(p); STA: MCL 205.51a(m) and 205.54a(1)(h).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"53060\",\"Mobility enhancing equipment with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.54080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 54080 · UTA: MCL 205.92b(q) and 205.94(1)(p); STA: MCL 205.51a(q) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"54080\",\"Corrective eyeglasses with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.54090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 54090 · UTA: MCL 205.92b(q) and 205.94(1)(p); STA: MCL 205.51a(q) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"54090\",\"Corrective eyeglasses with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.54100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 54100 · UTA: MCL 205.92b(q) and 205.94(1)(p); STA: MCL 205.51a(q) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"54100\",\"Corrective eyeglasses with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.54110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 54110 · UTA: MCL 205.92b(q) and 205.94(1)(p); STA: MCL 205.51a(q) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"54110\",\"Corrective eyeglasses with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.54120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 54120 · UTA: MCL 205.92b(q) and 205.94(1)(p); STA: MCL 205.51a(q) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"54120\",\"Corrective eyeglasses with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.54200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 54200 · UTA: MCL 205.92b(q) and 205.94(1)(p); STA: MCL 205.51a(q) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"54200\",\"Hearing aids with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.54210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 54210 · UTA: MCL 205.92b(q) and 205.94(1)(p); STA: MCL 205.51a(q) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"54210\",\"Hearing aids with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.54220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 54220 · UTA: MCL 205.92b(q) and 205.94(1)(p); STA: MCL 205.51a(q) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"54220\",\"Hearing aids with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.54230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 54230 · UTA: MCL 205.92b(q) and 205.94(1)(p); STA: MCL 205.51a(q) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"54230\",\"Hearing aids with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "MI",
+    "code": "sst.54240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · MI row 54240 · UTA: MCL 205.92b(q) and 205.94(1)(p); STA: MCL 205.51a(q) and 205.54a(1)(k).",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14947",
+        "quote": "\"54240\",\"Hearing aids with a prescription reimbursed by Medicaid.\",\"\",\"X\""
+      }
+    ]
   }
 ]

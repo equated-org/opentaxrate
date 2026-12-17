@@ -1614,5 +1614,1173 @@
       }
     ],
     "from": "2026-12-16"
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.30360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional support only, custom software — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 30360 · T.C.A. 67-6-102(22)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"30360\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.51100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Medical oxygen for people, prescribed — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 51100 · T.C.A. 67-6-320(b)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"51100\",\"Medical oxygen for human use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment outside the home, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52050 · N/A,T.C.A. 67-6-102(39) and (80), 67-6-308",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52050\",\"Durable medical equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52080 · T.C.A. 67-6-102(39) and (80), 67-6-314(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52080\",\"Durable medical equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52090 · N/A,T.C.A. 67-6-102(39) and (80), 67-6-314(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52090\",\"Durable medical equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and reimbursed by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52100 · N/A,T.C.A. 67-6-102(39) and (80), 67-6-314(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52100\",\"Durable medical equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52110 · N/A,T.C.A. 67-6-102(39) and (80), 67-6-314(2), 67-6-308",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52110\",\"Durable medical equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and reimbursed by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52120 · N/A,T.C.A. 67-6-102(39) and (80), 67-6-314(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52120\",\"Durable medical equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52130",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, no prescription — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52130 · T.C.A. 67-6-314(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52130\",\"Oxygen delivery equipment, not for home use, without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52140",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52140 · T.C.A. 67-6-314(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52140\",\"Oxygen delivery equipment, not for home use, with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52150",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and paid by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52150 · T.C.A. 67-6-314(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52150\",\"Oxygen delivery equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52160",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and reimbursed by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52160 · T.C.A. 67-6-314(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52160\",\"Oxygen delivery equipment, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52170",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52170 · T.C.A. 67-6-314(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52170\",\"Oxygen delivery equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52180",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment outside the home, prescribed and reimbursed by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52180 · T.C.A. 67-6-314(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52180\",\"Oxygen delivery equipment, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52190",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, no prescription — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52190 · T.C.A. 67-6-314(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52190\",\"Oxygen delivery equipment for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52200 · T.C.A. 67-6-314(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52200\",\"Oxygen delivery equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52210 · T.C.A. 67-6-314(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52210\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52220 · T.C.A. 67-6-314(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52220\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52230 · T.C.A. 67-6-314(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52230\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52240 · T.C.A. 67-6-314(3)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52240\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52250",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, no prescription — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52250 · T.C.A. 67-6-314(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52250\",\"Kidney dialysis equipment, not for home use, without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52260 · T.C.A. 67-6-314(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52260\",\"Kidney dialysis equipment, not for home use, with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52270",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and paid by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52270 · T.C.A. 67-6-314(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52270\",\"Kidney dialysis equipment, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and reimbursed by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52280 · T.C.A. 67-6-314(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52280\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52290",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52290 · T.C.A. 67-6-314(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52290\",\"Kidney dialysis equipment, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment outside the home, prescribed and reimbursed by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52300 · T.C.A. 67-6-314(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52300\",\"Kidney dialysis equipment, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52310",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, no prescription — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52310 · T.C.A. 67-6-314(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52310\",\"Kidney dialysis equipment for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52320",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52320 · T.C.A. 67-6-314(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52320\",\"Kidney dialysis equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52330 · T.C.A. 67-6-314(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52330\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and reimbursed by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52340 · T.C.A. 67-6-314(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52340\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52350 · T.C.A. 67-6-314(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52350\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and reimbursed by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52360 · T.C.A. 67-6-314(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52360\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52370",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, no prescription — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52370 · T.C.A. 67-6-314(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52370\",\"Enteral feeding systems, not for home use, without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52380",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52380 · T.C.A. 67-6-314(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52380\",\"Enteral feeding systems, not for home use, with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52390",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and paid by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52390 · T.C.A. 67-6-314(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52390\",\"Enteral feeding systems, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52400",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and reimbursed by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52400 · T.C.A. 67-6-314(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52400\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52410",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52410 · T.C.A. 67-6-314(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52410\",\"Enteral feeding systems, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52420",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment outside the home, prescribed and reimbursed by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52420 · T.C.A. 67-6-314(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52420\",\"Enteral feeding systems, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52430",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, no prescription — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52430 · T.C.A. 67-6-314(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52430\",\"Enteral feeding systems for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52440",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52440 · T.C.A. 67-6-314(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52440\",\"Enteral feeding systems for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52450",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52450 · T.C.A. 67-6-314(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52450\",\"Enteral feeding systems for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52460",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and reimbursed by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52460 · T.C.A. 67-6-314(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52460\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52470",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52470 · T.C.A. 67-6-314(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52470\",\"Enteral feeding systems for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52480",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and reimbursed by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52480 · T.C.A. 67-6-314(5)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52480\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52504",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52504 · N/A,T.C.A. 67-6-102(102), 67-6-308",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52504\",\"Breast pump, not for home use, with a prescription paid by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52510",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52510 · N/A,T.C.A. 67-6-102(102), 67-6-308",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52510\",\"Breast pump for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52519",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52519 · N/A,T.C.A. 67-6-102(102), 67-6-308",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52519\",\"Breast pump collection and storage supplies, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52525",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52525 · N/A,T.C.A. 67-6-102(102), 67-6-308",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52525\",\"Breast pump collection and storage supplies for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52535",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52535 · N/A,T.C.A. 67-6-102(102), 67-6-308",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52535\",\"Breast pump kit, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.52541",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 52541 · N/A,T.C.A. 67-6-102(102), 67-6-308",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"52541\",\"Breast pump kit for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.53020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 53020 · T.C.A. 67-6-102(65) and (80), 67-6-314(6)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"53020\",\"Mobility enhancing equipment with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.53030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 53030 · N/A,T.C.A. 67-6-102(65) and (80), 67-6-314(6)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"53030\",\"Mobility enhancing equipment with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.53040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 53040 · N/A,T.C.A. 67-6-102(65) and (80), 67-6-314(6)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"53040\",\"Mobility enhancing equipment with a prescription  reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.53050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 53050 · N/A,T.C.A. 67-6-102(65) and (80), 67-6-314(6), 67-6-308",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"53050\",\"Mobility enhancing equipment with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.53060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 53060 · N/A,T.C.A. 67-6-102(65) and (80), 67-6-314(6)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"53060\",\"Mobility enhancing equipment with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54010",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, no prescription — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54010 · T.C.A. 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54010\",\"Prosthetic devices without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54020 · T.C.A. 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54020\",\"Prosthetic devices with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54030 · T.C.A. 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54030\",\"Prosthetic devices with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54040 · T.C.A. 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54040\",\"Prosthetic devices with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54050 · T.C.A. 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54050\",\"Prosthetic devices with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54060 · T.C.A. 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54060\",\"Prosthetic devices with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54190",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, no prescription — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54190 · T.C.A 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54190\",\"Hearing aids without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54200 · T.C.A 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54200\",\"Hearing aids with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54210 · T.C.A 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54210\",\"Hearing aids with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54220 · T.C.A 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54220\",\"Hearing aids with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54230 · T.C.A 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54230\",\"Hearing aids with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54240 · T.C.A 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54240\",\"Hearing aids with a prescription reimbursed by Medicaid.\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54250",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, no prescription — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54250 · T.C.A 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54250\",\"Dental prosthesis without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54260 · T.C.A 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54260\",\"Dental prosthesis with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54270",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and paid by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54270 · T.C.A 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54270\",\"Dental prosthesis with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and reimbursed by Medicare — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54280 · T.C.A 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54280\",\"Dental prosthesis with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54290",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and paid by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54290 · T.C.A 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54290\",\"Dental prosthesis with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "TN:state",
+    "code": "sst.54300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and reimbursed by Medicaid — exempt from state sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · TN row 54300 · T.C.A 67-6-102(83) and (80), 67-6-314(1)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14898",
+        "quote": "\"54300\",\"Dental prosthesis with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
   }
 ]

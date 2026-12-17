@@ -82,7 +82,7 @@ export function menu(query: string, topic: string, references: string, rules: Se
 			matched.add(code);
 			const reference = !!ref && !rules.has(code);
 			const item = { code, name, indent: raw ? parents : depth(code), reference };
-			if (reference) refs.push(item);
+			if (ref && (!raw || reference)) refs.push(item);
 			else items.push(item);
 		}
 		if (items.length) groups.push({ group, items });
@@ -98,7 +98,7 @@ export function menu(query: string, topic: string, references: string, rules: Se
 	const sections = extra.filter(g => g.items.length);
 	if (references) return sections.filter(g => g.group === references);
 	if (sections.length) groups.push({
-		group: 'State references · no verified rate',
+		group: 'More products by state definition',
 		items: sections.map(g => link(g.group + ' (' + g.items.length + ')', g.group))
 	});
 	return groups.filter(g => g.items.length);

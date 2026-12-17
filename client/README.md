@@ -28,8 +28,8 @@ the archived copy.
 ## What’s sold
 
 The home page reads the distinct rule codes during prerendering. The picker
-groups items into eight topics and keeps matrix entries without direct rules
-under state references. Searches include existing API codes and matrix row
+groups items into eight topics and groups specialist matrix entries by product family.
+“Reference only” means no direct rule in any jurisdiction. Searches include existing API codes and matrix row
 numbers. A code with a rule somewhere can still be unresolved at a particular
 address. For a conditional sale with a single set of outcomes, the result
 lets the user select an API-supplied case. This local choice resets when the

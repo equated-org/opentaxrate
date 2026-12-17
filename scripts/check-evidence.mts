@@ -167,8 +167,10 @@ for (const corpus of ["taxability/evals", "taxability/evals-holdout"]) {
   if (!existsSync(dir)) cases.failures.push(`${dir} is missing (restore it: pnpm bench restore)`);
   else walk(dir);
 }
-const examples = path.join(artifacts, "taxability/examples-2026-12");
-if (existsSync(examples)) walk(examples);
+for (const folder of ["examples-2026-12", "examples-followup"]) {
+  const examples = path.join(artifacts, "taxability", folder);
+  if (existsSync(examples)) walk(examples);
+}
 for (const u of caseUrls) {
   cases.checked++;
   if (!copies.has(u)) cases.failures.push(u);

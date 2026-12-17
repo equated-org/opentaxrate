@@ -639,7 +639,7 @@
         "quote": "Effective October 1, 2018, vendor-hosted prewritten computer software will become subject to Rhode Island sales and use tax"
       }
     ],
-    "notes": "Earliest date: the advisory's issue date; the advisory says the tax newly applies from 2018-10-01, so SaaS was untaxed before, but earlier text was not read."
+    "notes": "The advisory confirms the October 1 change. The preceding exemption is documented separately under Regulation SU 11-25."
   },
   {
     "tax": "RI",
@@ -1210,5 +1210,1691 @@
       }
     ],
     "from": "2026-12-16"
+  },
+  {
+    "tax": "RI",
+    "code": "software.saas",
+    "from": "2011-10-01",
+    "to": "2018-09-03",
+    "fromIs": "effective",
+    "treatment": "exempt",
+    "summary": "Rhode Island exempted vendor-hosted software accessed without downloading a copy.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Division of Taxation, Regulation SU 11-25, Rule 7(3)",
+        "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/regulations/salestax/11-25.pdf",
+        "quote": "When an agreement exists for a vendor to host software from their equipment and may be accessed by a customer, the transaction is not considered prewritten computer software delivered electronically and therefore is not subject to tax, provided there is no downloading of prewritten computer software."
+      },
+      {
+        "title": "RI Division of Taxation, Regulation SU 11-25, Rule 10",
+        "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/regulations/salestax/11-25.pdf",
+        "quote": "This regulation takes effect October 1, 2011"
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.30230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mandatory maintenance, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 30230 · 280-RICR-20-70-46",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30230\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) computer software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.30240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mandatory maintenance, custom software by download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 30240 · 280-RICR-20-70-46",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30240\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) software which is delivered electronically\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.30250",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mandatory maintenance, custom software installed without media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 30250 · 280-RICR-20-70-46",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30250\",\"Mandatory computer software maintenance contracts with respect to non-prewritten (custom) software which is  delivered via load and leave\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.30330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates only, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 30330 · 280-RICR-20-70-46",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30330\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades with respect to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.30340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates only, custom software by download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 30340 · 280-RICR-20-70-46",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30340\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades delivered electronically with respect to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.30350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates only, custom software installed without media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 30350 · 280-RICR-20-70-46",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30350\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide updates or upgrades delivered via load and leave with respect to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.30360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional support only, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 30360 · 280-RICR-20-70-46",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30360\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that only provide support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.30370",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates and support, custom software — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 30370 · 280-RICR-20-70-46",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30370\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that provide updates or upgrades and support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.30380",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates and support, custom software by download — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 30380 · 280-RICR-20-70-46",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30380\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software that provide updates or upgrades delivered electronically and support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.30390",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Optional updates and support, custom software installed without media — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 30390 · 280-RICR-20-70-46",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30390\",\"Optional computer software maintenance contracts with respect to non-prewritten (custom) computer software provide updates or upgrades delivered via load and leave and support services to the software\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.51090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Medical oxygen for people, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 51090 · 44-18-30(10)(i) & 280-RICR-20-70-47",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"51090\",\"Medical oxygen for human use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.51100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Medical oxygen for people, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 51100 · 44-18-30(10)(i) & 280-RICR-20-70-47",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"51100\",\"Medical oxygen for human use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52080 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52080\",\"Durable medical equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52090 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52090\",\"Durable medical equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52100 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52100\",\"Durable medical equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52110 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52110\",\"Durable medical equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52120 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52120\",\"Durable medical equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52190",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52190 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52190\",\"Oxygen delivery equipment for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52210 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52210\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52220 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52220\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52230 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52230\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52240 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52240\",\"Oxygen delivery equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52320",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52320 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52320\",\"Kidney dialysis equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52330 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52330\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52340",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52340 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52340\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52350 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52350\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52360",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52360 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52360\",\"Kidney dialysis equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52430",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52430 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52430\",\"Enteral feeding systems for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52440",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52440 · 44-18-30(10)(ii) & Regulation 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52440\",\"Enteral feeding systems for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52450",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52450 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52450\",\"Enteral feeding systems for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52460",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52460 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52460\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52470",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52470 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52470\",\"Enteral feeding systems for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52480",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52480 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52480\",\"Enteral feeding systems for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52490",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Single-patient durable medical equipment repair parts — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52490 · 44-18-30(10)(ii) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52490\",\"Repair and replacement parts for durable medical equipment which are for single patient use\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52500",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52500 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52500\",\"Breast pump, not for home use, without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52501",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52501 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52501\",\"Breast pump, not for home use, with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52502",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52502 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52502\",\"Breast pump, not for home use, wiith a prescription paid by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52503",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52503 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52503\",\"Breast pump, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52504",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52504 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52504\",\"Breast pump, not for home use, with a prescription paid by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52505",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52505 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52505\",\"Breast pump, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52506",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52506 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52506\",\"Breast pump for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52507",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52507 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52507\",\"Breast pump for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52508",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52508 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52508\",\"Breast pump for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52509",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52509 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52509\",\"Breast pump for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52510",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52510 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52510\",\"Breast pump for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52511",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52511 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52511\",\"Breast pump for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52512",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Single-patient breast pump repair parts — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52512 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52512\",\"Repair and replacement parts for breast pump which are for single patient use\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52515",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52515 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52515\",\"Breast pump collection and storage supplies, not for home use, without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52516",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52516 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52516\",\"Breast pump collection and storage supplies, not for home use, with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52517",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52517 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52517\",\"Breast pump collection and storage supplies, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52518",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52518 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52518\",\"Breast pump collection and storage supplies, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52519",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52519 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52519\",\"Breast pump collection and storage supplies, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52520",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52520 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52520\",\"Breast pump collection and storage supplies, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52521",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52521 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52521\",\"Breast pump collection and storage supplies for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52522",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52522 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52522\",\"Breast pump collection and storage supplies for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52523",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52523 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52523\",\"Breast pump collection and storage supplies for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52524",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52524 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52524\",\"Breast pump collection and storage supplies for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52525",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52525 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52525\",\"Breast pump collection and storage supplies for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52526",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52526 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52526\",\"Breast pump collection and storage supplies for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52530",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52530 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52530\",\"Breast pump kit, not for home use, without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52531",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52531 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52531\",\"Breast pump kit, not for home use, with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52532",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52532 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52532\",\"Breast pump kit, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52534",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52534 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52534\",\"Breast pump kit, not for home use, with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52535",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52535 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52535\",\"Breast pump kit, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52536",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52536 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52536\",\"Breast pump kit, not for home use, with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52537",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52537 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52537\",\"Breast pump kit for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52538",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52538 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52538\",\"Breast pump kit for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52539",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52539 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52539\",\"Breast pump kit for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52540",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52540 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52540\",\"Breast pump kit for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52541",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52541 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52541\",\"Breast pump kit for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52542",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52542 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52542\",\"Breast pump kit for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.52543",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Single-patient breast pump kit repair parts — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 52543 · RIGL 44-18-30(67)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"52543\",\"Repair and replacement parts for breast pump kit which are for single patient use\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.53010",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 53010 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"53010\",\"Mobility enhancing equipment without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.53020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 53020 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"53020\",\"Mobility enhancing equipment with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.53030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 53030 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"53030\",\"Mobility enhancing equipment with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.53040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 53040 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"53040\",\"Mobility enhancing equipment with a prescription  reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.53050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 53050 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"53050\",\"Mobility enhancing equipment with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.53060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 53060 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"53060\",\"Mobility enhancing equipment with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54020 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54020\",\"Prosthetic devices with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54030 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54030\",\"Prosthetic devices with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54040 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54040\",\"Prosthetic devices with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54050 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54050\",\"Prosthetic devices with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54060 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54060\",\"Prosthetic devices with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54080 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54080\",\"Corrective eyeglasses with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54090 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54090\",\"Corrective eyeglasses with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54100 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54100\",\"Corrective eyeglasses with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54110 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54110\",\"Corrective eyeglasses with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54120 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54120\",\"Corrective eyeglasses with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54140",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54140 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54140\",\"Contact lenses with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54150",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54150 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54150\",\"Contact lenses with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54160",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54160 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54160\",\"Contact lenses with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54170",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54170 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54170\",\"Contact lenses with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54180",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54180 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54180\",\"Contact lenses with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54190",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54190 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54190\",\"Hearing aids without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54200 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54200\",\"Hearing aids with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54210 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54210\",\"Hearing aids with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54220 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54220\",\"Hearing aids with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54230 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54230\",\"Hearing aids with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54240 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54240\",\"Hearing aids with a prescription reimbursed by Medicaid.\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54260 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54260\",\"Dental prosthesis with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54270",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54270 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54270\",\"Dental prosthesis with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54280 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54280\",\"Dental prosthesis with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54290",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54290 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54290\",\"Dental prosthesis with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "RI",
+    "code": "sst.54300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · RI row 54300 · 44-18-30(11) & 280-RICR-20-70-38",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"54300\",\"Dental prosthesis with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
   }
 ]

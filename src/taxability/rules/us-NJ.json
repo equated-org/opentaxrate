@@ -1193,5 +1193,1077 @@
       }
     ],
     "from": "2026-12-16"
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52070",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52070 · N.J.S.A. 54:32B-8.1(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52070\",\"Durable medical equipment for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52080 · N.J.S.A. 54:32B-8.1(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52080\",\"Durable medical equipment for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52090 · N.J.S.A. 54:32B-8.1(a)(8), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52090\",\"Durable medical equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52100 · N.J.S.A. 54:32B-8.1(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52100\",\"Durable medical equipment for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52110 · N.J.S.A. 54:32B-8.1(a)(8), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52110\",\"Durable medical equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Durable medical equipment for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52120 · N.J.S.A. 54:32B-8.1(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52120\",\"Durable medical equipment for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52210 · N.J.S.A. 54:32B-8.1(a)(8), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52210\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Oxygen equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52230 · N.J.S.A. 54:32B-8.1(a)(8), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52230\",\"Oxygen delivery equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52330",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52330 · N.J.S.A. 54:32B-8.1(a)(8), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52330\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52350",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dialysis equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52350 · N.J.S.A. 54:32B-8.1(a)(8), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52350\",\"Kidney dialysis equipment for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52450",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52450 · N.J.S.A. 54-32B-9(a)(2), N.J.S.A. 54:32B-8.1(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52450\",\"Enteral feeding systems for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52470",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Enteral feeding equipment for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52470 · N.J.S.A. 54-32B-9(a)(2), N.J.S.A. 54:32B-8.1(a)(8)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52470\",\"Enteral feeding systems for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52502",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52502 · N.J.S.A. 54:32B-9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52502\",\"Breast pump, not for home use, wiith a prescription paid by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52504",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52504 · N.J.S.A. 54:32B-9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52504\",\"Breast pump, not for home use, with a prescription paid by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52506",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52506 · N.J.S.A. 54:32B-8.63",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52506\",\"Breast pump for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52507",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52507 · N.J.S.A. 54:32B-8.63",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52507\",\"Breast pump for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52508",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52508 · N.J.S.A. 54:32B-8.63",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52508\",\"Breast pump for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52509",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52509 · N.J.S.A. 54:32B-8.63, N.J.S.A. 54:32B-9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52509\",\"Breast pump for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52510",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52510 · N.J.S.A. 54:32B-8.63, N.J.S.A. 54:32B-9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52510\",\"Breast pump for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52511",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52511 · N.J.S.A. 54:32B-8.63",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52511\",\"Breast pump for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52517",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52517 · N.J.S.A. 54:32B-9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52517\",\"Breast pump collection and storage supplies, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52519",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52519 · N.J.S.A. 54:32B-9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52519\",\"Breast pump collection and storage supplies, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52521",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52521 · N.J.S.A. 54:32B-8.63",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52521\",\"Breast pump collection and storage supplies for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52522",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52522 · N.J.S.A. 54:32B-8.63",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52522\",\"Breast pump collection and storage supplies for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52523",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52523 · N.J.S.A. 54:32B-8.63, N.J.S.A. 54:32B-9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52523\",\"Breast pump collection and storage supplies for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52524",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52524 · N.J.S.A. 54:32B-8.63",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52524\",\"Breast pump collection and storage supplies for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52525",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52525 · N.J.S.A. 54:32B-8.63, N.J.S.A. 54:32B-9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52525\",\"Breast pump collection and storage supplies for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52526",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast milk collection and storage supplies for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52526 · N.J.S.A. 54:32B-8.63",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52526\",\"Breast pump collection and storage supplies for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52532",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52532 · N.J.S.A. 54:32B-9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52532\",\"Breast pump kit, not for home use, with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52535",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit outside the home, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52535 · N.J.S.A. 54:32B-9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52535\",\"Breast pump kit, not for home use, with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52537",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52537 · N.J.S.A. 54:32B-8.63",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52537\",\"Breast pump kit for home use without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52538",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52538 · N.J.S.A. 54:32B-8.63",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52538\",\"Breast pump kit for home use with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52539",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52539 · N.J.S.A. 54:32B-8.63, N.J.S.A. 54:32B-9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52539\",\"Breast pump kit for home use with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52540",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52540 · N.J.S.A. 54:32B-8.63",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52540\",\"Breast pump kit for home use with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52541",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52541 · N.J.S.A. 54:32B-8.63, N.J.S.A. 54:32B-9",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52541\",\"Breast pump kit for home use with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.52542",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Breast pump kit for home use, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 52542 · N.J.S.A. 54:32B-8.63",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"52542\",\"Breast pump kit for home use with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.53020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 53020 · N.J.S.A. 54:32B-8.1(a)(9)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"53020\",\"Mobility enhancing equipment with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.53030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 53030 · N.J.S.A. 54:32B-8.1(a)(9), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"53030\",\"Mobility enhancing equipment with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.53040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 53040 · N.J.S.A. 54:32B-8.1(a)(9)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"53040\",\"Mobility enhancing equipment with a prescription  reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.53050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 53050 · N.J.S.A. 54:32B-8.1(a)(9), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"53050\",\"Mobility enhancing equipment with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.53060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Mobility aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 53060 · N.J.S.A. 54:32B-8.1(a)(9)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"53060\",\"Mobility enhancing equipment with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54010",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54010 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54010\",\"Prosthetic devices without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54020",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54020 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54020\",\"Prosthetic devices with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54030",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54030 · N.J.S.A. 54:32B-8.1(a)(4), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54030\",\"Prosthetic devices with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54040",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54040 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54040\",\"Prosthetic devices with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54050",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54050 · N.J.S.A. 54:32B-8.1(a)(4), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54050\",\"Prosthetic devices with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54060",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Prosthetics, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54060 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54060\",\"Prosthetic devices with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54070",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54070 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54070\",\"Corrective eyeglasses without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54080",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54080 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54080\",\"Corrective eyeglasses with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54090",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54090 · N.J.S.A. 54:32B-8.1(a)(4), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54090\",\"Corrective eyeglasses with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54100",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54100 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54100\",\"Corrective eyeglasses with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54110",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54110 · N.J.S.A. 54:32B-8.1(a)(4), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54110\",\"Corrective eyeglasses with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54120",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Corrective eyeglasses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54120 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54120\",\"Corrective eyeglasses with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54150",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54150 · N.J.S.A. 54:32B-8.1(a)(4), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54150\",\"Contact lenses with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54170",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Contact lenses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54170 · N.J.S.A. 54:32B-8.1(a)(4), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54170\",\"Contact lenses with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54190",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54190 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54190\",\"Hearing aids without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54200 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54200\",\"Hearing aids with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54210",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54210 · N.J.S.A. 54:32B-8.1(a)(4), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54210\",\"Hearing aids with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54220",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54220 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54220\",\"Hearing aids with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54230",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54230 · N.J.S.A. 54:32B-8.1(a)(4), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54230\",\"Hearing aids with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54240",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Hearing aids, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54240 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54240\",\"Hearing aids with a prescription reimbursed by Medicaid.\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54250",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, no prescription — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54250 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54250\",\"Dental prosthesis without a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54260",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54260 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54260\",\"Dental prosthesis with a prescription\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54270",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and paid by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54270 · N.J.S.A. 54:32B-8.1(a)(4), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54270\",\"Dental prosthesis with a prescription paid for by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54280",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and reimbursed by Medicare — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54280 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54280\",\"Dental prosthesis with a prescription reimbursed by Medicare\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54290",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and paid by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54290 · N.J.S.A. 54:32B-8.1(a)(4), N.J.S.A. 54:32B-9(a)(2)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54290\",\"Dental prosthesis with a prescription paid for by Medicaid\",\"\",\"X\""
+      }
+    ]
+  },
+  {
+    "tax": "NJ",
+    "code": "sst.54300",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Dental prostheses, prescribed and reimbursed by Medicaid — exempt from sales tax under the cited definition.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Library of Definitions · NJ row 54300 · N.J.S.A. 54:32B-8.1(a)(4)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14895",
+        "quote": "\"54300\",\"Dental prosthesis with a prescription reimbursed by Medicaid\",\"\",\"X\""
+      }
+    ]
   }
 ]
