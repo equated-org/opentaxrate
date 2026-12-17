@@ -1,5 +1,5 @@
 /**
- * The public API's contract, as zod schemas: what /v1/rate and /v1/coverage
+ * The public API's contract, as zod schemas: what the lookup and discovery routes
  * take and answer. server.ts validates queries with them and types its
  * answers by them, and /v1/openapi.json is generated from them, so the spec
  * can't say what the code doesn't do. The engines keep their own types
@@ -186,6 +186,22 @@ export const TaxabilityRuleSchema = z
   })
   .openapi("TaxabilityRule");
 
+const FactDefinitionsSchema = z.record(z.string(), z.discriminatedUnion("type", [
+  z.object({ type: z.literal("boolean"), question: z.string() }),
+  z.object({ type: z.literal("enum"), question: z.string(), values: z.array(z.string()) }),
+])).openapi("FactDefinitions");
+
+export const ProductSchema = z.object({
+  code: z.string(),
+  description: z.string(),
+  sstReference: z.number().int().nullable().openapi({ description: "Exact Streamlined product reference, if mapped." }),
+}).openapi("Product");
+
+export const ProductDetailSchema = ProductSchema.extend({
+  subcodes: z.array(z.string()).openapi({ description: "More specific product codes. Each can have its own facts." }),
+  facts: FactDefinitionsSchema,
+}).openapi("ProductDetail");
+
 export const TaxabilitySchema = z
   .object({
     matrix: z.object({
@@ -207,6 +223,9 @@ export const TaxabilitySchema = z
         })
         .openapi("TaxGroup"),
     ),
+    neededFacts: FactDefinitionsSchema.optional().openapi({
+      description: "With include=facts, missing fields used by the remaining priced alternatives. Any one alternative may need only a subset.",
+    }),
     question: z.string().optional().openapi({ description: "Prompt for the priced alternatives below, when a single selection applies." }),
     outcomes: z
       .array(
@@ -377,7 +396,7 @@ export const RateQuerySchema = z.object({
   }),
   site: z.literal("seller").optional().openapi({ description: "For on-site sales, confirm this address is the seller's premises for additional taxes." }),
   facts: z.string().max(2000).optional().openapi({
-    description: "JSON object of known sale facts for one code, without describe. Omit unknown fields. See outcomes[].facts and outcomes[].anyOf.",
+    description: "JSON object of known sale facts for one code, without describe. Send flat fields or group them under item, sale, buyer or order. Omit unknown facts. See /v1/products/{code} and outcomes[].facts or anyOf.",
     example: '{"use":"business","businessBuyer":true}',
   }),
   describe: z.string().trim().min(1).max(200).optional().openapi({
@@ -385,7 +404,7 @@ export const RateQuerySchema = z.object({
       "What was sold, in plain words: one item, up to 200 characters. Needs an API key (without one, a 403 KEY_REQUIRED). A model (TypeSafe's Jev) only picks among offered options: the code whose definition the words establish, and which of the rules' listed cases they establish; the rules decide the tax. A fact the words don't state stays open, and the answer stays conditional. Alone, it adds taxability keyed by the text as sent; beside one code, the code answers and the text settles its cases and is checked against it. Beside two or more codes it is a 400. Prices in the words never settle a case that turns on an amount.",
     example: "a hot rotisserie chicken from the deli warmer",
   }),
-  include: z.string().max(100).optional().openapi({ description: "Comma-separated: trace, regions. Others are ignored.", example: "regions" }),
+  include: z.string().max(100).optional().openapi({ description: "Comma-separated: trace, regions, facts. Others are ignored.", example: "regions" }),
 });
 
 export const CoverageSchema = z

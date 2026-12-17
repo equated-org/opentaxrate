@@ -18,7 +18,7 @@ import { validPoint, marginOf } from "./geocoding/types.js";
 import { compiledOf } from "./taxability/compile.js";
 import type { TaxAreas } from "./taxability/compile.js";
 import type { LocatedPoint, Locate } from "./geocoding/types.js";
-import type { SaleFacts } from "./taxability/decisions.js";
+import { addNeededFacts, type SaleFacts } from "./taxability/facts.js";
 import { loadRules, taxabilityByCode, type Taxability, type TaxCode } from "./taxability/index.js";
 import { describedTaxability, type Described } from "./taxability/describe.js";
 import { cachedPicker, jevPicker, memoryStore, openRouterPicker, paidPicker as paidDescribe, type Picker } from "./taxability/picker.js";
@@ -51,6 +51,7 @@ const TRACE_CLIP_METRES = { min: 3_000, max: 20_000 };
 export interface LookupOptions {
   trace?: Trace;
   regions?: boolean;
+  includeFacts?: boolean;
   /** The outside services this lookup may use (access.ts); every one when
    *  absent, as for the CLI. */
   policy?: ProviderPolicy;
@@ -108,6 +109,9 @@ export async function lookUpRate(q: RateQuery, options: LookupOptions = {}): Pro
       : q.codes?.length
         ? { ...general, taxability: taxabilityByCode({ ...general, taxAreas: areas }, q.codes, date, rules!, q.facts) }
         : general;
+    if (options.includeFacts && !q.describe && rate.taxability) {
+      for (const item of Object.values(rate.taxability)) addNeededFacts(item, q.facts);
+    }
     if (!options.regions) return rate;
     const regions = await regionsAt(state, date, placement);
     return { ...rate, regions };

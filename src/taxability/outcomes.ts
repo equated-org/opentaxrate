@@ -1,28 +1,8 @@
 import { createHash } from "node:crypto";
 import { caseWordsOf } from "./compile.js";
 import type { Rule } from "./rules/index.js";
-import type { SaleFacts } from "./decisions.js";
+import { outcomePrompt, type SaleFacts } from "./facts.js";
 import type { OpenCases, Taxability } from "./index.js";
-
-const questions: Partial<Record<keyof SaleFacts, string>> = {
-  businessBuyer: "Is the purchaser a business?",
-  primaryService: "Is the primary service data processing or information?",
-  deliverySeparatelyStated: "Is the delivery charge shown separately?",
-  directBusinessUse: "Is the purchase used directly in the business?",
-  use: "How is the software purchased and used?",
-  enterpriseSystem: "How is the software used and is it part of an enterprise system?",
-  softwareDelivery: "How was the software delivered?",
-  consumption: "Where will the food be consumed?",
-  sellerProvidesUtensils: "Does the seller provide eating utensils?",
-  diaper: "Which kind of diaper is being sold?",
-  deliverySupply: "Is delivery supplied separately from the goods?",
-  deliveryChargeBeforeTitle: "Was the delivery charge incurred before ownership transferred?",
-  deliveryOptional: "Was delivery optional and separately stated?",
-  deliveryCharge: "What does the delivery charge cover and is it separately stated?",
-  rentalTaxBasis: "How does the lessor pay tax?",
-  lessorPaidPurchaseTax: "Did the lessor pay tax when buying the goods?",
-  programmingSeparatelyStated: "Is programming listed separately from software?",
-};
 
 function labelFor(facts: SaleFacts, fallback: string): string {
   if (facts.businessBuyer && facts.use === "business") return "Business purchase for business use";
@@ -87,10 +67,10 @@ export function extendOutcomes(
   }
   result.outcomes = outcomes;
   if (selectable && !result.independent) {
-    result.question = fields.has("enterpriseSystem") ? questions.enterpriseSystem
-      : fields.has("use") ? questions.use
-      : fields.has("deliveryCharge") ? questions.deliveryCharge
-      : fields.has("deliveryOptional") ? questions.deliveryOptional
-      : [...fields].map(k => questions[k]).find(Boolean) ?? "Which description fits this sale?";
+    result.question = fields.has("enterpriseSystem") ? outcomePrompt("enterpriseSystem")
+      : fields.has("use") ? outcomePrompt("use")
+      : fields.has("deliveryCharge") ? outcomePrompt("deliveryCharge")
+      : fields.has("deliveryOptional") ? outcomePrompt("deliveryOptional")
+      : [...fields].map(outcomePrompt).find(Boolean) ?? "Which description fits this sale?";
   }
 }

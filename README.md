@@ -83,7 +83,7 @@ The refresh above loads Ohio rates. For item rates, [install a data release](doc
 
 ### Look up a rate
 
-Use the [API or CLI](docs/context/api.html) to query an address. For a specific item, choose a [product code](src/taxability/codes.ts) and check [which tax rules apply](docs/tax-rules.md).
+Use the [API or CLI](docs/context/api.html) to query an address. For a specific item, choose a code from `GET /v1/products` and [check which sale facts matter](docs/context/api.html#facts). See [taxability limits](docs/tax-rules.md).
 
 ### Check coverage and accuracy
 

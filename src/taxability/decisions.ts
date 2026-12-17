@@ -1,29 +1,9 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import type { Condition, Rule } from "./rules/index.js";
+import { saleFacts, type SaleFacts } from "./facts.js";
+export { saleFacts, type SaleFacts } from "./facts.js";
 
-// Omission is unknown. Business use means exclusively business use.
-export const saleFacts = z.strictObject({
-  use: z.enum(["personal", "business", "mixed"]),
-  businessBuyer: z.boolean(),
-  directBusinessUse: z.boolean(),
-  enterpriseSystem: z.boolean(),
-  primaryService: z.enum(["data_processing_or_information", "other"]),
-  consumption: z.enum(["home", "on_premises", "off_premises"]),
-  sellerProvidesUtensils: z.boolean(),
-  deliverySupply: z.enum(["with_goods", "separate"]),
-  rentalTaxBasis: z.enum(["receipts", "acquisition"]),
-  deliveryOptional: z.boolean(),
-  deliverySeparatelyStated: z.boolean(),
-  deliveryChargeBeforeTitle: z.boolean(),
-  deliveryCharge: z.enum(["transportation_only", "includes_handling_or_packing"]),
-  diaper: z.enum(["disposable", "reusable_cloth"]),
-  lessorPaidPurchaseTax: z.boolean(),
-  programmingSeparatelyStated: z.boolean(),
-  softwareDelivery: z.enum(["physical", "download_only", "load_and_leave"]),
-}).partial();
-
-export type SaleFacts = z.infer<typeof saleFacts>;
 type Field = keyof SaleFacts;
 const fields = (m: SaleFacts) => Object.keys(m) as Field[];
 

@@ -45,6 +45,7 @@
  */
 import type { AddressRate, RatePart } from "../rates/index.js";
 import { TAX_CODES, type TaxCode } from "./codes.js";
+import type { FactDefinitions } from "./facts.js";
 import { extendOutcomes } from "./outcomes.js";
 import { decide, decisionInput, shownCondition, type SaleFacts } from "./decisions.js";
 import { caseWordsOf, compiledOf, differs, keysFor, type TaxAreas } from "./compile.js";
@@ -79,6 +80,7 @@ export interface TaxGroup {
 }
 
 export interface Taxability {
+  neededFacts?: FactDefinitions;
   question?: string;
   matrix?: ReturnType<typeof matrixEvidence>;
   /** taxable: every part at its rate; partial: some parts, or a special

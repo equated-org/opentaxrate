@@ -6,7 +6,8 @@
  *       &describe=hot rotisserie chicken          ...or the sale in plain words (taxability/describe.ts)
  *       &include=trace                            ...and how it was placed
  *   GET /v1/coverage                              each state's method and files
- *   GET /v1/openapi.json                          the two above, as OpenAPI 3.1 (api-schema.ts)
+ *   GET /v1/products and /v1/products/{code}      product codes, SST references and typed sale facts
+ *   GET /v1/openapi.json                          lookup and discovery as OpenAPI 3.1 (api-schema.ts)
  *   GET /v1/suggest?q=                            address suggestions (suggest.ts)
  *   GET /health                                   database reachable
  * With accounts on (BETTER_AUTH_SECRET, auth.ts):
@@ -56,9 +57,10 @@ import { user } from "./db/auth-schema.js";
 import { eq } from "drizzle-orm";
 import { regionSourcesFor } from "./regions.js";
 import { PARSE_HINT, parseAddress } from "./address-text.js";
-import { AddressRateSchema, CoverageSchema, ErrorSchema, RateQuerySchema } from "./api-schema.js";
-import { saleFacts, type SaleFacts } from "./taxability/decisions.js";
-import { loadRules, parseCodes, researchedCodes, TAX_CODES, type Taxability, type TaxCode } from "./taxability/index.js";
+import { AddressRateSchema, CoverageSchema, ErrorSchema, ProductDetailSchema, ProductSchema, RateQuerySchema } from "./api-schema.js";
+import { parseFacts, productFacts, type SaleFacts } from "./taxability/facts.js";
+import { sstReference } from "./taxability/matrix.js";
+import { isTaxCode, loadRules, parseCodes, researchedCodes, subcodesOf, TAX_CODES, type Taxability, type TaxCode } from "./taxability/index.js";
 import { isProvince, provinceParts } from "./rates/canada.js";
 
 const query = RateQuerySchema;
@@ -78,6 +80,8 @@ if (auth) app.on(["GET", "POST"], "/api/auth/*", (c) => auth.handler(c.req.raw))
 const access = resolveAccess(process.env, auth);
 app.use("/v1/rate", access);
 app.use("/v1/coverage", access);
+app.use("/v1/products", access);
+app.use("/v1/products/:code", access);
 
 const limit = limitFromEnv();
 if (limit) app.use("/v1/rate", (c, next) => (c.var.access.tier === "public" ? limit(c, next) : next()));
@@ -136,7 +140,7 @@ app.get(rateRoute.path, async (c) => {
   if (rawFacts !== undefined) {
     if (codes.codes.length !== 1 || describe) return badRequest("Send facts with exactly one code and without describe.");
     try {
-      facts = saleFacts.parse(JSON.parse(rawFacts));
+      facts = parseFacts(JSON.parse(rawFacts));
     } catch {
       return badRequest("facts must be a JSON object of recognized sale facts with valid values.");
     }
@@ -160,7 +164,7 @@ app.get(rateRoute.path, async (c) => {
     city: fields.city || from?.city || "",
     zip: fields.zip ?? (from?.zip || undefined),
   };
-  const include = [...new Set((includeParam ?? "").split(",").map((s) => s.trim()).filter((s) => s === "trace" || s === "regions"))];
+  const include = [...new Set((includeParam ?? "").split(",").map((s) => s.trim()).filter((s) => s === "trace" || s === "regions" || s === "facts"))];
   const trace = include.includes("trace") ? emptyTrace() : undefined;
   const date = q.date ?? new Date().toISOString().slice(0, 10);
   c.header("X-OpenTaxRate-Tier", c.var.access.tier);
@@ -171,7 +175,7 @@ app.get(rateRoute.path, async (c) => {
   const cached = key ? answers!.get(key) : undefined;
   if (cached) return c.json(cached);
   try {
-    const rate = await lookUpRate({ ...q, date }, { trace, regions: include.includes("regions"), policy: policyFor(c.var.access) });
+    const rate = await lookUpRate({ ...q, date }, { trace, regions: include.includes("regions"), includeFacts: include.includes("facts"), policy: policyFor(c.var.access) });
     const answer = trace ? { ...rate, trace } : rate;
     if (key) answers!.set(key, answer);
     return c.json(fits(answer));
@@ -228,7 +232,7 @@ async function keyedLookup(
   const done = (status: number, response: unknown, charged: number) =>
     logRequest(caller, { ...logged, status, response, cached: false, providers: budget.paid, chargedMicros: charged, geoCostMicros: budget.spentMicros, ms: Date.now() - started });
   try {
-    const rate = await lookUpRate(q, { trace, regions: include.includes("regions"), policy: policyFor(a), budget });
+    const rate = await lookUpRate(q, { trace, regions: include.includes("regions"), includeFacts: include.includes("facts"), policy: policyFor(a), budget });
     const answer = trace ? { ...rate, trace } : rate;
     // An answer the model couldn't read the text for is logged, but never
     // replayed from history: the next ask tries the model again.
@@ -311,6 +315,34 @@ if (auth && billing) {
 const prune = () => pruneRequests().catch((error) => console.error(error));
 setTimeout(prune, 60_000).unref();
 setInterval(prune, 86_400_000).unref();
+
+const product = (code: TaxCode) => ({ code, description: TAX_CODES[code], sstReference: sstReference(code) });
+const products = (Object.keys(TAX_CODES) as TaxCode[]).map(product);
+
+app.openapi(createRoute({
+  method: "get",
+  path: "/v1/products",
+  operationId: "listProducts",
+  summary: "Supported product codes and their exact SST references",
+  responses: { 200: json(z.array(ProductSchema), "All accepted codes."), 401: refusal("Invalid key.") },
+}), c => c.json(products, 200));
+
+app.openapi(createRoute({
+  method: "get",
+  path: "/v1/products/{code}",
+  operationId: "getProduct",
+  summary: "Typed sale facts used by loaded rules for this product across jurisdictions and dates",
+  request: { params: z.object({ code: z.string() }) },
+  responses: {
+    200: json(ProductDetailSchema, "Optional facts keyed by group.field. Use include=facts on a rate lookup for a specific sale."),
+    400: refusal("Unknown product code."),
+    401: refusal("Invalid key."),
+  },
+}), async c => {
+  const { code } = c.req.valid("param");
+  if (!isTaxCode(code)) return c.json({ code: "BAD_REQUEST" as const, error: "Unknown product code." }, 400);
+  return c.json({ ...product(code), subcodes: subcodesOf(code), facts: productFacts(code, await loadRules()) }, 200);
+});
 
 const coverageRoute = createRoute({
   method: "get",
