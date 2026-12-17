@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { GITHUB } from '$lib/examples';
 	import RateTryIt from '$lib/docs/RateTryIt.svelte';
+	import ProductTryIt from '$lib/docs/ProductTryIt.svelte';
 	import TryIt from '$lib/docs/TryIt.svelte';
 
 	const RESPONSE = `{
@@ -93,6 +94,113 @@ else if (t.treatment === 'conditional') ask(t.outcomes); // each case with its r
 else sendElsewhere();                                   // not_researched: never use the general rate`;
 
 	const ERROR = `{ "error": "This address is within 12 m of a city line ...", "code": "ADDRESS_NEEDS_CONFIRMATION" }`;
+
+	// Sale facts, end to end: real answers from api.opentaxrate.com (2026-12-17), trimmed.
+	const FACTS_PRODUCT = `GET /v1/products/software.saas`;
+
+	const FACTS_ASK = `curl -G "https://api.opentaxrate.com/v1/rate" \\
+  --data-urlencode "address=100 N Holliday St, Baltimore, MD 21202" \\
+  --data-urlencode "code=software.saas" \\
+  --data-urlencode "include=facts"`;
+
+	const FACTS_OPEN = `"taxability": {
+  "software.saas": {
+    "treatment": "conditional",
+    "rate": null,
+    "taxes": [
+      { "tax": "MD", "parts": ["MD"], "treatment": "conditional", "rate": null, "rule": { ... } }
+    ],
+    "question": "How is the software used and is it part of an enterprise system?",
+    "outcomes": [
+      {
+        "when": "Bought for individual or other use outside an enterprise computer system",
+        "rate": 0.06,
+        "facts": { "enterpriseSystem": false },
+        ...
+      },
+      {
+        "when": "Bought solely for commercial use in an enterprise computer system",
+        "rate": 0.03,
+        "facts": { "use": "business", "enterpriseSystem": true },
+        ...
+      }
+    ],
+    "neededFacts": {
+      "buyer.use": {
+        "type": "enum",
+        "values": ["personal", "business", "mixed"],
+        "question": "How is the software purchased and used?"
+      },
+      "item.enterpriseSystem": { "type": "boolean", "question": "Is this part of an enterprise system?" }
+    }
+  }
+}`;
+
+	const FACTS_SEND = `curl -G "https://api.opentaxrate.com/v1/rate" \\
+  --data-urlencode "address=100 N Holliday St, Baltimore, MD 21202" \\
+  --data-urlencode "code=software.saas" \\
+  --data-urlencode 'facts={"buyer":{"use":"business"},"item":{"enterpriseSystem":true}}'`;
+
+	const FACTS_SETTLED = `"taxability": {
+  "software.saas": {
+    "treatment": "partial",
+    "rate": 0.03,
+    "taxes": [
+      {
+        "tax": "MD",
+        "parts": ["MD"],
+        "treatment": "special_rate",
+        "rate": 0.03,
+        "rule": { "summary": "SaaS is taxed at 6% as a digital product for individual use, and at 3% as a software publishing service when bought for use in an enterprise computer system.", ... }
+      }
+    ]
+  }
+}`;
+
+	const PRODUCTS = `[
+  { "code": "hygiene.child_diaper", "description": "Children's diapers.", "sstReference": 20011 },
+  { "code": "hygiene.adult_diaper", "description": "Adult diapers.", "sstReference": 20012 },
+  { "code": "goods.computer", "description": "Computer for personal use.", "sstReference": 30100 },
+  ...
+  {
+    "code": "software.saas",
+    "description": "Prewritten software the customer uses remotely, by subscription or access, without receiving a copy.",
+    "sstReference": null
+  },
+  ...
+  {
+    "code": "nontaxable",
+    "description": "Only a confirmed non-sale, never a way to claim an exemption or classify a fee. This bypasses all tax rules and returns zero.",
+    "sstReference": null
+  }
+]`;
+
+	const PRODUCT = `{
+  "code": "software.saas",
+  "description": "Prewritten software the customer uses remotely, by subscription or access, without receiving a copy.",
+  "sstReference": null,
+  "subcodes": [],
+  "facts": {
+    "buyer.use": {
+      "type": "enum",
+      "values": ["personal", "business", "mixed"],
+      "question": "How is the software purchased and used?"
+    },
+    "buyer.businessBuyer": { "type": "boolean", "question": "Is the purchaser a business?" },
+    "item.enterpriseSystem": { "type": "boolean", "question": "Is this part of an enterprise system?" },
+    "item.primaryService": {
+      "type": "enum",
+      "values": ["data_processing_or_information", "other"],
+      "question": "Is the primary service data processing or information?"
+    }
+  }
+}`;
+
+	const PRODUCT_SST = `GET /v1/products/sst.53010
+
+{ "code": "sst.53010", "description": "Mobility aids, no prescription.", "sstReference": 53010, "subcodes": [], "facts": {} }`;
+
+	const PRODUCT_ERROR = `{ "code": "BAD_REQUEST", "error": "Unknown product code." }`;
 </script>
 
 <svelte:head>
@@ -138,7 +246,17 @@ else sendElsewhere();                                   // not_researched: never
 			<td>
 				<a class="link" href="https://api.opentaxrate.com/v1/openapi.json" target="_blank" rel="noopener"
 					><code>/v1/openapi.json</code></a
-				>, for generating a client or importing into Postman.
+				>, for generating a client or importing into Postman. <a class="link" href="#openapi">More</a>.
+			</td>
+		</tr>
+		<tr>
+			<td>Endpoints</td>
+			<td>
+				<a class="link" href="#rate"><code>GET /v1/rate</code></a> (charged with a key, limited without one);
+				<a class="link" href="#products"><code>GET /v1/products</code></a>,
+				<a class="link" href="#product"><code>GET /v1/products/{'{code}'}</code></a>,
+				<a class="link" href="#coverage"><code>GET /v1/coverage</code></a> and
+				<a class="link" href="#openapi"><code>GET /v1/openapi.json</code></a>, free.
 			</td>
 		</tr>
 	</tbody>
@@ -188,10 +306,30 @@ else sendElsewhere();                                   // not_researched: never
 			</td>
 		</tr>
 		<tr>
+			<td><code>facts</code></td>
+			<td>
+				What you know about the sale, as a JSON object, for exactly one <code>code</code> and without <code>describe</code>:
+				<code>{'{"buyer":{"use":"business"},"item":{"enterpriseSystem":true}}'}</code>. Group fields under <code>item</code>,
+				<code>sale</code>, <code>buyer</code> or <code>order</code>, or send them flat (<code>{'{"use":"business"}'}</code>); leave out
+				what you don't know. A code's facts are listed by <a class="link" href="#product"><code>/v1/products/{'{code}'}</code></a>.
+				An unknown field, a bad value, or facts beside several codes or <code>describe</code> is a 400. See
+				<a class="link" href="#facts">Sale facts</a>.
+			</td>
+		</tr>
+		<tr>
+			<td><code>site</code></td>
+			<td>
+				<code>seller</code>: the address is the seller's premises, as for a sale over the counter. Some taxes apply by where the
+				seller is rather than the buyer (Chicago's additional restaurant tax), and are checked only then; without it, a code such a
+				tax could apply to stays unresolved for that tax.
+			</td>
+		</tr>
+		<tr>
 			<td><code>include</code></td>
 			<td>
 				<code>trace</code> adds placement evidence; <code>regions</code> adds
-				<a class="link" href="/docs/regions">regional data</a>. Combine as <code>trace,regions</code>.
+				<a class="link" href="/docs/regions">regional data</a>; <code>facts</code> adds <code>neededFacts</code> to each
+				conditional <code>taxability</code> entry. Combine as <code>trace,regions</code>. Other values are ignored.
 			</td>
 		</tr>
 	</tbody>
@@ -234,9 +372,17 @@ else sendElsewhere();                                   // not_researched: never
 		<tr><td><code>locationIds</code>, <code>parts[].ids</code></td><td>The state's own codes, as published. See <a class="link" href="/docs/codes">State codes and filing</a>.</td></tr>
 		<tr><td><code>zip4</code></td><td>The address's ZIP+4 where a Streamlined state's files give it; else <code>null</code>.</td></tr>
 		<tr><td><code>source</code></td><td>The files or service the rate came from, and the date. See <a class="link" href="#old-files">why some source files are old</a>.</td></tr>
-		<tr><td><code>reporting</code></td><td>The agency, return, and any local filing. See <a class="link" href="/docs/codes#reporting">Reporting</a>.</td></tr>
+		<tr><td><code>reporting</code></td><td>The agency, return, and any local filing; <code>locationKey</code> names the <code>locationIds</code> key the return files under. See <a class="link" href="/docs/codes#reporting">Reporting</a>.</td></tr>
 		<tr><td><code>taxability</code></td><td>With <code>code</code>: how each code asked is taxed here, keyed by the code. With <code>describe</code> and no code: one entry keyed by the text as sent. See <a class="link" href="#taxability">Taxability</a>.</td></tr>
 		<tr><td><code>regions</code></td><td>With <code>include=regions</code>. See <a class="link" href="/docs/regions">Regional data</a>.</td></tr>
+		<tr>
+			<td><code>trace</code></td>
+			<td>
+				With <code>include=trace</code>, how the address was placed: every geocoder's point (<code>geocoders</code>), the
+				<code>point</code> used and its margin, the <code>outlines</code> it was tested against, and the street <code>range</code>
+				that decided, when one did. It never changes the answer; on a 422 it comes with the error.
+			</td>
+		</tr>
 	</tbody>
 </table>
 
@@ -329,19 +475,76 @@ else sendElsewhere();                                   // not_researched: never
 			</td>
 		</tr>
 		<tr>
+			<td><code>outcomes[].facts</code>, <code>anyOf</code></td>
+			<td>
+				The facts that make a case: send them as <code>facts</code> to settle it. <code>anyOf</code> lists alternative sets; send
+				the one that fits the sale. <code>id</code> and <code>label</code> are for display.
+			</td>
+		</tr>
+		<tr><td><code>question</code></td><td>Where one choice among the outcomes settles the sale, the question to ask.</td></tr>
+		<tr>
+			<td><code>neededFacts</code></td>
+			<td>
+				With <code>include=facts</code>, on a conditional entry: the facts the remaining outcomes turn on, keyed
+				<code>group.field</code>, each with its <code>question</code>, <code>type</code> (<code>boolean</code> or
+				<code>enum</code>) and <code>values</code>. One outcome may need only some of them. See <a class="link" href="#facts">Sale facts</a>.
+			</td>
+		</tr>
+		<tr>
+			<td><code>needs</code>, <code>unresearched</code></td>
+			<td>
+				Only with <code>describe</code>, on a conditional entry: the facts a description can't settle (an amount, the seller's
+				license, <code>one_item</code> when the text names several items), and those the address settles but the rules haven't
+				researched for the place.
+			</td>
+		</tr>
+		<tr>
+			<td><code>matrix</code></td>
+			<td>
+				For an unresolved entry, the state's Streamlined taxability matrix mark (<code>taxable</code>, <code>exempt</code> or
+				<code>unspecified</code>) with its <code>reference</code>, <code>version</code> and <code>url</code>. Evidence only: a mark can
+				have exceptions and never sets a rate.
+			</td>
+		</tr>
+		<tr>
 			<td><code>interpreted</code></td>
 			<td>
 				Only with <code>describe</code>: how the text was read. <code>code</code> is the code it points to (with the model's
 				<code>confidence</code>), <code>null</code> with <code>candidates</code> when it could be several;
 				<code>conditions</code> lists the rules' cases the text settled, one per tax; <code>mismatch</code> is <code>true</code>
-				when the text points away from the code sent (the code still answers); <code>unavailable</code> is <code>true</code> when
-				the text couldn't be read, and the entry answers as without it. See
+				when the text points away from the code sent (the code still answers); <code>unestablished</code> lists codes the model
+				leaned to whose defining fact the text doesn't state; <code>items</code> is <code>true</code> when the text names several
+				items; <code>unavailable</code> is <code>true</code> when the text couldn't be read, and the entry answers as without it. See
 				<a class="link" href="/docs/taxability#describe">Describing the sale</a>.
 			</td>
 		</tr>
 		<tr><td><code>rule.citations</code></td><td>The official pages the rule was read from: <code>title</code>, <code>url</code> (the page as published), the <code>quote</code> the rule rests on, and <code>archived</code>: OpenTaxRate's copy of the page that shows the quote, opening at the sentence, pinned to its <code>sha256</code>. Link to <code>archived</code>; it names the original too.</td></tr>
 	</tbody>
 </table>
+
+<h3 id="facts">Sale facts</h3>
+<p>
+	Some rules turn on a fact about the sale, not the place: who buys it, or how it's used. Such an answer is
+	<code>conditional</code>, with a <code>null</code> rate. Send what you know as <code>facts</code> and it settles. Maryland
+	taxes SaaS at 6%, or at 3% when bought for commercial use in an enterprise computer system:
+</p>
+<p>1. Ask <a class="link" href="#product"><code>/v1/products/{'{code}'}</code></a> which facts the code's rules use, anywhere.</p>
+<pre><code>{FACTS_PRODUCT}</code></pre>
+<p>
+	2. Look the sale up with <code>include=facts</code>. The entry lists its outcomes, each with the facts that make it, and in
+	<code>neededFacts</code> the questions still open here.
+</p>
+<pre><code>{FACTS_ASK}</code></pre>
+<pre><code>{FACTS_OPEN}</code></pre>
+<p>
+	3. Send the answers as <code>facts</code>, nested as <code>neededFacts</code> names them or flat as an outcome's
+	<code>facts</code> are. The entry is settled: one rate, from the rule's 3% case.
+</p>
+<pre><code>{FACTS_SEND}</code></pre>
+<pre><code>{FACTS_SETTLED}</code></pre>
+<p>
+	A fact left out stays unknown, and an entry that still turns on it stays conditional.
+</p>
 
 <h3 id="errors">Errors</h3>
 <pre><code>{ERROR}</code></pre>
@@ -351,11 +554,70 @@ else sendElsewhere();                                   // not_researched: never
 		<tr><td>400</td><td><code>BAD_REQUEST</code></td><td>A parameter failed validation, or <code>address</code> couldn't be read; the message says what's missing.</td></tr>
 		<tr><td>401</td><td><code>INVALID_API_KEY</code></td><td>The key isn't one we issued.</td></tr>
 		<tr><td>402</td><td><code>NO_CREDITS</code></td><td>The key's credit doesn't cover the lookup.</td></tr>
+		<tr><td>403</td><td><code>KEY_REQUIRED</code></td><td><code>describe</code> was sent without an API key.</td></tr>
 		<tr><td>422</td><td><code>ADDRESS_NEEDS_CONFIRMATION</code></td><td>The data can't place the address in one rate; the message says why.</td></tr>
 		<tr><td>422</td><td><code>UNSUPPORTED_STATE</code></td><td>No rates for this state yet.</td></tr>
 		<tr><td>429</td><td><code>RATE_LIMITED</code>, <code>KEY_LIMITED</code></td><td>Too many lookups; wait the <code>Retry-After</code> seconds.</td></tr>
 		<tr><td>502</td><td><code>UPSTREAM_UNAVAILABLE</code></td><td>A state's data isn't loaded, or its service is down.</td></tr>
 		<tr><td>504</td><td><code>UPSTREAM_TIMEOUT</code></td><td>A state's service timed out.</td></tr>
+	</tbody>
+</table>
+
+<h2 id="products">GET /v1/products</h2>
+<p>
+	The product codes you can send as <code>code</code>: the 80 named codes, each with its description and the Streamlined
+	product reference it matches exactly (<code>sstReference</code>, <code>null</code> where none does). Streamlined
+	<code>sst.NNNNN</code> codes are accepted too wherever a code is, but aren't listed. No parameters; not charged, and not
+	counted against the lookup limits. See <a class="link" href="/docs/taxability">Taxability codes</a> for what each covers.
+</p>
+<TryIt path="/v1/products" />
+<pre><code>{PRODUCTS}</code></pre>
+<table>
+	<thead><tr><th>Field</th><th>Description</th></tr></thead>
+	<tbody>
+		<tr><td><code>code</code></td><td>The code, as <code>code</code> takes it.</td></tr>
+		<tr><td><code>description</code></td><td>What it covers.</td></tr>
+		<tr><td><code>sstReference</code></td><td>The Streamlined product reference that is exactly this code; <code>null</code> where none is.</td></tr>
+	</tbody>
+</table>
+<p>Errors: 401 <code>INVALID_API_KEY</code> when a key is sent and isn't one we issued.</p>
+
+<h2 id="product">GET /v1/products/{'{code}'}</h2>
+<p>
+	One code: its narrower codes, and the sale facts its rules use in any place or on any date, for
+	<a class="link" href="#facts"><code>facts</code></a> on a rate lookup. It answers for a Streamlined <code>sst.NNNNN</code>
+	code too. Not charged, and not counted against the lookup limits.
+</p>
+<ProductTryIt />
+<table>
+	<thead><tr><th>Name</th><th>Description</th></tr></thead>
+	<tbody>
+		<tr><td><code>code</code></td><td>In the path: a named code from <a class="link" href="#products"><code>/v1/products</code></a>, or <code>sst.NNNNN</code>.</td></tr>
+	</tbody>
+</table>
+<pre><code>{PRODUCT}</code></pre>
+<table>
+	<thead><tr><th>Field</th><th>Description</th></tr></thead>
+	<tbody>
+		<tr><td><code>code</code>, <code>description</code>, <code>sstReference</code></td><td>As in the list.</td></tr>
+		<tr><td><code>subcodes</code></td><td>The narrower codes under this one, each with its own rules and facts: <code>food.prepared</code> lists <code>food.prepared.hot</code>, <code>food.prepared.dine_in</code> and five more.</td></tr>
+		<tr>
+			<td><code>facts</code></td>
+			<td>
+				Every fact the code's rules turn on somewhere, keyed <code>group.field</code> (<code>buyer.use</code>): its
+				<code>question</code>, its <code>type</code> (<code>boolean</code> or <code>enum</code>) and, for an enum, its
+				<code>values</code>. All optional; a given place and date uses some or none of them. <code>{'{}'}</code> when no rule
+				does. Send them on <code>/v1/rate</code> as <code>facts={'{"buyer":{"use":"business"}}'}</code>.
+			</td>
+		</tr>
+	</tbody>
+</table>
+<pre><code>{PRODUCT_SST}</code></pre>
+<table>
+	<thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead>
+	<tbody>
+		<tr><td>400</td><td><code>BAD_REQUEST</code></td><td>Not a code: <code>{PRODUCT_ERROR}</code></td></tr>
+		<tr><td>401</td><td><code>INVALID_API_KEY</code></td><td>The key isn't one we issued.</td></tr>
 	</tbody>
 </table>
 
@@ -366,6 +628,17 @@ else sendElsewhere();                                   // not_researched: never
 	<a class="link" href="{GITHUB}#quick-start" target="_blank" rel="noopener">run the API yourself</a>.
 </p>
 <TryIt path="/v1/coverage" />
+<p>
+	Each state's <code>taxabilityCodes</code> are the named codes with a researched rule there today; any other code answers
+	<code>not_researched</code>.
+</p>
+
+<h2 id="openapi">GET /v1/openapi.json</h2>
+<p>
+	The API as an <a class="link" href="https://api.opentaxrate.com/v1/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1 document</a>,
+	generated from the same schemas the server validates with: every endpoint above, its parameters, answers and errors. Use it
+	to generate a client or import the API into Postman. No key needed.
+</p>
 
 <style>
 	.group td {

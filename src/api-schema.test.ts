@@ -5,6 +5,7 @@
  * statewide state answers without one.
  */
 import { describe, expect, it } from "vitest";
+import { DOCS_NAV, type DocsLink } from "../client/src/lib/docs/nav.js";
 import { AddressRateSchema, ErrorSchema } from "./api-schema.js";
 
 const { app } = await import("./server.js");
@@ -30,6 +31,17 @@ describe("/v1/openapi.json", () => {
     // Named codes only: Streamlined sst.NNNNN codes are accepted but not enumerated.
     expect(JSON.stringify(spec)).not.toMatch(/sst\.\d/);
   });
+});
+
+// The docs sidebar names every public route, so the reference can't fall
+// behind the spec: a new route fails here until /docs documents it.
+it("lists every route in the spec in the docs navigation", async () => {
+  const spec = await (await app.request("/v1/openapi.json")).json();
+  const flat = (links: DocsLink[]): string[] => links.flatMap((l) => [l.title, ...flat(l.links ?? [])]);
+  const titles = flat(DOCS_NAV.flatMap((g) => g.links));
+  const routes = Object.entries(spec.paths as Record<string, object>).flatMap(([path, ops]) => Object.keys(ops).map((m) => `${m.toUpperCase()} ${path}`));
+  expect(routes.length).toBeGreaterThan(0);
+  for (const route of [...routes, "GET /v1/openapi.json"]) expect(titles, route).toContain(route);
 });
 
 describe("answers fit the spec", () => {
