@@ -1,5 +1,19 @@
 [
   {
+    "tag": "data-2026-12-17-outcomes",
+    "published": "2026-12-17",
+    "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-17-outcomes",
+    "dump": {
+      "name": "opentaxrate-2026-12-17.dump",
+      "bytes": 741676903
+    },
+    "changes": [
+      "The API now shows a question and potential rates when a sale depends on details such as business use or delivery method. Each priced outcome includes a label and an ID for display.",
+      "For a single product code, send known facts as a JSON object in the facts query parameter. An outcome can provide one set of facts or several alternatives under anyOf. The item rate stays null until the applicable taxes are settled.",
+      "This release adds structured decisions to 706 conditional rules. The general rates, address ranges and boundaries are unchanged from data-2026-12-17."
+    ]
+  },
+  {
     "tag": "data-2026-12-17",
     "published": "2026-12-17",
     "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-17",
