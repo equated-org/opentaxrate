@@ -601,7 +601,7 @@
     "summary": "SaaS is a taxable digital product at 6% unless bought solely for commercial use in an enterprise computer system.",
     "conditions": [
       {
-        "resolve": {"kind": "facts", "match": [{"enterpriseSystem": false}]},
+        "resolve": {"kind": "facts", "match": [{"enterpriseSystem": false}, {"use": "personal"}]},
         "when": "Bought for individual (non-commercial) use, or for commercial use outside an enterprise computer system (single-user, standalone)",
         "treatment": "taxable"
       },

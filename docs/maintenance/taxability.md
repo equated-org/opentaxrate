@@ -288,6 +288,12 @@ A selection asserts the whole description. Leave it unanswered if none
 fits or several might fit. Review each label against the source before
 enabling a choice. A missing rate must stay open.
 
+Check that each predicate establishes every requirement in the quoted
+source. For example, a shipping-only charge and separate itemization are
+distinct facts. Exercise each missing requirement separately. Keep rates
+on portions of a price out of single-selection prompts, including when
+the caller starts with a broader product code.
+
 Check the [public outcomes](../context/api.html#facts) for a code lookup.
 Keep every qualifier in `when`. Check that each advertised fact set selects
 the displayed rate, including alternatives in `anyOf`. For independent taxes

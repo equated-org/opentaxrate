@@ -136,3 +136,47 @@ it("isolates cached facts and normalizes field order", () => {
   expect(key).not.toBe(answerKey({ ...q, facts: { use: "personal" } }, []));
   expect(key).not.toBe(answerKey(q, []));
 });
+
+it("requires separately stated transportation for the Nevada delivery exemption", () => {
+  const lookup = (facts = {}) => taxabilityByCode(place("NV"), ["delivery.taxable_goods"], date, rules, facts)["delivery.taxable_goods"];
+  const transport = { deliveryCharge: "transportation_only" };
+  expect(lookup(transport).rate).toBeNull();
+  expect(lookup({ ...transport, deliverySeparatelyStated: false }).rate).toBeNull();
+  expect(lookup({ ...transport, deliverySeparatelyStated: true }).rate).toBe(0);
+  expect(lookup({ deliveryCharge: "includes_handling_or_packing" }).rate).toBe(0.06);
+  expect(lookup().outcomes![0].facts).toEqual({ ...transport, deliverySeparatelyStated: true });
+});
+
+it("does not offer portions of a clothing price as a single selection", () => {
+  const broad = taxabilityByCode(place("MA"), ["clothing"], date, rules).clothing;
+  expect(broad.rate).toBeNull();
+  expect(broad.outcomes?.filter(o => o.code === "clothing.other").length).toBeGreaterThan(1);
+  expect(broad.question).toBeUndefined();
+});
+
+it("accepts narrower facts already covered by the dated rule", () => {
+  for (const code of ["food.prepared.hot", "food.prepared.bakery"] as const) {
+    const result = taxabilityWithFacts(place("OH"), code, date, rules, { facts: { consumption: "home" } });
+    expect(result.answer.rate).toBe(0);
+  }
+  const personal = { facts: { use: "personal" as const } };
+  expect(taxabilityWithFacts(place("MD"), "software.saas", "2025-06-30", rules, personal).answer.rate).toBe(0.06);
+  expect(taxabilityWithFacts(place("MD"), "software.saas", "2025-07-01", rules, personal).answer.rate).toBeNull();
+});
+
+it("never drops a required tax from independent previews after a fact excludes all its cases", () => {
+  const row = rows.find(r => r.tax === "CT" && r.code === "software.saas" && r.treatment === "conditional")!;
+  const local: Rule = { ...row, tax: "CT:local", conditions: [
+    { when: "Small seller", treatment: "exempt", resolve: { kind: "choice", topic: "service" } },
+    { when: "Large seller", treatment: "taxable", resolve: { kind: "choice", topic: "service" } },
+  ] };
+  const ct = place("CT");
+  const parts = [...ct.parts, { ...ct.parts[0], kind: "city" as const, code: "city" }];
+  const set = ruleSet([row, local]);
+  const input = { state: "CT", parts };
+  expect(taxabilityWithFacts(input, row.code, date, set).answer.independent).toBe(true);
+  const mixed = taxabilityWithFacts(input, row.code, date, set, { facts: { use: "mixed" } }).answer;
+  expect(mixed.rate).toBeNull();
+  expect(mixed.outcomes).toBeUndefined();
+  expect(mixed.independent).toBeUndefined();
+});

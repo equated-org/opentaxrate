@@ -16,7 +16,7 @@ export const saleFacts = z.strictObject({
   deliveryOptional: z.boolean(),
   deliverySeparatelyStated: z.boolean(),
   deliveryChargeBeforeTitle: z.boolean(),
-  includesHandlingOrPacking: z.boolean(),
+  deliveryCharge: z.enum(["transportation_only", "includes_handling_or_packing"]),
   diaper: z.enum(["disposable", "reusable_cloth"]),
   lessorPaidPurchaseTax: z.boolean(),
   programmingSeparatelyStated: z.boolean(),

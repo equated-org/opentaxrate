@@ -67,12 +67,12 @@
   "summary": "A separately stated transportation, shipping or postage charge for taxable goods is not taxed in Nevada; handling, crating or packing charges are taxed even if separately stated.",
   "conditions": [
    {
-    "resolve": {"kind": "facts", "match": [{"includesHandlingOrPacking": false}]},
-    "when": "The charge is only for transportation, shipping or postage",
+    "resolve": {"kind": "facts", "match": [{"deliveryCharge": "transportation_only", "deliverySeparatelyStated": true}]},
+    "when": "The charge is separately stated and only for transportation, shipping or postage",
     "treatment": "exempt"
    },
    {
-    "resolve": {"kind": "facts", "match": [{"includesHandlingOrPacking": true}]},
+    "resolve": {"kind": "facts", "match": [{"deliveryCharge": "includes_handling_or_packing"}]},
     "when": "The charge is, or includes, handling, packaging, crating or packing (e.g. 'shipping and handling')",
     "treatment": "taxable"
    }

@@ -295,7 +295,7 @@
         "treatment": "taxable"
       },
       {
-        "resolve": {"kind": "facts", "match": [{"consumption": "off_premises"}]},
+        "resolve": {"kind": "facts", "match": [{"consumption": "off_premises"}, {"consumption": "home"}]},
         "when": "Sold for consumption off the premises",
         "treatment": "exempt"
       }
@@ -433,7 +433,7 @@
         "treatment": "taxable"
       },
       {
-        "resolve": {"kind": "facts", "match": [{"consumption": "off_premises"}]},
+        "resolve": {"kind": "facts", "match": [{"consumption": "off_premises"}, {"consumption": "home"}]},
         "when": "Sold to go, through a drive-through or delivered, for consumption off the premises",
         "treatment": "exempt"
       }
