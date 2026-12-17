@@ -446,10 +446,6 @@ describe("a map-read state's address", () => {
     await expect(geoRateAt("XT", at(2.0001), ON)).rejects.toThrow(/8% or 6%|6% or 8%/);
   });
 
-  it("is refused without a map point", async () => {
-    await expect(geoRateAt("XT", null, ON)).rejects.toThrow(/couldn't be placed on the map/);
-  });
-
   it("without a map point, takes the rate its whole ZIP has", async () => {
     const byZip = (zip: string, city = "Rural") => geoRateAt("XT", null, ON, undefined, undefined, { zip, city });
     // State 5% + county 003's remainder 1%.

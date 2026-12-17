@@ -12,13 +12,13 @@ docker compose run --rm refresh          # all states
 docker compose run --rm refresh OH TX WA # selected states
 ```
 
-Refresh saves downloads and local inputs in [`artifacts/raw-sources/`](#raw-sources-and-backups)
-(`/artifacts/raw-sources/` in Docker). Mount any custom Docker paths.
+Refresh saves downloads and local inputs in [`artifacts/evidence/raw/`](#raw-sources-and-backups)
+(`/artifacts/evidence/raw/` in Docker). Mount any custom Docker paths.
 
 | Task | Option |
 | --- | --- |
 | Read local files | `--dir DIR` |
-| Change the parent of `raw-sources/` | `--download-dir DIR` or `OPENTAXRATE_DOWNLOAD_DIR` |
+| Change the parent of `evidence/raw/` | `--download-dir DIR` or `OPENTAXRATE_DOWNLOAD_DIR` |
 | Reload existing sources and outlines | `--force` |
 | Limit SST and Missouri history | `OPENTAXRATE_HISTORY_FROM=2024-01-01` |
 
@@ -138,11 +138,11 @@ Under `artifacts/`, each backed-up group has a restic tag in the private R2 buck
 
 | Directory | Contents | Tag |
 | --- | --- | --- |
-| `raw-sources/` | Agency files, responses and citations | `sources` |
+| `evidence/raw/` | Agency files, responses and citations | `sources` |
 | `taxability-rules/` | Reviewed rules, area mappings and watch list | `policy` |
 | `taxability-research/` | Examples, holdouts and analysis scripts | `research` |
 | `bench/`, `tuning/` | Benchmarks, recorded answers and results | `bench` |
-| `evidence-text/`, `cache/` | Extracted text and file hashes | Local only |
+| `evidence/text/`, `evidence/cache/` | Extracted text and file hashes | Local only |
 | `maintenance/`, `design/` | Run history and design work | Local only |
 
 <details>
@@ -156,7 +156,7 @@ Keep paths inside the raw archive unchanged.
 
 ## Raw sources and backups
 
-`raw-sources/` stores captures by URL. Each query or POST has its own folder
+`evidence/raw/` stores captures by URL. Each query or POST has its own folder
 with `url.txt`. See `previous/` for older copies and `manifest.jsonl` for fetch
 dates, paths and hashes. Archive issues are listed in `KNOWN-BAD.md`,
 `UNINDEXED.md` and `GAPS.md`.
@@ -217,7 +217,7 @@ Ingest links each quote to the newest matching capture at
 `/sha256/<hash>?view=text#q-<id>`. The ID uses the first ten hex digits of
 the quote's SHA-256.
 
-- **Text** comes from the archived file. Extracts live in `artifacts/evidence-text/<sha256>.json`.
+- **Text** comes from the archived file. Extracts live in `artifacts/evidence/text/<sha256>.json`.
 - **Highlights** use the same matching rules as citation checks. Overlapping
   quotes share a highlight and keep separate anchors.
 - **Web pages** can hide navigation when two models agree on the content

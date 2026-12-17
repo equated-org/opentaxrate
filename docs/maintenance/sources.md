@@ -34,7 +34,7 @@ A response's `source` names the data used; `match` describes the lookup method. 
 | Sources found but not loaded, and why | `SOURCE_ACQUISITION_GAPS` in `src/ingest/supplemental-sources.ts` | none |
 | Official answers used to check the data | the labellers in `artifacts/bench/oracles` and `artifacts/bench/reference` (see [bench-refresh.md](bench-refresh.md)) | the bench |
 
-Every input a refresh reads is archived under `artifacts/raw-sources/`
+Every input a refresh reads is archived under `artifacts/evidence/raw/`
 (see [data maintenance](../data.md#raw-sources-and-backups)).
 
 ## Watch list

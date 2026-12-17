@@ -223,9 +223,9 @@ backup() {
   fi
   [ -n "${OPENTAXRATE_RESTIC_PASSWORD:-}" ] && [ -n "${R2_ACCOUNT_ID:-}" ] ||
     die "Backing up needs R2_ACCOUNT_ID, an R2 access key and OPENTAXRATE_RESTIC_PASSWORD: in the environment, KEYS_ENV, or through OPENTAXRATE_SECRETS_RUN (docs/data.md#backups)."
-  [ -d artifacts/raw-sources ] || die "No artifacts/raw-sources here to back up."
+  [ -d artifacts/evidence/raw ] || die "No artifacts/evidence/raw here to back up."
   BACKUP_TAG=policy scripts/backup-sources.sh artifacts/taxability-rules >&2 || die "Backing up reviewed taxability failed."
-  scripts/backup-sources.sh artifacts/raw-sources >&2 || die "Backing up artifacts/raw-sources failed."
+  scripts/backup-sources.sh artifacts/evidence/raw >&2 || die "Backing up artifacts/evidence/raw failed."
   BACKUP_TAG=research scripts/backup-sources.sh artifacts/taxability-research >&2 || die "Backing up taxability research failed."
   set --
   for d in artifacts/bench artifacts/tuning; do [ -d "$d" ] && set -- "$@" "$d"; done
@@ -542,7 +542,7 @@ maintain() {
       DATABASE_URL=$url pnpm -s bench regions >> "$out" 2>&1 || die "Regional replay failed: $out"
       npx tsx src/cli.ts taxability verify --since "$dir/policy-before" >> "$out" 2>&1 ||
         { cat "$out" >&2; die "A changed rule's citation doesn't check: $out."; }
-      pnpm -s vitest run test/tax-decisions.test.ts test/taxability.test.ts test/product-matrix.test.ts test/item-exceptions.test.ts test/health-products.test.ts test/dated-rates.test.ts >> "$out" 2>&1 || { tail -20 "$out" >&2; die "Taxability regression tests failed."; }
+      pnpm -s vitest run src/taxability/index.test.ts src/taxability/matrix.test.ts test/dated-rates.test.ts >> "$out" 2>&1 || { tail -20 "$out" >&2; die "Taxability regression tests failed."; }
       # One scoring: the case set's fingerprint and every wrong case's id.
       gate=$(DATABASE_URL=$url scripts/bench taxability --gate) || die "The taxability benchmark didn't score."
       now=$(echo "$gate" | cut -d' ' -f3- | wc -w)

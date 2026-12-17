@@ -6,7 +6,7 @@ import { defineConfig } from "vitest/config";
 // write into the real artifacts/raw-sources.
 export default defineConfig({
   test: {
-    include: ["test/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "test/**/*.test.ts", "evidence/**/*.test.ts", "scripts/**/*.test.ts"],
     env: { OPENTAXRATE_DOWNLOAD_DIR: path.join(tmpdir(), "opentaxrate-test-artifacts") },
   },
 });

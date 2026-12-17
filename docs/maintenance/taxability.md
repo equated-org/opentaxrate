@@ -218,7 +218,7 @@ pnpm rates maintain taxability     # artifacts/maintenance/<run>/taxability/sour
 ```
 
 Every cited page and every watched page is downloaded again and filed in
-`artifacts/raw-sources/` (a changed page keeps its older copy in `previous/`).
+`artifacts/evidence/raw/` (a changed page keeps its older copy in `previous/`).
 A dated Wayback Machine snapshot never changes, so it is read from the
 archive instead; a dropped connection is retried twice before a page
 counts as failed.
@@ -334,7 +334,7 @@ rate when the caller selects a state case.
 When adding a fact or topic, update the prompt or label in
 `src/taxability/outcomes.ts` and the strict schema in
 `src/taxability/decisions.ts` and add tests for each alternative, omissions,
-and contradictory or out-of-scope inputs in `test/tax-decisions.test.ts`.
+and contradictory or out-of-scope inputs in `src/taxability/index.test.ts`.
 Check the old and new dates and each affected tax group. Keep the source
 copy and its quote with the rule. Generated broad-code choices come from
 the compiler. Narrow the product first. A rate table can also supply
@@ -359,7 +359,7 @@ to compare every stored condition with the reviewed file and replay the
 decisions. It checks every rule changed since the run’s `policy-before` snapshot
 (`npx tsx src/cli.ts taxability verify --since "$dir/policy-before"`: each citation quotes its page, the page is
 archived, the quote is on it; a removed rule fails, for a person to
-approve), runs the regression suite including `test/tax-decisions.test.ts`, and scores the benchmark against
+approve), runs the regression suite including `src/taxability/index.test.ts`, and scores the benchmark against
 the accepted run's: the wrong count can't rise, and no case may be newly
 wrong (`taxability score --gate` lists the wrong ids with a fingerprint of
 the case set; the accepted run's line is `taxability-wrong:`). If the cases

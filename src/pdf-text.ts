@@ -5,7 +5,7 @@
  * so the evidence archive shows this text beside the PDF, where a link can
  * open at the quote; the PDF stays the evidence.
  *
- * Kept by the PDF's SHA-256 in artifacts/evidence-text/<sha256>.json
+ * Kept by the PDF's SHA-256 in artifacts/evidence/text/<sha256>.json
  * (derived, and made again from the PDF at will) and in the evidence
  * bucket as text/<sha256>.json. Beside it, machine-made readings that are
  * never evidence and never checked against (docs/data.md#evidence):
@@ -81,8 +81,8 @@ export interface TextCrop {
   answers: Array<{ model: string; firstLine?: number; lastLine?: number; unusable?: string }>;
 }
 
-/** Where extracted texts are kept: beside artifacts/raw-sources. */
-export const textDir = () => path.join(path.dirname(sourcesRoot()), "evidence-text");
+/** Where extracted texts are kept: beside artifacts/evidence/raw. */
+export const textDir = () => path.join(path.dirname(sourcesRoot()), "text");
 
 const isPdf = (bytes: Uint8Array) => Buffer.from(bytes.subarray(0, 1024)).toString("latin1").includes("%PDF-");
 

@@ -12,3 +12,13 @@ pnpm refresh OH
 pnpm test
 pnpm dev
 ```
+
+## Tests
+
+A test that needs no database sits beside its module, one file per module and named for it: `src/taxability/index.test.ts`, `src/geocoding/providers/providers.test.ts`. A test that loads fixture rows lives in `test/`, grouped by engine (`map-engine`, `range-engine`, `address-rates`) or feature, and refuses to run unless the database name ends in `_test`:
+
+```bash
+docker compose exec db createdb -U opentaxrate opentaxrate_test
+DATABASE_URL=postgres://opentaxrate:opentaxrate@localhost:5433/opentaxrate_test pnpm migrate
+DATABASE_URL=postgres://opentaxrate:opentaxrate@localhost:5433/opentaxrate_test pnpm test
+```

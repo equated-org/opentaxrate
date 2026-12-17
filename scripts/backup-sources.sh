@@ -25,7 +25,7 @@ if [ "${1:-}" = --restore ]; then
   restic restore "${3:-latest}" --tag "${BACKUP_TAG:-sources}" --target "$target"
   exit
 fi
-[ $# -gt 0 ] || set -- artifacts/raw-sources
+[ $# -gt 0 ] || set -- artifacts/evidence/raw
 for dir in "$@"; do [ -d "$dir" ] || { echo "No folder at $dir" >&2; exit 1; }; done
 
 restic cat config > /dev/null 2>&1 || restic init

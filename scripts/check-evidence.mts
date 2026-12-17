@@ -54,7 +54,7 @@ const repo = path.resolve(import.meta.dirname, "..");
 const root = sourcesRoot();
 // The benchmark cases sit beside the sources, under the same artifacts
 // folder (OPENTAXRATE_DOWNLOAD_DIR, else artifacts/).
-const artifacts = path.dirname(root);
+const artifacts = path.dirname(path.dirname(root));
 const publicCheck = process.argv.includes("--public");
 
 interface Check {
@@ -197,7 +197,7 @@ for (const e of manifest) {
 }
 
 // 7: every file is in the manifest.
-const indexed = check("7. every file in artifacts/raw-sources is in the manifest");
+const indexed = check("7. every file in artifacts/evidence/raw is in the manifest");
 const unindexedListed = existsSync(path.join(root, "UNINDEXED.md")) ? readFileSync(path.join(root, "UNINDEXED.md"), "utf8") : "";
 const manifestHashes = new Set(manifest.map((e) => e.sha256));
 for (const [rel, h] of hashes.hashOf) {

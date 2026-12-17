@@ -293,7 +293,7 @@
 <ol>
 <li>Write <code>src/ingest/states/&lt;state&gt;.ts</code> exporting a <code>GeoState</code>, with <code>stateTable</code> if its rates follow Census names or FIPS.</li>
 <li>Give every row a type from the table above; dates as ISO, open end <code>9999-12-31</code>.</li>
-<li>Add it to <code>GEO_STATES</code> in <code>ingest/states/index.ts</code>, which makes <code>refreshAddressRates</code> load its data and its TIGER outlines, and to <code>MAP_STATES</code> in <code>src/coverage.ts</code>, which makes <code>addressRates</code> route it to the map and lists it in <code>/v1/coverage</code>. <code>test/coverage.test.ts</code> fails if the two lists differ.</li>
+<li>Add it to <code>GEO_STATES</code> in <code>ingest/states/index.ts</code>, which makes <code>refreshAddressRates</code> load its data and its TIGER outlines, and to <code>MAP_STATES</code> in <code>src/coverage.ts</code>, which makes <code>addressRates</code> route it to the map and lists it in <code>/v1/coverage</code>. <code>src/coverage.test.ts</code> fails if the two lists differ.</li>
 <li>Run <code>refresh &lt;ST&gt;</code> and check known addresses with <code>check --cases</code>.</li>
 <li>Update this note and <a href="../state-coverage.html">../state-coverage.html</a>.</li>
 </ol>

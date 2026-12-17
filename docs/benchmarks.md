@@ -142,7 +142,7 @@ the private evals in the local artifacts directory with the same checked-in rule
 The last tests the imported rules in the selected database and prints the case
 fingerprint and IDs of wrong answers. Compare it with the second command with
 `--gate` added. Keep the local examples separate so the private fingerprint
-stays comparable. Run `pnpm test test/product-matrix.test.ts` to assert the
+stays comparable. Run `pnpm test src/taxability/matrix.test.ts` to assert the
 individual expected answers and refusals.
 
 For the full rule replay and additional cited examples, run

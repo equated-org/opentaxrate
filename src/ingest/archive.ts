@@ -3,13 +3,13 @@
  * from, kept so any load can be rebuilt and checked later, and so a file is
  * downloaded once. Nothing else goes here.
  *
- *   artifacts/raw-sources/<host>/<path>/<file>           the newest copy, where its URL says
- *   artifacts/raw-sources/<host>/<path>/<query id>/...   one per query or POST to that path,
+ *   artifacts/evidence/raw/<host>/<path>/<file>           the newest copy, where its URL says
+ *   artifacts/evidence/raw/<host>/<path>/<query id>/...   one per query or POST to that path,
  *                                                    with url.txt saying what was asked
  *   .../previous/<date>-<id>-<file>                  older contents, when they changed
- *   artifacts/raw-sources/manifest.jsonl                 one line per fetch
- *   artifacts/raw-sources/KNOWN-BAD.md, UNINDEXED.md     kept files that aren't their page; files no line names
- *   artifacts/raw-sources/GAPS.md                        inputs known of but not obtained, and what was searched
+ *   artifacts/evidence/raw/manifest.jsonl                 one line per fetch
+ *   artifacts/evidence/raw/KNOWN-BAD.md, UNINDEXED.md     kept files that aren't their page; files no line names
+ *   artifacts/evidence/raw/GAPS.md                        inputs known of but not obtained, and what was searched
  *
  * Files read from a local folder (--dir) are copied in under the URL they
  * would have come from. A file is read back instead of downloaded again
@@ -33,9 +33,9 @@ interface Request {
 /** The request's method: as given, else POST with a body and GET without. */
 const requestMethod = (request: Request) => (request.method ? request.method.toUpperCase() : request.body === undefined ? "GET" : "POST");
 
-/** artifacts/raw-sources, or raw-sources/ under OPENTAXRATE_DOWNLOAD_DIR. */
+/** artifacts/evidence/raw, or evidence/raw/ under OPENTAXRATE_DOWNLOAD_DIR. */
 export const sourcesRoot = () =>
-  path.join(process.env.OPENTAXRATE_DOWNLOAD_DIR || path.join(process.cwd(), "artifacts"), "raw-sources");
+  path.join(process.env.OPENTAXRATE_DOWNLOAD_DIR || path.join(process.cwd(), "artifacts"), "evidence", "raw");
 
 /** A path segment safe on any disk. */
 const safe = (segment: string) => {
