@@ -12,7 +12,7 @@ Do these in order. Make at most one change per run.
 2. Check Nominatim's data is under 3 days old (`/status?format=json`, `data_updated`). Nominatim updates itself (`UPDATE_MODE=continuous`); if it's behind, read `/var/log/replication.log` in the container and report why. Don't run replication yourself.
 3. If the `Last-Modified` of GraphHopper's US Photon dump differs from the one recorded in `notes.md`, swap it in as the guide's Photon section describes, keeping the old database until the new one answers the test search, then record the new value. (Photon's `import_date` is GraphHopper's data date, not the dump's, so don't compare against it.)
 4. From October to December, if nominatim.org has a newer `tigerYYYY-nominatim-preprocessed.csv.tar.gz` than the release recorded in `notes.md`, load it as the guide describes.
-5. Check `refresh-state.json` and `logs/refresh.log`: monthly Pelias refreshes must cover every US/Canada source, and unfinished cycles should advance through the daily refresh job. Report overdue dates, FAILED/BLOCKED stages, or a missing daily cron entry. Leave rebuilds and cutovers to `refresh.md`.
+5. Check `refresh-state.json` and `logs/refresh.log`: Pelias refreshes are due every 14 days from the last verified full import and must cover every US/Canada source in `refresh.md`, and unfinished cycles should advance through the daily refresh job. Flag missing feeds, deadlines beyond 14 days, overdue dates, FAILED/BLOCKED stages, or a missing daily cron entry. Leave rebuilds and cutovers to `refresh.md`.
 
 Never touch other containers or services on this machine, and never delete data the guide doesn't say to delete. If something needs a decision, stop and say so.
 
