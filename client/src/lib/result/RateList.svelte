@@ -1,9 +1,11 @@
 <script lang="ts">
-	import { saleRates, type AddressRate, type Trace } from '$lib/api';
+	import { saleRates, type AddressRate, type Facts, type SaleChange, type Trace } from '$lib/api';
 	import RateBar from '$lib/pixel/RateBar.svelte';
 	import Actions from './Actions.svelte';
+	import SaleQuestions from './SaleQuestions.svelte';
 	import Taxability from './Taxability.svelte';
 	import { howPlaced, MATCH_SHORT, partRows, pct, regionEditions, regionRows } from './format';
+	import { broader, pickedRate, stepFor, type Picks } from './refine';
 	import { isProvince } from '$lib/states';
 	import { codeName, isCode } from '$lib/codes';
 
@@ -14,10 +16,14 @@
 		raw: unknown;
 		/** A picture of a result (the landing's showcase): no buttons, no ids. */
 		preview?: boolean;
-		/** Ask again with a narrower code a conditional answer names. */
-		onpick?: (code: string) => void;
+		/** What this answer was asked with, beside its code. */
+		facts?: Facts;
+		site?: 'seller';
+		/** Ask again with more said about the sale; without it (a comparison)
+		 *  the page lists an open answer's cases instead of asking. */
+		onask?: (change: SaleChange) => void;
 	}
-	let { rate, trace, url, raw, preview = false, onpick }: Props = $props();
+	let { rate, trace, url, raw, preview = false, facts = {}, site, onask }: Props = $props();
 
 	const rows = $derived(partRows(rate, trace));
 	const locationIds = $derived(Object.entries(rate.locationIds ?? {}));
@@ -42,6 +48,12 @@
 		const named = isCode(code) ? code : t.interpreted?.code;
 		return { code, name: named ? codeName(named) : `“${code}”`, t, byPart, rates };
 	});
+	// What's picked on the page belongs to one answer: a new one starts over.
+	let picked = $state.raw<{ of: unknown; picks: Picks; other: boolean }>({ of: null, picks: {}, other: false });
+	const { picks, other } = $derived(picked.of === sale?.t ? picked : { picks: {}, other: false });
+	const step = $derived(sale && isCode(sale.code) ? stepFor(sale.t, sale.code, site, other) : null);
+	const settled = $derived(sale ? pickedRate(sale.t, step, picks) : null);
+	const asking = $derived(!!onask && !!step);
 	/** What one part does to the named sale, in a few words. */
 	function applies(partCode: string): { label: string; on: boolean } | null {
 		const g = sale?.byPart.get(partCode);
@@ -81,9 +93,11 @@
 			<p class="rate-big mt-1 flex flex-wrap items-baseline gap-x-3 leading-none font-semibold tracking-[-0.04em] text-[var(--text)]">
 				{#if t.treatment === 'not_taxed'}
 					<span class="text-[40px]">Not taxed</span><span class="font-num text-[40px] text-[var(--text-muted)]">0%</span>
-				{:else if t.treatment === 'conditional'}
+				{:else if settled !== null}
+					<span class="font-num text-[52px]">{pct(settled)}</span>
+				{:else if asking || t.treatment === 'conditional'}
 					<span class="text-[40px]">Depends</span>
-					{#if sale.rates.length}<span class="font-num text-[40px] text-[var(--text-muted)]">{sale.rates.map((r) => pct(r)).join(' or ')}</span>{/if}
+					{#if sale.rates.length && step?.kind !== 'code'}<span class="font-num text-[40px] text-[var(--text-muted)]">{sale.rates.length > 2 ? `${pct(sale.rates.at(-1)!)} to ${pct(sale.rates[0])}` : sale.rates.map((r) => pct(r)).join(' or ')}</span>{/if}
 				{:else if t.treatment === 'not_researched'}
 					<span class="text-[40px]">Not researched</span>
 				{:else}
@@ -91,7 +105,11 @@
 					{#if t.treatment === 'partial'}<span class="text-[22px] tracking-normal text-[var(--text-muted)]">partly taxed</span>{/if}
 				{/if}
 			</p>
-			{#if t.treatment === 'not_researched'}
+			{#if settled !== null}
+				<p class="mt-2 text-sm text-[var(--text-2)]">For the answers picked below.</p>
+			{:else if asking}
+				<p class="mt-2 text-sm text-[var(--text-2)]">Answer below to get the rate for this sale.</p>
+			{:else if t.treatment === 'not_researched'}
 				<p class="mt-2 text-sm text-[var(--text-2)]">No rule for this sale here yet. Don't charge the general rate below for it.</p>
 			{:else if t.treatment === 'conditional'}
 				<p class="mt-2 text-sm text-[var(--text-2)]">It turns on a fact about the sale; each case is below.</p>
@@ -117,8 +135,26 @@
 			.map((r) => ({ rate: r.rate, color: r.color, label: `${r.name} ${pct(r.rate)}` }))}
 	/>
 
+	{#if onask && sale && isCode(sale.code) && (step || site || Object.keys(facts).length || broader(sale.code))}
+		{#key sale.t}
+		<SaleQuestions
+			t={sale.t}
+			code={sale.code}
+			{step}
+			parts={rate.parts}
+			{facts}
+			{site}
+			{picks}
+			{other}
+			onpick={(next) => (picked = { of: sale.t, picks: next, other })}
+			onother={(next) => (picked = { of: sale.t, picks: {}, other: next })}
+			{onask}
+		/>
+		{/key}
+	{/if}
+
 	{#if rate.taxability && Object.keys(rate.taxability).length}
-		<Taxability taxability={rate.taxability} {date} parts={rate.parts} {preview} {onpick} headline={!sale} />
+		<Taxability taxability={rate.taxability} {date} parts={rate.parts} {preview} onpick={onask && ((code) => onask({ code }))} headline={!sale} {asking} />
 	{/if}
 
 	<ul class="-mt-2 divide-y divide-[var(--border)] border-y border-[var(--border)]">

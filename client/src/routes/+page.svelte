@@ -9,7 +9,7 @@
 	import { goto, pushState } from '$app/navigation';
 	import { onMount, untrack } from 'svelte';
 	import { ACCOUNTS, seemsSignedIn } from '$lib/accounts';
-	import { lookUp, type LookupResult } from '$lib/api';
+	import { factsParam, lookUp, readFacts, type Facts, type LookupResult, type SaleChange } from '$lib/api';
 	import { EXAMPLES, GITHUB, SAME_ZIP } from '$lib/examples';
 	import AccuracySummary from '$lib/landing/AccuracySummary.svelte';
 	import Compare from '$lib/result/Compare.svelte';
@@ -39,6 +39,9 @@
 	let text = $state('');
 	/** What was sold (&code=); empty for the general rate alone. */
 	let code = $state('');
+	/** What else was said about the sale (&site=, &facts=), beside its code. */
+	let site = $state<'seller' | undefined>();
+	let facts = $state.raw<Facts>({});
 	let loading = $state(false);
 	let result = $state<LookupResult | null>(null);
 	let shown = $state<Suggestion | null>(null);
@@ -50,13 +53,13 @@
 	let controller: AbortController | undefined;
 	let mapModule = $state.raw<Promise<typeof import('$lib/result/TaxMap.svelte')>>();
 
-	/** What a URL asks for: its addresses and code; null with no ?q=. A
+	/** What a URL asks for: its addresses and sale; null with no ?q=. A
 	 *  change in any of them, back/forward included, is a new lookup. */
 	function lookupKey(url: URL): string | null {
 		const q = url.searchParams.get('q');
 		if (!q) return null;
 		const linked = url.searchParams.get('code') ?? '';
-		return [isCode(linked) ? linked : '', q, ...url.searchParams.getAll('vs').slice(0, 2)].join('\n');
+		return [isCode(linked) ? linked : '', url.searchParams.get('site') ?? '', url.searchParams.get('facts') ?? '', q, ...url.searchParams.getAll('vs').slice(0, 2)].join('\n');
 	}
 
 	const fixture = () => (import.meta.env.DEV ? page.url.searchParams.get('fixture') : null);
@@ -79,7 +82,7 @@
 				return;
 			}
 			const r = await lookUp(
-				{ state: target.state, street: target.street, city: target.city, zip: target.zip, code: code || undefined },
+				{ state: target.state, street: target.street, city: target.city, zip: target.zip, code: code || undefined, site, facts },
 				c.signal,
 				fixture()
 			);
@@ -138,6 +141,7 @@
 	}
 
 	function openPair(list: Suggestion[]) {
+		forget();
 		const labels = list.map((s) => s.label);
 		const url = new URL(page.url);
 		url.searchParams.set('q', labels[0]);
@@ -154,6 +158,7 @@
 
 	function go(s: Suggestion) {
 		text = s.label;
+		forget();
 		const url = new URL(page.url);
 		url.searchParams.set('q', s.label);
 		url.searchParams.delete('vs');
@@ -176,6 +181,7 @@
 	}
 
 	function submit(q: string) {
+		forget();
 		const url = new URL(page.url);
 		url.searchParams.set('q', q);
 		url.searchParams.delete('vs');
@@ -189,10 +195,38 @@
 	function setCode(url: URL) {
 		if (code) url.searchParams.set('code', code);
 		else url.searchParams.delete('code');
+		if (code && site) url.searchParams.set('site', site);
+		else url.searchParams.delete('site');
+		if (code && Object.keys(facts).length) url.searchParams.set('facts', factsParam(facts));
+		else url.searchParams.delete('facts');
+	}
+
+	/** Answers about one sale don't carry to another address or item. */
+	function forget() {
+		site = undefined;
+		facts = {};
+	}
+
+	/** One more answer about the sale shown. A different kind of item drops
+	 *  the facts given for the last one; the seller's address still holds. */
+	function ask(change: SaleChange) {
+		if (change.code) {
+			code = change.code;
+			facts = {};
+		}
+		if ('site' in change) site = change.site;
+		if (change.facts)
+			facts = Object.fromEntries(Object.entries({ ...facts, ...change.facts }).filter((f): f is [string, string | boolean] => f[1] !== undefined));
+		relook();
 	}
 
 	/** A new code re-asks about the addresses shown, one or side by side. */
 	function pickCode() {
+		forget();
+		relook();
+	}
+
+	function relook() {
 		const url = new URL(page.url);
 		setCode(url);
 		activeQ = lookupKey(url);
@@ -228,6 +262,8 @@
 			return;
 		}
 		code = linked;
+		site = linked && url.searchParams.get('site') === 'seller' ? 'seller' : undefined;
+		facts = linked ? readFacts(url.searchParams.get('facts')) : {};
 		const key = lookupKey(url);
 		if (key === activeQ) return;
 		const q = url.searchParams.get('q');
@@ -251,6 +287,8 @@
 		const url = new URL(page.url);
 		url.searchParams.delete('q');
 		url.searchParams.delete('vs');
+		url.searchParams.delete('site');
+		url.searchParams.delete('facts');
 		pushState(url, {});
 		reset();
 	}
@@ -385,7 +423,7 @@
 			<div class="min-w-0">
 				{#if shown}<p class="mb-5 text-sm break-words text-[var(--text-muted)]">{shown.label}</p>{/if}
 				{#if result?.kind === 'rate'}
-					<RateList rate={result.rate} trace={result.trace} url={result.url} raw={result.raw} onpick={(c) => { code = c; pickCode(); }} />
+					<RateList rate={result.rate} trace={result.trace} url={result.url} raw={result.raw} site={result.query.site} facts={result.query.facts} onask={ask} />
 				{:else if result?.kind === 'refusal'}
 					<Refusal message={result.message} code={result.code} trace={result.trace} url={result.url} raw={result.raw} />
 				{:else if result?.kind === 'limited'}

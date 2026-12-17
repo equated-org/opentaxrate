@@ -10,8 +10,8 @@
 	import type { Taxability } from '$lib/api';
 	import { codeName, isCode } from '$lib/codes';
 	import { archivedOn, offline, offlineChecked } from '$lib/evidence';
-	import SaleChoices from './SaleChoices.svelte';
 	import { pct } from './format';
+	import { caseText, taxName } from './refine';
 
 	interface Props {
 		taxability: Record<string, Taxability>;
@@ -25,8 +25,11 @@
 		/** Show each code's verdict here; off when the page's headline already
 		 *  gives it (one code), leaving the cases, the rules and the sources. */
 		headline?: boolean;
+		/** The page is asking about the sale: its questions stand in for the
+		 *  list of cases, and the rules start closed. */
+		asking?: boolean;
 	}
-	let { taxability, date, parts, preview = false, onpick, headline = true }: Props = $props();
+	let { taxability, date, parts, preview = false, onpick, headline = true, asking = false }: Props = $props();
 
 	const HEADLINE: Record<Taxability['treatment'], string> = {
 		taxable: 'Taxed',
@@ -47,7 +50,6 @@
 
 	/** The archived copy in force on the answer's day, scrolled to the quote. */
 	const archived = (url: string, quote?: string) => archivedOn(url, date, quote);
-	const partName = (code: string) => parts.find((p) => p.code === code)?.name ?? code;
 	const docsHref = (code: string) => `/docs/taxability#${encodeURIComponent(code)}`;
 	const sure = (p: number) => `${Math.round(p * 100)}%`;
 	/** The facts a description can't settle (needs), in words. */
@@ -70,10 +72,10 @@
 		{@const read = t.interpreted}
 		{@const shownCode = isCode(code) ? code : (read?.code ?? null)}
 		<div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-			<p class="text-sm text-[var(--text-muted)]">
+			{#if !asking}<p class="text-sm text-[var(--text-muted)]">
 				{#if !isCode(code)}<span class="text-[var(--text-2)]">“{code}”</span>{#if headline && shownCode}<span> · {codeName(shownCode)}</span>{/if}{:else}{headline ? codeName(code) : 'Why'}{/if}
 				{#if shownCode}<a class="font-num ml-1 text-[12px] underline-offset-2 hover:underline" href={docsHref(shownCode)} title="What this code covers">{shownCode}</a>{/if}
-			</p>
+			</p>{/if}
 			{#if headline}
 				<p class="mt-1 flex items-baseline gap-3">
 					<span class="text-[22px] font-semibold tracking-[-0.02em] text-[var(--text)]">{HEADLINE[t.treatment]}</span>
@@ -131,47 +133,39 @@
 				</p>
 			{:else if t.treatment === 'conditional'}
 				{#if headline}<p class="mt-1 text-sm text-[var(--text-2)]">The answer turns on facts this code doesn't carry; each is listed below.</p>{/if}
-				{#if t.outcomes?.length && t.independent}
-					<p class="mt-2 text-[13px] text-[var(--text-2)]">
-						These taxes turn on their facts independently: pick one case for each tax. Each rate is that case plus the settled taxes.
-					</p>
-				{/if}
-				{#if !preview && t.outcomes?.length && !t.independent && t.outcomes.every(o => !o.code)}
-					{#key t}
-						<SaleChoices outcomes={t.outcomes} {code} />
-					{/key}
-				{:else if t.outcomes?.length}
+				{#if t.outcomes?.length && !asking}
+					{#if t.independent}
+						<p class="mt-2 text-[13px] text-[var(--text-2)]">
+							These taxes turn on their facts independently: pick one case for each tax. Each rate is that case plus the settled taxes.
+						</p>
+					{/if}
 					<ul class="mt-3 flex flex-col gap-1.5 text-sm">
 						{#each t.outcomes as o, j (j)}
 							<li class="flex items-baseline gap-3">
 								<span class="font-num w-14 shrink-0 font-semibold text-[var(--text)]">{pct(o.rate)}</span>
-								<span class="text-[var(--text-2)]">
-									{o.when}
-									{#if o.code && onpick}
-										<button type="button" class="link ml-1 text-[12.5px]" onclick={() => onpick(o.code!)}>use {codeName(o.code)}</button>
-									{/if}
-								</span>
+								<span class="text-[var(--text-2)]">{caseText(o)}</span>
 							</li>
 						{/each}
 					</ul>
 				{/if}
 			{/if}
 
+			{#snippet rules()}
 			<ul class="mt-3 flex flex-col gap-3">
 				{#each t.taxes as g, i (i)}
 					<li class="border-t border-[var(--border)] pt-3 text-sm">
 						<p class="text-[var(--text-muted)]">
-							{g.parts.map(partName).join(', ')}
+							{taxName(g, parts)}
 							<span class="ml-1">· {TREATMENT[g.treatment] ?? g.treatment}{g.rate !== null && g.treatment !== 'exempt' ? ` ${pct(g.rate)}` : ''}</span>
 						</p>
 						{#if g.rule}
-							<p class="mt-1 leading-relaxed text-[var(--text)]">{g.rule.summary}</p>
-							{#if g.rule.conditions.length && !(t.outcomes?.length && g.treatment === 'conditional')}
+							<p class="mt-1 leading-relaxed text-[var(--text)]">{g.rule.conditions.some((c) => c.code) ? 'Depends on which kind it is.' : g.rule.summary}</p>
+							{#if g.rule.conditions.length && (asking || !(t.outcomes?.length && g.treatment === 'conditional'))}
 								<ul class="mt-2 flex flex-col gap-1 text-[13px] text-[var(--text-2)]">
 									{#each g.rule.conditions as c, j (j)}
 										<li class="flex gap-2">
 											<span class="shrink-0 font-medium">{TREATMENT[c.treatment] ?? c.treatment}{c.rate !== undefined ? ` ${pct(c.rate)}` : c.rateClass ? ` (each part's ${c.rateClass} rate)` : ''}</span>
-											<span>{c.when}</span>
+											<span>{caseText(c)}</span>
 										</li>
 									{/each}
 								</ul>
@@ -210,6 +204,15 @@
 					</li>
 				{/each}
 			</ul>
+			{/snippet}
+			{#if asking}
+				<details>
+					<summary class="cursor-pointer text-sm text-[var(--text-muted)]">Rules and sources</summary>
+					{@render rules()}
+				</details>
+			{:else}
+				{@render rules()}
+			{/if}
 		</div>
 	{/each}
 </section>

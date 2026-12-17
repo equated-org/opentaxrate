@@ -98,6 +98,20 @@ export interface TaxabilityRule {
 	citations: Array<{ title: string; url: string; quote?: string; archived?: string; sha256?: string; page?: number }>;
 }
 
+/** A question about the sale the API reads an answer to in facts=. */
+export type FactDefinition = { question: string } & ({ type: 'boolean' } | { type: 'enum'; values: string[] });
+
+/** Answers to them, by the same "group.field" keys. */
+export type Facts = Record<string, string | boolean>;
+
+/** What a person changed about the sale. A key that's present replaces;
+ *  facts are merged, an undefined one taken back. */
+export interface SaleChange {
+	code?: string;
+	site?: 'seller';
+	facts?: Record<string, string | boolean | undefined>;
+}
+
 /** How one kind of sale is taxed at the address on the date. */
 export interface Taxability {
 	matrix?: { reference: number; version: string; mark: 'taxable' | 'exempt' | 'unspecified'; url: string };
@@ -123,6 +137,9 @@ export interface Taxability {
 	/** The undecided taxes turn on their facts independently: combine one
 	 *  outcome per tax. */
 	independent?: true;
+	/** Only with include=facts, when conditional: the typed facts that would
+	 *  settle it, keyed as facts= takes them ("buyer.use"). */
+	neededFacts?: Record<string, FactDefinition>;
 	/** Only with describe=: how the text was read. A model picked among
 	 *  offered options; the rules decided. */
 	interpreted?: Interpreted;
@@ -244,6 +261,33 @@ export interface RateQuery {
 	code?: string;
 	/** What was sold in plain words (describe=), alone or beside a code. */
 	describe?: string;
+	/** Where the address is the seller's own, for taxes that turn on it. */
+	site?: 'seller';
+	/** Answers about the sale (facts=), only beside a code. */
+	facts?: Facts;
+}
+
+/** Answers as facts= takes them: {"buyer.use": "business"} → {"buyer":{"use":"business"}}. */
+export function factsParam(facts: Facts): string {
+	const grouped: Record<string, Facts> = {};
+	for (const [key, value] of Object.entries(facts)) {
+		const [group, field] = key.split('.');
+		(grouped[group] ??= {})[field] = value;
+	}
+	return JSON.stringify(grouped);
+}
+
+/** factsParam's text, from a shared link; {} where it isn't one. */
+export function readFacts(text: string | null): Facts {
+	const facts: Facts = {};
+	try {
+		for (const [group, fields] of Object.entries(JSON.parse(text ?? '{}') ?? {}))
+			for (const [field, value] of Object.entries(fields ?? {}))
+				if (typeof value === 'string' || typeof value === 'boolean') facts[`${group}.${field}`] = value;
+	} catch {
+		return {};
+	}
+	return facts;
 }
 
 interface Common {
@@ -274,7 +318,9 @@ export function rateUrl(q: RateQuery, trace: boolean): string {
 	if (q.zip) params.set('zip', q.zip);
 	if (q.code) params.set('code', q.code);
 	if (q.describe) params.set('describe', q.describe);
-	params.set('include', trace ? 'trace,regions' : 'regions');
+	if (q.code && q.site) params.set('site', q.site);
+	if (q.code && q.facts && Object.keys(q.facts).length) params.set('facts', factsParam(q.facts));
+	params.set('include', [trace && 'trace', 'regions', q.code && 'facts'].filter(Boolean).join(','));
 	const path = `${apiBase()}/v1/rate?${params}`;
 	return path.startsWith('/') && typeof location !== 'undefined' ? location.origin + path : path;
 }

@@ -37,9 +37,17 @@ The home page reads the distinct rule codes during prerendering. The picker
 groups items into eight topics and groups specialist matrix entries by product family.
 “Reference only” means no direct rule in any jurisdiction. Searches include existing API codes and matrix row
 numbers. A code with a rule somewhere can still be unresolved at a particular
-address. For a conditional sale with a single set of outcomes, the result
-lets the user select an API-supplied case. This local choice resets when the
-answer changes. Shared URLs retain the item code only.
+address.
+
+When the answer is open, the result asks about the sale one step at a time
+(`src/lib/result/refine.ts` picks the step, `SaleQuestions.svelte` shows it):
+the narrower kind of item, then whether the address is the seller's
+(`site=seller`) where a separate tax turns on it, then the typed facts the API
+names in `neededFacts`, then each undecided tax's own cases. The first three
+ask the API again and stay in the shared URL (`&code=`, `&site=`, `&facts=`).
+The last are already priced in the answer, so picking one changes the headline
+on the page only and resets when the answer changes. The rules and their
+sources stay closed under the questions. A comparison lists the cases instead.
 
 ## Develop
 
