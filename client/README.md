@@ -25,6 +25,12 @@ pages that are no longer online (written by `scripts/check-links.mts
 citations and `/sources` name those originals without linking them, beside
 the archived copy.
 
+## Changelog
+
+The home page shows the date and first bullet of the newest entry in
+`src/lib/data-releases.json` and links to that release on `/docs/releases`.
+Write the first bullet so it makes sense on its own.
+
 ## What’s sold
 
 The home page reads the distinct rule codes during prerendering. The picker
