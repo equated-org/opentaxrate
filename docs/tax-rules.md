@@ -33,7 +33,7 @@ Use `--dir` for saved input files, or `OPENTAXRATE_DOWNLOAD_DIR` for the downloa
 | `rate_boundaries` | Verified lookup geometry, including supplements; native tax areas have effective dates and an SST area reference where applicable | Yes |
 | `tax_source_snapshots` | Content hash, publisher URL, state, observation time and source metadata | Acquisition/reconciliation evidence |
 | `tax_source_features` | Downloaded polygons and original identifiers/attributes, linked to immutable snapshots | Ingestion evidence only; lookup reads verified ordinary-table data |
-| `product_tax_rules` | Dated, cited taxability rules from the reviewed files in `artifacts/taxability-rules` ([data maintenance](data.md#taxability-rules)) | Only for `code=`: whether that kind of sale is taxed; never the general rate |
+| `product_tax_rules` | Dated, cited taxability rules from the reviewed files in `artifacts/taxability/rules` ([data maintenance](data.md#taxability/rules)) | Only for `code=`: whether that kind of sale is taxed; never the general rate |
 
 Published SST matrices cover the **24 member states**, not all 50 states and DC. They are useful research sources, not a complete national rules engine. Blank answers, missing local coverage, and unsupported categories must never be interpreted as exempt. The removed experimental importer is not a supported command; `pnpm ingest --kind rules` and `--kind all` are rejected. A database constraint also rejects the experimental policy snapshots, including writes from an older running importer.
 

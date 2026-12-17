@@ -1,5 +1,5 @@
 /**
- * The rules, in their two forms. The reviewed files in artifacts/taxability-rules
+ * The rules, in their two forms. The reviewed files in the caller's rules folder (src/paths.ts)
  * (us-NY.json, ca-BC.json, ca-federal.json: one per place), read and
  * checked by readRuleFiles, are what people edit and what ingest loads.
  * The table `product_tax_rules` is what a release carries and the resolver
@@ -43,10 +43,11 @@ import { z } from "zod";
 import { db } from "../../db/client.js";
 import { productTaxRules } from "../../db/schema.js";
 import { parentOf, TAX_CODES, type TaxCode } from "../codes.js";
+import { rulesDir } from "../../paths.js";
 import { RATE_CLASSES, type RateClass } from "../../rates/types.js";
 
 /** Authoring and test inputs only. Serving reads PostgreSQL. */
-export const RULES_DIR = process.env.OPENTAXRATE_POLICY_DIR || new URL("../../../artifacts/taxability-rules/", import.meta.url).pathname;
+export const RULES_DIR = rulesDir();
 
 /** special_rate: taxed at the rule's own `rate` instead of the part's general rate
  *  (a state's lower rate on groceries). */

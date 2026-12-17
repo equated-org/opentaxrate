@@ -12,7 +12,7 @@ export const resolution = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("facts"), match: z.array(saleFacts.refine(m => fields(m).length > 0)).min(1) }),
   z.strictObject({ kind: z.literal("choice"), topic: z.enum([
     "beverage_sale", "clothing", "construction", "shipping", "food_sale", "catering", "bakery", "preparation",
-    "holiday", "health_product", "rental", "service", "repair", "software", "use", "prescription",
+    "holiday", "health_product", "rental", "service", "repair", "software", "use", "prescription", "seller", "buyer",
   ]) }),
   z.strictObject({ kind: z.literal("jurisdiction"), reason: z.enum(["local_rule", "rate_class"]) }),
   z.strictObject({ kind: z.literal("calculation"), reason: z.enum(["allocation", "basket"]) }),

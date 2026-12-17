@@ -1,6 +1,6 @@
 # Taxability rule maintenance
 
-[← Maintenance](cron.md) · Rules: `artifacts/taxability-rules/` · Watch list: `artifacts/taxability-rules/watch.json` · [Data maintenance](../data.md#taxability-rules)
+[← Maintenance](cron.md) · Rules: `artifacts/taxability/rules/` · Watch list: `artifacts/taxability/rules/watch.json` · [Data maintenance](../data.md#taxability/rules)
 
 This is the taxability part of the 14-day maintenance run ([cron.md](cron.md),
 step 1b). It keeps the rules behind the API's `code=` current: it downloads
@@ -16,9 +16,9 @@ from the agency before applying a change. Recheck county and city overlap,
 town exclusions and known sunset dates. Refresh the public catalog with
 `pnpm taxability:index` after a verified change.
 
-Read first: `CLAUDE.md`, [data maintenance](../data.md#taxability-rules),
-`src/taxability/codes.ts` (what each code covers), `artifacts/taxability-rules/*.json`
-(the rules) and `artifacts/taxability-rules/watch.json` (the pages watched for news).
+Read first: `CLAUDE.md`, [data maintenance](../data.md#taxability/rules),
+`src/taxability/codes.ts` (what each code covers), `artifacts/taxability/rules/*.json`
+(the rules) and `artifacts/taxability/rules/watch.json` (the pages watched for news).
 
 Every page read while researching rules is filed in the archive, cited or
 not ([cron.md](cron.md), Rules): the public archive shows what a rule was
@@ -34,7 +34,7 @@ weighed against, not only what it cites.
 - When the evidence can't settle a treatment, the rule says `conditional`
   with the facts it turns on, or the rule isn't written; never guess, and
   never fall back to the general rate.
-- Never open `artifacts/taxability-research/evals/` to write or change a rule: the
+- Never open `artifacts/taxability/research/evals/` to write or change a rule: the
   cases are the test. You may run `pnpm bench taxability`; when a case scores
   wrong, read the page it cites (`--list` names the case), and decide from
   the page, not from the case.
@@ -55,8 +55,8 @@ It verifies the product references and reproduces the marks in
 Eight related categories already have codes whose definitions may differ.
 The other references have their own entries in `matrix-products.ts`.
 When updating the snapshot, retain historical evidence and review the
-applicable dates in `matrix.ts`. Add cited examples under `artifacts/taxability-research/examples-2026-12`
-and score them with `pnpm bench taxability --files --cases artifacts/taxability-research/examples-2026-12`.
+applicable dates in `matrix.ts`. Add cited examples under `artifacts/taxability/research/examples-2026-12`
+and score them with `pnpm bench taxability --files --cases artifacts/taxability/research/examples-2026-12`.
 The standard check runs the example tests before checking the private evals.
 `pnpm exec tsx scripts/check-evidence.mts` checks the archived source and
 quotation of each local example alongside the private case sources.
@@ -210,6 +210,18 @@ population):
   platters, bakery items sold by a restaurant).
 - **Virginia**: local meals taxes, run by each locality, aren't in the rate
   data.
+- **South Carolina** has one unprepared-food rule per county part from
+  Form ST-575 (Rev. 2/5/26), and one for Myrtle Beach's tourism
+  development part. The text extract reads the form's table column by
+  column, so each rule quotes the row's codes cell and gives the row in
+  its notes. Earlier revisions weren't read.
+- **New York** taxes parking statewide; New York City's parts charge 6⅜%
+  locally and Manhattan adds 8% unless the purchaser is a certified
+  exempt resident (a `buyer` choice). Municipal facilities are an exception.
+- **Wisconsin** premier resort area taxes are conditional on the seller's
+  industry (a `seller` choice), for goods.general only. Minocqua has no
+  rule yet (a town, with no rate part), nor do the other products a listed
+  seller sells.
 
 ## 1. Fetch
 
@@ -368,7 +380,7 @@ new scores and re-accepts. It ends with `taxability changes pass`, or stops
 naming what failed.
 
 - On success run `pnpm taxability:index` and include the public catalog with the release log. The private policy package is part of the Restic backup.
-- On failure keep the draft for review, restore the run’s `policy-before` directory as `artifacts/taxability-rules`, and reload the accepted rules before releasing. Record the failed checks and source pages.
+- On failure keep the draft for review, restore the run’s `policy-before` directory as `artifacts/taxability/rules`, and reload the accepted rules before releasing. Record the failed checks and source pages.
 
 
 A watch-list change alone (a new page to watch, a new session's bills page)

@@ -1,6 +1,6 @@
 /**
  * The taxability rules scored against cases taken from the agencies' own
- * worked examples and statements (artifacts/taxability-research/evals/**.json), each with the
+ * worked examples and statements (artifacts/taxability/research/evals/**.json), each with the
  * sentence that settles it. The cases were written apart from the rules,
  * so a rule and its test don't share a reading.
  *
@@ -18,6 +18,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { researchDir } from "../paths.js";
 import { isProvince, provinceParts } from "../rates/canada.js";
 import { STATEWIDE_STATES, statewideRate } from "../rates/statewide.js";
 import { RATE_CLASSES, type RatePart } from "../rates/types.js";
@@ -52,8 +53,8 @@ export interface Scored {
 }
 
 /** The cases live outside the repository with the other benchmark sets
- *  (artifacts/, git-ignored, backed up by `pnpm bench backup`). */
-const DEFAULT_DIR = new URL("../../artifacts/taxability-research/evals", import.meta.url).pathname;
+ *  (the caller's research folder, src/paths.ts; backed up by `pnpm bench backup`). */
+const DEFAULT_DIR = join(researchDir(), "evals");
 
 /** Range states whose files carry only the state's rate: no local sales
  *  taxes (read from the loaded rates, 2026-10-30). */

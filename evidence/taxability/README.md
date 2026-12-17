@@ -1,6 +1,6 @@
 # Taxability and shared boundaries
 
-Edit rules in `artifacts/taxability-rules/` or set `OPENTAXRATE_POLICY_DIR` to a restored copy.
+Edit rules in `artifacts/taxability/rules/` or set `OPENTAXRATE_POLICY_DIR` to a restored copy.
 See the [directory map](../../docs/data.md#artifact-directories) for sources and research.
 `pnpm taxability:index` builds the website’s public index of codes, titles, URLs and counts.
 
@@ -12,9 +12,9 @@ With [backup credentials](../../docs/data.md#backups) set, restore the latest
 ```sh
 target=$(mktemp -d)
 BACKUP_TAG=policy scripts/backup-sources.sh --restore "$target"
-package=$(find "$target" -type d -path '*/artifacts/taxability-rules' -print -quit)
-mkdir -p artifacts
-test -d "$package" && test ! -e artifacts/taxability-rules && cp -R "$package" artifacts/taxability-rules
+package=$(find "$target" -type d \( -path '*/artifacts/taxability/rules' -o -path '*/artifacts/taxability-rules' \) -print -quit)
+mkdir -p artifacts/taxability
+test -d "$package" && test ! -e artifacts/taxability/rules && cp -R "$package" artifacts/taxability/rules
 pnpm migrate
 pnpm ingest --kind boundaries --year 2026
 pnpm ingest --kind taxability
@@ -44,7 +44,7 @@ Illinois outlines for the Cook and DuPage pieces. A match makes the levy
 a candidate. It cannot establish eligibility for a smaller MPEA area.
 
 For a custom district keep the dated GeoJSON inside the policy package and run
-`pnpm ingest --kind boundaries --geojson artifacts/taxability-rules/district.geojson`.
+`pnpm ingest --kind boundaries --geojson artifacts/taxability/rules/district.geojson`.
 Use a WGS84 FeatureCollection with Polygon or MultiPolygon features in
 longitude, latitude order. Each feature needs properties `id` (starting
 with `custom:`), `name`, `state`, `source` (publisher URL), `startsOn` and

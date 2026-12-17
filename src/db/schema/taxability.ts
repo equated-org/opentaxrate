@@ -3,7 +3,7 @@ import { sql } from "drizzle-orm";
 
 /** How one tax treats one kind of sale (a taxability code) over a date
  *  range, read from the official pages in `citations`. Loaded from the
- *  reviewed files in artifacts/taxability-rules by `ingest --kind taxability`;
+ *  reviewed files in artifacts/taxability/rules by `ingest --kind taxability`;
  *  read whole, once, by the taxability resolver (src/taxability). `tax`
  *  is a US state ("NY"), its local parts ("GA:local"), the federal base
  *  ("CA:GST/HST"), a province's HST ("ON/CA:HST") or a provincial tax

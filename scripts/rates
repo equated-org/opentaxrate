@@ -224,9 +224,9 @@ backup() {
   [ -n "${OPENTAXRATE_RESTIC_PASSWORD:-}" ] && [ -n "${R2_ACCOUNT_ID:-}" ] ||
     die "Backing up needs R2_ACCOUNT_ID, an R2 access key and OPENTAXRATE_RESTIC_PASSWORD: in the environment, KEYS_ENV, or through OPENTAXRATE_SECRETS_RUN (docs/data.md#backups)."
   [ -d artifacts/evidence/raw ] || die "No artifacts/evidence/raw here to back up."
-  BACKUP_TAG=policy scripts/backup-sources.sh artifacts/taxability-rules >&2 || die "Backing up reviewed taxability failed."
+  BACKUP_TAG=policy scripts/backup-sources.sh artifacts/taxability/rules >&2 || die "Backing up reviewed taxability failed."
   scripts/backup-sources.sh artifacts/evidence/raw >&2 || die "Backing up artifacts/evidence/raw failed."
-  BACKUP_TAG=research scripts/backup-sources.sh artifacts/taxability-research >&2 || die "Backing up taxability research failed."
+  BACKUP_TAG=research scripts/backup-sources.sh artifacts/taxability/research >&2 || die "Backing up taxability research failed."
   set --
   for d in artifacts/bench artifacts/tuning; do [ -d "$d" ] && set -- "$@" "$d"; done
   if [ $# -gt 0 ]; then
@@ -504,7 +504,7 @@ maintain() {
       note "shared geography"
       DATABASE_URL=$url pnpm -s ingest --kind boundaries --year "${TIGER_YEAR:-2026}" >> "$dir/update.log" 2>&1 ||
         die "Loading reference boundaries failed: see $dir/update.log."
-      for district in artifacts/taxability-rules/*.geojson; do
+      for district in artifacts/taxability/rules/*.geojson; do
         [ -f "$district" ] || continue
         DATABASE_URL=$url pnpm -s ingest --kind boundaries --geojson "$district" >> "$dir/update.log" 2>&1 ||
           die "Loading $district failed: see $dir/update.log."
@@ -523,7 +523,7 @@ maintain() {
       # what changed, and which cited quotes are gone (taxability.md).
       note "taxability sources"
       mkdir -p "$dir/taxability"
-      [ -d "$dir/policy-before" ] || cp -R artifacts/taxability-rules "$dir/policy-before"
+      [ -d "$dir/policy-before" ] || cp -R artifacts/taxability/rules "$dir/policy-before"
       teed "$dir/taxability.log" npx tsx src/cli.ts taxability fetch --out "$dir/taxability" || die "The taxability fetch failed: see $dir/taxability.log."
       note "done: $dir/taxability/sources.txt" ;;
     taxability-check)

@@ -18,9 +18,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { csv, jsonl, upper } from "../stats.ts";
+import { dataDir } from "../../../src/paths.ts";
 
-const ROOT = new URL("../../..", import.meta.url).pathname;
-const DIR = process.env.BOUNDARY_DIR || path.join(ROOT, "artifacts/bench/boundary");
+const DIR = process.env.BOUNDARY_DIR || path.join(dataDir(), "bench", "boundary");
 const TODAY = process.env.BOUNDARY_TODAY || "2026-10-21";
 const BANDS: Array<[number, number]> = [[0, 10], [10, 30], [30, 100], [100, Infinity]];
 

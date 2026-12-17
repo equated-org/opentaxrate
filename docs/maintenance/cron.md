@@ -264,7 +264,7 @@ pnpm exec tsx scripts/check-evidence.mts --public-citations  # verify live copie
 
 Machine output is never evidence. Never use it to write or check a quote.
 A quote on a scan is read off the PDF by a person and listed in
-`artifacts/taxability-rules/read-off-scans.json`; check the transcription's
+`artifacts/taxability/rules/read-off-scans.json`; check the transcription's
 highlighted words against the PDF before relying on one.
 
 Production pulls the release (`pnpm rates pull data-<run> --prod`) only when

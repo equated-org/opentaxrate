@@ -13,6 +13,7 @@
 // alternatives} or {id, refused}.
 import fs from "node:fs";
 import path from "node:path";
+import { dataDir } from "../../../src/paths.ts";
 
 const [name, ...states] = process.argv.slice(2);
 if (!name || !states.length) {
@@ -23,7 +24,7 @@ const margin = Number(process.env.MARGIN ?? 15);
 const given = process.env.OTR_PARAMS ? JSON.parse(process.env.OTR_PARAMS) : {};
 process.env.OTR_PARAMS = JSON.stringify({ ...given, minMarginMetres: { ...given.minMarginMetres, rooftop: margin } });
 delete process.env.STATE_LOOKUPS;
-const ROOT = process.env.BOUNDARY_DIR || new URL("../../../artifacts/bench/boundary/", import.meta.url).pathname;
+const ROOT = process.env.BOUNDARY_DIR || path.join(dataDir(), "bench", "boundary") + path.sep;
 
 const { addressRates } = await import("../../../src/rates/index.ts");
 const { client } = await import("../../../src/db/client.ts");

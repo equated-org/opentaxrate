@@ -1,5 +1,21 @@
 [
   {
+    "tag": "data-2026-12-17-products",
+    "published": "2026-12-17",
+    "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-17-products",
+    "dump": {
+      "name": "opentaxrate-2026-12-17.dump",
+      "bytes": 1434201133
+    },
+    "changes": [
+      "Product rules grow from 4,841 to 6,351. The general rate tables, street and ZIP ranges, and outlines are unchanged from data-2026-12-17-geography.",
+      "Twenty-one more states have statewide rules for everyday products: prescription and over-the-counter medicine, insulin, diapers, menstrual products, digital downloads, supplements, bottled water and computers. They include California, New York, Texas, Florida, Pennsylvania, Massachusetts and Illinois.",
+      "Local taxes on products rise from 36 to 102 area-bound levies: Minnesota lodging and food-and-beverage taxes, Indiana food-and-beverage taxes, Virginia and North Carolina meals taxes, New York City parking, Wisconsin premier resort areas, Vermont local options and Mississippi restaurant taxes.",
+      "Local grocery rates are added for South Carolina counties, 557 Missouri jurisdictions and DeKalb County, Georgia. City and borough tax bases are added for Juneau, the Kenai Peninsula, six Colorado home-rule cities, and Montana and Idaho resort areas.",
+      "Some outcomes now turn on the seller or the buyer, such as a hotel's room count or a Manhattan resident's parking exemption. Existing installations need the matching application before loading the dump."
+    ]
+  },
+  {
     "tag": "data-2026-12-17-geography",
     "published": "2026-12-17",
     "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-17-geography",

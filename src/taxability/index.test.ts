@@ -74,7 +74,8 @@ describe("taxability", () => {
           expect(TaxabilitySchema.parse(t)).toBeTruthy();
           if (t.rate !== null) {
             const general = parts.reduce((s, p) => s + p.rate, 0);
-            expect(t.rate).toBeLessThanOrEqual(general + 1e-9);
+            // A class rate can exceed the general one: New York City taxes parking at 6%, not its general 4.5%.
+            if (!(state === "NY" && code === "travel.parking")) expect(t.rate).toBeLessThanOrEqual(general + 1e-9);
             if (t.treatment === "taxable") expect(t.rate).toBeCloseTo(general, 9);
             if (t.treatment === "not_taxed") expect(t.rate).toBe(0);
           }
@@ -1226,5 +1227,62 @@ describe("rules read from state publications", () => {
         }
       }
     });
+  });
+});
+
+describe("local taxes that turn on the buyer or the seller", () => {
+  const rules = ruleSet(readRuleFiles().rules as Rule[]);
+  const date = "2026-12-17";
+  /** The combined rate once the caller picks option `pick` of the one question asked. */
+  const settled = (sale: { state: string; parts: RatePart[] }, code: TaxCode, pick: number, on = date) => {
+    const { pending } = taxabilityWithFacts(sale, code, on, rules);
+    expect(pending).toHaveLength(1);
+    const question = pending[0].decision;
+    if (question.kind !== "choice") throw new Error(question.kind);
+    expect(question.options).toHaveLength(2);
+    return taxabilityWithFacts(sale, code, on, rules, { choices: { [question.id]: question.options[pick].id } }).answer.rate;
+  };
+  const nyc = (county: string) => ({ state: "NY", parts: [
+    { kind: "state" as const, name: "New York", code: "45:36", rate: 0.04, ids: {} },
+    { kind: "county" as const, name: county, code: `00:${county}`, rate: 0.04875, ids: {} },
+  ] });
+  const wi = (county: string, city: string) => ({ state: "WI", parts: [
+    { kind: "state" as const, name: "Wisconsin", code: "45:55", rate: 0.05, ids: {} },
+    { kind: "county" as const, name: county, code: `00:${county}`, rate: 0.005, ids: {} },
+    { kind: "city" as const, name: city, code: `01:${city}`, rate: 0, ids: {} },
+  ] });
+
+  it("charges Manhattan's 8% parking tax unless the purchaser is a certified exempt resident (TB-ST-679)", () => {
+    expect(taxabilityOf(nyc("061"), "travel.parking", date, rules).rate).toBeNull();
+    expect(settled(nyc("061"), "travel.parking", 0)).toBeCloseTo(0.18375, 9);
+    expect(settled(nyc("061"), "travel.parking", 1)).toBeCloseTo(0.10375, 9);
+    // The other boroughs have no additional tax: 4% + 6% + 0.375%, no question.
+    for (const county of ["005", "047", "081", "085"])
+      expect(taxabilityOf(nyc(county), "travel.parking", date, rules).rate).toBeCloseTo(0.10375, 9);
+    // Outside the city the county's general rate applies.
+    const albany = { state: "NY", parts: [nyc("001").parts[0], { kind: "county" as const, name: "Albany", code: "00:001", rate: 0.04, ids: {} }] };
+    expect(taxabilityOf(albany, "travel.parking", date, rules).rate).toBeCloseTo(0.08, 9);
+  });
+
+  it("adds Wisconsin's premier resort area tax only for a listed seller, from the tax's start (Publication 403)", () => {
+    const sturgeonBay = wi("029", "77875");
+    expect(settled(sturgeonBay, "goods.general", 0)).toBeCloseTo(0.06, 9);
+    expect(settled(sturgeonBay, "goods.general", 1)).toBeCloseTo(0.055, 9);
+    expect(taxabilityOf(sturgeonBay, "goods.general", "2026-06-30", rules).rate).toBeCloseTo(0.055, 9);
+    expect(settled(wi("021", "88150"), "goods.general", 0)).toBeCloseTo(0.0675, 9);
+    expect(settled(wi("111", "41300"), "goods.general", 0)).toBeCloseTo(0.0675, 9);
+    // A city with no premier resort area tax asks nothing.
+    expect(taxabilityOf(wi("025", "48000"), "goods.general", date, rules).rate).toBeCloseTo(0.055, 9);
+  });
+
+  it("charges each South Carolina county's unprepared-food rate from ST-575", () => {
+    const sc = (county: string, rate: number) => ({ state: "SC", parts: [
+      { kind: "state" as const, name: "South Carolina", code: "45:45", rate: 0.06, ids: {} },
+      { kind: "county" as const, name: county, code: `00:${county}`, rate, ids: {} },
+    ] });
+    for (const [county, general, food] of [["079", 0.02, 0.02], ["019", 0.03, 0.02], ["053", 0.03, 0.01], ["051", 0.02, 0], ["045", 0, 0]] as const)
+      expect(taxabilityOf(sc(county, general), "food.grocery", date, rules).rate).toBeCloseTo(food, 9);
+    // Before the form's revision the county's own rule isn't verified.
+    expect(taxabilityOf(sc("079", 0.02), "food.grocery", "2025-06-01", rules).rate).toBeNull();
   });
 });

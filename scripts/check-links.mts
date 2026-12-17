@@ -4,7 +4,7 @@
 //
 // Collects links from the built site (client/build: run `pnpm --dir client
 // build` first), docs/**/*.{html,md}, README.md, the citations in
-// artifacts/taxability-rules/{us,ca}-*.json (and, with --db, the `archived` links
+// artifacts/taxability/rules/{us,ca}-*.json (and, with --db, the `archived` links
 // the API returns, from product_tax_rules.citations), and the evidence
 // archive's index and capture pages. Internal links are resolved on disk;
 // the rest are fetched: HEAD, then GET when HEAD fails, with a browser
@@ -36,6 +36,7 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { RULES_DIR } from "../src/taxability/rules/index.js";
 import { X509Certificate } from "node:crypto";
 import tls from "node:tls";
 import { trustListedIntermediates } from "../src/taxability/fetch.js";
@@ -241,7 +242,7 @@ for (const f of docs) {
 }
 
 // The rule files' citations.
-const rulesDir = process.env.OPENTAXRATE_POLICY_DIR || path.join(ROOT, "artifacts/taxability-rules");
+const rulesDir = RULES_DIR;
 for (const f of readdirSync(rulesDir).filter((f) => /^(us|ca)-.*\.json$/.test(f))) {
   for (const r of JSON.parse(readFileSync(path.join(rulesDir, f), "utf8")) as Array<{ tax: string; code: string; citations: Array<{ url: string }> }>)
     for (const c of r.citations) {

@@ -1,3 +1,5 @@
+import path from "node:path";
+import { researchDir } from "../paths.js";
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { scoreTaxability, casesHash } from "./evaluate.js";
@@ -11,10 +13,11 @@ import { execFileSync } from "node:child_process";
 
 const rules = ruleSet(readRuleFiles().rules as Rule[]);
 const date = "2026-12-16";
+const EXAMPLES = path.join(researchDir(), "examples-2026-12");
 
 describe("state product examples", () => {
-  it.runIf(existsSync("artifacts/taxability-research/examples-2026-12"))("scores the local examples separately from the held-out benchmark", () => {
-    const scores = scoreTaxability(rules, "artifacts/taxability-research/examples-2026-12");
+  it.runIf(existsSync(EXAMPLES))("scores the local examples separately from the held-out benchmark", () => {
+    const scores = scoreTaxability(rules, EXAMPLES);
     expect(scores.length).toBeGreaterThanOrEqual(184);
     expect(new Set(scores.map(s => s.case.id)).size).toBe(scores.length);
     for (const { case: c, outcome } of scores) {
@@ -53,7 +56,17 @@ describe("state product examples", () => {
         if (state === "OH" && code === "sst.30430") {
           expect(mark.mark).toBe("unspecified");
           expect(t.rate).toBe(0);
-        } else if (t.rate !== null) expect(t.rate > 0 ? "taxable" : "exempt", state + " " + code).toBe(mark.mark);
+        } else if (t.rate !== null) {
+          // A state that exempts a product from its own tax while cities and
+          // counties still charge theirs (Arkansas and Georgia food) marks
+          // it taxable on the form: judge those by the rate with a local
+          // part, which is above zero or, where it depends on which local
+          // tax the part carries (North Carolina), unsettled.
+          const local = t.rate === 0 && mark.mark === "taxable"
+            ? taxabilityOf({ state, parts: [{ kind: "state", code: state, rate: 0.06 }, { kind: "county", code: "000", rate: 0.01 }] }, code, date, rules).rate
+            : 0;
+          expect(t.rate > 0 || local !== 0 ? "taxable" : "exempt", state + " " + code).toBe(mark.mark);
+        }
       }
     }
   });
@@ -103,8 +116,8 @@ describe("qualifications in the state definitions", () => {
 });
 
 describe("scoring the evaluation cases", () => {
-  it.runIf(existsSync("artifacts/taxability-research/examples-2026-12"))("scores the local cases from a checkout with no database connection", () => {
-    const cases = "artifacts/taxability-research/examples-2026-12";
+  it.runIf(existsSync(EXAMPLES))("scores the local cases from a checkout with no database connection", () => {
+    const cases = EXAMPLES;
     const gate = execFileSync(process.execPath, [
       "--import", "tsx", "src/cli.ts", "taxability", "score", "--files", "--cases", cases, "--gate",
     ], {

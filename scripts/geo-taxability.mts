@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import path, { join } from "node:path";
+import { researchDir } from "../src/paths.js";
 import { unzipSync } from "fflate";
 import { lookUpRate } from "../src/lookup.js";
 import { sql } from "drizzle-orm";
@@ -15,7 +16,7 @@ import { pageText, quoteOnPage } from "../src/taxability/fetch.js";
 import type { RatePart } from "../src/rates/types.js";
 
 const date = "2026-12-17";
-const dir = "artifacts/taxability-research/geography";
+const dir = path.join(researchDir(), "geography");
 const evidence = RULES_DIR;
 const categories: TaxCode[] = [
   "food.prepared.dine_in",

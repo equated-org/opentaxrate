@@ -109,4 +109,11 @@ export function parentOf(code: TaxCode): TaxCode | null {
 }
 
 /** The codes directly under a code. */
-export const subcodesOf = (code: TaxCode): TaxCode[] => (Object.keys(TAX_CODES) as TaxCode[]).filter((c) => parentOf(c) === code);
+export const subcodesOf = (code: TaxCode): TaxCode[] => SUBCODES.get(code) ?? [];
+
+// Built once: compiling the rules asks this for every chain and code.
+const SUBCODES = new Map<TaxCode, TaxCode[]>();
+for (const c of Object.keys(TAX_CODES) as TaxCode[]) {
+  const parent = parentOf(c);
+  if (parent) SUBCODES.set(parent, [...(SUBCODES.get(parent) ?? []), c]);
+}

@@ -18,7 +18,8 @@ Refresh saves downloads and local inputs in [`artifacts/evidence/raw/`](#raw-sou
 | Task | Option |
 | --- | --- |
 | Read local files | `--dir DIR` |
-| Change the parent of `evidence/raw/` | `--download-dir DIR` or `OPENTAXRATE_DOWNLOAD_DIR` |
+| Change the data folder (the parent of `evidence/`, `taxability/`, `bench/`) | `--download-dir DIR` or `OPENTAXRATE_DOWNLOAD_DIR`; default `./artifacts` where the command starts |
+| Keep the rules or the research elsewhere | `OPENTAXRATE_POLICY_DIR`, `OPENTAXRATE_RESEARCH_DIR` (`src/paths.ts`) |
 | Reload existing sources and outlines | `--force` |
 | Limit SST and Missouri history | `OPENTAXRATE_HISTORY_FROM=2024-01-01` |
 
@@ -111,7 +112,7 @@ Keep the original database available until the comparison is complete.
 
 ## Taxability rules
 
-Edit one file per jurisdiction in `artifacts/taxability-rules/`.
+Edit one file per jurisdiction in `artifacts/taxability/rules/`.
 Each rule gives the tax, product code, dates, treatment, conditions and a
 quote from the official source. See the [restore guide](../evidence/taxability/README.md).
 
@@ -139,8 +140,8 @@ Under `artifacts/`, each backed-up group has a restic tag in the private R2 buck
 | Directory | Contents | Tag |
 | --- | --- | --- |
 | `evidence/raw/` | Agency files, responses and citations | `sources` |
-| `taxability-rules/` | Reviewed rules, area mappings and watch list | `policy` |
-| `taxability-research/` | Examples, holdouts and analysis scripts | `research` |
+| `taxability/rules/` | Reviewed rules, area mappings and watch list | `policy` |
+| `taxability/research/` | Examples, holdouts and analysis scripts | `research` |
 | `bench/`, `tuning/` | Benchmarks, recorded answers and results | `bench` |
 | `evidence/text/`, `evidence/cache/` | Extracted text and file hashes | Local only |
 | `maintenance/`, `design/` | Run history and design work | Local only |
@@ -148,9 +149,10 @@ Under `artifacts/`, each backed-up group has a restic tag in the private R2 buck
 <details>
 <summary>Older checkouts and snapshots</summary>
 
-Rename `sources/` → `raw-sources/`, `taxability-data/` → `taxability-rules/` and
-`taxability/` → `taxability-research/`. Older `bench` snapshots include research.
-Keep paths inside the raw archive unchanged.
+Older names map as `sources/` or `raw-sources/` → `evidence/raw/`,
+`taxability-data/` or `taxability-rules/` → `taxability/rules/`, and
+`taxability-research/` (before that, a flat `taxability/`) → `taxability/research/`.
+Older `bench` snapshots include research. Keep paths inside the raw archive unchanged.
 
 </details>
 
@@ -169,7 +171,7 @@ File a download with `taxability file URL PATH` or a saved lookup with
 **Private backup** — use the tag and directory above. For example, to save the rules and restore a copy for inspection, run
 
 ```sh
-BACKUP_TAG=policy scripts/backup-sources.sh artifacts/taxability-rules
+BACKUP_TAG=policy scripts/backup-sources.sh artifacts/taxability/rules
 BACKUP_TAG=policy scripts/backup-sources.sh --restore "$(mktemp -d)"
 ```
 
@@ -243,7 +245,7 @@ The original PDF is the evidence. Each view links back to the same page.
 
 **Scans require human review.** If only scans exist, read the quote on the
 scan and record `url`, `quote`, `by` and `on` in
-`artifacts/taxability-rules/read-off-scans.json`. Machine transcripts alone
+`artifacts/taxability/rules/read-off-scans.json`. Machine transcripts alone
 cannot support a citation.
 
 <details>
@@ -290,7 +292,7 @@ failures. Use `--self-test` to test the checker offline.
 <summary>How the archive identifies a capture</summary>
 
 - Files are located by hash. Consecutive identical captures share the
-  earliest timestamp. Derived hashes live in `artifacts/cache/source-hashes.json`.
+  earliest timestamp. Derived hashes live in `artifacts/evidence/cache/source-hashes.json`.
 - POST entries use the first 12 hex digits of the full body hash. If an
   older request cannot be reconstructed from `url.txt`, its answer stays
   separate and check 8 fails.

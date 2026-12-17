@@ -91,7 +91,7 @@ services:
     environment:
       <<: *env
       OPENTAXRATE_DOWNLOAD_DIR: ${OPENTAXRATE_DOWNLOAD_DIR:-/artifacts}
-      OPENTAXRATE_POLICY_DIR: /artifacts/taxability-rules
+      OPENTAXRATE_POLICY_DIR: /artifacts/taxability/rules
     volumes:
       - ./data:/data
       - ./artifacts:/artifacts

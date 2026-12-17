@@ -10,7 +10,7 @@
 #   scripts/bench boundary [NAME] [PARAMS]     points near lines, no geocoding (MARGIN=15)
 #   scripts/bench all [NAME] [PARAMS]          dev, history and boundary, one line each
 #   scripts/bench regions                     offline regional rule and boundary checks for the US and Canada
-#   scripts/bench taxability [--files] [--cases DIR] [--list | --gate]          the taxability rules against the agencies' own examples (artifacts/taxability-research/evals)
+#   scripts/bench taxability [--files] [--cases DIR] [--list | --gate]          the taxability rules against the agencies' own examples (artifacts/taxability/research/evals)
 #   scripts/bench taxability --describe        the same with each case's facts as describe=, with and without its code
 #   scripts/bench compare NAME BASE [SET]      what changed between two runs (SET: dev, eval, history, boundary, or a split)
 #   scripts/bench cost                         geocoder dollars recorded so far
@@ -76,7 +76,7 @@ case "$command" in
     boundary "$(name_or_default "${1:-}")" "${2:-}" ;;
   regions) pnpm exec tsx scripts/bench-regions.mts ;;
   taxability)
-    # --describe asks Jev for cases its cache (artifacts/taxability-research/describe-picks.json) lacks.
+    # --describe asks Jev for cases its cache (artifacts/taxability/research/describe-picks.json) lacks.
     TYPESAFE_API_KEY=${TYPESAFE_API_KEY:-$(grep -s '^TYPESAFE_API_KEY=' .env | cut -d= -f2-)}
     export TYPESAFE_API_KEY
     npx tsx src/cli.ts taxability score "$@" ;;
@@ -145,9 +145,12 @@ case "$command" in
     BACKUP_TAG=bench scripts/backup-sources.sh --restore "$tmp"
     BACKUP_TAG=research scripts/backup-sources.sh --restore "$tmp"
     # The snapshot keeps the absolute paths it was taken from.
-    for dir in bench tuning taxability-research; do
+    # Snapshots from before 2026-12-17 hold research as artifacts/taxability-research.
+    old=$(find "$tmp" -type d -path "*/artifacts/taxability-research" -prune | head -1)
+    [ -n "$old" ] && mkdir -p "$(dirname "$old")/taxability" && mv "$old" "$(dirname "$old")/taxability/research"
+    for dir in bench tuning taxability/research; do
       found=$(find "$tmp" -type d -path "*/artifacts/$dir" -prune | head -1)
-      [ -n "$found" ] && cp -rn "$found" artifacts/
+      [ -n "$found" ] && mkdir -p "artifacts/$(dirname "$dir")" && cp -rn "$found" "artifacts/$(dirname "$dir")/"
     done
     rm -rf "$tmp"
     echo "Restored the newest bench and research snapshots into artifacts/ (existing files kept)." ;;

@@ -22,6 +22,7 @@ import { appendFile, copyFile, mkdir, open, rename, rm, stat, writeFile } from "
 import path from "node:path";
 import { Readable } from "node:stream";
 import { gzipSync } from "node:zlib";
+import { evidenceRawDir } from "../paths.js";
 
 /** What was fetched: a URL, and for a POST its body. */
 interface Request {
@@ -33,9 +34,8 @@ interface Request {
 /** The request's method: as given, else POST with a body and GET without. */
 const requestMethod = (request: Request) => (request.method ? request.method.toUpperCase() : request.body === undefined ? "GET" : "POST");
 
-/** artifacts/evidence/raw, or evidence/raw/ under OPENTAXRATE_DOWNLOAD_DIR. */
-export const sourcesRoot = () =>
-  path.join(process.env.OPENTAXRATE_DOWNLOAD_DIR || path.join(process.cwd(), "artifacts"), "evidence", "raw");
+/** evidence/raw under the caller's data directory (src/paths.ts). */
+export const sourcesRoot = evidenceRawDir;
 
 /** A path segment safe on any disk. */
 const safe = (segment: string) => {

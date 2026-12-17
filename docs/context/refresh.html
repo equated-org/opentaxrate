@@ -241,7 +241,7 @@
 <tr>
 <td><code>product_tax_rules</code></td>
 <td><code>tax</code>, <code>code</code>, <code>starts_on</code> (primary key), <code>ends_on</code>, <code>from_is</code>, <code>treatment</code> (<code>taxable</code>, <code>special_rate</code>, <code>exempt</code>, <code>zero_rated</code>, <code>conditional</code>, <code>follows</code>), <code>rate</code> (a special rate), <code>base</code> (the share of the charge taxed, 0 &lt; base &lt; 1, on a taxable or special-rate rule; migration 0017), <code>rate_class</code> (on a special-rate rule in place of <code>rate</code>: each part at its own rate for that class, <code>tax_class_rates</code>; migration 0019), <code>follows</code>, <code>summary</code>, <code>conditions jsonb</code> (each case may carry its own <code>rate</code> or <code>rateClass</code>, and <code>base</code>), <code>citations jsonb</code>, <code>notes</code>, <code>file</code>. Checks require a citation, conditions on a conditional rule, <code>rate</code> or <code>rate_class</code> (never both) exactly on a special rate, <code>base</code> only as a fraction on a taxed rule, and <code>follows</code> exactly when the treatment says so; an exclusion constraint (<code>btree_gist</code>) keeps one tax and code's date ranges from overlapping</td>
-<td><code>loadTaxabilityRules</code> (<code>src/taxability/ingest.ts</code>), from <code>artifacts/taxability-rules/*.json</code>, replacing the table whole; read once per process by <code>loadRules</code></td>
+<td><code>loadTaxabilityRules</code> (<code>src/taxability/ingest.ts</code>), from <code>artifacts/taxability/rules/*.json</code>, replacing the table whole; read once per process by <code>loadRules</code></td>
 </tr>
 <tr>
 <td><code>sales_tax_data_releases</code></td>

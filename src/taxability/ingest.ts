@@ -1,5 +1,5 @@
 /**
- * Loads the taxability rules: the reviewed files (artifacts/taxability-rules/*.json, checked by
+ * Loads the taxability rules: the reviewed files (artifacts/taxability/rules/*.json, checked by
  * readRuleFiles) into `product_tax_rules`, with every page they cite filed
  * in the raw-source archive (artifacts/raw-sources), so the evidence is backed
  * up and versioned with the rest.

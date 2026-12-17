@@ -24,8 +24,9 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { dataDir } from "../src/paths.ts";
 
-const ROOT = new URL("../artifacts/bench/", import.meta.url).pathname;
+const ROOT = path.join(dataDir(), "bench") + path.sep;
 /** BENCH_CASES and BENCH_ANSWERS point at another set (a pool split), whose
  *  rows may not have an expected rate yet: they are asked, not scored. */
 const CASES = process.env.BENCH_CASES || path.join(ROOT, "cases");

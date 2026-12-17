@@ -67,7 +67,7 @@ What to check for a new edition, and when it usually appears.
 A change announced for a future date belongs in the data as soon as it is
 published: rows carry their own dates.
 
-The taxability rules have their own watch list, `artifacts/taxability-rules/watch.json`
+The taxability rules have their own watch list, `artifacts/taxability/rules/watch.json`
 (each agency's notices and bulletin indexes), and their own step in the
 14-day run in [taxability.md](taxability.md). Every page a rule cites is kept,
 as fetched and under its SHA-256, in the public evidence archive at
@@ -151,7 +151,7 @@ Store the raw address query snapshots in the private benchmark archive.
 
 ## Local levy register
 
-Check every 14 days. The fetcher reads `artifacts/taxability-rules/watch.json`
+Check every 14 days. The fetcher reads `artifacts/taxability/rules/watch.json`
 and all citation URLs. Inspect replacement links on index pages even if
 an earlier PDF remains unchanged. Preserve the dated bytes and the older
 rule interval. Check location and effective date independently.
@@ -166,4 +166,7 @@ rule interval. Check location and effective date independently.
 | Charleston | [Hospitality tax](https://www.charleston-sc.gov/145/Hospitality-Tax) | Verify municipal limits and taxable receipts. |
 | Fairfax County | [County guidance](https://www.fairfaxcounty.gov/taxes/business/foodandbeverage) | Recheck Clifton, Herndon and Vienna exclusions. Fairfax and Falls Church are independent cities. |
 | Ashland and Chicago | [Ashland](https://ashlandoregon.gov/244/Business-Registration-Transient-Lodging-) and [Illinois MPEA](https://tax.illinois.gov/research/taxinformation/sales/mpea.html) | Check the meals scope and any new district map. City membership alone does not establish MPEA eligibility. |
+| South Carolina | [Form ST-575](https://dor.sc.gov/sites/dor/files/forms/ST575.pdf) | A new revision changes each county's unprepared-food rate rule: end the old row the day before and add the new one. Compare every municipality's row with its county's. |
+| New York City | [Parking bulletin TB-ST-679](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/parking-nyc.htm), [TB-ST-677](https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/parking.htm) and [the city page](https://www.tax.ny.gov/bus/st/parking_nyc.htm) | Check the 6% city rate, the commuter district rate and Manhattan's additional 8% with its resident exemption. |
+| Wisconsin resort areas | [Publication 403](https://www.revenue.wi.gov/DOR%20Publications/pb403.pdf) | Check the list of municipalities, each start date, the two rates and the industry list. Minocqua (a town) has no rule until its outline is bound. |
 | Nebraska | [Occupation taxes](https://revenue.nebraska.gov/government/occupation-taxes) | Check local adoption and whether a passed-on charge enters the taxable base. Never substitute a flat statewide surcharge. |

@@ -132,7 +132,7 @@ is [boundary/score.ts](../scripts/tuning/boundary/score.ts). See
 Run these from the repository root. The first two commands require the matching gitignored case directories.
 
 ```sh
-pnpm bench taxability --files --cases artifacts/taxability-research/examples-2026-12
+pnpm bench taxability --files --cases artifacts/taxability/research/examples-2026-12
 pnpm bench taxability --files
 pnpm bench taxability --gate
 ```
@@ -150,9 +150,9 @@ For the full rule replay and additional cited examples, run
 ```sh
 # Structural coverage and branch replay, independent of the agency examples
 pnpm exec tsx scripts/check-tax-decisions.mts
-mkdir -p artifacts/taxability-research
-pnpm exec tsx scripts/evaluate-tax-rules.mts > artifacts/taxability-research/rules.jsonl
-pnpm bench taxability --files --cases artifacts/taxability-research/examples-followup
+mkdir -p artifacts/taxability/research
+pnpm exec tsx scripts/evaluate-tax-rules.mts > artifacts/taxability/research/rules.jsonl
+pnpm bench taxability --files --cases artifacts/taxability/research/examples-followup
 ```
 
 The replay checks each rule's date boundaries, treatment, rate and choices
@@ -175,15 +175,15 @@ response and set `expected.local`. Without a code the runner uses a generic
 local part where applicable. Use the address engine to verify the actual
 combined rate.
 
-`artifacts/taxability-research/evals/` holds one sale per case, taken from a tax
+`artifacts/taxability/research/evals/` holds one sale per case, taken from a tax
 agency's own worked example or statement, with the sentence that settles it
 quoted word for word: the code it falls under (`src/taxability/codes.ts`),
 the date, and what each tax does with it. `dev/` is the development set, one
 file per state, DC, province and territory; the top-level `us.json` and
 `canada.json` were the first cases written. Like the other sets it lives
 outside the repository and is backed up by `pnpm rates backup` (the rule
-research it was written against is beside it, in `artifacts/taxability-research/rules/`).
-The cases are written apart from the rules in `artifacts/taxability-rules/` and
+research it was written against is beside it, in `artifacts/taxability/research/rules/`).
+The cases are written apart from the rules in `artifacts/taxability/rules/` and
 never read them, so a rule and its test can't share a misreading.
 
 `pnpm bench taxability` scores every case: *right* when every tax comes out
@@ -205,7 +205,7 @@ same way, twice: *code*, with the case's code, and *text*, with none, so the
 picker chooses the code as well. A text answer with no one code (candidates)
 counts as declined. The text run also counts the code step: the case's code,
 broader, narrower, listed among the candidates, none, or another code. Jev's
-answers are kept in `artifacts/taxability-research/describe-picks.json` by
+answers are kept in `artifacts/taxability/research/describe-picks.json` by
 (model, instructions, options, text), so a rerun asks nothing new and gives
 the same numbers; without `TYPESAFE_API_KEY` the file is replayed alone.
 Each mode is reported over all cases and over the API-valid slice
@@ -220,7 +220,7 @@ file (a worktree tuning on its own copy; merge it back after), and the last
 line counts the calls the cache didn't answer.
 Tune `describeCodeAccept` and `describeConditionAccept` (`src/params.ts`,
 `SETTINGS` as above via `OTR_PARAMS`) on the dev cases, keeping both runs at
-zero *wrong*; score `--cases artifacts/taxability-research/evals-holdout` once, with
+zero *wrong*; score `--cases artifacts/taxability/research/evals-holdout` once, with
 the prompts and thresholds frozen. The `facts` sentences restate an agency's
 example and often name the deciding fact, so they flatter the text step
 compared with a merchant's receipt line.
@@ -254,10 +254,10 @@ city and item to make repeated examples visible.
 
 Use `pnpm taxability:geo` after loading boundaries and policy. It checks
 the pinned database mapping, lists dated sources in
-`artifacts/taxability-research/geography/links.json`, verifies citations and scores
+`artifacts/taxability/research/geography/links.json`, verifies citations and scores
 the saved positive and negative examples. The place-by-product grid checks
 routing separately. A place point cannot establish every address in a city.
-The additional-tax cases in `artifacts/taxability-research/additional-taxes/{cases,components}`
+The additional-tax cases in `artifacts/taxability/research/additional-taxes/{cases,components}`
 are code-only checks using supplied rate parts, without seller coordinates.
 
 ### Regional checks across countries
@@ -266,7 +266,7 @@ Run `pnpm bench regions` against a migrated local database with the
 archived evidence and private benchmarks restored. The script prepares
 expectations before loading the database. It never reads the authoring
 package. It writes `checks.jsonl` and `summary.json` in
-`artifacts/taxability-research/regions/`.
+`artifacts/taxability/research/regions/`.
 
 - The US and Canadian cases use the separately authored development
   examples. Each cited passage must match a checksum-verified agency
@@ -297,7 +297,7 @@ For a paired comparison on the private address sample, run the following
 after `pnpm taxability:geo`. Both runs reuse the same saved general-rate answers.
 
 ```sh
-runner=artifacts/taxability-research/addresses-1000/run.mts
+runner=artifacts/taxability/research/addresses-1000/run.mts
 pnpm exec tsx "$runner" same-parts foundation --parts-only
 pnpm exec tsx "$runner" same-geo foundation
 ```

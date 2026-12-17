@@ -11,8 +11,8 @@
  * Checks:
  *   1. every taxability citation has an archived copy
  *   2. every citation's quote is on one of its copies
- *   3. every watched page (artifacts/taxability-rules/watch.json) has a copy
- *   4. every benchmark case's source has a copy (<artifacts>/taxability-research/evals
+ *   3. every watched page (artifacts/taxability/rules/watch.json) has a copy
+ *   4. every benchmark case's source has a copy (<artifacts>/taxability/research/evals
  *      and evals-holdout, plus local product examples when present)
  *   5. no cited page's only copies are known-bad captures (artifacts/raw-sources/KNOWN-BAD.md)
  *   6. every manifest entry's bytes are archived: a file with its SHA-256
@@ -29,7 +29,7 @@
  *  10. every quote cited on a PDF is on one of its pages
  *  11. no quote rests on a scan unread by a person: a quote cited on a page
  *      whose copy is a scanned PDF and that no copy's text layer has must be
- *      listed in artifacts/taxability-rules/read-off-scans.json ({ url, quote, by,
+ *      listed in artifacts/taxability/rules/read-off-scans.json ({ url, quote, by,
  *      on }), read off the scan by a person; a machine transcription
  *      (<sha256>.machine.json) never counts
  *  12. every benchmark case's source quote is on one of that source's copies
@@ -163,14 +163,14 @@ const walk = (dir: string) => {
         }
   }
 };
-for (const corpus of ["taxability-research/evals", "taxability-research/evals-holdout"]) {
+for (const corpus of ["taxability/research/evals", "taxability/research/evals-holdout"]) {
   const dir = path.join(artifacts, corpus);
   // A corpus that isn't there is a failure, never a pass with nothing checked.
   if (!existsSync(dir)) cases.failures.push(`${dir} is missing (restore it: pnpm bench restore)`);
   else walk(dir);
 }
-for (const folder of ["examples-2026-12", "examples-followup"]) {
-  const examples = path.join(artifacts, "taxability-research", folder);
+for (const folder of ["examples-2026-12", "examples-followup", "local-layer-cases"]) {
+  const examples = path.join(artifacts, "taxability/research", folder);
   if (existsSync(examples)) walk(examples);
 }
 for (const u of caseUrls) {

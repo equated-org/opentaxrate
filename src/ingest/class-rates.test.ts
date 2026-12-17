@@ -12,7 +12,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { illinoisClasses } from "./states/illinois.js";
 import { utahClasses } from "./states/utah.js";
 
-const CHART = path.join(process.cwd(), "artifacts/evidence/raw/files.tax.utah.gov/tax/salestax/rate/26q4simple.xlsx");
+// A chart from the real archive, where the test run says its data is (vitest.config.ts).
+const CHART = path.join(process.env.OPENTAXRATE_TEST_DATA_DIR ?? "", "evidence/raw/files.tax.utah.gov/tax/salestax/rate/26q4simple.xlsx");
 
 describe.skipIf(!existsSync(CHART))("Utah's restaurant rates", () => {
   const saved = process.env.OPENTAXRATE_DOWNLOAD_DIR;

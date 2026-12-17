@@ -9,13 +9,15 @@
  * accepted code is the case's (exact), broader or narrower than it, some
  * other code (wrong, even where its tax happens to agree), or none.
  *
- * The picker's answers are kept in a JSON file under artifacts/taxability-research
+ * The picker's answers are kept in a JSON file under artifacts/taxability/research
  * (cachedPicker), so a rerun asks nothing new and gives the same numbers;
  * without TYPESAFE_API_KEY it replays that file only. Tune on the dev
  * cases; score the held-out cases once, with everything frozen.
  */
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
+import path from "node:path";
+import { researchDir } from "../paths.js";
 import { isTaxCode, taxabilityOf, type RuleSet } from "./index.js";
 import { describedTaxability, type Described } from "./describe.js";
 import { cachedPicker, DESCRIBE_MODEL, fileStore, jevPicker, openRouterPicker, secondSpend, type Picker } from "./picker.js";
@@ -24,7 +26,7 @@ import { loadCases, OUTCOMES, partsAt, scoreAnswer, type Outcome, type Scored } 
 
 /** OPENTAXRATE_DESCRIBE_PICKS moves it, for a worktree tuning on its own
  *  copy (merge it back after). */
-export const PICKS_FILE = process.env.OPENTAXRATE_DESCRIBE_PICKS || new URL("../../artifacts/taxability-research/describe-picks.json", import.meta.url).pathname;
+export const PICKS_FILE = process.env.OPENTAXRATE_DESCRIBE_PICKS || path.join(researchDir(), "describe-picks.json");
 
 export interface DescribedScore extends Scored {
   mode: "code" | "text";
