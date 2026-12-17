@@ -762,5 +762,299 @@
       }
     ],
     "notes": "The current Title 39 PDF is undated; 2026-08-01 follows the current-source date convention in existing WY goods.general. No prior statutory edition was verified. State and local taxes use the same exemptions (§ 39-15-205). Ordinary nonexempt goods only. Engraving, embroidery and printing on the customer’s goods are treated as alteration/improvement under the statutory wording; these activities are not individually named. No rule is inferred for advisory/design work without alteration of goods."
+  },
+  {
+    "tax": "WY",
+    "code": "hygiene.child_diaper",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Children's diapers — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 20011",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"20011\",\"A. Diapers - Childrens (may be excluded)\",\"X\",\"\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "hygiene.adult_diaper",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Adult diapers — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 20012",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"20012\",\"B. Diapers - Adults (may be excluded)\",\"X\",\"\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "digital.video",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Video download for permanent personal use — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 31040",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"31040\",\"Digital audio visual works sold to an end user with rights for permanent use\",\"X\",\"\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "digital.audio",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Music or audio download for permanent personal use — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 31070",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"31070\",\"Digital audio works sold to an end user with rights for permanent use\",\"X\",\"\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "digital.book",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "E-book download for permanent personal use — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 31100",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"31100\",\"Digital books sold to an end user with rights for permanent use\",\"X\",\"\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "food.supplement",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Packaged dietary supplements — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 40020",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"40020\",\"B. Dietary Supplements\",\"\",\"X\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "food.water",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Plain bottled water — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 40060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"40060\",\"D. Bottled Water\",\"\",\"X\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "health.rx",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Non-OTC medicine for people, prescribed — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 51020",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"51020\",\"Drugs, other than over-the-counter drugs, for human use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "health.insulin",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Insulin for people, no prescription — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 51050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"51050\",\"Insulin for human use without a prescription\",\"X\",\"\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "health.insulin_rx",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Insulin for people, prescribed — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 51060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"51060\",\"Insulin for human use with a prescription\",\"\",\"X\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "health.otc",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "OTC medicine except oral care for people, no prescription — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 51130",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"51130\",\"Over-the-counter drugs for human use without a prescription other than oral healthcare products for human use\",\"X\",\"\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "sst.51140",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "OTC medicine except oral care for people, prescribed — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 51140",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"51140\",\"Over-the-counter drugs for human use with a prescription other than oral healthcare products for human use\",\"X\",\"\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "hygiene.menstrual",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Menstrual collection products — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix WY v2026.0, row 51175",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"51175\",\"Menstrual discharge collection devices, also known as feminine hygiene products, except reference numbers 51176 and 51177.\",\"X\",\"\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "WY",
+    "code": "goods.computer",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "A computer bought at retail for personal use is taxable outside sales tax holidays.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "WY Library of Definitions, v2026.0, row 30100",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14936",
+        "quote": "\"30100\",\"Computer\",\"X\",\"\""
+      },
+      {
+        "title": "WY Certificate of Compliance, 302010 (local tax base)",
+        "url": "https://sst.streamlinedsalestax.org/api/files/CC/download/14935",
+        "quote": "\"302010\",\"\",\"Is the tax base for local jurisdictions identical to the state tax base, excluding (1) federal prohibitions; (2) motor vehicles, aircraft, watercraft, modular homes, manufactured homes or mobile homes; (3) fuels used to power motor vehicles, aircraft, locomotives, or watercraft; (4) electricity, piped natural or artificial gas or other fuels delivered by the seller; and (5) energy as defined in Section 302(4)?\",\"Yes\""
+      }
+    ],
+    "from": "2026-12-16"
   }
 ]

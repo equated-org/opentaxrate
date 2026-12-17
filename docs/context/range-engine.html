@@ -230,6 +230,8 @@
 <li>Dates: <code>isoDate</code> turns <code>YYYYMMDD</code> into ISO; any open end (2999 or later) becomes <code>9999-12-31</code>.</li>
 <li><code>HISTORY_FROM</code> (<code>OPENTAXRATE_HISTORY_FROM</code>, default <code>2020-01-01</code>): rows that ended before it are dropped when parsing, and <code>sstRateAt</code> refuses dates before it.</li>
 </ul>
+<p>The loader calls <code>parseRateRows</code> to reconcile three municipal rates with dated notices. The original files stay in the archive. For South Shore (<code>SD 01:59940</code>), <code>SDR2027Q1DEC7</code> drops the change in <code>SDR2026Q3JUN02</code>. The loader restores 1% through June 30, 2026 and 2% from July 1 in all four columns, as confirmed by the <a href="https://dor.sd.gov/newsroom/south-shore-is-changing-its-general-sales-and-use-tax-rate-starting-july-1-2026/">South Dakota notice</a> and <a href="https://dor.sd.gov/businesses/taxes/municipal-tax/">municipal table</a>.</p>
+<p>For Eagle and Hay Springs (<code>NE 01:14100</code> and <code>01:21730</code>), <code>NER2027Q1NOV20</code> lists January 1, 2027 twice. <a href="https://revenue.nebraska.gov/businesses/nebraska-sales-and-use-tax">Nebraska's notice</a> puts the 1.5% rates into effect that day. The loader ends the 1% rows on December 31, 2026. If the affected editions were already loaded, reload them with <code>pnpm refresh SD NE --force</code> in the maintenance database.</p>
 <h2 id="missouri-missouri-ts">Missouri (<code>missouri.ts</code>)</h2>
 <p><code>missouriFiles(dir?)</code> returns <code>StateFiles</code> for <code>loadSstState</code>:</p>
 <ul>

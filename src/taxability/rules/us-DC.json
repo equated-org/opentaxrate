@@ -1134,5 +1134,56 @@
       }
     ],
     "notes": "Undated current statutory text; date fallback matches 2019-10-19 used in existing DC rules for the archived OTR services guidance. General taxability is modeled without fixing the numerical general rate. No subordinate local tax is separately modeled. Engraving, embroidery and similar customization are applications of the fabrication provision, not separately named examples in this source."
+  },
+  {
+    "tax": "DC:state",
+    "code": "travel.vehicle",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "special_rate",
+    "summary": "DC charges 10.25% on rental vehicles.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "DC OTR, Sales and Use Tax FAQs",
+        "url": "https://otr.cfo.dc.gov/page/sales-and-use-tax-faqs",
+        "quote": "Rental Vehicles - Tax Rate: 10.25%"
+      }
+    ],
+    "rate": 0.1025
+  },
+  {
+    "tax": "DC:state",
+    "code": "travel.parking",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "special_rate",
+    "summary": "DC charges 18% on parking or storing of motor vehicles or trailers.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "DC OTR, Sales and Use Tax FAQs",
+        "url": "https://otr.cfo.dc.gov/page/sales-and-use-tax-faqs",
+        "quote": "Parking or storing of motor vehicles or trailers - Tax Rate: 18%"
+      }
+    ],
+    "rate": 0.18
+  },
+  {
+    "tax": "DC:state",
+    "code": "travel.lodging",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "special_rate",
+    "summary": "DC charges 15.95% on rooms, lodgings, or accommodations.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "DC OTR, Sales and Use Tax FAQs",
+        "url": "https://otr.cfo.dc.gov/page/sales-and-use-tax-faqs",
+        "quote": "Rooms, lodgings, or accommodations - Tax Rate: 15.95%"
+      }
+    ],
+    "rate": 0.1595
   }
 ]

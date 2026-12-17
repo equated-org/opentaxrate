@@ -10,8 +10,8 @@
  * Salmon, Sandpoint) are left out.
  *
  * Ponderay's tax lapsed for 2025 (its renewal failed) and a new one runs
- * from 2026; Tetonia's began in 2026. Cascade's and Swan Valley's end with
- * 2026 (renewals on the November 3, 2026 ballot), Riggins' on 2027-01-31
+ * from 2026; Tetonia's began in 2026. Swan Valley's ends with 2026
+ * (renewal on the November 3, 2026 ballot), Riggins' on 2027-01-31
  * and Lava Hot Springs' with 2032; Ketchum's base rate is on the November
  * 2026 ballot, so those need the results read before 2027. Each city's
  * page or ordinance is a publication below, so the monthly refresh files
@@ -27,7 +27,9 @@ const RESORT_CITIES: Array<[string, number, string?, string?]> = [
   // Ten years from 2023-01-01 (2022 ballot, Secretary of State canvass 17592).
   ["Lava Hot Springs", 0.02, undefined, "2032-12-31"],
   ["McCall", 0.01],
-  ["Cascade", 0.01, undefined, "2026-12-31"],
+  // Ordinance 744, approved November 3, 2026, extends retail for five
+  // years from 2027. The local grocery exemption is in us-ID.json.
+  ["Cascade", 0.01, undefined, "2031-12-31"],
   ["Donnelly", 0.01],
   // Ten years from 2017-02-01 (2016 ballot, approved 157-57; council minutes).
   ["Riggins", 0.01, undefined, "2027-01-31"],

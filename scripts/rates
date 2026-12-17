@@ -16,7 +16,7 @@
 #                                             bench); then the sources' public mirror, evidence.opentaxrate.com
 #   scripts/rates maintain STEP               a maintenance run: prepare [TAG], update [STATE...],
 #                                             taxability, taxability-check, check, bench, publish TAG,
-#                                             accept, drop, cron
+#                                             accept, drop, cron [--check]
 #
 # Published data is TAX_TABLES below. The rest (EMPTY_TABLES) belongs to the
 # server that holds it: accounts, keys, request history, credit, the
@@ -462,6 +462,7 @@ restore() {
 # may spend (default 2).
 maintain() {
   step=${1:-}; [ $# -gt 0 ] && shift
+  if [ "$step" = cron ]; then cron "$@"; return; fi
   run=${MAINT_RUN:-$(date -u +%F)}
   db=opentaxrate_maint_$(echo "$run" | tr -c 'a-z0-9\n' _)
   dir=artifacts/maintenance/$run
@@ -518,7 +519,7 @@ maintain() {
       DATABASE_URL=$url pnpm -s ingest --kind taxability > "$out" 2>&1 || { cat "$out" >&2; die "The rule files don't load."; }
       npx tsx src/cli.ts taxability verify --since "${MAINT_BASE:-origin/main}" >> "$out" 2>&1 ||
         { cat "$out" >&2; die "A changed rule's citation doesn't check: $out."; }
-      pnpm -s vitest run test/taxability.test.ts >> "$out" 2>&1 || { tail -20 "$out" >&2; die "test/taxability.test.ts fails."; }
+      pnpm -s vitest run test/taxability.test.ts test/product-matrix.test.ts test/item-exceptions.test.ts test/health-products.test.ts test/dated-rates.test.ts >> "$out" 2>&1 || { tail -20 "$out" >&2; die "Taxability regression tests failed."; }
       # One scoring: the case set's fingerprint and every wrong case's id.
       gate=$(DATABASE_URL=$url scripts/bench taxability --gate) || die "The taxability benchmark didn't score."
       now=$(echo "$gate" | cut -d' ' -f3- | wc -w)
@@ -618,9 +619,29 @@ EOF
       need
       psql_server -q -c "drop database $db"
       note "$db dropped" ;;
-    cron) cron ;;
     *) usage ;;
   esac
+}
+
+# Cron has no interactive nvm setup. Each Node installation has its own
+# Corepack shims, so a newer Node may lack pnpm even when an older one works.
+cron_tools() {
+  base_path="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
+  versions="${NVM_DIR:-$HOME/.nvm}/versions/node"
+  for version in $(cd "$versions" 2>/dev/null && printf '%s\n' v[0-9]* | sort -Vr) system; do
+    if [ "$version" = system ]; then
+      export PATH="$base_path"
+    else
+      [ -x "$versions/$version/bin/node" ] || continue
+      export PATH="$versions/$version/bin:$base_path"
+    fi
+    command -v node >/dev/null && command -v pnpm >/dev/null && command -v npx >/dev/null || continue
+    node -e 'process.exit(Number(process.versions.node.split(".")[0]) >= 22 ? 0 : 1)' || continue
+    pnpm_version=$(pnpm --version) || continue
+    echo "Using $(command -v node) $(node --version), $(command -v pnpm) $pnpm_version and $(command -v npx)"
+    return
+  done
+  die "Maintenance needs Node.js 22+, npx and working pnpm. Check $versions and $base_path."
 }
 
 # The monthly unattended run, from cron: Claude, headless, follows
@@ -630,10 +651,14 @@ EOF
 # goes to artifacts/maintenance/cron-DATE.log.
 #   0 7 5 * * /path/to/opentaxrate/scripts/rates maintain cron
 cron() {
+  if [ "$#" -gt 0 ]; then
+    [ "$#" -eq 1 ] && [ "$1" = --check ] || die "Usage: scripts/rates maintain cron [--check]"
+    cron_tools
+    return
+  fi
   main=$(pwd)
   tree=${MAINT_TREE:-$HOME/code/opentaxrate-maint}
   export KEYS_ENV=${KEYS_ENV:-$HOME/.config/opentaxrate/keys.env}
-  export PATH="$HOME/.local/bin:$(dirname "$(ls -d "$HOME"/.nvm/versions/node/*/bin/node 2>/dev/null | tail -1)"):/usr/local/bin:/usr/bin:/bin"
   export COMPOSE_PROJECT_NAME=${COMPOSE_PROJECT_NAME:-$(basename "$main")}
   export MAINT_AUTO_PUBLISH=yes
   mkdir -p artifacts/maintenance
@@ -641,6 +666,7 @@ cron() {
   exec 9> artifacts/maintenance/.cron.lock
   flock -n 9 || { echo "$(date -u +%FT%TZ) another maintenance run holds the lock"; exit 0; }
   echo "$(date -u +%FT%TZ) maintenance run starting in $tree"
+  cron_tools
   [ -e "$tree/.git" ] || git worktree add --detach "$tree" origin/main
   git -C "$tree" fetch -q origin main
   git -C "$tree" checkout -q -B maint origin/main

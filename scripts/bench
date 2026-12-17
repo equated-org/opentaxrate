@@ -9,7 +9,7 @@
 #   scripts/bench split SPLIT [NAME] [PARAMS]  any labelled split, e.g. a new random sample (r3)
 #   scripts/bench boundary [NAME] [PARAMS]     points near lines, no geocoding (MARGIN=15)
 #   scripts/bench all [NAME] [PARAMS]          dev, history and boundary, one line each
-#   scripts/bench taxability [--list]          the taxability rules against the agencies' own examples (artifacts/taxability/evals)
+#   scripts/bench taxability [--files] [--cases DIR] [--list | --gate]          the taxability rules against the agencies' own examples (artifacts/taxability/evals)
 #   scripts/bench taxability --describe        the same with each case's facts as describe=, with and without its code
 #   scripts/bench compare NAME BASE [SET]      what changed between two runs (SET: dev, eval, history, boundary, or a split)
 #   scripts/bench cost                         geocoder dollars recorded so far

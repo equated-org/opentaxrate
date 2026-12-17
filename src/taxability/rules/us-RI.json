@@ -990,5 +990,225 @@
       }
     ],
     "notes": "Undated statute uses existing RI 2022-01-04 baseline. Applies to customization that constitutes processing or fabrication of customer-owned goods. No separate labor deduction follows merely because customer supplied the item."
+  },
+  {
+    "tax": "RI",
+    "code": "digital.book",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "E-book download for permanent personal use — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix RI v2026.0, row 31100",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"31100\",\"Digital books sold to an end user with rights for permanent use\",\"X\",\"\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "RI",
+    "code": "food.supplement",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Packaged dietary supplements — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix RI v2026.0, row 40020",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"40020\",\"B. Dietary Supplements\",\"X\",\"\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "RI",
+    "code": "food.water",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Plain bottled water — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix RI v2026.0, row 40060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"40060\",\"D. Bottled Water\",\"\",\"X\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "RI",
+    "code": "health.rx",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Non-OTC medicine for people, prescribed — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix RI v2026.0, row 51020",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"51020\",\"Drugs, other than over-the-counter drugs, for human use with a prescription\",\"\",\"X\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "RI",
+    "code": "health.insulin",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Insulin for people, no prescription — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix RI v2026.0, row 51050",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"51050\",\"Insulin for human use without a prescription\",\"\",\"X\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "RI",
+    "code": "health.insulin_rx",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Insulin for people, prescribed — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix RI v2026.0, row 51060",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"51060\",\"Insulin for human use with a prescription\",\"\",\"X\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "RI",
+    "code": "health.otc",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "OTC medicine except oral care for people, no prescription — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix RI v2026.0, row 51130",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"51130\",\"Over-the-counter drugs for human use without a prescription other than oral healthcare products for human use\",\"X\",\"\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "RI",
+    "code": "sst.51140",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "OTC medicine except oral care for people, prescribed — taxable at the ordinary sales tax rate.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix RI v2026.0, row 51140",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"51140\",\"Over-the-counter drugs for human use with a prescription other than oral healthcare products for human use\",\"X\",\"\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "RI",
+    "code": "hygiene.menstrual",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Menstrual collection products — exempt from sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Streamlined matrix RI v2026.0, row 51175",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"51175\",\"Menstrual discharge collection devices, also known as feminine hygiene products, except reference numbers 51176 and 51177.\",\"\",\"X\""
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "RI",
+    "code": "hygiene.child_diaper",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Only the price above $250 per item is taxable. Split the price when it exceeds that threshold.",
+    "conditions": [
+      {
+        "when": "The first $250 per item",
+        "treatment": "exempt"
+      },
+      {
+        "when": "The portion above $250 per item",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Streamlined matrix RI, row 20011",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"20011\",\"A. Diapers - Childrens (may be excluded)\",\"\",\"X\""
+      },
+      {
+        "title": "Streamlined matrix RI, row 20011 notes",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "Clothing was exempted through 9/30/12. Effective 10/1/12, the portion of the sales price greater than $250.00 per item is taxable."
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "RI",
+    "code": "hygiene.adult_diaper",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Only the price above $250 per item is taxable. Split the price when it exceeds that threshold.",
+    "conditions": [
+      {
+        "when": "The first $250 per item",
+        "treatment": "exempt"
+      },
+      {
+        "when": "The portion above $250 per item",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Streamlined matrix RI, row 20012",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"20012\",\"B. Diapers - Adults (may be excluded)\",\"\",\"X\""
+      },
+      {
+        "title": "Streamlined matrix RI, row 20012 notes",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "Clothing was exempted through 9/30/12. Effective 10/1/12, the portion of the sales price greater than $250.00 per item is taxable."
+      }
+    ],
+    "from": "2026-12-16"
+  },
+  {
+    "tax": "RI",
+    "code": "goods.computer",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "A computer bought at retail for personal use is taxable outside sales tax holidays.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "RI Library of Definitions, v2026.0, row 30100",
+        "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14909",
+        "quote": "\"30100\",\"Computer\",\"X\",\"\""
+      }
+    ],
+    "from": "2026-12-16"
   }
 ]

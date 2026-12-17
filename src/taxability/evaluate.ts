@@ -147,7 +147,7 @@ export function casesHash(dir = DEFAULT_DIR): string {
   return hash.digest("hex").slice(0, 16);
 }
 
-/** Every case scored against `rules`: the database's, as lookups read them. */
+/** Score every case against imported or checked-in rules. */
 export const scoreTaxability = (rules: RuleSet, dir?: string) => loadCases(dir).map((c) => scoreCase(c, rules));
 
 export function printScore(scored: Scored[], options: { list?: boolean } = {}) {

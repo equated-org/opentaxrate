@@ -100,7 +100,7 @@
     "from": "2009-09-01",
     "fromIs": "effective",
     "treatment": "taxable",
-    "summary": "Since September 1, 2009, candy is excluded from Illinois' low-rate food and taxed at the high rate: 6.25% state plus all local taxes.",
+    "summary": "Illinois taxes candy at the general rate. Use food.refrigerated_confection for sweets that require refrigeration.",
     "conditions": [],
     "citations": [
       {
@@ -3128,5 +3128,329 @@
       }
     ],
     "notes": "Publication marked N-03/26; first of month used. Covers repair, cleaning and other work insofar as it is a sale of service. Where parts are not separately priced, the selling-price SOT method uses 50% of the whole bill, never below cost; the exempt labor amount cannot then simply be deducted in full. De minimis servicepersons have alternative cost-based methods. No blanket taxable condition for every lump sum is asserted because method and cost determine the base."
+  },
+  {
+    "tax": "IL",
+    "code": "food.refrigerated_confection",
+    "from": "2026-01-01",
+    "fromIs": "effective",
+    "treatment": "exempt",
+    "summary": "Sweets requiring refrigeration qualify as groceries in Illinois when sold for off-premises consumption. The state grocery tax ended January 1, 2026.",
+    "conditions": [
+      {
+        "when": "The seller provides seating or eating facilities that are not physically separated from where this food is sold, or does not record its high-rate and low-rate food sales separately (130.310(b)(1), (d)): presumed food prepared for immediate consumption",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "35 ILCS 120/2-10, definition of candy",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003501200K2-10.htm",
+        "quote": "\"Candy\" does not include any preparation that contains flour or requires refrigeration."
+      },
+      {
+        "title": "35 ILCS 120/2-10 (Retailers' Occupation Tax Act, rate of tax)",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003501200K2-10.htm",
+        "quote": "On and after January 1, 2026, food for human consumption that is to be consumed off the premises where it is sold (other than alcoholic beverages, food consisting of or infused with adult use cannabis, soft drinks, candy, and food that has been prepared for immediate consumption) is exempt from the tax imposed by this Act."
+      },
+      {
+        "title": "IDOR Informational Bulletin FY 2026-03 (October 2025), Illinois Grocery Tax Changes Effective January 1, 2026",
+        "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-03.html",
+        "quote": "Effective January 1, 2026, the State of Illinois will eliminate the one-percent (1%) sales and use tax on grocery sales."
+      },
+      {
+        "title": "IDOR PIO-115, Tax Rate Information for Retail Sales of Food and Medicine (R-11/25)",
+        "url": "https://tax.illinois.gov/research/publications/pio-115.html",
+        "quote": "The items listed in the “grocery” categories below are exempt from State tax and are only subject to tax in locations where a local grocery tax has been imposed (unless prepared for immediate consumption, in which case, they are taxable as high rate items)."
+      }
+    ],
+    "notes": "Qualifying food is food for human consumption off the premises, other than alcoholic beverages, cannabis-infused food, soft drinks, candy and food prepared for immediate consumption (35 ILCS 120/2-10). A seller that provides unseparated eating facilities or keeps no separate high/low records is presumed to sell at the high rate (130.310(b), (d)); that seller fact is not modeled here. The state 1% from 2010-08-19 is the earliest dated text read (2010 version of 130.310); it is older. 2026-11-02: cited page moved from https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=003501200K2-10 to https://www.ilga.gov/Documents/legislation/ilcs/documents/003501200K2-10.htm."
+  },
+  {
+    "tax": "IL:local",
+    "code": "food.refrigerated_confection",
+    "from": "2026-01-01",
+    "to": "2026-07-31",
+    "fromIs": "effective",
+    "treatment": "special_rate",
+    "rateClass": "grocery",
+    "summary": "Sweets requiring refrigeration qualify as groceries in Illinois when sold for off-premises consumption. Local grocery rates apply.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "35 ILCS 120/2-10, definition of candy",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003501200K2-10.htm",
+        "quote": "\"Candy\" does not include any preparation that contains flour or requires refrigeration."
+      },
+      {
+        "title": "IDOR Informational Bulletin FY 2026-03 (October 2025), Illinois Grocery Tax Changes Effective January 1, 2026",
+        "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-03.html",
+        "quote": "This change in law also authorizes municipalities and counties to impose a local grocery tax rate of exactly one-percent (1%) by ordinance."
+      },
+      {
+        "title": "IDOR Informational Bulletin FY 2026-03 (October 2025), Illinois Grocery Tax Changes Effective January 1, 2026",
+        "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-03.html",
+        "quote": "The current local tax on sales of grocery food made at a location within the RTA or MED has not been eliminated under P.A. 103-0781."
+      },
+      {
+        "title": "IDOR Informational Bulletin FY 2026-11, Municipal and County Grocery Occupation Tax Rate Changes, Effective January 1, 2026",
+        "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-11.html",
+        "quote": "If it has not imposed a local grocery tax, the one-percent (1%) sales and use tax on grocery sales will be eliminated."
+      },
+      {
+        "title": "IDOR Informational Bulletin FY 2026-11, Municipal and County Grocery Occupation Tax Rate Changes, Effective January 1, 2026",
+        "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-11.html",
+        "quote": "If you make grocery sales in the RTA or MED region, you are still subject to tax on those sales because the RTA and MED each impose a local tax on grocery sales."
+      },
+      {
+        "title": "IDOR Informational Bulletin FY 2026-11, Municipal and County Grocery Occupation Tax Rate Changes, Effective January 1, 2026",
+        "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-11.html",
+        "quote": "However, if your sales in the RTA or MED region are in a municipality or county (for sales in the unincorporated area of the county) that has not imposed a local grocery tax, the sales and use tax on grocery sales will be reduced by one-percent (1%) beginning on January 1, 2026."
+      },
+      {
+        "title": "IDOR PIO-115, Tax Rate Information for Retail Sales of Food and Medicine (R-11/25)",
+        "url": "https://tax.illinois.gov/research/publications/pio-115.html",
+        "quote": "Locations where a local grocery tax has been imposed include all locations in the MED or RTA areas and locations in any municipality or the unincorporated area of any county that has imposed a local grocery tax."
+      },
+      {
+        "title": "70 ILCS 3615/4.03 (RTA/NITA retailers' occupation tax)",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/007036150K4.03.htm",
+        "quote": "In Cook County, unless the tax rate is increased by the Board by ordinance, as provided in this Section, the tax rate shall be 1.25% of the gross receipts from sales of food for human consumption that is to be consumed off the premises where it is sold (other than alcoholic beverages, food consisting of or infused with adult use cannabis, soft drinks, candy, and food that has been prepared for immediate consumption)"
+      },
+      {
+        "title": "70 ILCS 3615/4.03 (RTA/NITA retailers' occupation tax)",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/007036150K4.03.htm",
+        "quote": "In DuPage, Kane, Lake, McHenry, and Will counties, unless the tax rate is increased by the Board by an ordinance as approved by this Section, the tax rate shall be 0.75% of the gross receipts from all taxable sales made in the course of that business, including sales of food for human consumption that is to be consumed off the premises where it is sold"
+      },
+      {
+        "title": "70 ILCS 3610/5.01 (Metro East Mass Transit District retailers' occupation tax)",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/007036100K5.01.htm",
+        "quote": "The Board may impose a Metro East Mass Transit District Retailers' Occupation Tax upon all persons engaged in the business of selling tangible personal property at retail in the district at a rate of 1/4 of 1%, or as authorized under subsection (d-5) of this Section, of the gross receipts from the sales made in the course of such business within the district, including sales of food for human consumption that is to be consumed off the premises where it is sold"
+      },
+      {
+        "title": "Illinois Department of Revenue, Machine Readable File Guide for Illinois Locations and Rates for Grocery Tax",
+        "url": "https://tax.illinois.gov/research/taxrates/sales-tax-rate-machine-readable-files/grocery-machine-readable-file-guide-01012026.html",
+        "quote": "For periods January 1, 2026 and after - Grocery tax - locations and rate file"
+      },
+      {
+        "title": "Illinois Department of Revenue, Machine Readable File Guide for Illinois Locations and Rates for Grocery Tax",
+        "url": "https://tax.illinois.gov/research/taxrates/sales-tax-rate-machine-readable-files/grocery-machine-readable-file-guide-01012026.html",
+        "quote": "The high rate would only apply if the taxpayer were liable for Metro East District rates."
+      }
+    ],
+    "notes": "IL:local carries every local part for this code: in Illinois the local taxes do not share the state's food base. Home-rule, non-home-rule, county public-safety and similar local taxes exclude low-rate food; the RTA (renamed NITA) and MED taxes include it. The rate a condition gives is the sum of all local parts in that case. Which case applies is a location fact (county, transit district, and whether the municipality or county adopted the 2026 local grocery tax; IDOR publishes the ordinance list and the MyTax rate finder), so the rule is conditional. The MED rate (0.25% statutory, higher where raised under subsection (d-5)) was not verified per county, so no rate is given there. Before 2010-08-19 unverified (the RTA 1.25%/0.75% food rates are older by common account). 2026-11-02: cited page moved from https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=007036150K4.03 to https://www.ilga.gov/Documents/legislation/ilcs/documents/007036150K4.03.htm. 2026-11-02: cited page moved from https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=007036100K5.01 to https://www.ilga.gov/Documents/legislation/ilcs/documents/007036100K5.01.htm. Since 2026-01-01 each location's local rate on groceries is IDOR's grocery rate file (grocerymache, the current edition and two earlier), loaded as its location part's classRates.grocery (src/ingest/states/illinois.ts); where the rate doesn't apply to the whole location (the Metro East district's override flag) the high rate is used, as the general rate uses the higher of a location's two. A business district's address has no grocery rate in those files, so it is not researched for this code."
+  },
+  {
+    "tax": "IL:local",
+    "code": "food.refrigerated_confection",
+    "from": "2026-08-01",
+    "fromIs": "effective",
+    "treatment": "special_rate",
+    "rateClass": "grocery",
+    "summary": "Sweets requiring refrigeration qualify as groceries in Illinois when sold for off-premises consumption. Local grocery rates apply.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "35 ILCS 120/2-10, definition of candy",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003501200K2-10.htm",
+        "quote": "\"Candy\" does not include any preparation that contains flour or requires refrigeration."
+      },
+      {
+        "title": "IDOR Informational Bulletin FY 2026-34, NITA Occupation and Use Tax Rate Change, Effective August 1, 2026",
+        "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-34.html",
+        "quote": "Effective August 1, 2026, the NITA (formerly the Regional Transportation Authority) occupation and use tax rate will increase by 0.25% in Cook, DuPage, Kane, Lake, McHenry, and Will counties."
+      },
+      {
+        "title": "IDOR Informational Bulletin FY 2026-34, NITA Occupation and Use Tax Rate Change, Effective August 1, 2026",
+        "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-34.html",
+        "quote": "The new NITA occupation and use tax rate is 1.25% for general merchandise and 1.50% for qualifying grocery and qualifying drugs and medical appliances."
+      },
+      {
+        "title": "IDOR Informational Bulletin FY 2026-34, NITA Occupation and Use Tax Rate Change, Effective August 1, 2026",
+        "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-34.html",
+        "quote": "The new NITA occupation and use tax rate is 1.00% for general merchandise, qualifying grocery, and qualifying drugs and medical appliances."
+      },
+      {
+        "title": "IDOR Informational Bulletin FY 2026-03 (October 2025), Illinois Grocery Tax Changes Effective January 1, 2026",
+        "url": "https://tax.illinois.gov/research/publications/bulletins/fy-2026-03.html",
+        "quote": "This change in law also authorizes municipalities and counties to impose a local grocery tax rate of exactly one-percent (1%) by ordinance."
+      },
+      {
+        "title": "IDOR PIO-115, Tax Rate Information for Retail Sales of Food and Medicine (R-11/25)",
+        "url": "https://tax.illinois.gov/research/publications/pio-115.html",
+        "quote": "Locations where a local grocery tax has been imposed include all locations in the MED or RTA areas and locations in any municipality or the unincorporated area of any county that has imposed a local grocery tax."
+      },
+      {
+        "title": "70 ILCS 3610/5.01 (Metro East Mass Transit District retailers' occupation tax)",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/007036100K5.01.htm",
+        "quote": "The Board may impose a Metro East Mass Transit District Retailers' Occupation Tax upon all persons engaged in the business of selling tangible personal property at retail in the district at a rate of 1/4 of 1%, or as authorized under subsection (d-5) of this Section, of the gross receipts from the sales made in the course of such business within the district, including sales of food for human consumption that is to be consumed off the premises where it is sold"
+      },
+      {
+        "title": "Illinois Department of Revenue, Machine Readable File Guide for Illinois Locations and Rates for Grocery Tax",
+        "url": "https://tax.illinois.gov/research/taxrates/sales-tax-rate-machine-readable-files/grocery-machine-readable-file-guide-01012026.html",
+        "quote": "For periods January 1, 2026 and after - Grocery tax - locations and rate file"
+      },
+      {
+        "title": "Illinois Department of Revenue, Machine Readable File Guide for Illinois Locations and Rates for Grocery Tax",
+        "url": "https://tax.illinois.gov/research/taxrates/sales-tax-rate-machine-readable-files/grocery-machine-readable-file-guide-01012026.html",
+        "quote": "The high rate would only apply if the taxpayer were liable for Metro East District rates."
+      }
+    ],
+    "notes": "IL:local carries every local part for this code: in Illinois the local taxes do not share the state's food base. Home-rule, non-home-rule, county public-safety and similar local taxes exclude low-rate food; the RTA (renamed NITA) and MED taxes include it. The rate a condition gives is the sum of all local parts in that case. Which case applies is a location fact (county, transit district, and whether the municipality or county adopted the 2026 local grocery tax; IDOR publishes the ordinance list and the MyTax rate finder), so the rule is conditional. The MED rate (0.25% statutory, higher where raised under subsection (d-5)) was not verified per county, so no rate is given there. Before 2010-08-19 unverified (the RTA 1.25%/0.75% food rates are older by common account). 2026-11-02: cited page moved from https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=007036100K5.01 to https://www.ilga.gov/Documents/legislation/ilcs/documents/007036100K5.01.htm. Since 2026-01-01 each location's local rate on groceries is IDOR's grocery rate file (grocerymache, the current edition and two earlier), loaded as its location part's classRates.grocery (src/ingest/states/illinois.ts); where the rate doesn't apply to the whole location (the Metro East district's override flag) the high rate is used, as the general rate uses the higher of a location's two. A business district's address has no grocery rate in those files, so it is not researched for this code."
+  },
+  {
+    "tax": "IL:state",
+    "code": "health.rx",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "special_rate",
+    "rate": 0.01,
+    "summary": "Prescription medicines for people qualify for the 1% Illinois state rate. Local taxes on medicines and medical appliances vary by location.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "35 ILCS 120/2-10, Illinois Retailers’ Occupation Tax Act",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003501200K2-10.htm",
+        "quote": "With respect to prescription and nonprescription medicines, drugs, medical appliances, products classified as Class III medical devices by the United States Food and Drug Administration that are used for cancer treatment pursuant to a prescription, as well as any accessories and components related to those devices, modifications to a motor vehicle for the purpose of rendering it usable by a person with a disability, and insulin, blood sugar testing materials, syringes, and needles used by human diabetics, the tax is imposed at the rate of 1%."
+      }
+    ],
+    "notes": "State component only. IDOR Publication 113, page 8, directs retailers to add applicable local taxes on drugs and medical appliances. The grocery table cannot establish those local rates."
+  },
+  {
+    "tax": "IL:state",
+    "code": "health.insulin",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "special_rate",
+    "rate": 0.01,
+    "summary": "Nonprescription insulin for human diabetics qualify for the 1% Illinois state rate. Local taxes on medicines and medical appliances vary by location.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "35 ILCS 120/2-10, Illinois Retailers’ Occupation Tax Act",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003501200K2-10.htm",
+        "quote": "With respect to prescription and nonprescription medicines, drugs, medical appliances, products classified as Class III medical devices by the United States Food and Drug Administration that are used for cancer treatment pursuant to a prescription, as well as any accessories and components related to those devices, modifications to a motor vehicle for the purpose of rendering it usable by a person with a disability, and insulin, blood sugar testing materials, syringes, and needles used by human diabetics, the tax is imposed at the rate of 1%."
+      }
+    ],
+    "notes": "State component only. IDOR Publication 113, page 8, directs retailers to add applicable local taxes on drugs and medical appliances. The grocery table cannot establish those local rates."
+  },
+  {
+    "tax": "IL:state",
+    "code": "health.insulin_rx",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "special_rate",
+    "rate": 0.01,
+    "summary": "Prescription insulin for human diabetics qualify for the 1% Illinois state rate. Local taxes on medicines and medical appliances vary by location.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "35 ILCS 120/2-10, Illinois Retailers’ Occupation Tax Act",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003501200K2-10.htm",
+        "quote": "With respect to prescription and nonprescription medicines, drugs, medical appliances, products classified as Class III medical devices by the United States Food and Drug Administration that are used for cancer treatment pursuant to a prescription, as well as any accessories and components related to those devices, modifications to a motor vehicle for the purpose of rendering it usable by a person with a disability, and insulin, blood sugar testing materials, syringes, and needles used by human diabetics, the tax is imposed at the rate of 1%."
+      }
+    ],
+    "notes": "State component only. IDOR Publication 113, page 8, directs retailers to add applicable local taxes on drugs and medical appliances. The grocery table cannot establish those local rates."
+  },
+  {
+    "tax": "IL:state",
+    "code": "health.otc",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "conditional",
+    "summary": "Nonprescription medicines for people with a medicinal claim on the label qualify for the 1% Illinois state rate. Local taxes on medicines and medical appliances vary by location.",
+    "conditions": [
+      {
+        "when": "Medicine with a label claim to treat illness, injury, pain or symptoms",
+        "treatment": "special_rate",
+        "rate": 0.01
+      },
+      {
+        "when": "Nonprescription grooming or hygiene product without a qualifying medicinal claim",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "35 ILCS 120/2-10, Illinois Retailers’ Occupation Tax Act",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003501200K2-10.htm",
+        "quote": "With respect to prescription and nonprescription medicines, drugs, medical appliances, products classified as Class III medical devices by the United States Food and Drug Administration that are used for cancer treatment pursuant to a prescription, as well as any accessories and components related to those devices, modifications to a motor vehicle for the purpose of rendering it usable by a person with a disability, and insulin, blood sugar testing materials, syringes, and needles used by human diabetics, the tax is imposed at the rate of 1%."
+      },
+      {
+        "title": "IDOR PIO-115, prescription and non-prescription medicines and drugs",
+        "url": "https://tax.illinois.gov/research/publications/pio-115.html",
+        "quote": "Written claims on the label that a product is intended to cure or treat disease, illness, injury, or pain or to mitigate the symptoms of such disease, illness, injury or pain constitute medicinal claims, and such products are taxable at the State low rate as prescription or nonprescription medicines or drugs."
+      },
+      {
+        "title": "Illinois Department of Revenue, qualifying drugs and medical appliances",
+        "url": "https://tax.illinois.gov/individuals/faqs-use-tax.html",
+        "quote": "prescription medicines and nonprescription items that claim to have medicinal value (such as aspirin and cough medicine, excluding nonprescription grooming and hygiene products), and"
+      }
+    ],
+    "notes": "State component only. IDOR Publication 113, page 8, directs retailers to add applicable local taxes on drugs and medical appliances. The grocery table cannot establish those local rates."
+  },
+  {
+    "tax": "IL:state",
+    "code": "sst.51140",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "special_rate",
+    "rate": 0.01,
+    "summary": "Prescribed over-the-counter medicines for people qualify for the 1% Illinois state rate. Local taxes on medicines and medical appliances vary by location.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "35 ILCS 120/2-10, Illinois Retailers’ Occupation Tax Act",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003501200K2-10.htm",
+        "quote": "With respect to prescription and nonprescription medicines, drugs, medical appliances, products classified as Class III medical devices by the United States Food and Drug Administration that are used for cancer treatment pursuant to a prescription, as well as any accessories and components related to those devices, modifications to a motor vehicle for the purpose of rendering it usable by a person with a disability, and insulin, blood sugar testing materials, syringes, and needles used by human diabetics, the tax is imposed at the rate of 1%."
+      }
+    ],
+    "notes": "State component only. IDOR Publication 113, page 8, directs retailers to add applicable local taxes on drugs and medical appliances. The grocery table cannot establish those local rates."
+  },
+  {
+    "tax": "IL:state",
+    "code": "sst.54190",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "special_rate",
+    "rate": 0.01,
+    "summary": "Hearing aids sold without a prescription qualify for the 1% Illinois state rate. Local taxes on medicines and medical appliances vary by location.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "35 ILCS 120/2-10, Illinois Retailers’ Occupation Tax Act",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003501200K2-10.htm",
+        "quote": "With respect to prescription and nonprescription medicines, drugs, medical appliances, products classified as Class III medical devices by the United States Food and Drug Administration that are used for cancer treatment pursuant to a prescription, as well as any accessories and components related to those devices, modifications to a motor vehicle for the purpose of rendering it usable by a person with a disability, and insulin, blood sugar testing materials, syringes, and needles used by human diabetics, the tax is imposed at the rate of 1%."
+      },
+      {
+        "title": "Illinois Department of Revenue, qualifying drugs and medical appliances",
+        "url": "https://tax.illinois.gov/individuals/faqs-use-tax.html",
+        "quote": "medical appliances that replace a malfunctioning part of the human body (such as wheel chairs and hearing aids)."
+      }
+    ],
+    "notes": "State component only. IDOR Publication 113, page 8, directs retailers to add applicable local taxes on drugs and medical appliances. The grocery table cannot establish those local rates."
+  },
+  {
+    "tax": "IL:state",
+    "code": "sst.54200",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "special_rate",
+    "rate": 0.01,
+    "summary": "Prescribed hearing aids qualify for the 1% Illinois state rate. Local taxes on medicines and medical appliances vary by location.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "35 ILCS 120/2-10, Illinois Retailers’ Occupation Tax Act",
+        "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/003501200K2-10.htm",
+        "quote": "With respect to prescription and nonprescription medicines, drugs, medical appliances, products classified as Class III medical devices by the United States Food and Drug Administration that are used for cancer treatment pursuant to a prescription, as well as any accessories and components related to those devices, modifications to a motor vehicle for the purpose of rendering it usable by a person with a disability, and insulin, blood sugar testing materials, syringes, and needles used by human diabetics, the tax is imposed at the rate of 1%."
+      },
+      {
+        "title": "Illinois Department of Revenue, qualifying drugs and medical appliances",
+        "url": "https://tax.illinois.gov/individuals/faqs-use-tax.html",
+        "quote": "medical appliances that replace a malfunctioning part of the human body (such as wheel chairs and hearing aids)."
+      }
+    ],
+    "notes": "State component only. IDOR Publication 113, page 8, directs retailers to add applicable local taxes on drugs and medical appliances. The grocery table cannot establish those local rates."
   }
 ]

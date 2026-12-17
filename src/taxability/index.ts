@@ -47,6 +47,7 @@ import type { AddressRate, RatePart } from "../rates/index.js";
 import { TAX_CODES, type TaxCode } from "./codes.js";
 import { compiledOf, differs, keysFor } from "./compile.js";
 import { loadRules as loadRuleSet, type Condition, type Rule, type RuleSet, type PartTreatment } from "./rules/index.js";
+import { matrixEvidence } from "./matrix.js";
 
 export { TAX_CODES, isTaxCode, parentOf, subcodesOf, type TaxCode } from "./codes.js";
 export { ruleSet, type Rule, type RuleSet, type PartTreatment, type Citation, type Condition } from "./rules/index.js";
@@ -75,6 +76,7 @@ export interface TaxGroup {
 }
 
 export interface Taxability {
+  matrix?: ReturnType<typeof matrixEvidence>;
   /** taxable: every part at its rate; partial: some parts, or a special
    *  rate; not_taxed: no part; conditional: turns on the rules' listed
    *  facts; not_researched: a part has no rule for this code on this date. */
@@ -183,7 +185,12 @@ export function taxabilityOf(answer: Pick<AddressRate, "state" | "parts">, code:
   }
   // The first part's rule rates the group, as it is shown.
   for (const [key, { rule, parts }] of members) if (rule) groups.get(key)!.rate = rateOf(rule, parts);
-  return answerOf([...groups.values()], answer.parts);
+  const result = answerOf([...groups.values()], answer.parts);
+  if (result.treatment === "not_researched") {
+    const evidence = matrixEvidence(state, code, date);
+    if (evidence) result.matrix = evidence;
+  }
+  return result;
 }
 
 /** The sale's answer from its groups: its treatment, its rate when every

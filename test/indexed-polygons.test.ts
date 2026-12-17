@@ -83,15 +83,14 @@ describe('verified polygons in existing lookup tables',()=>{
     await db.delete(salesTaxAreas).where(eq(salesTaxAreas.id,id));
     expect(await indexedTaxAreas('ZZ',[id],point,'2026-10-21')).toBeNull();
   });
-  it('asks no geocoder in California for a date with no indexed tax area',async()=>{
-    const fetch = vi.fn(async()=>new Response(JSON.stringify({taxRateInfo:[{rate:.0775,tac:'19034D900000'}],
-      geocodeInfo:{matchCodes:['Good'],confidence:'High',calcMethod:'Rooftop'}})));
+  it('asks neither geocoder nor live service for an uncovered past California date',async()=>{
+    const fetch = vi.fn();
     vi.stubGlobal('fetch',fetch);
     const locate = vi.fn(async()=>point);
-    const rate = await addressRates.at({state:'CA',street:'1 Test Street',city:'Fixture',zip:'99999',locate},'2030-01-02');
-    expect(rate.match).toBe('authority');
-    expect(rate.locationIds).toEqual({'Tax Area Code':'19034D900000','Local Tax Area Code':'19034'});
+    await expect(addressRates.at({state:'CA',street:'1 Test Street',city:'Fixture',zip:'99999',locate},'2022-01-02'))
+      .rejects.toMatchObject({status:422});
     expect(locate).not.toHaveBeenCalled();
+    expect(fetch).not.toHaveBeenCalled();
     vi.unstubAllGlobals();
   });
 });

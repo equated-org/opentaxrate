@@ -170,7 +170,7 @@
 <td>1</td>
 <td><code>statewideRate(state, date, city)</code> returns non-null</td>
 <td><code>statewide</code></td>
-<td>nothing else</td>
+<td>In Montana, check the resort district name and use the map if the address has a point.</td>
 </tr>
 <tr>
 <td>2</td>
@@ -271,25 +271,26 @@
 <p>The <code>source</code> match phrases come from <code>MATCH_NAMES</code>.</p>
 
 <h2 id="statewide-src-rates-statewide-ts">Statewide (<code>src/rates/statewide.ts</code>)</h2>
-<p><code>RATES</code> holds a newest-first list of <code>{ rate, from }</code> per state: DE, NH, OR, MT at 0; CT 6.35%; ME 5.5%; MD 6%; MA 6.25%; DC 6%. <code>STATEWIDE_STATES = Object.keys(RATES)</code>.</p>
+<p><code>RATES</code> holds a newest-first list of <code>{ rate, from }</code> per state: DE, NH, OR, MT at 0; CT 6.35%; ME 5.5%; MD 6%; MA 6.25%; DC 5.75% from October 1, 2013 and 6% from October 1, 2018 through September 30, 2027. <code>STATEWIDE_STATES = Object.keys(RATES)</code>.</p>
 <p><code>statewideRate(state, date, city)</code> returns:</p>
 <ul>
 <li>null for a state not in <code>RATES</code>;</li>
-<li><code>{ refused }</code> for Montana when the upper-cased city (dots removed) is in <code>MONTANA_RESORT_AREAS</code>;</li>
+<li><code>{ refused }</code> for DC after the last date covered by the notice</li>
 <li><code>{ refused }</code> when <code>date</code> is before the oldest <code>from</code>;</li>
 <li>else the first entry with <code>from &lt;= date</code>.</li>
 </ul>
+<p>In Montana, <code>rateAt</code> uses <code>districtNamed</code> and the resort outlines. A named resort without an outline or an address point requires confirmation. A mapped resort adds a dated <code>rt</code> part when the local tax is in season. A <code>no</code> row prevents an unknown resort rate from falling back to zero. Item rules for the <code>MT:state</code> part leave the resort part unresolved unless its own rule applies.</p>
 <p>Invariants: rates are dated and a sale before the first date is refused, not given today's rate. Rates on particular goods (meals, IT services) are not the general rate and are not here. Streamlined members with one rate (IN, KY, MI, NJ, RI) come from their own files, not this table. Alaska is a map state, not statewide.</p>
 <h2 id="california-src-rates-california-ts-california-in">California (<code>src/rates/california.ts</code>, <code>california()</code> in <code>index.ts</code>)</h2>
-<p>California publishes no address files. It answers first from CDTFA's dated tax-area polygons, verified at ingestion, and otherwise reads CDTFA's live <code>GetRateByAddress</code> service, which gives today's rate only.</p>
+<p>California answers first from CDTFA's dated tax-area polygons, verified at ingestion. Neither <a href="https://services.maps.cdtfa.ca.gov/">live CDTFA endpoint</a> accepts a sale date. Without a verified area, only a sale dated today in California can use these endpoints.</p>
 <p>Indexed tax areas (<code>ingest/verify-polygons.ts</code>): each verified CDTFA tax area is an ordinary <code>sales_tax_areas</code> row built by verification (id from <code>06</code> × 1,000,000 + 900,001, no county or place, one district <code>tac:&lt;code&gt;</code>), with an <code>area:&lt;id&gt;:&lt;from&gt;</code> outline linked by <code>area_id</code> and a dated <code>tac</code> row in <code>sales_tax_jurisdiction_rates</code> holding CDTFA's total. A feature that can't be verified is a <code>held:</code> marker. The area isn't rated by <code>rateAreas</code>: that stacks a <code>45:&lt;fips&gt;</code> state row and each part's own row, but CDTFA publishes only the total, and California isn't in <code>RANGE_FIPS</code>. Adding a state row would invent a split CDTFA doesn't publish and make California a range state, so the lookup reads the area's <code>tac</code> row instead.</p>
 <p><code>california(query, date)</code> in <code>index.ts</code>:</p>
 <ul>
 <li>only when <code>californiaIndexedOn(date)</code> (an area outline or held marker is live on the date) is the address placed, and <code>californiaIndexedRate</code> asked. It reads outlines through <code>indexedTaxAreas("CA", [], …)</code> like every verified area, with no ZIP candidates (all of California's are built areas), then the areas' <code>tac</code> rows on the date. One area with one dated rate answers: <code>match</code> <code>map</code>, <code>locationCode</code> the TAC, parts <code>CA</code> and <code>tac:&lt;code&gt;</code>, source "CDTFA indexed tax area …". Near an edge it asks once for a sharper point. Held, conflicting, undated or still near an edge, it falls through to CDTFA below;</li>
-<li>with a ZIP, calls <code>californiaSalesTaxService.lookup({ street, city, zip })</code>; when CDTFA's match isn't confident (422), asks at the map point instead (<code>atMapPoint</code>);</li>
+<li>before a live lookup, <code>requireCaliforniaToday</code> compares the sale date with the current day in <code>America/Los_Angeles</code>. A mismatch returns 422 without contacting CDTFA. The API defaults to the UTC date, which can already be tomorrow in California's evening hours.</li>
+<li>with a ZIP, calls <code>californiaSalesTaxService.lookup({ street, city, zip })</code>. When CDTFA's match isn't confident (422), asks at the map point instead (<code>atMapPoint</code>).</li>
 <li>without a ZIP (CDTFA requires one), asks at the map point first: <code>atPoint</code> at the geocoded point and at the edges of its margin past CDTFA's 50 m buffer (<code>marginProbes</code>), answering only when every probe gives the same single tax area. If that doesn't settle it, the standardizer's ZIP goes to <code>lookup</code>; with neither, 422;</li>
-<li>splits the answer into a state part at <code>CA_STATE_RATE</code> (0.0725) and one district part <code>tac:&lt;code&gt;</code> for the rest;</li>
-<li>says in <code>source</code> when the date asked is not today ("today's rate, not dated to ...").</li>
+<li>checks the response timestamp in California time and returns 422 if the lookup crossed midnight. Otherwise it splits the answer into a state part at <code>CA_STATE_RATE</code> (0.0725) and one district part <code>tac:&lt;code&gt;</code> for the rest.</li>
 </ul>
 <p><code>californiaSalesTaxService.lookup</code> rules:</p>
 <div class="scroll"><table class="grid-table">

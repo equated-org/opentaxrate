@@ -3,11 +3,12 @@
  * a short name for each, grouped as a picker shows them; a subcode follows
  * its parent. The full definitions are on /docs/taxability.
  *
- * Only the server's TaxCode type is imported (erased at build), so the
- * bundle carries no server code; `satisfies` below makes a server code
+ * Supplemental labels come from the shared product catalog. The state
+ * forms stay on the server. `satisfies` below makes a server code
  * without a name here, or a name for a code the server lacks, a type error
  * in `pnpm check`.
  */
+import { MATRIX_GROUPS, PRODUCTS } from '../../../src/taxability/matrix-products';
 import type { TaxCode } from '../../../src/taxability/codes';
 
 type Group = { group: string; codes: Array<[code: TaxCode, name: string]> };
@@ -35,6 +36,11 @@ const GROUPS = [
 		group: 'Food',
 		codes: [
 			['food.grocery', 'Groceries'],
+			['food.snack', 'Packaged snacks'],
+			['food.ice_cream', 'Ice cream and frozen novelties'],
+			['food.tea', 'Unheated tea from a store'],
+			['food.juice', 'Drinks over 50% fruit juice'],
+			['food.refrigerated_confection', 'Refrigerated confectionery'],
 			['food.uncooked', 'Assembled, to cook at home'],
 			['food.candy', 'Candy'],
 			['food.soft_drink', 'Soft drinks'],
@@ -102,7 +108,9 @@ const GROUPS = [
 			['delivery.exempt_goods', 'Delivering exempt goods']
 		]
 	},
-	{ group: 'Other', codes: [['nontaxable', 'Not a sale (fees, deposits)']] }
+	...MATRIX_GROUPS,
+	{ group: 'Travel', codes: [['travel.lodging', 'Short-term hotel stay'], ['travel.vehicle', 'Car rental'], ['travel.parking', 'Commercial parking']] },
+	{ group: 'Other', codes: [['fee.card', 'Card fee on a taxable sale'], ['nontaxable', 'Confirmed non-sale (always zero)']] }
 ] satisfies Group[];
 
 type Named = (typeof GROUPS)[number]['codes'][number][0];
@@ -114,6 +122,8 @@ const pairs = (GROUPS as Group[]).flatMap((g) => g.codes);
 export const CODE_GROUPS: Array<{ group: string; codes: Array<[code: string, name: string]> }> = GROUPS;
 
 const NAMES = new Map<string, string>(pairs);
+const REFERENCES = new Map<string, string>(Object.entries(PRODUCTS).map(([ref, [code]]) => [code, ref]));
+export const matrixReference = (code: string) => REFERENCES.get(code);
 
 /** A code's short name, else the code. */
 export const codeName = (code: string) => NAMES.get(code) ?? code;

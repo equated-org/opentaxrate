@@ -1512,5 +1512,408 @@
       }
     ],
     "notes": "January 1, 1985 regulation amendment is earliest verified. Fabrication changes form or state, distinct from restoring worn property. Making or customizing garments is distinct from separately stated clothing alterations under service.goods.repair. The attempted embroidery ruling download did not supply usable evidence and is not cited."
+  },
+  {
+    "tax": "VA:state",
+    "code": "hygiene.child_diaper",
+    "from": "2020-01-01",
+    "to": "2022-12-31",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Disposable diapers bear 1.5% state tax in Virginia. Reusable cloth diapers bear the general rate.",
+    "conditions": [
+      {
+        "when": "Disposable diapers",
+        "treatment": "special_rate",
+        "rate": 0.015
+      },
+      {
+        "when": "Reusable cloth diapers",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Disposable diapers (regardless of age of user)"
+      },
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Reusable cloth diapers (regardless of age of user)"
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2020, the rate of the Retail Sales and Use Tax levied on essential personal hygiene products was reduced to 2.5 percent to match the reduced rate of tax applicable to food for home consumption."
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2023, the 1.5 percent state Retail Sales and Use Tax levied on food and essential personal hygiene products is eliminated."
+      }
+    ]
+  },
+  {
+    "tax": "VA:state",
+    "code": "hygiene.child_diaper",
+    "from": "2023-01-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Disposable diapers are exempt from Virginia state sales tax. Reusable cloth diapers bear the general rate.",
+    "conditions": [
+      {
+        "when": "Disposable diapers",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Reusable cloth diapers",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Disposable diapers (regardless of age of user)"
+      },
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Reusable cloth diapers (regardless of age of user)"
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2023, the 1.5 percent state Retail Sales and Use Tax levied on food and essential personal hygiene products is eliminated."
+      }
+    ]
+  },
+  {
+    "tax": "VA:local",
+    "code": "hygiene.child_diaper",
+    "from": "2020-01-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Disposable diapers bear only Virginia’s 1% local option tax. Regional and additional local rates do not apply. Reusable cloth diapers bear the general rate.",
+    "conditions": [
+      {
+        "when": "Disposable diapers",
+        "treatment": "special_rate",
+        "rate": 0.01
+      },
+      {
+        "when": "Reusable cloth diapers",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Disposable diapers (regardless of age of user)"
+      },
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Reusable cloth diapers (regardless of age of user)"
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2020, the rate of the Retail Sales and Use Tax levied on essential personal hygiene products was reduced to 2.5 percent to match the reduced rate of tax applicable to food for home consumption."
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Food and essential personal hygiene products will continue to be subject to the 1.0 percent local option tax and will continue to be exempt from all regional and additional local tax rates."
+      }
+    ]
+  },
+  {
+    "tax": "VA:state",
+    "code": "hygiene.adult_diaper",
+    "from": "2020-01-01",
+    "to": "2022-12-31",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Disposable diapers bear 1.5% state tax in Virginia. Reusable cloth diapers bear the general rate.",
+    "conditions": [
+      {
+        "when": "Disposable diapers",
+        "treatment": "special_rate",
+        "rate": 0.015
+      },
+      {
+        "when": "Reusable cloth diapers",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Disposable diapers (regardless of age of user)"
+      },
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Reusable cloth diapers (regardless of age of user)"
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2020, the rate of the Retail Sales and Use Tax levied on essential personal hygiene products was reduced to 2.5 percent to match the reduced rate of tax applicable to food for home consumption."
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2023, the 1.5 percent state Retail Sales and Use Tax levied on food and essential personal hygiene products is eliminated."
+      }
+    ]
+  },
+  {
+    "tax": "VA:state",
+    "code": "hygiene.adult_diaper",
+    "from": "2023-01-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Disposable diapers are exempt from Virginia state sales tax. Reusable cloth diapers bear the general rate.",
+    "conditions": [
+      {
+        "when": "Disposable diapers",
+        "treatment": "exempt"
+      },
+      {
+        "when": "Reusable cloth diapers",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Disposable diapers (regardless of age of user)"
+      },
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Reusable cloth diapers (regardless of age of user)"
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2023, the 1.5 percent state Retail Sales and Use Tax levied on food and essential personal hygiene products is eliminated."
+      }
+    ]
+  },
+  {
+    "tax": "VA:local",
+    "code": "hygiene.adult_diaper",
+    "from": "2020-01-01",
+    "fromIs": "effective",
+    "treatment": "conditional",
+    "summary": "Disposable diapers bear only Virginia’s 1% local option tax. Regional and additional local rates do not apply. Reusable cloth diapers bear the general rate.",
+    "conditions": [
+      {
+        "when": "Disposable diapers",
+        "treatment": "special_rate",
+        "rate": 0.01
+      },
+      {
+        "when": "Reusable cloth diapers",
+        "treatment": "taxable"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Disposable diapers (regardless of age of user)"
+      },
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Reusable cloth diapers (regardless of age of user)"
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2020, the rate of the Retail Sales and Use Tax levied on essential personal hygiene products was reduced to 2.5 percent to match the reduced rate of tax applicable to food for home consumption."
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Food and essential personal hygiene products will continue to be subject to the 1.0 percent local option tax and will continue to be exempt from all regional and additional local tax rates."
+      }
+    ]
+  },
+  {
+    "tax": "VA:state",
+    "code": "hygiene.menstrual",
+    "from": "2020-01-01",
+    "to": "2022-12-31",
+    "fromIs": "effective",
+    "treatment": "special_rate",
+    "rate": 0.015,
+    "summary": "Products used to absorb or contain menstrual flow bear 1.5% state tax in Virginia.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Feminine hygiene products “used to absorb or contain menstrual flow” also qualify for the reduced rate. Qualifying products may be disposable or reusable."
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2020, the rate of the Retail Sales and Use Tax levied on essential personal hygiene products was reduced to 2.5 percent to match the reduced rate of tax applicable to food for home consumption."
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2023, the 1.5 percent state Retail Sales and Use Tax levied on food and essential personal hygiene products is eliminated."
+      }
+    ]
+  },
+  {
+    "tax": "VA:state",
+    "code": "hygiene.menstrual",
+    "from": "2023-01-01",
+    "fromIs": "effective",
+    "treatment": "exempt",
+    "summary": "Products used to absorb or contain menstrual flow are exempt from Virginia state sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Feminine hygiene products “used to absorb or contain menstrual flow” also qualify for the reduced rate. Qualifying products may be disposable or reusable."
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2023, the 1.5 percent state Retail Sales and Use Tax levied on food and essential personal hygiene products is eliminated."
+      }
+    ]
+  },
+  {
+    "tax": "VA:local",
+    "code": "hygiene.menstrual",
+    "from": "2020-01-01",
+    "fromIs": "effective",
+    "treatment": "special_rate",
+    "rate": 0.01,
+    "summary": "Products used to absorb or contain menstrual flow bear only Virginia’s 1% local option tax. Regional and additional local rates do not apply.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Feminine hygiene products “used to absorb or contain menstrual flow” also qualify for the reduced rate. Qualifying products may be disposable or reusable."
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2020, the rate of the Retail Sales and Use Tax levied on essential personal hygiene products was reduced to 2.5 percent to match the reduced rate of tax applicable to food for home consumption."
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Food and essential personal hygiene products will continue to be subject to the 1.0 percent local option tax and will continue to be exempt from all regional and additional local tax rates."
+      }
+    ]
+  },
+  {
+    "tax": "VA:state",
+    "code": "sst.51176",
+    "from": "2020-01-01",
+    "to": "2022-12-31",
+    "fromIs": "effective",
+    "treatment": "special_rate",
+    "rate": 0.015,
+    "summary": "Period panties bear 1.5% state tax in Virginia.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Feminine hygiene products “used to absorb or contain menstrual flow” also qualify for the reduced rate. Qualifying products may be disposable or reusable."
+      },
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Period panties"
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2020, the rate of the Retail Sales and Use Tax levied on essential personal hygiene products was reduced to 2.5 percent to match the reduced rate of tax applicable to food for home consumption."
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2023, the 1.5 percent state Retail Sales and Use Tax levied on food and essential personal hygiene products is eliminated."
+      }
+    ]
+  },
+  {
+    "tax": "VA:state",
+    "code": "sst.51176",
+    "from": "2023-01-01",
+    "fromIs": "effective",
+    "treatment": "exempt",
+    "summary": "Period panties are exempt from Virginia state sales tax.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Feminine hygiene products “used to absorb or contain menstrual flow” also qualify for the reduced rate. Qualifying products may be disposable or reusable."
+      },
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Period panties"
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2023, the 1.5 percent state Retail Sales and Use Tax levied on food and essential personal hygiene products is eliminated."
+      }
+    ]
+  },
+  {
+    "tax": "VA:local",
+    "code": "sst.51176",
+    "from": "2020-01-01",
+    "fromIs": "effective",
+    "treatment": "special_rate",
+    "rate": 0.01,
+    "summary": "Period panties bear only Virginia’s 1% local option tax. Regional and additional local rates do not apply.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Feminine hygiene products “used to absorb or contain menstrual flow” also qualify for the reduced rate. Qualifying products may be disposable or reusable."
+      },
+      {
+        "title": "Virginia Tax Bulletin 19-8, qualifying and non-qualifying items",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/19-8",
+        "quote": "Period panties"
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Beginning January 1, 2020, the rate of the Retail Sales and Use Tax levied on essential personal hygiene products was reduced to 2.5 percent to match the reduced rate of tax applicable to food for home consumption."
+      },
+      {
+        "title": "Virginia Tax Bulletin 22-12, effective January 1, 2023",
+        "url": "https://www.tax.virginia.gov/laws-rules-decisions/tax-bulletins/22-12",
+        "quote": "Food and essential personal hygiene products will continue to be subject to the 1.0 percent local option tax and will continue to be exempt from all regional and additional local tax rates."
+      }
+    ]
   }
 ]

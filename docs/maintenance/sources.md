@@ -43,6 +43,7 @@ What to check for a new edition, and when it usually appears.
 
 | Source | New edition | Where to look |
 |---|---|---|
+| [Streamlined taxability matrices](https://sst.streamlinedsalestax.org/otm) and Certificates of Compliance | annual and revised editions | [published form index](https://sst.streamlinedsalestax.org/api/forms/VersionList/FormType/1), then [product replay](taxability.md#product-matrix-replay) |
 | Streamlined rate and boundary files (24 states) | quarterly, about two months before the quarter | the listing at streamlinedsalestax.org/ratesandboundry; `latestSstFiles` picks the newest per state |
 | Missouri DOR rates and boundaries | quarterly, before the quarter | dor.mo.gov sales/use documents; old quarters move to `archived-reports` |
 | Texas Comptroller EDI rates, city rate sheet, SPD list, boundaries | quarterly | comptroller.texas.gov rate files; the `Sales_Tax_Boundaries` service names its quarter |
@@ -54,7 +55,10 @@ What to check for a new edition, and when it usually appears.
 | Illinois grocery rate files (`grocerymache-current`, `-prior-070126`, `-prior-010126`) and their layout guide | each January and July, with the location files | IDOR's Sales Tax Rate - Machine Readable Files page, Grocery section; a new edition's name (`-prior-MMDDYY`) goes in `illinoisClasses` |
 | Utah Tax Commission rate chart (`<yy>q<n>simple.xlsx`, the restaurant tax) | quarterly, with the quarter's Streamlined files | files.tax.utah.gov/tax/salestax/rate/; refresh files the loaded quarter's chart, and every archived quarter's is read |
 | Florida DR-15DSS, New York Pub 718, Virginia's rates by locality | yearly or on change | the adapter's `publications` |
-| Hawaii, Idaho, Mississippi, Pennsylvania, Montana, South Carolina ST-500 | on change | the adapter's source page |
+| Hawaii, Idaho, Mississippi, Pennsylvania, South Carolina ST-500 | on change | the adapter's source page, including [Cascade’s retail renewal and grocery exemption](https://cascadeid.us/localoptiontax/) |
+| Florida county surtaxes | 2027 | [DR-15DSS 2027](https://floridarevenue.com/Forms_library/current/dr15dss_27.pdf), including four January increases |
+| District of Columbia | on change | OTR [2013-05](https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/SALESTAXRATE201305.pdf) and [2018-04](https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/page_content/attachments/Sales%20Tax%20Increase%20Notice%20%282018-04%29.pdf) give the 5.75% interval. Check OTR for changes after September 2027. |
+| Montana resort districts | on change | [DOR directory](https://revenue.mt.gov/taxes/miscellaneous/local-resort-tax) for names, State Library Administrative Boundaries Framework layers 7 and 51 for outlines. Check local rates and early project payoffs with [West Yellowstone](https://www.townofwestyellowstone.com/resort-tax-information/) and [its code](https://ecode360.com/50312382), [Big Sky](https://resorttax.org/frequently-asked-questions/), [Red Lodge](https://www.cityofredlodge.net/1311/Resort-Tax) and [Ordinance 952](https://www.cityofredlodge.net/DocumentCenter/View/2864/Authorizing-Red-Lodge-Ordinance-952-), [Whitefish](https://www.cityofwhitefish.gov/336/Resort-Tax) and [Gardiner](https://www.gardinerresorttax.com/about). |
 | Census TIGER | yearly (outlines as of January 1) | www2.census.gov/geo/tiger/TIGER<year> |
 | Census place populations for Alabama (`SUB-EST2020_1.csv`, 2010 counts; `sub-est2024_1.csv`, 2020 bases), which set a police jurisdiction's reach | fixed: the reach was frozen at its January 1, 2021 extent (Act 2021-297) | www2.census.gov/programs-surveys/popest/datasets/, `POP_2010` and `POP_2020` in `src/ingest/states/alabama.ts` |
 | Canada's GST/HST and provincial PST, QST and RST rates | on change, announced in federal and provincial budgets | the CRA's GST/HST rate page and each province's tax site, cited in `src/rates/canada.ts` |

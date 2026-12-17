@@ -920,5 +920,28 @@
       }
     ],
     "notes": "Existing ID:local convention. Page updated October 15, 2026. Individual city ordinances not researched."
+  },
+  {
+    "tax": "ID:local:01:13150",
+    "code": "food.grocery",
+    "from": "2027-01-01",
+    "to": "2031-12-31",
+    "fromIs": "effective",
+    "treatment": "exempt",
+    "summary": "Cascade exempts groceries for off-premises consumption from its 1% local retail tax. Idaho state sales tax still applies.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "City of Cascade, Local Option Tax, renewal of Ordinance 744",
+        "url": "https://cascadeid.us/localoptiontax/",
+        "quote": "The November 3, 2026 ballot measure to continue with the City of Cascade collection of a Local Option Non Property Tax or “LOT” for an additional five years passed and will be in effect on January 1, 2027 with new tax rates."
+      },
+      {
+        "title": "City of Cascade, Local Option Tax, groceries",
+        "url": "https://cascadeid.us/localoptiontax/",
+        "quote": "The 1% tax on groceries (as defined in Ordinance #744 Chapter 8, Sec 3 amending Sec 4.8.1) will be eliminated."
+      }
+    ],
+    "notes": "Only Cascade city part 01:13150. Ordinance 744, sections 3 to 5, pages 6–7 of the city’s scanned resolution packet, excludes prepared food for immediate consumption, alcohol, tobacco and dietary supplements from groceries."
   }
 ]

@@ -2,9 +2,9 @@
 
 [Data maintenance](data.md) · [Supplemental sources and known gaps](../src/ingest/supplemental-sources.ts)
 
-Local polygon acquisition verified on 2026-10-22: **22 supplemental feeds / 6,915 source polygons**, with three geometry-less records retained as gaps. Transaction-tax policies are documentation only: **no nationwide product-taxability, holiday, cap, or exemption support is implemented or exported**. Partial policy research was moved to a separate local research database; it is not part of public snapshots or API answers.
+Local polygon acquisition verified on 2026-10-22: **22 supplemental feeds / 6,915 source polygons**, with three geometry-less records retained as gaps.
 
-OpenTaxRate answers **an address's general rate on a date**, and, given a `code` for what was sold, **whether that kind of sale is taxed there**: the rate on that sale, or an explicit `conditional` or `not_researched`. The codes, the dated and cited rules (WA, NY, CA and Canada so far) and the resolver are in `src/taxability/`; the benchmark is `pnpm bench taxability` ([benchmarks](benchmarks.md)). A code describes the thing sold, never the buyer: exemptions that follow the customer, sourcing, caps and holidays remain outside the lookup. Matching a rate is still different from matching the tax due on an order. Transaction parity needs the same line items, seller/customer facts, sourcing rules and rounding as the comparison service. It must be measured against comparable transaction-calculation endpoints, not a ZIP-rate endpoint.
+OpenTaxRate answers **an address's general rate on a date**, and, given a `code` for what was sold, **whether that kind of sale is taxed there**: the rate on that sale, or an explicit `conditional` or `not_researched`. The codes, the dated and cited rules and the resolver are in `src/taxability/`; the benchmark is `pnpm bench taxability` ([benchmarks](benchmarks.md)). A code describes the thing sold, never the buyer: exemptions that follow the customer, sourcing, caps and holidays remain outside the lookup. Matching a rate is still different from matching the tax due on an order. Transaction parity needs the same line items, seller/customer facts, sourcing rules and rounding as the comparison service. It must be measured against comparable transaction-calculation endpoints, not a ZIP-rate endpoint.
 
 ## What ingestion now stores
 

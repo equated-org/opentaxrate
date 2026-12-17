@@ -187,6 +187,9 @@ export const TaxabilityRuleSchema = z
 
 export const TaxabilitySchema = z
   .object({
+    matrix: z.object({
+      reference: z.number().int(), version: z.string(), mark: z.enum(["taxable", "exempt", "unspecified"]), url: z.string().url(),
+    }).optional().openapi({ description: "State matrix evidence for an unresolved item. A mark can have exceptions and never establishes a combined rate." }),
     treatment: z.enum(["taxable", "partial", "not_taxed", "conditional", "not_researched"]).openapi({
       description:
         "taxable: every part at its rate. partial: some parts, a special rate, or a share of the charge (base). not_taxed: no part. conditional: the outcome turns on facts the code doesn't fix, listed in the rules' conditions. not_researched: a part has no researched rule for this code on this date; never use the general rate instead.",

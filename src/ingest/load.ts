@@ -28,7 +28,7 @@ import { RANGE_FIPS, STATE_FIPS } from "../coverage.js";
 import { readTigerZip, type Shape } from "./tiger.js";
 import {
   parseBoundaryLine,
-  parseRateLine,
+  parseRateRows,
   type Area,
   type BoundaryRow,
 } from "./sst-files.js";
@@ -176,20 +176,20 @@ export async function loadSstState(files: StateFiles) {
 
     const rateRows = async function* () {
       for await (const line of files.rates.lines) {
-        const row = parseRateLine(line);
-        if (!row) continue;
-        counts.rates++;
-        yield copyLine([
-          files.state,
-          row.type,
-          row.code,
-          row.rate,
-          row.rateInterstate,
-          row.foodDrugRate,
-          row.foodDrugRateInterstate,
-          row.startsOn,
-          row.endsOn,
-        ]);
+        for (const row of parseRateRows(files.state, line)) {
+          counts.rates++;
+          yield copyLine([
+            files.state,
+            row.type,
+            row.code,
+            row.rate,
+            row.rateInterstate,
+            row.foodDrugRate,
+            row.foodDrugRateInterstate,
+            row.startsOn,
+            row.endsOn,
+          ]);
+        }
       }
     };
     await copy(

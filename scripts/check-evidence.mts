@@ -11,7 +11,7 @@
  *   2. every citation's quote is on one of its copies
  *   3. every watched page (src/taxability/rules/watch.json) has a copy
  *   4. every benchmark case's source has a copy (<artifacts>/taxability/evals
- *      and evals-holdout, beside the sources; a missing corpus fails)
+ *      and evals-holdout, plus local product examples when present)
  *   5. no cited page's only copies are known-bad captures (artifacts/sources/KNOWN-BAD.md)
  *   6. every manifest entry's bytes are archived: a file with its SHA-256
  *      and its recorded size, at its path or moved aside to previous/
@@ -167,6 +167,8 @@ for (const corpus of ["taxability/evals", "taxability/evals-holdout"]) {
   if (!existsSync(dir)) cases.failures.push(`${dir} is missing (restore it: pnpm bench restore)`);
   else walk(dir);
 }
+const examples = path.join(artifacts, "taxability/examples-2026-12");
+if (existsSync(examples)) walk(examples);
 for (const u of caseUrls) {
   cases.checked++;
   if (!copies.has(u)) cases.failures.push(u);

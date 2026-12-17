@@ -85,6 +85,18 @@ function ttrState(service: Service): GeoState {
   };
 }
 
+/** Only Alaska has a documented zero rate when the service omits its state row. */
+export function ensureStateRate(state: string, rates: GeoRateRow[], today: string) {
+  const statewide = rates.filter((r) => r.type === "45");
+  if (!statewide.length && state === "AK") {
+    rates.push({ type: "45", code: state, rate: 0, startsOn: FIRST, endsOn: "9999-12-31" });
+    return;
+  }
+  if (!statewide.some((r) => r.startsOn <= today && today <= r.endsOn) ||
+      statewide.some((r) => !Number.isFinite(r.rate) || (state === "CO" && r.rate <= 0)))
+    throw new Error(`${state} rate service returned no valid statewide rate for ${today}`);
+}
+
 async function fetchState(service: Service, dir?: string): Promise<GeoStateData> {
     const post = (path: string, body: unknown) => request(service.host, path, body);
     const today = new Date().toISOString().slice(0, 10);
@@ -153,6 +165,7 @@ async function fetchState(service: Service, dir?: string): Promise<GeoStateData>
       r.type === "45" ? { ...r, startsOn: r.startsOn < FIRST ? FIRST : r.startsOn } : r,
     );
 
+    ensureStateRate(service.state, rates, today);
     const shapes: GeoStateData["shapes"] = [];
     const ids = [...kindOf].filter(([, t]) => KINDS[t]).map(([id]) => Number(id));
     // Each outline as the service draws it on a day, kept by a hash of its
@@ -236,8 +249,6 @@ async function fetchState(service: Service, dir?: string): Promise<GeoStateData>
             rates.push({ ...r, type: "maybe", code: `${CODE_PREFIX}${near}` });
       }
     }
-    if (!rates.some((r) => r.type === "45"))
-      rates.push({ type: "45", code: service.state, rate: 0, startsOn: FIRST, endsOn: "9999-12-31" });
     // A "maybe" row is a refusal, not the place it's keyed by.
     const jurisdictions = new Map<string, JurisdictionRow>();
     for (const r of rates) {

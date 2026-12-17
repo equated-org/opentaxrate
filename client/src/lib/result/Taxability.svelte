@@ -10,6 +10,7 @@
 	import type { Taxability } from '$lib/api';
 	import { codeName, isCode } from '$lib/codes';
 	import { archivedOn, offline, offlineChecked } from '$lib/evidence';
+	import SaleChoices from './SaleChoices.svelte';
 	import { pct } from './format';
 
 	interface Props {
@@ -118,7 +119,13 @@
 					{/if}
 				</div>
 			{/if}
-			{#if t.treatment === 'not_researched' && headline}
+			{#if t.matrix}
+				<p class="mt-2 text-sm text-[var(--text-2)]">
+					The <a class="underline" href={t.matrix.url}>state matrix (CSV, {t.matrix.version})</a>
+					{t.matrix.mark === 'unspecified' ? 'has no single mark for' : 'marks'} item {t.matrix.reference}{t.matrix.mark === 'unspecified' ? '' : ' as ' + t.matrix.mark}.
+					Exceptions or local rules remain unresolved. No combined item rate is available.
+				</p>
+			{:else if t.treatment === 'not_researched' && headline}
 				<p class="mt-1 text-sm text-[var(--text-2)]">
 					No rule for this here on {date} yet. The combined rate above is for a general sale; don't use it for this one.
 				</p>
@@ -129,7 +136,11 @@
 						These taxes turn on their facts independently: pick one case for each tax. Each rate is that case plus the settled taxes.
 					</p>
 				{/if}
-				{#if t.outcomes?.length}
+				{#if !preview && t.outcomes?.length && !t.independent && t.outcomes.every(o => !o.code)}
+					{#key t}
+						<SaleChoices outcomes={t.outcomes} {code} />
+					{/key}
+				{:else if t.outcomes?.length}
 					<ul class="mt-3 flex flex-col gap-1.5 text-sm">
 						{#each t.outcomes as o, j (j)}
 							<li class="flex items-baseline gap-3">

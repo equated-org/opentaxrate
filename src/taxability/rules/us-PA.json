@@ -373,7 +373,7 @@
     "from": "2018-06-19",
     "fromIs": "earliest_verified",
     "treatment": "taxable",
-    "summary": "Soft drinks are taxable in Pennsylvania, from any seller.",
+    "summary": "Pennsylvania taxes soft drinks. For unheated tea sold by a grocer use food.tea.",
     "conditions": [],
     "citations": [
       {
@@ -1007,5 +1007,79 @@
       }
     ],
     "notes": "REV-717 02-26 supplies the verified date and clothing/coin-operated exceptions. Taxable services remain taxable even without parts; separating parts does not exempt taxable labor. Local taxes use the same base."
+  },
+  {
+    "tax": "PA",
+    "code": "food.tea",
+    "from": "2026-02-28",
+    "fromIs": "earliest_verified",
+    "treatment": "exempt",
+    "summary": "Unheated tea, including bottled sweetened tea, is exempt when sold by a Pennsylvania grocery store.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Pennsylvania DOR, REV-717 (February 2026), section 11",
+        "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforbusinesses/sut/documents/rev-717.pdf",
+        "quote": "NT – Tea, all forms including liquid and powdered tea, except hot tea"
+      }
+    ]
+  },
+  {
+    "tax": "PA",
+    "code": "digital.book",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Pennsylvania taxes paid downloads of e-books.",
+    "conditions": [
+      {
+        "when": "Textbook purchased from or through an accredited school",
+        "treatment": "exempt"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Pennsylvania Department of Revenue, Digital Products",
+        "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax/digital-products",
+        "quote": "The sales and use tax applies to any transfer of a digital product where the purchaser pays a consideration, unless that transfer is otherwise exempt."
+      },
+      {
+        "title": "PA Digital Products, exemptions",
+        "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax/digital-products",
+        "quote": "Textbooks purchased from or through accredited schools."
+      }
+    ]
+  },
+  {
+    "tax": "PA",
+    "code": "digital.video",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Pennsylvania taxes paid downloads of digital video.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Pennsylvania Department of Revenue, Digital Products",
+        "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax/digital-products",
+        "quote": "The sales and use tax applies to any transfer of a digital product where the purchaser pays a consideration, unless that transfer is otherwise exempt."
+      }
+    ]
+  },
+  {
+    "tax": "PA",
+    "code": "digital.audio",
+    "from": "2026-12-16",
+    "fromIs": "earliest_verified",
+    "treatment": "taxable",
+    "summary": "Pennsylvania taxes paid downloads of digital audio.",
+    "conditions": [],
+    "citations": [
+      {
+        "title": "Pennsylvania Department of Revenue, Digital Products",
+        "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax/digital-products",
+        "quote": "The sales and use tax applies to any transfer of a digital product where the purchaser pays a consideration, unless that transfer is otherwise exempt."
+      }
+    ]
   }
 ]

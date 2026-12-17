@@ -773,8 +773,8 @@ describe("taxability", () => {
           }
         }
       }
-    expect(answers).toBeGreaterThan(20_000);
-  });
+    expect(answers).toBeGreaterThan(200_000);
+  }, 60_000);
 });
 
 describe("a broad code whose kinds are treated alike", () => {

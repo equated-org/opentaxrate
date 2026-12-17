@@ -14,7 +14,7 @@ import { indexVerifiedPolygons } from "./ingest/verify-polygons.js";
  *                                 load the class rates (restaurant, grocery) from the files the loaded rates came from
  *   rate STATE "street" "city" [zip] [date] [--include regions] [--code CODES] [--describe TEXT]
  *                                 look one address up, and how each CODES sale is taxed there
- *   taxability score [--cases DIR] [--list | --gate] [--describe [--out FILE]]
+ *   taxability score [--files] [--cases DIR] [--list | --gate] [--describe [--out FILE]]
  *                                 the loaded taxability rules against the agencies' own cases (artifacts/taxability/evals);
  *                                 --describe sends each case's facts as describe=, with and without its code
  *                                 (--half A|B: one deterministic half of the cases)
@@ -207,9 +207,11 @@ async function main() {
       }
       if (positional[0] && positional[0] !== "score") throw new Error("taxability takes score, compiled, fetch, file, file-answer or verify");
       const { scoreTaxability, printScore } = await import("./taxability/evaluate.js");
-      const { loadRules } = await import("./taxability/index.js");
-      const rules = await loadRules();
-      if (!rules.size) throw new Error("taxability_rules is empty: run `pnpm ingest --kind taxability` first.");
+      const { loadRules, ruleSet, readRuleFiles } = await import("./taxability/rules/index.js");
+      const rules = args.includes("--files")
+        ? ruleSet(readRuleFiles().rules)
+        : await loadRules();
+      if (!rules.size) throw new Error("No taxability rules loaded. Use --files or run `pnpm ingest --kind taxability` first.");
       if (args.includes("--describe")) {
         const { scoreDescribed, printDescribed } = await import("./taxability/describe-bench.js");
         const half = flag("--half");
@@ -219,7 +221,10 @@ async function main() {
         console.log(`picker answers added to the cache: ${asked} (${calls} calls)`);
         return;
       }
-      const scored = scoreTaxability(rules, flag("--cases"));
+      const cases = flag("--cases");
+      if (args.includes("--cases") && (!cases || cases.startsWith("--"))) throw new Error("--cases needs a directory.");
+      const scored = scoreTaxability(rules, cases);
+      if (!scored.length) throw new Error("No taxability cases found.");
       // --gate: one line for the monthly gate, the case set's fingerprint
       // and every wrong case's id (scripts/rates taxability-check).
       if (args.includes("--gate")) {
