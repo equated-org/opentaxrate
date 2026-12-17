@@ -3,6 +3,8 @@ import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { readRuleFiles } from "../src/taxability/rules/index.js";
+import { quoteId } from "../src/evidence-text.js";
 import { archiveResponse, downloadedBytes } from "../src/ingest/archive.js";
 
 // scripts/check-evidence.mts run against a small archive of its own.
@@ -12,9 +14,9 @@ afterEach(async () => {
   if (root) await rm(root, { recursive: true, force: true });
   root = undefined;
 });
-const run = (artifacts: string) => {
+const run = (artifacts: string, mock?: string) => {
   try {
-    return execFileSync("npx", ["tsx", path.join(import.meta.dirname, "../scripts/check-evidence.mts")], { env: { ...process.env, OPENTAXRATE_DOWNLOAD_DIR: artifacts }, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+    return execFileSync("npx", ["tsx", ...(mock ? ["--import", mock] : []), path.join(import.meta.dirname, "../scripts/check-evidence.mts"), ...(mock ? ["--public-citations"] : [])], { env: { ...process.env, OPENTAXRATE_DOWNLOAD_DIR: artifacts }, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   } catch (error) {
     return (error as { stdout: string }).stdout;
   }
@@ -23,6 +25,25 @@ const line = (out: string, n: number) => out.split("\n").find((l) => new RegExp(
 const after = (out: string, n: number) => out.split(/\n(?=PASS|FAIL|note)/).find((b) => new RegExp(`^(PASS|FAIL)  ${n}\\. `).test(b)) ?? "";
 
 describe("the evidence completeness check", () => {
+  it("flags a public copy with the quote but no highlight, even when its local mark passes", async () => {
+    root = await mkdtemp(path.join(tmpdir(), "opentaxrate-check-"));
+    vi.stubEnv("OPENTAXRATE_DOWNLOAD_DIR", root);
+    const citations = readRuleFiles().rules.flatMap((r) => r.citations);
+    const counts = new Map<string, number>();
+    for (const { url } of citations) counts.set(url, (counts.get(url) ?? 0) + 1);
+    const citation = citations.find((c) => c.quote && c.url.endsWith(".html") && counts.get(c.url) === 1)!;
+    const id = quoteId(citation.quote!);
+    const html = `<html><body><p>${citation.quote}</p></body></html>`;
+    await downloadedBytes(citation.url, new Response(html));
+    const mock = path.join(root, "fetch.mjs");
+    await writeFile(mock, `globalThis.fetch = async () => new Response(${JSON.stringify(html)})`);
+    const out = run(root, mock);
+    expect(line(out, 13)).toMatch(/^PASS .*1 checked/);
+    expect(line(out, 14)).toMatch(/^PASS/);
+    expect(line(out, 15)).toMatch(/^FAIL/);
+    expect(after(out, 15)).toContain(`#${id} missing highlight`);
+  }, 60_000);
+
   it("fails, never passes with nothing checked, when the benchmark cases aren't beside the sources", async () => {
     root = await mkdtemp(path.join(tmpdir(), "opentaxrate-check-"));
     vi.stubEnv("OPENTAXRATE_DOWNLOAD_DIR", root);

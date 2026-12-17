@@ -1,5 +1,23 @@
 [
   {
+    "tag": "data-2026-12-17",
+    "published": "2026-12-17",
+    "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-17",
+    "dump": {
+      "name": "opentaxrate-2026-12-17.dump",
+      "bytes": 741437857
+    },
+    "changes": [
+      "OpenTaxRate now includes 4,732 taxability rules. New coverage includes food, medicines, personal care and digital purchases, with local food rules for Juneau, Fort Collins and Aurora.",
+      "Reviewed 19 states and updated rate or boundary files in 18. The release includes published 2027 changes for Washington, Kansas, Georgia, Oklahoma and Florida. Future rates apply only from their effective dates.",
+      "Revised Montana resort tax coverage using the state directory and local ordinances. The data now reflects 4% resort rates in Big Sky, Red Lodge and West Yellowstone for qualifying sales, and seasonal limits in Gardiner.",
+      "Medical equipment and software exemptions now account for who buys the item, how it is used and whether a prescription is required. Software support can depend on whether the contract includes updates.",
+      "Colorado meal rules and Montana exemptions now apply only to the taxes their sources cover. When local treatment is unresolved, the lookup can show the source without giving a combined rate.",
+      "Browse eight categories in “What’s sold” or search by name or code. Existing codes still work. Review the updated definitions for groceries, candy, soft drinks and confirmed non-sales before reusing a saved classification.",
+      "Updated dated rates for DC and several local jurisdictions, added an offline taxability check and fixed how scheduled updates find Node and pnpm."
+    ]
+  },
+  {
     "tag": "data-2026-11-17",
     "published": "2026-11-17",
     "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-11-17",
