@@ -25,6 +25,16 @@ pages that are no longer online (written by `scripts/check-links.mts
 citations and `/sources` name those originals without linking them, beside
 the archived copy.
 
+## What’s sold
+
+The home page reads the distinct rule codes during prerendering. The picker
+groups items into eight topics and keeps matrix entries without direct rules
+under state references. Searches include existing API codes and matrix row
+numbers. A code with a rule somewhere can still be unresolved at a particular
+address. For a conditional sale with a single set of outcomes, the result
+lets the user select an API-supplied case. This local choice resets when the
+answer changes. Shared URLs retain the item code only.
+
 ## Develop
 
 ```sh

@@ -35,6 +35,7 @@
 		if (seemsSignedIn() && !page.url.search) goto('/dashboard', { replaceState: true });
 	});
 
+	let { data } = $props();
 	let text = $state('');
 	/** What was sold (&code=); empty for the general rate alone. */
 	let code = $state('');
@@ -293,7 +294,7 @@
 
 				<div class="relative z-10 mt-10 w-full max-w-[640px]">
 					<AddressSearch bind:value={text} onpick={go} onsubmit={submit} autofocus />
-					<div class="mt-3 flex justify-center"><CodePicker bind:value={code} /></div>
+					<div class="mt-3 flex justify-center"><CodePicker ruleCodes={data.ruleCodes} bind:value={code} /></div>
 					<div class="mt-3 h-[6px] px-6">
 						{#if loading}<ProgressStrip />{/if}
 					</div>
@@ -352,7 +353,7 @@
 			{#snippet center()}
 				<div class="flex items-center gap-3">
 					<div class="min-w-0 flex-1"><AddressSearch bind:value={text} onpick={go} onsubmit={submit} size="sm" /></div>
-					<div class="hidden sm:block"><CodePicker bind:value={code} onchange={pickCode} size="sm" /></div>
+					<div class="hidden sm:block"><CodePicker ruleCodes={data.ruleCodes} bind:value={code} onchange={pickCode} size="sm" /></div>
 				</div>
 			{/snippet}
 			{#snippet below()}
@@ -361,7 +362,7 @@
 		</SiteNav>
 
 		<div class="mt-3 flex justify-center sm:hidden">
-			<CodePicker bind:value={code} onchange={pickCode} />
+			<CodePicker ruleCodes={data.ruleCodes} bind:value={code} onchange={pickCode} />
 		</div>
 		{#if hint}<p class="px-6 pt-3 text-center text-sm text-[var(--warn)]" role="alert">{hint}</p>{/if}
 

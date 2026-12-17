@@ -10,6 +10,7 @@
 	import type { Taxability } from '$lib/api';
 	import { codeName, isCode } from '$lib/codes';
 	import { archivedOn, offline, offlineChecked } from '$lib/evidence';
+	import SaleChoices from './SaleChoices.svelte';
 	import { pct } from './format';
 
 	interface Props {
@@ -135,7 +136,11 @@
 						These taxes turn on their facts independently: pick one case for each tax. Each rate is that case plus the settled taxes.
 					</p>
 				{/if}
-				{#if t.outcomes?.length}
+				{#if !preview && t.outcomes?.length && !t.independent && t.outcomes.every(o => !o.code)}
+					{#key t}
+						<SaleChoices outcomes={t.outcomes} {code} />
+					{/key}
+				{:else if t.outcomes?.length}
 					<ul class="mt-3 flex flex-col gap-1.5 text-sm">
 						{#each t.outcomes as o, j (j)}
 							<li class="flex items-baseline gap-3">

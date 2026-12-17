@@ -8,90 +8,20 @@
 	 * when a different code is picked.
 	 */
 	import { tick } from 'svelte';
-	import { CODE_GROUPS, codeName, depth, matrixReference } from '$lib/codes';
+	import { codeName } from '$lib/codes';
+	import { menu, general, topics, type Item } from './code-menu';
 
 	interface Props {
 		value: string;
+		ruleCodes: string[];
 		onchange?: (code: string) => void;
 		size?: 'md' | 'sm';
 	}
-	let { value = $bindable(), onchange, size = 'md' }: Props = $props();
+	let { ruleCodes, value = $bindable(), onchange, size = 'md' }: Props = $props();
 
-	const ANYTHING = 'General rate only';
-	/** Everyday words a buyer may type that the short name and code lack. */
-	const WORDS: Record<string, string> = {
-		'health.insulin': 'diabetes',
-		'health.insulin_rx': 'diabetes prescription',
-		'food.water': 'drinking water bottle',
-		'hygiene.child_diaper': 'baby infant nappies',
-		'hygiene.adult_diaper': 'incontinence',
-		'hygiene.menstrual': 'tampons sanitary pads period cup',
-		'digital.audio': 'song music mp3 audiobook',
-		'digital.video': 'movie film',
-		'goods.computer': 'laptop desktop pc notebook mac',
-		'food.grocery': 'grocery supermarket',
-		'food.uncooked': 'meal kit',
-		'food.candy': 'sweets chocolate confectionery',
-		'food.soft_drink': 'soda pop cola beverage',
-		'food.prepared': 'restaurant takeout meal',
-		'food.catering': 'event',
-		'software.saas': 'cloud subscription software as a service',
-		'software.prewritten': 'canned off the shelf download license',
-		'service.professional.legal': 'lawyer attorney',
-		'service.professional.accounting': 'bookkeeping cpa',
-		'service.professional.it': 'computer tech support',
-		'service.professional.engineering': 'architect',
-		'service.professional.advertising': 'marketing',
-		'service.professional.lobbying': 'lobbyist',
-		'construction.real_property': 'contractor building',
-		'construction.real_property.repair': 'maintenance',
-		'delivery': 'shipping freight',
-		'food.snack': 'chips popcorn pretzels',
-		'food.tea': 'iced tea sweet tea',
-		'food.refrigerated_confection': 'candy chocolate',
-		'fee.card': 'credit card processing surcharge',
-		'travel.lodging': 'motel hotel accommodation',
-		'travel.vehicle': 'vehicle rental',
-		'digital.book': 'ebooks e-books digital book',
-		'health.rx': 'medicine medication prescription drugs',
-		'health.otc': 'medicine medication aspirin over the counter',
-		'food.supplement': 'vitamins dietary supplements'
-	};
-
-	type Item = { code: string; name: string; group: string; indent: number };
-	type Shown = { group: string; items: Item[] };
-
-	const norm = (s: string) => s.toLowerCase().replace(/[._\-/(),]+/g, ' ').replace(/\s+/g, ' ').trim();
-
-	/** The groups and codes for a query, general rate only when the search is empty. */
-	function filter(query: string): Shown[] {
-		const words = norm(query).split(' ').filter(Boolean);
-		const raw = query.trim().toLowerCase();
-		if (raw && !words.length) return [];
-		const hit = (code: string, name: string) => {
-			const hay = `${matrixReference(code) ?? ''} ${norm(name)} ${norm(code)} ${norm(WORDS[code] ?? '')}`;
-			return code.startsWith(raw) || words.every((w) => hay.includes(w));
-		};
-		const out: Shown[] = [];
-		for (const g of CODE_GROUPS) {
-			const matched = new Set<string>();
-			for (const [code, name] of g.codes) {
-				// A code shows if it matches, or if a parent above it does.
-				const parentHit = [...matched].some((m) => code.startsWith(m + '.'));
-				if (!words.length || parentHit || hit(code, name)) matched.add(code);
-			}
-			const items = g.codes
-				.filter(([code]) => matched.has(code))
-				.map(([code, name]) => {
-					// Indent under the parents that are shown, not those filtered out.
-					const shownParents = [...matched].filter((m) => code.startsWith(m + '.')).length;
-					return { code, name, group: g.group, indent: words.length ? Math.min(shownParents, depth(code)) : depth(code) };
-				});
-			if (items.length) out.push({ group: g.group, items });
-		}
-		return out;
-	}
-
+	let topic = $state('');
+	let references = $state('');
+	const rules = $derived(new Set(ruleCodes));
 	const uid = $props.id();
 	let open = $state(false);
 	let query = $state('');
@@ -101,20 +31,17 @@
 	let input: HTMLInputElement | undefined = $state();
 	let list: HTMLDivElement | undefined = $state();
 
-	const groups = $derived(filter(query));
-	const flat = $derived<Item[]>([
-		...(query.trim() ? [] : [{ code: '', name: ANYTHING, group: '', indent: 0 }]),
-		...groups.flatMap((g) => g.items)
-	]);
+	const groups = $derived(menu(query, topic, references, rules));
+	const flat = $derived(groups.flatMap(g => g.items));
 	const indexOf = $derived(new Map(flat.map((it, i) => [it.code, i])));
-	const label = $derived(value ? codeName(value) : ANYTHING);
+	const label = $derived(value ? codeName(value) : general.name);
 	const optionId = (i: number) => `${uid}-opt-${i}`;
 	const status = $derived(
 		open && query.trim() ? (flat.length ? `${flat.length} match${flat.length === 1 ? '' : 'es'}.` : 'No matching codes.') : ''
 	);
 
 	async function show() {
-		query = '';
+		query = topic = references = '';
 		open = true;
 		active = Math.max(0, indexOf.get(value ?? '') ?? 0);
 		await tick();
@@ -140,7 +67,23 @@
 		if (refocus) trigger?.focus();
 	}
 
-	function pick(code: string) {
+	function back() {
+		if (references) references = '';
+		else topic = '';
+		move(0);
+		input?.focus();
+		if (list) list.scrollTop = 0;
+	}
+
+	function pick({ code, next }: Item) {
+		if (next) {
+			if (Object.hasOwn(topics, next)) topic = next;
+			else references = next;
+			active = 0;
+			if (list) list.scrollTop = 0;
+			tick().then(reveal);
+			return;
+		}
 		const changed = code !== (value ?? '');
 		value = code;
 		close(true);
@@ -164,6 +107,7 @@
 	}
 
 	function oninput() {
+		topic = references = '';
 		// Select the first matching item when the query changes.
 		active = 0;
 		if (list) list.scrollTop = 0;
@@ -198,7 +142,13 @@
 				break;
 			case 'Enter':
 				e.preventDefault();
-				if (flat[active]) pick(flat[active].code);
+				if (flat[active]) pick(flat[active]);
+				break;
+			case 'ArrowLeft':
+				if (!query && (references || topic)) {
+					e.preventDefault();
+					back();
+				}
 				break;
 			case 'Escape':
 				e.preventDefault();
@@ -280,9 +230,14 @@
 						autocomplete="off"
 						autocapitalize="off"
 						spellcheck="false"
-						placeholder="Search, e.g. soda or saas"
+						placeholder="Search chips, a laptop, SaaS…"
 					/>
 				</div>
+				{#if topic || references}
+					<button type="button" class="back" onmousedown={(e) => e.preventDefault()} onclick={back}>
+						‹ Back · {references || topic}
+					</button>
+				{/if}
 				<!-- Keys are handled on the input, as the combobox pattern has it. -->
 				<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 				<div
@@ -305,11 +260,12 @@
 							class="opt"
 							class:active={i === active}
 							style:padding-left="{12 + it.indent * 14}px"
-							onclick={() => pick(it.code)}
+							onclick={() => pick(it)}
 							onpointermove={() => (active = i)}
 						>
 							<span class="name">{it.name}</span>
-							{#if it.code}<span class="code"><bdi>{it.code}</bdi></span>{/if}
+							{#if it.next}<span aria-hidden="true" class="arrow">›</span>
+							{:else if it.reference}<span class="reference">Reference only</span>{/if}
 							{#if it.code === (value ?? '')}
 								<svg class="check" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"
 									><path d="M2.5 6.5 5 9l4.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg
@@ -318,10 +274,9 @@
 						</div>
 					{/snippet}
 
-					{#if !query.trim()}{@render option(flat[0])}{/if}
 					{#each groups as g, j (g.group)}
-						<div role="group" aria-labelledby="{uid}-g-{j}">
-							<div class="heading" id="{uid}-g-{j}" role="presentation">{g.group}</div>
+						<div role="group" aria-labelledby={g.group ? `${uid}-g-${j}` : undefined} aria-label={g.group ? undefined : general.name}>
+							{#if g.group}<div class="heading" id="{uid}-g-{j}" role="presentation">{g.group}</div>{/if}
 							{#each g.items as it (it.code)}{@render option(it)}{/each}
 						</div>
 					{/each}
@@ -448,7 +403,7 @@
 		color: var(--text-muted);
 	}
 	.list {
-		max-height: min(360px, 55vh);
+		max-height: min(394px, 55vh);
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		padding: 6px;
@@ -483,25 +438,26 @@
 		flex: 1 1 auto;
 		min-width: 0;
 	}
-	/* A long code keeps its distinguishing end: …accounting.tax_return. */
-	.code {
-		flex: 0 1 auto;
-		max-width: 52%;
-		direction: rtl;
+	.back {
+		padding: 9px 16px;
+		color: var(--text-2);
 		text-align: left;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		font-family: var(--font-mono);
-		font-size: 11px;
+		border-bottom: 1px solid var(--border);
+		cursor: pointer;
+	}
+	.arrow, .reference {
 		color: var(--text-muted);
+	}
+	.reference {
+		font-size: 11px;
+		white-space: nowrap;
 	}
 	.check {
 		flex-shrink: 0;
 		align-self: center;
 		color: var(--accent);
 	}
-	.opt:not(:has(.code)) .check {
+	.opt .check {
 		margin-left: auto;
 	}
 	.empty {
