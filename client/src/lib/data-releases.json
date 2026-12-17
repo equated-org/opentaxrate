@@ -1,5 +1,19 @@
 [
   {
+    "tag": "data-2026-12-17-geography",
+    "published": "2026-12-17",
+    "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-17-geography",
+    "dump": {
+      "name": "opentaxrate-2026-12-17.dump",
+      "bytes": 1434075064
+    },
+    "changes": [
+      "The general rate tables, street and ZIP ranges, and all 34,261 rate outlines are unchanged from data-2026-12-17-outcomes. The new shared geography table also holds 70,708 reference outlines.",
+      "The release adds 46 product rules for 26 local taxes. The on-site meal examples include Ashland, Carmel and Chicago. A seller location can establish geographic coverage. Additional eligibility questions can still leave the rate unresolved, including Chicago’s MPEA district.",
+      "Existing installations need the matching application and migrations through 0024 before loading the dump. The SQL upgrade is documented in docs/data.md. Previous releases remain available for rollback."
+    ]
+  },
+  {
     "tag": "data-2026-12-17-outcomes",
     "published": "2026-12-17",
     "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-17-outcomes",
