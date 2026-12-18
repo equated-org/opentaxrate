@@ -9,7 +9,7 @@ import { sql } from "drizzle-orm";
 import { client, db } from "../../src/db/client.js";
 import { copiesByUrl, sourcesRoot } from "../../src/ingest/archive.js";
 import { isProvince } from "../../src/rates/canada.js";
-import { loadCases, scoreAnswer, scoreCase, type TaxabilityCase } from "../../src/taxability/evaluate.js";
+import { loadCases, scoreAnswer, scoreCases, type TaxabilityCase } from "../../src/taxability/evaluate.js";
 import { pageText, quoteOnPage } from "../../src/taxability/fetch.js";
 import { matchSellerAreas, type Site } from "../../src/taxability/geography.js";
 import { loadRules, taxabilityOf } from "../../src/taxability/index.js";
@@ -51,7 +51,7 @@ const url = "https://s3.us-west-1.amazonaws.com/wakegov.com.if-us-west-1/s3fs-pu
 const law = "https://www.ncleg.gov/enactedlegislation/sessionlaws/html/1991-1992/sl1991-594.html";
 function wakeCases() {
   // One ordinary taxable dine-in sale at the seller's premises, no exemptions.
-  // Only Wake's increment is scored. Other counties may levy their own taxes.
+  // Only Wake's increment is scored. Other counties may charge their own taxes.
   const coupon = evidence(url, "Prepared Food & Beverage Tax due (Multiply Line 4 by 0.01)");
   const scope = evidence(law, "for consumption on or off the premises by any retailer within the county");
   assert(coupon && scope, "Missing Wake County evidence");
@@ -161,10 +161,11 @@ async function run() {
     counts[status] = (counts[status] ?? 0) + 1;
     results.push({ set, status, ...row });
   }
-  for (const { c, pins } of verified) {
-    const { got, outcome } = scoreCase(c, rules);
+  const scored = await scoreCases(verified.map(v => v.c), rules);
+  for (const [i, { c, pins }] of verified.entries()) {
+    const { got, outcome } = scored[i];
     const country = isProvince(c.place) ? "Canada" : "US";
-    record(c.id.startsWith("extra-") ? "Additional code-only" : country, outcome, {
+    record(c.seller ? "Seller districts" : c.id.startsWith("extra-") ? "Additional code-only" : country, outcome, {
       id: c.id,
       place: c.place,
       code: c.code,
@@ -194,7 +195,7 @@ async function run() {
   const distances = await db.execute<{ id: string; metres: number }>(sql`
     select p.id,st_distance(st_boundary(b.geom)::geography,st_setsrid(st_point(p.lon,p.lat),4326)::geography) metres
     from jsonb_to_recordset(${JSON.stringify(wake.cases)}::jsonb) p(id text,lon float8,lat float8)
-    join rate_boundaries b on b.state='NC' and b.kind='county' and b.fips='183'
+    join geo_areas b on b.purpose='rate' and b.state='NC' and b.kind='county' and b.region='183'
       and ${date}::date between b.starts_on and b.ends_on`);
   const distance = new Map(distances.map((r) => [r.id, r.metres]));
   assert.equal(distance.size, wake.cases.length);
@@ -209,8 +210,8 @@ async function run() {
       rules,
       membership,
     );
-    const levy = answer.taxes.find((g) => g.tax === tax);
-    const actual = !membership.has(tax) ? null : levy ? levy.rate : 0;
+    const found = answer.taxes.find((g) => g.tax === tax);
+    const actual = !membership.has(tax) ? null : found ? found.rate : 0;
     const status = actual === null ? "declined" : actual === p.expected ? "right" : "wrong";
     record("Wake " + (metres <= 25 ? "0-25m" : metres <= 100 ? "25-100m" : "over 100m"), status, {
       ...p,

@@ -22,6 +22,8 @@ import { researchDir } from "../paths.js";
 import { isProvince, provinceParts } from "../rates/canada.js";
 import { STATEWIDE_STATES, statewideRate } from "../rates/statewide.js";
 import { RATE_CLASSES, type RatePart } from "../rates/types.js";
+import { matchSellerAreas, type Site } from "./geography.js";
+import type { TaxAreas } from "./compile.js";
 import { parseFacts, saleFacts, type SaleFacts } from "./facts.js";
 import { isTaxCode, taxabilityWithFacts, type RuleSet, type Taxability } from "./index.js";
 
@@ -39,7 +41,12 @@ export interface TaxabilityCase {
   facts: string;
   /** What the caller sends as facts=, grouped as the API takes it. */
   given?: Record<string, Record<string, unknown>>;
-  expected: { sales?: Expected; state?: Expected; local?: Expected; federal?: Expected; provincial?: Expected; rate?: number };
+  /** Recorded establishment point. Expected membership is never supplied to the resolver. */
+  seller?: Pick<Site, "lon" | "lat" | "margin">;
+  expected: {
+    district?: { tax: string; membership: "inside" | "outside" | "unknown"; increment: number | null };
+    sales?: Expected; state?: Expected; local?: Expected; federal?: Expected; provincial?: Expected; rate?: number;
+  };
   source?: { title: string; url: string; quote: string };
   sources?: Array<{ title: string; url: string; quote: string }>;
   notes?: string;
@@ -102,10 +109,26 @@ function compare(treatment: string, expected: Expected): Outcome {
 
 const WORST: Outcome[] = ["wrong", "kind", "not_researched", "declined", "right"];
 
-export function scoreCase(c: TaxabilityCase, rules: RuleSet): Scored {
+export function scoreCase(c: TaxabilityCase, rules: RuleSet, taxAreas?: TaxAreas): Scored {
+  if (c.seller && !taxAreas) throw new Error(`${c.id}: missing seller placement`);
   if (!isTaxCode(c.code)) throw new Error(`${c.id}: unknown code ${c.code}`);
   const parts = c.parts ?? partsAt(c.place, c.date, c.localCode);
-  return scoreAnswer(c, parts, taxabilityWithFacts({ state: c.place, parts }, c.code, c.date, rules, { facts: givenFacts(c).facts }).answer);
+  const answer = taxabilityWithFacts({ state: c.place, parts, taxAreas }, c.code, c.date, rules, { facts: givenFacts(c).facts }).answer;
+  return scoreAnswer(c, parts, answer, taxAreas);
+}
+
+/** Use the same dated PostGIS links and uncertainty margin as a seller lookup. */
+export async function scoreCases(cases: TaxabilityCase[], rules: RuleSet): Promise<Scored[]> {
+  const placements = new Map<TaxabilityCase, TaxAreas>();
+  const sellers = cases.filter(c => c.seller);
+  for (const date of new Set(sellers.map(c => c.date))) {
+    if (!rules.areaVersion) throw new Error("Seller cases require imported policy and boundaries");
+    const batch = sellers.filter(c => c.date === date);
+    const sites = batch.map((c, i) => ({ ...c.seller!, id: String(i), state: c.place }));
+    const hits = await matchSellerAreas(date, rules.areaVersion, sites);
+    batch.forEach((c, i) => placements.set(c, hits.get(String(i))!));
+  }
+  return cases.map(c => scoreCase(c, rules, placements.get(c)));
 }
 
 /** A case's attributes as the API reads them. A set can name attributes the
@@ -123,7 +146,7 @@ export function givenFacts(c: Pick<TaxabilityCase, "given">): { facts: SaleFacts
 }
 
 /** One answer for case `c`, on the parts it was asked at, scored. */
-export function scoreAnswer(c: TaxabilityCase, parts: RatePart[], t: Taxability): Scored {
+export function scoreAnswer(c: TaxabilityCase, parts: RatePart[], t: Taxability, taxAreas?: TaxAreas): Scored {
   const outcomes: Outcome[] = [];
   const got: string[] = [];
   const expect = (label: string, treatment: string, expected: Expected | undefined) => {
@@ -150,6 +173,19 @@ export function scoreAnswer(c: TaxabilityCase, parts: RatePart[], t: Taxability)
   if (e.provincial && !provincial) throw new Error(`${c.id}: ${c.place} has no provincial tax`);
   if (federal) expect("federal", treatmentOf(t, federal.code), e.federal);
   if (provincial) expect("provincial", treatmentOf(t, provincial.code), e.provincial);
+  if (e.district) {
+    const { tax, membership, increment } = e.district;
+    if (!c.seller || !taxAreas) throw new Error(`${c.id}: district expectation requires seller coordinates`);
+    const actual = taxAreas.get(tax);
+    const group = t.taxes.find(g => g.tax === tax);
+    // Outside must omit the tax. A boundary refusal must be visible and
+    // must keep the total open. Missing links cannot pass as an exemption.
+    const matches = membership === "outside"
+      ? !group && increment === 0
+      : group && group.rate === increment && (increment !== null || t.rate === null);
+    outcomes.push(actual === membership && matches ? "right" : "wrong");
+    got.push(`${tax} ${actual}, increment ${group ? group.rate : "absent"}`);
+  }
   if (e.rate !== undefined) {
     const located = t.taxes.some((g) => g.rule?.rateClass);
     outcomes.push(located ? "declined" : t.rate === null ? compare(t.treatment, "taxed") : Math.abs(t.rate - e.rate) < 1e-9 ? "right" : "wrong");
@@ -175,7 +211,13 @@ export function casesHash(dir = DEFAULT_DIR): string {
 }
 
 /** Score every case against imported or checked-in rules. */
-export const scoreTaxability = (rules: RuleSet, dir?: string) => loadCases(dir).map((c) => scoreCase(c, rules));
+export function scoreTaxability(rules: RuleSet, dir?: string, filesOnly = false) {
+  const cases = loadCases(dir);
+  if (!filesOnly) return scoreCases(cases, rules);
+  const offline = cases.filter(c => !c.seller);
+  if (offline.length !== cases.length) console.warn(`Skipped ${cases.length - offline.length} seller cases requiring PostGIS`);
+  return scoreCases(offline, rules);
+}
 
 export function printScore(scored: Scored[], options: { list?: boolean } = {}) {
   const count = (rows: Scored[]) => Object.fromEntries(OUTCOMES.map((o) => [o, rows.filter((r) => r.outcome === o).length]));

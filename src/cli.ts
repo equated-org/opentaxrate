@@ -12,7 +12,7 @@ import { indexVerifiedPolygons } from "./ingest/verify-polygons.js";
  *   ingest --kind taxability [--dir D] [--no-fetch]
  *                                 load the taxability rules and archive their cited pages
  *   ingest --kind class-rates [STATE...] [--dir D]
- *                                 load the class rates (restaurant, grocery) from the files the loaded rates came from
+ *                                 load the published class rates from the files the loaded rates came from
  *   rate STATE "street" "city" [zip] [date] [--include regions] [--site seller] [--code CODES] [--describe TEXT]
  *                                 look one address up, and how each CODES sale is taxed there
  *   taxability score [--files] [--cases DIR] [--list | --gate] [--describe [--out FILE]]
@@ -238,10 +238,8 @@ async function main() {
       }
       if (positional[0] && positional[0] !== "score") throw new Error("taxability takes score, compiled, fetch, file, file-answer or verify");
       const { scoreTaxability, printScore } = await import("./taxability/evaluate.js");
-      const { loadRules, ruleSet, readRuleFiles } = await import("./taxability/rules/index.js");
-      const rules = args.includes("--files")
-        ? ruleSet(readRuleFiles().rules)
-        : await loadRules();
+      const { loadRules, fileRules } = await import("./taxability/rules/index.js");
+      const rules = args.includes("--files") ? fileRules() : await loadRules();
       if (!rules.size) throw new Error("No taxability rules loaded. Use --files or run `pnpm ingest --kind taxability` first.");
       if (args.includes("--describe")) {
         const { scoreDescribed, printDescribed } = await import("./taxability/describe-bench.js");
@@ -254,7 +252,7 @@ async function main() {
       }
       const cases = flag("--cases");
       if (args.includes("--cases") && (!cases || cases.startsWith("--"))) throw new Error("--cases needs a directory.");
-      const scored = scoreTaxability(rules, cases);
+      const scored = await scoreTaxability(rules, cases, args.includes("--files") && !args.includes("--gate"));
       if (!scored.length) throw new Error("No taxability cases found.");
       // --gate: one line for the monthly gate, the case set's fingerprint
       // and every wrong case's id (scripts/rates taxability-check).

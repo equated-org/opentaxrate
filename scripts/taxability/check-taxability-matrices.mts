@@ -6,7 +6,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { copiesByUrl, sourcesRoot } from "../../src/ingest/archive.js";
 import { isTaxCode } from "../../src/taxability/codes.js";
+import { isoDay } from "../../src/ingest/states/sources.js";
 import { FORMS } from "../../src/taxability/matrix-2026.js";
+import { formUrl } from "../../src/taxability/matrix.js";
 import { PRODUCTS } from "../../src/taxability/matrix-products.js";
 
 // The closest existing categories. The definitions can differ, so don't
@@ -39,10 +41,18 @@ function* rows(text: string) {
   if (row.length || field.trim()) yield [...row, field.trim()];
 }
 
+/** "08/04/2026 02:42:56 PM", "8/3/2026" or "August 1, 2026" as an ISO day. */
+function day(text: string): string | null {
+  const numeric = /^\d/.test(text.trim()) ? isoDay(text) : null;
+  if (numeric) return numeric;
+  const time = Date.parse(text.trim() + " UTC");
+  return Number.isNaN(time) ? null : isoDay(time);
+}
+
 const archive = copiesByUrl();
 let checked = 0;
 for (const [state, form] of Object.entries(FORMS)) {
-  const url = "https://sst.streamlinedsalestax.org/api/files/TM/download/" + form.form;
+  const url = formUrl(form.form);
   const copy = archive.get(url)?.at(-1);
   assert(copy, "Missing archived matrix " + url);
   const text = readFileSync(join(sourcesRoot(), copy.file), "utf16le");
@@ -52,6 +62,9 @@ for (const [state, form] of Object.entries(FORMS)) {
     if (number === "2") {
       assert.equal(label, form.version, state + " form version");
       assert(taxable, state + " form lacks a publication date");
+      // The form speaks from the later of its Published Date and Effective Date.
+      const days = [taxable, exempt].map(day).filter((d) => d !== null).sort();
+      assert.equal(form.from, days.at(-1), state + " form start date");
     }
     if (reference === "Reference Number") products = taxable === "Taxable" && exempt === "Exempt";
     if (!products || !/^\d+$/.test(reference) || reference === "32000") continue;

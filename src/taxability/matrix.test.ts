@@ -3,7 +3,7 @@ import { researchDir } from "../paths.js";
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { scoreTaxability, casesHash } from "./evaluate.js";
-import { ruleSet, taxabilityOf, type Rule, type TaxCode } from "./index.js";
+import { ruleSet, taxabilityOf, taxabilityWithFacts, type Rule, type TaxCode } from "./index.js";
 import { readRuleFiles } from "./rules/index.js";
 import { FORMS } from "./matrix-2026.js";
 import { PRODUCTS } from "./matrix-products.js";
@@ -11,21 +11,24 @@ import { matrixEvidence } from "./matrix.js";
 import { TaxabilitySchema } from "../api-schema.js";
 import { execFileSync } from "node:child_process";
 
-const rules = ruleSet(readRuleFiles().rules as Rule[]);
+const { rules: rows, separate } = readRuleFiles();
+const rules = ruleSet(rows as Rule[], separate);
 const date = "2026-12-16";
 const EXAMPLES = path.join(researchDir(), "examples-2026-12");
 
 describe("state product examples", () => {
-  it.runIf(existsSync(EXAMPLES))("scores the local examples separately from the held-out benchmark", () => {
-    const scores = scoreTaxability(rules, EXAMPLES);
+  it.runIf(existsSync(EXAMPLES))("scores the local examples separately from the held-out benchmark", async () => {
+    const scores = await scoreTaxability(rules, EXAMPLES);
     expect(scores.length).toBeGreaterThanOrEqual(184);
     expect(new Set(scores.map(s => s.case.id)).size).toBe(scores.length);
     for (const { case: c, outcome } of scores) {
       expect(c.source?.url, c.id).toMatch(/^https:\/\//);
       expect(c.source?.quote, c.id).toBeTruthy();
       // Rhode Island splits the price, so the code alone cannot settle a rate.
-      const split = c.place === "RI" && c.code.endsWith("_diaper");
-      expect(outcome, c.id).toBe(split ? "declined" : "right");
+      // Ohio exempts adult diapers sold on prescription to a Medicaid
+      // recipient by a Medicaid provider, which no fact of the example says.
+      const open = (c.place === "RI" && c.code.endsWith("_diaper")) || (c.place === "OH" && c.code === "hygiene.adult_diaper");
+      expect(outcome, c.id).toBe(open ? "declined" : "right");
     }
   });
 
@@ -65,7 +68,13 @@ describe("state product examples", () => {
           const local = t.rate === 0 && mark.mark === "taxable"
             ? taxabilityOf({ state, parts: [{ kind: "state", code: state, rate: 0.06 }, { kind: "county", code: "000", rate: 0.01 }] }, code, date, rules).rate
             : 0;
-          expect(t.rate > 0 || local !== 0 ? "taxable" : "exempt", state + " " + code).toBe(mark.mark);
+          // Ohio marks its food rows taxable because food eaten on the
+          // premises is taxed, and exempts food sold to be eaten elsewhere
+          // in the row's comment: judge those by the on-premises rate.
+          const onPremises = state === "OH" && t.rate === 0 && mark.mark === "taxable"
+            ? taxabilityWithFacts({ state, parts: [{ kind: "state", code: state, rate: 0.06 }] }, code, date, rules, { facts: { consumption: "on_premises" } }).answer.rate
+            : 0;
+          expect(t.rate > 0 || local !== 0 || (onPremises ?? 0) > 0 ? "taxable" : "exempt", state + " " + code).toBe(mark.mark);
         }
       }
     }
