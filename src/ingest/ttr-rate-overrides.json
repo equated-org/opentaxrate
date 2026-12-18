@@ -1,0 +1,330 @@
+[
+  {
+    "state": "AK",
+    "placeId": "30966",
+    "placeTypeId": "4",
+    "name": "Homer",
+    "type": "01",
+    "code": "ttr30966",
+    "previous": {
+      "rate": 0.0485,
+      "startsOn": "2019-01-01",
+      "endsOn": "2029-12-31"
+    },
+    "periods": [
+      {
+        "rate": 0.0455,
+        "startsOn": "2027-01-01",
+        "endsOn": "2029-12-31"
+      }
+    ],
+    "citations": [
+      {
+        "title": "City of Homer, Police Station Bond Funding Complete",
+        "url": "https://www.cityofhomer-ak.gov/finance/police-station-bond-funding-complete-homer-sales-tax-decrease-january-1-2027",
+        "quote": "Effective January 1, 2027, the City of Homer's sales tax rate will decrease from 4.85% to 4.55%."
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "placeId": "31041",
+    "placeTypeId": "4",
+    "name": "Soldotna",
+    "type": "01",
+    "code": "ttr31041",
+    "previous": {
+      "rate": 0.03,
+      "startsOn": "1991-01-01",
+      "endsOn": "2029-12-31"
+    },
+    "periods": [
+      {
+        "rate": 0.035,
+        "startsOn": "2027-01-01",
+        "endsOn": "2029-12-31"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Soldotna Municipal Code 3.08.010(A)",
+        "url": "https://library.municode.com/ak/soldotna/codes/code_of_ordinances?nodeId=TIT3REFI_CH3.08MUSATA",
+        "quote": "a three and one-half (3.5%) percent sales tax is levied upon all sources taxed by the Kenai Peninsula Borough"
+      },
+      {
+        "title": "Soldotna enacted ordinance 2026-012, \u00a73",
+        "url": "https://soldotna.community.diligentoneplatform.com/document/519e0396-5f12-4b28-8295-54a6d76c8bb1/",
+        "quote": "Collection of the one-half of one percent (.5%) shall begin on January 1, 2027."
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "placeId": "31035",
+    "placeTypeId": "4",
+    "name": "Seward",
+    "type": "01",
+    "code": "ttr31035",
+    "previous": {
+      "rate": 0.04,
+      "startsOn": "2004-01-01",
+      "endsOn": "2029-12-31"
+    },
+    "periods": [
+      {
+        "rate": 0,
+        "startsOn": "2028-01-01",
+        "endsOn": "2028-03-31"
+      },
+      {
+        "rate": 0.06,
+        "startsOn": "2028-04-01",
+        "endsOn": "2028-09-30"
+      },
+      {
+        "rate": 0,
+        "startsOn": "2028-10-01",
+        "endsOn": "2029-03-31"
+      },
+      {
+        "rate": 0.06,
+        "startsOn": "2029-04-01",
+        "endsOn": "2029-09-30"
+      },
+      {
+        "rate": 0,
+        "startsOn": "2029-10-01",
+        "endsOn": "2029-12-31"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Seward enacted ordinance 2026-013",
+        "url": "https://history.cityofseward.net/WebLink/DocView.aspx?id=31243&dbid=0&repo=Seward",
+        "quote": "the same to be collected in the amount of six percent of the gross proceeds of each taxable sale or taxable service between April 1 and September 30. Between October 1 and March 31, the sales tax rate of levy is zero percent."
+      },
+      {
+        "title": "Seward enacted ordinance 2026-013, \u00a72",
+        "url": "https://history.cityofseward.net/WebLink/DocView.aspx?id=31243&dbid=0&repo=Seward",
+        "quote": "This ordinance shall take effect on January 1, 2028."
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "placeId": "31034",
+    "placeTypeId": "4",
+    "name": "Seldovia",
+    "type": "01",
+    "code": "ttr31034",
+    "previous": {
+      "rate": 0.02,
+      "startsOn": "2026-10-01",
+      "endsOn": "2029-12-31"
+    },
+    "periods": [
+      {
+        "rate": 0.065,
+        "startsOn": "2027-04-01",
+        "endsOn": "2027-09-30"
+      },
+      {
+        "rate": 0.065,
+        "startsOn": "2028-04-01",
+        "endsOn": "2028-09-30"
+      },
+      {
+        "rate": 0.065,
+        "startsOn": "2029-04-01",
+        "endsOn": "2029-09-30"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Kenai Peninsula Borough, Seldovia Tax Rate Change 2022",
+        "url": "https://www.kpb.us/images/KPB/FIN/Sales_Tax/Seldovia_Tax_Rate_Change_2022_Final.pdf",
+        "quote": "City of Seldovia adopted an increase to their summer city sales tax rate increasing it from 4.5% to 6.5%"
+      },
+      {
+        "title": "Kenai Peninsula Borough, Seldovia Tax Rate Change 2022",
+        "url": "https://www.kpb.us/images/KPB/FIN/Sales_Tax/Seldovia_Tax_Rate_Change_2022_Final.pdf",
+        "quote": "The tax rate change is for the summer rate, April 1 thru September 30 of each year."
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "placeId": "31017",
+    "placeTypeId": "4",
+    "name": "Palmer",
+    "type": "01",
+    "code": "ttr31017",
+    "previous": {
+      "rate": 0.04,
+      "startsOn": "2026-04-01",
+      "endsOn": "2029-12-31"
+    },
+    "periods": [
+      {
+        "rate": 0.03,
+        "startsOn": "2027-11-01",
+        "endsOn": "2029-12-31"
+      }
+    ],
+    "citations": [
+      {
+        "title": "City of Palmer Resolution 26-002 B",
+        "url": "https://www.palmerak.org/media/33821",
+        "quote": "WHEREAS, upon the expiration date at 11:59 p.m. on October 31, 2027, the City Sales Tax will revert to three percent (3%)."
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "placeId": "30980",
+    "placeTypeId": "4",
+    "name": "Ketchikan",
+    "type": "01",
+    "code": "ttr30980",
+    "previous": {
+      "rate": 0.03,
+      "startsOn": "2026-10-01",
+      "endsOn": "2029-12-31"
+    },
+    "periods": [
+      {
+        "rate": 0.055,
+        "startsOn": "2027-04-01",
+        "endsOn": "2027-09-30"
+      },
+      {
+        "rate": 0.055,
+        "startsOn": "2028-04-01",
+        "endsOn": "2028-09-30"
+      },
+      {
+        "rate": 0.055,
+        "startsOn": "2029-04-01",
+        "endsOn": "2029-09-30"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Ketchikan City seasonal sales tax FAQ",
+        "url": "https://www.ketchikan.gov/media/City%20Clerk/Seasonal%20Sales%20Tax%20%2BFrequently%20asked%20questions.pdf",
+        "quote": "five and one\u2010half percent (5.5%) from April 1 through September 30 and three percent (3.0%) from October 1 through March 31."
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "placeId": "680",
+    "placeTypeId": "3",
+    "name": "Sitka, City and Borough",
+    "type": "00",
+    "code": "ttr680",
+    "previous": {
+      "rate": 0.05,
+      "startsOn": "2026-10-01",
+      "endsOn": "2029-12-31"
+    },
+    "periods": [
+      {
+        "rate": 0.06,
+        "startsOn": "2027-04-01",
+        "endsOn": "2027-09-30"
+      },
+      {
+        "rate": 0.06,
+        "startsOn": "2028-04-01",
+        "endsOn": "2028-09-30"
+      },
+      {
+        "rate": 0.06,
+        "startsOn": "2029-04-01",
+        "endsOn": "2029-09-30"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Sitka Ordinance 2023-15, voter approved October 3, 2023",
+        "url": "https://ecode360.com/SI4330/laws/LF2749622.pdf",
+        "quote": "The rate of levy of the sales tax levied under subsection A of this section is six percent on sales made during the months of April, May, June, July, August, and September."
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "placeId": "30944",
+    "placeTypeId": "4",
+    "name": "Craig",
+    "type": "01",
+    "code": "ttr30944",
+    "previous": {
+      "rate": 0.06,
+      "startsOn": "2026-10-01",
+      "endsOn": "2029-12-31"
+    },
+    "periods": [
+      {
+        "rate": 0.07,
+        "startsOn": "2027-04-01",
+        "endsOn": "2027-09-30"
+      },
+      {
+        "rate": 0.07,
+        "startsOn": "2028-04-01",
+        "endsOn": "2028-09-30"
+      },
+      {
+        "rate": 0.07,
+        "startsOn": "2029-04-01",
+        "endsOn": "2029-09-30"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Craig enacted recurring seasonal sales-tax schedule",
+        "url": "https://ecode360.com/51900202#51900202",
+        "quote": "The tax is levied in the amount of seven percent between April 1st and September 30th and the amount of six percent between October 1st and March 31st"
+      }
+    ]
+  },
+  {
+    "state": "AK",
+    "placeId": "705",
+    "placeTypeId": "3",
+    "name": "Skagway, City and Borough",
+    "type": "00",
+    "code": "ttr705",
+    "previous": {
+      "rate": 0.03,
+      "startsOn": "2026-10-01",
+      "endsOn": "2029-12-31"
+    },
+    "periods": [
+      {
+        "rate": 0.05,
+        "startsOn": "2027-04-01",
+        "endsOn": "2027-09-30"
+      },
+      {
+        "rate": 0.05,
+        "startsOn": "2028-04-01",
+        "endsOn": "2028-09-30"
+      },
+      {
+        "rate": 0.05,
+        "startsOn": "2029-04-01",
+        "endsOn": "2029-09-30"
+      }
+    ],
+    "citations": [
+      {
+        "title": "Skagway, City and Borough enacted recurring seasonal sales-tax schedule",
+        "url": "https://skagway.municipal.codes/SMC/4.08.020",
+        "quote": "Said tax is hereby levied in the amount of five percent (5%) of the gross revenues derived from all taxable transactions except those subject to the short-term rental tax."
+      }
+    ]
+  }
+]

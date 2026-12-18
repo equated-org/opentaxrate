@@ -21,12 +21,15 @@
 import { latestTigerFiles } from "../downloads.js";
 import { contains, readTigerZip } from "../tiger.js";
 import { STATE_FIPS } from "../../coverage.js";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db } from "../../db/client.js";
 import { taxRates } from "../../db/schema.js";
 import { ringsOf, bboxOf, shiftDay } from "./sources.js";
 import { archiveResponse } from "../archive.js";
 import { createHash } from "node:crypto";
+import placeOwnership from "../ttr-place-ownership.json" with { type: "json" };
+import datedCorrections from "../ttr-rate-overrides.json" with { type: "json" };
+import { applyDatedRateCorrections } from "../rate-overrides.js";
 import type { GeoRateRow, GeoState, GeoStateData, JurisdictionRow } from "./index.js";
 
 const FIRST = "2024-01-01";
@@ -52,6 +55,25 @@ interface Service {
 }
 const KINDS: Record<string, "county" | "place" | "district"> = { "3": "county", "4": "place", "5": "district" };
 const TYPES: Record<string, string> = { "2": "45", "3": "00", "4": "01", "5": "d" };
+
+/** Counties and municipalities belong to one state; districts can cross a
+ *  state line. Only observations that always name another state establish
+ *  that a local jurisdiction is foreign. An omitted state is inconclusive. */
+export function recordPlaceStates(foreign: Map<number, boolean>, ids: number[], states: string[], ownState: string) {
+  const foreignObservation = states.length > 0 && !states.includes(ownState);
+  for (const id of ids) foreign.set(id, (foreign.get(id) ?? true) && foreignObservation);
+}
+
+/** A service place can be observed alongside a neighbouring state's name
+ *  even when the legal jurisdiction is exclusively elsewhere. Only use an
+ *  independently researched owner when all three publisher identifiers still
+ *  match. Cross-border jurisdictions can have several owners. */
+type PlaceOwnership = Pick<(typeof placeOwnership)[number], "placeId" | "placeTypeId" | "name" | "states">;
+export function sourceOwnerIsForeign(state: string, placeId: string, placeTypeId: string, name: string | undefined,
+    owners: readonly PlaceOwnership[] = placeOwnership): boolean {
+  return owners.some(owner => owner.placeId === placeId && owner.placeTypeId === placeTypeId
+    && owner.name === name && !owner.states.includes(state));
+}
 
 /** Colorado: 2.9% state, county, city (state-collected or home rule, which
  *  taxes its own base) and districts such as RTD and the cultural
@@ -103,7 +125,7 @@ async function fetchState(service: Service, dir?: string): Promise<GeoStateData>
     const stored = await db
       .selectDistinct({ code: taxRates.code })
       .from(taxRates)
-      .where(eq(taxRates.state, service.state));
+      .where(and(eq(taxRates.state, service.state), eq(taxRates.class, "general")));
     const discovered = await discoverIds(service, today, dir);
     const placeIds = [
       ...new Set([
@@ -239,19 +261,28 @@ async function fetchState(service: Service, dir?: string): Promise<GeoStateData>
     // and around Bayfield from July 2026). Each county and city it was found
     // with marks it as maybe there, so an address in them is refused with
     // both rates rather than given the lower one.
-    const drawn = new Set(shapes.map((s) => s.fips));
+    const outside = new Set([...discovered.foreign].filter(([id, onlyForeign]) =>
+      onlyForeign && ["3", "4"].includes(kindOf.get(String(id)) ?? ""),
+    ).map(([id]) => `${CODE_PREFIX}${id}`));
+    for (const [id, kind] of kindOf)
+      if (sourceOwnerIsForeign(service.state, id, kind, nameOf.get(id))) outside.add(`${CODE_PREFIX}${id}`);
+    const localShapes = shapes.filter((shape) => !outside.has(shape.fips));
+    const researched = datedCorrections.filter(c => c.state === service.state
+      && kindOf.get(c.placeId) === c.placeTypeId && nameOf.get(c.placeId) === c.name);
+    const localRates = applyDatedRateCorrections(rates.filter(rate => !outside.has(rate.code)), researched);
+    const drawn = new Set(localShapes.map((s) => s.fips));
     for (const [id, kind] of kindOf) {
       if (kind !== "5" || drawn.has(`${CODE_PREFIX}${id}`)) continue;
       for (const near of discovered.near.get(Number(id)) ?? []) {
         if (!drawn.has(`${CODE_PREFIX}${near}`) || !["3", "4"].includes(kindOf.get(String(near)) ?? "")) continue;
-        for (const r of [...rates])
+        for (const r of [...localRates])
           if (r.code === `${CODE_PREFIX}${id}` && r.rate > 0)
-            rates.push({ ...r, type: "maybe", code: `${CODE_PREFIX}${near}` });
+            localRates.push({ ...r, type: "maybe", code: `${CODE_PREFIX}${near}` });
       }
     }
     // A "maybe" row is a refusal, not the place it's keyed by.
     const jurisdictions = new Map<string, JurisdictionRow>();
-    for (const r of rates) {
+    for (const r of localRates) {
       if (r.type === "maybe") continue;
       const id = r.code.replace(CODE_PREFIX, "");
       if (!kindOf.has(id)) continue;
@@ -263,9 +294,9 @@ async function fetchState(service: Service, dir?: string): Promise<GeoStateData>
       });
     }
     return {
-      rates,
+      rates: localRates,
       jurisdictions: [...jurisdictions.values()],
-      shapes,
+      shapes: localShapes,
       files: {
         rates: `${service.state} rate service ${new URL(service.host).host} ${FIRST} to ${today}`,
         boundaries: `${service.state} rate service outlines ${today}`,
@@ -301,6 +332,7 @@ async function discoverIds(service: Service, snapshot: string, dir?: string) {
   // A point outside every state fails its whole batch, so a failing batch
   // is split until the point is found and dropped.
   const ids = new Set<number>();
+  const foreign = new Map<number, boolean>();
   // The places each one was found with, for a district with no outline.
   const near = new Map<number, Set<number>>();
   const ask = async (batch: Array<[number, number]>): Promise<void> => {
@@ -333,6 +365,7 @@ async function discoverIds(service: Service, snapshot: string, dir?: string) {
       // finds the neighbour's districts too (New Mexico's remainder of San
       // Juan County along Colorado's southern line).
       const states = (place.results ?? []).filter((r) => r.type === "State").map((r) => r.name);
+      recordPlaceStates(foreign, found, states, service.name);
       const at = place.pinpoint;
       const inland =
         !at ||
@@ -353,7 +386,7 @@ async function discoverIds(service: Service, snapshot: string, dir?: string) {
     for (let batch = batches.shift(); batch; batch = batches.shift()) await ask(batch);
   });
   await Promise.all(workers);
-  return { ids, near };
+  return { ids, near, foreign };
 }
 
 /** One call to the service, tried three times when its gateway times out

@@ -1,0 +1,91 @@
+[
+  {
+    "placeId": "171432",
+    "placeTypeId": "3",
+    "name": "British Columbia",
+    "states": [
+      "BC"
+    ],
+    "basis": "Canada Revenue Agency identifies British Columbia as a Canadian province with 5% GST and 7% PST. This exact service rate is 12%, and no local Alaska area is published for it.",
+    "citations": [
+      {
+        "title": "Official rate service, archived October 22, 2026",
+        "url": "https://alaska.atr.avalara.com/api/v1/rates.byPlace",
+        "quote": "{\"placeId\":\"171432\",\"name\":\"British Columbia\",\"taxTypeId\":\"1\",\"taxTypeName\":\"Sales\",\"placeTypeId\":\"3\",\"value\":0.12,\"effDate\":\"2013-04-01\",\"endDate\":\"2029-12-31\"}"
+      },
+      {
+        "title": "Canada Revenue Agency, GST/HST and PST rates by province",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+        "quote": "British Columbia 5% 7%"
+      }
+    ]
+  },
+  {
+    "placeId": "171443",
+    "placeTypeId": "3",
+    "name": "Yukon",
+    "states": [
+      "YT"
+    ],
+    "basis": "Canada Revenue Agency identifies Yukon as a Canadian territory with 5% GST and no PST. This exact service rate is 5%, and no local Alaska area is published for it.",
+    "citations": [
+      {
+        "title": "Official rate service, archived October 22, 2026",
+        "url": "https://alaska.atr.avalara.com/api/v1/rates.byPlace",
+        "quote": "{\"placeId\":\"171443\",\"name\":\"Yukon\",\"taxTypeId\":\"1\",\"taxTypeName\":\"Sales\",\"placeTypeId\":\"3\",\"value\":0.05,\"effDate\":\"2016-10-01\",\"endDate\":\"2029-12-31\"}"
+      },
+      {
+        "title": "Canada Revenue Agency, GST/HST and PST rates by province",
+        "url": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+        "quote": "Yukon 5% 0%"
+      }
+    ]
+  },
+  {
+    "placeId": "534",
+    "placeTypeId": "5",
+    "name": "Gunnison Valley RTA",
+    "states": [
+      "CO"
+    ],
+    "basis": "Gunnison County describes the transit authority tax as a local Colorado tax within the county, excluding specified precincts. Archived Alaska service observations of this place name only Colorado, with no Alaska geometry.",
+    "citations": [
+      {
+        "title": "Official rate service, archived October 22, 2026",
+        "url": "https://alaska.atr.avalara.com/api/v1/rates.byPlace",
+        "quote": "{\"placeId\":\"534\",\"name\":\"Gunnison Valley RTA\",\"taxTypeId\":\"1\",\"taxTypeName\":\"Sales\",\"placeTypeId\":\"5\",\"value\":0.01,\"effDate\":\"2016-01-01\",\"endDate\":\"2029-12-31\"}"
+      },
+      {
+        "title": "Gunnison County, Sales, Use and Marketing Taxes",
+        "url": "https://www.gunnisoncounty.org/397/Sales-Use-Marketing-Taxes",
+        "quote": "Gunnison County except the towns of Marble, Ohio, Pitkin, and Somerset, based on voting precincts and not town limits"
+      }
+    ]
+  },
+  {
+    "placeId": "124251",
+    "placeTypeId": "5",
+    "name": "Remainder of San Juan County",
+    "states": [
+      "NM"
+    ],
+    "basis": "The New Mexico TRD publishes reporting location 16-016, Remainder of County - San Juan, at 6.5% inclusive of the 4.875% state rate, hence 1.625% local. Its polygon is in New Mexico. The current Colorado jurisdiction register separately names its own San Juan County and contains no such district.",
+    "citations": [
+      {
+        "title": "Official rate service, archived October 22, 2026",
+        "url": "https://salestaxlookup.colorado.gov/api/v1/rates.byPlace",
+        "quote": "{\"placeId\":\"124251\",\"name\":\"Remainder of San Juan County\",\"taxTypeId\":\"1\",\"taxTypeName\":\"Sales\",\"placeTypeId\":\"5\",\"value\":0.01625,\"effDate\":\"2022-07-01\",\"endDate\":\"2029-12-31\"}"
+      },
+      {
+        "title": "New Mexico TRD, gross receipts location layer July 2026 to June 2027",
+        "url": "https://services5.arcgis.com/f4lpEvI6fkgVYigk/arcgis/rest/services/New_Mexico_gross_receipts_tax_July_2026_June_2027_pub_WM/FeatureServer/2/query?where=1%3D1&outFields=*&outSR=4326&f=geojson&resultOffset=0&resultRecordCount=1000&geometryPrecision=6",
+        "quote": "\"name\":\"Remainder of County - San Juan\",\"county\":\"San Juan\",\"locat_cdr\":\"16-016\",\"locat_cd1\":\" \",\"locat_cd2\":\" \",\"grt_rate\":6.5"
+      },
+      {
+        "title": "Colorado DOR July–December 2026 jurisdiction register",
+        "url": "https://tax.colorado.gov/sites/default/files/2026-10/Colorado_Jurisdiction_Codes_Rates_July-Dec2026.xlsx",
+        "quote": "UNINCORPORATED,550206,SAN JUAN ,,,,,9.4,State,2.9,0,County,6.5,3.33"
+      }
+    ]
+  }
+]
