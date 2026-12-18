@@ -9,7 +9,7 @@ import { latestTigerFiles } from "../downloads.js";
 import { readTigerZip } from "../tiger.js";
 import { STATE_FIPS } from "../../coverage.js";
 import { fetchFile } from "./sources.js";
-import type { GeoRateRow, GeoState, JurisdictionRow } from "./index.js";
+import type { GeoRateRow, GeoState, JurisdictionRow, RateKindOf } from "./index.js";
 
 export interface DatedRate {
   rate: number;
@@ -54,9 +54,11 @@ export interface Table {
 export function stateTable(
   state: string,
   load: (dir?: string) => Promise<Table> | Table,
+  rateKind?: RateKindOf,
 ): GeoState {
   return {
     state,
+    rateKind,
     async fetch(dir) {
       const table = await load(dir);
       for (const p of table.publications ?? [])

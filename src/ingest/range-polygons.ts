@@ -2,14 +2,14 @@
  * Tax-zone outlines for two range states, Missouri and Utah, from the map
  * layers named in range-polygon-sources.ts: fetched, read into county,
  * place or district outlines under an "rp:<state>:" code, and loaded into
- * rate_boundaries, replacing the state's previous ones. They only narrow a
+ * geo_areas (purpose rate), replacing the state's previous ones. They only narrow a
  * ZIP's candidate areas at lookup (rates/range-polygons.ts); rates still
  * come from the dated workbook and SST files, and the layers' undated rate
  * attributes are never loaded.
  */
 import { and, eq, like } from "drizzle-orm";
 import { db } from "../db/client.js";
-import { rateBoundaries } from "../db/schema.js";
+import { geoAreas, rateArea } from "../db/schema.js";
 import { geometryOf } from "./geometry.js";
 import { fetchFile, ringsOf } from "./states/sources.js";
 import type { Shape } from "./tiger.js";
@@ -95,10 +95,10 @@ export async function fetchRangePolygons(state: RangePolygonState, dir?: string)
 export async function loadRangePolygons(state: RangePolygonState, polygons: RangePolygon[]) {
   if (!polygons.length) throw new Error(`${state}: refusing an empty polygon load`);
   await db.transaction(async (tx) => {
-    await tx.delete(rateBoundaries).where(and(eq(rateBoundaries.state, state), like(rateBoundaries.fips, `${rangePolygonPrefix(state)}%`)));
+    await tx.delete(geoAreas).where(and(rateArea, eq(geoAreas.state, state), like(geoAreas.region, `${rangePolygonPrefix(state)}%`)));
     for (let i = 0; i < polygons.length; i += 20)
-      await tx.insert(rateBoundaries).values(polygons.slice(i, i + 20).map((p) => ({
-        state, kind: p.kind, fips: p.fips, name: p.name, geom: geometryOf(p.rings), file: RANGE_POLYGON_SOURCES[state].file,
+      await tx.insert(geoAreas).values(polygons.slice(i, i + 20).map((p) => ({
+        state, kind: p.kind, region: p.fips, name: p.name, geom: geometryOf(p.rings), source: RANGE_POLYGON_SOURCES[state].file,
       })));
   });
   return polygons.length;

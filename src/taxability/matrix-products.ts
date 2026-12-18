@@ -73,7 +73,7 @@ export const PRODUCTS = {
   51250: ["sst.51250", "Human prescription drug samples, free"],
   51260: ["sst.51260", "Animal medicine samples, free"],
   51270: ["sst.51270", "Animal prescription drug samples, free"],
-  51300: ["sst.51300", "Oral care, personal use without prescription"],
+  51300: ["hygiene.oral", "Oral care, personal use without prescription"],
   51305: ["sst.51305", "Oral care, personal use with prescription"],
   51310: ["sst.51310", "Oral care, institutional sale"],
   51320: ["sst.51320", "OTC oral medicine, personal use without prescription"],

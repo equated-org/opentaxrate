@@ -41,7 +41,7 @@ export const virginia = stateTable("VA", async (dir) => {
     locals,
     source: "VA Tax sales and use tax rates by locality",
   };
-});
+}, (type) => type === "00" ? "combined" : undefined);
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
 

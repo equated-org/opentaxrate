@@ -20,8 +20,8 @@ export async function loadZipAreas(file: { name: string; bytes: Uint8Array }, st
   if (!shp || !dbf) throw new Error(`${file.name} has no shapefile`);
   const boxes = await db.execute<{ x0: number; y0: number; x1: number; y1: number }>(sql`
     select st_xmin(b) as x0, st_ymin(b) as y0, st_xmax(b) as x1, st_ymax(b) as y1
-    from (select st_extent(geom)::geometry as b from rate_boundaries
-          where kind = 'county' and state in ${states} group by state) e`);
+    from (select st_extent(geom)::geometry as b from geo_areas
+          where purpose = 'rate' and kind = 'county' and state in ${states} group by state) e`);
   const near = (rings: Array<Array<[number, number]>>) => {
     let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
     for (const ring of rings)
@@ -45,8 +45,8 @@ export async function loadZipAreas(file: { name: string; bytes: Uint8Array }, st
       );
     await tx.execute(sql`
       delete from zip_areas z where not exists (
-        select 1 from rate_boundaries s
-        where s.kind = 'county' and s.state in ${states} and st_intersects(s.geom, z.geom))`);
+        select 1 from geo_areas s
+        where s.purpose = 'rate' and s.kind = 'county' and s.state in ${states} and st_intersects(s.geom, z.geom))`);
     const [{ kept }] = await tx.execute<{ kept: number }>(sql`select count(*)::int as kept from zip_areas`);
     return kept;
   });
@@ -58,8 +58,8 @@ export async function statesWithoutZipAreas(states: string[]) {
   const without: string[] = [];
   for (const state of states) {
     const [row] = await db.execute<{ covered: boolean }>(sql`
-      select exists (select 1 from rate_boundaries s join zip_areas z on st_intersects(s.geom, z.geom)
-        where s.state = ${state} and s.kind = 'county') as covered`);
+      select exists (select 1 from geo_areas s join zip_areas z on st_intersects(s.geom, z.geom)
+        where s.purpose = 'rate' and s.state = ${state} and s.kind = 'county') as covered`);
     if (!row?.covered) without.push(state);
   }
   return without;

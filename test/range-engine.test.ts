@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { and, eq, inArray, sql, like } from "drizzle-orm";
 import { client, db } from "../src/db/client.js";
-import { taxJurisdictionSets, salesTaxDataReleases, taxRates, taxJurisdictions, rateBoundaries, taxStreetRanges, taxZipRanges, taxSourceSnapshots } from "../src/db/schema.js";
+import { taxSets, salesTaxDataReleases, taxRates, taxDefinitions, geoAreas, addressRanges, zipRanges, sourceSnapshots } from "../src/db/schema.js";
 import { fetchRangePolygons, loadRangePolygons, readRangePolygons } from "../src/ingest/range-polygons.js";
 import { geometryOf } from "../src/ingest/geometry.js";
 import { sstRateAt, rateAreas } from "../src/rates/ranges.js";
@@ -35,8 +35,8 @@ describe("polygons loaded for range states", () => {
   const rate = (state: string, type: string, code: string, value: number) =>
     ({ state, type, code, rate: String(value), startsOn: "2020-01-01", endsOn: "9999-12-31" });
   async function clear() {
-    for (const table of [taxStreetRanges, taxZipRanges, taxJurisdictionSets, taxRates,
-      taxJurisdictions, rateBoundaries, salesTaxDataReleases])
+    for (const table of [addressRanges, zipRanges, taxSets, taxRates,
+      taxDefinitions, geoAreas, salesTaxDataReleases])
       await db.delete(table).where(inArray(table.state, states));
   }
   beforeEach(async () => {
@@ -44,21 +44,24 @@ describe("polygons loaded for range states", () => {
     for (const state of states) await db.insert(salesTaxDataReleases).values([
       { state, kind: "rates", file: "dated rates", rows: 3 }, { state, kind: "boundaries", file: "ranges", rows: 2 },
     ]);
-    await db.insert(taxJurisdictionSets).values([
+    await db.insert(taxSets).values([
       { id: 29900001, state: "MO", county: "019", place: "15670", districts: "99:15670-019-000", ids: { "Jurisdiction Code": "15670-019-000" } },
       { id: 29900002, state: "MO", county: "019", place: "15670", districts: "99:15670-019-010", ids: { "Jurisdiction Code": "15670-019-010" } },
       { id: 49900001, state: "UT", county: "043", place: "58070", districts: "" },
       { id: 49900002, state: "UT", county: "043", place: "98043", districts: "" },
     ]);
-    await db.insert(taxJurisdictions).values([
+    await db.insert(taxDefinitions).values([
       { state: "MO", type: "99", code: "15670-019-000", file: "dated rates", ids: { "Jurisdiction Code": "15670-019-000" } },
       { state: "MO", type: "99", code: "15670-019-010", file: "dated rates", ids: { "Jurisdiction Code": "15670-019-010", "District Code 1": "CID00120" } },
     ]);
     await db.insert(taxRates).values([
       rate("MO", "45", "29", .04225), rate("MO", "99", "15670-019-000", .0375), rate("MO", "99", "15670-019-010", .0475),
+      { ...rate("MO", "45", "29", .015), class: "sst_food_drug", rateInterstate: ".012" },
+      { ...rate("MO", "45", "29", .09), class: "restaurant", startsOn: "2024-01-01" },
+      { ...rate("MO", "99", "15670-019-000", 0), class: "sst_food_drug" },
       rate("UT", "45", "49", .0485), rate("UT", "00", "043", .028), rate("UT", "01", "58070", .019), rate("UT", "01", "98043", .015),
     ]);
-    await db.insert(taxZipRanges).values([29900001, 29900002, 49900001, 49900002].map((areaId) => ({
+    await db.insert(zipRanges).values([29900001, 29900002, 49900001, 49900002].map((areaId) => ({
       state: areaId < 40000000 ? "MO" : "UT", areaId, zip5: "99999", plus4Low: 0, plus4High: 9999, kind: "zip4" as const,
       startsOn: "2020-01-01", endsOn: "9999-12-31",
     })));
@@ -75,13 +78,16 @@ describe("polygons loaded for range states", () => {
     it("resolves both the base area and a special district using dated workbook rates", async () => {
       const base = await lookup("MO", .5);
       expect(base.rate).toBe(.07975);
+      expect(base.parts[0].byType).toEqual({ general: .04225, generalInterstate: null, foodDrug: .015, foodDrugInterstate: .012 });
+      expect(base.byType).toEqual({ general: .07975, generalInterstate: null, foodDrug: .015, foodDrugInterstate: null });
+      expect((await lookup("MO", 1.5)).byType.foodDrug).toBeNull();
       expect(base.locationIds).toEqual({ "Jurisdiction Code": "15670-019-000" });
       expect(base.files).toContain(RANGE_POLYGON_SOURCES.MO.file);
       expect((await lookup("MO", 1.5)).rate).toBe(.08975);
     });
     it("declines when tax polygons and an automatically looked-up ZIP+4 disagree (outlinesOverZip4 off)", async () => {
-      await db.delete(taxZipRanges).where(eq(taxZipRanges.state, "MO"));
-      await db.insert(taxZipRanges).values([29900001, 29900002].map((areaId, i) => ({
+      await db.delete(zipRanges).where(eq(zipRanges.state, "MO"));
+      await db.insert(zipRanges).values([29900001, 29900002].map((areaId, i) => ({
         state: "MO", areaId, zip5: "99999", plus4Low: i ? 5000 : 0, plus4High: i ? 9999 : 4999,
         kind: "zip4" as const, startsOn: "2020-01-01", endsOn: "9999-12-31",
       })));
@@ -93,11 +99,11 @@ describe("polygons loaded for range states", () => {
       }, "2026-10-21")).rejects.toMatchObject({ status: 422, message: expect.stringContaining("isn't confirmed") });
     });
     it("does not interpret a missing district polygon as zero tax", async () => {
-      await db.delete(rateBoundaries).where(and(eq(rateBoundaries.state, "MO"), eq(rateBoundaries.fips, "rp:MO:CID:CID00120")));
+      await db.delete(geoAreas).where(and(eq(geoAreas.state, "MO"), eq(geoAreas.region, "rp:MO:CID:CID00120")));
       await expect(lookup("MO", .5)).rejects.toMatchObject({ status: 422 });
     });
     it("requires workbook district identifiers rather than guessing a code", async () => {
-      await db.delete(taxJurisdictions).where(eq(taxJurisdictions.state, "MO"));
+      await db.delete(taxDefinitions).where(eq(taxDefinitions.state, "MO"));
       await expect(lookup("MO", .5)).rejects.toMatchObject({ status: 422 });
     });
     it("maps the Utah zone to the SST area, ignoring the layer's undated rate", async () => {
@@ -113,16 +119,16 @@ describe("polygons loaded for range states", () => {
       await expect(lookup("UT", .5, "2025-10-21")).rejects.toMatchObject({ status: 422 });
     });
     it("does not use archived polygons to overrule a published street range", async () => {
-      await db.insert(taxStreetRanges).values({ state: "MO", streetKey: "MISSING", street: "MISSING ST", suffix: "ST",
+      await db.insert(addressRanges).values({ state: "MO", streetKey: "MISSING", street: "MISSING ST", suffix: "ST",
         city: "TOWN", zip5: "99999", houseLow: 100, houseHigh: 198, parity: "B", areaId: 29900001,
         startsOn: "2020-01-01", endsOn: "9999-12-31" });
       expect((await lookup("MO", 1.5)).rate).toBe(.07975);
     });
     it("retains Census shapes when replacing a polygon snapshot", async () => {
-      await db.insert(rateBoundaries).values({ state: "MO", kind: "county", fips: "019", name: "Boone", geom: geometryOf(square(0, 3)), file: "tl_fixture" });
+      await db.insert(geoAreas).values({ state: "MO", kind: "county", region: "019", name: "Boone", geom: geometryOf(square(0, 3)), source: "tl_fixture" });
       await loadRangePolygons("MO", mo);
-      expect(await db.select().from(rateBoundaries).where(and(eq(rateBoundaries.state, "MO"), eq(rateBoundaries.file, "tl_fixture")))).toHaveLength(1);
-      expect(await db.select().from(rateBoundaries).where(eq(rateBoundaries.state, "MO"))).toHaveLength(4);
+      expect(await db.select().from(geoAreas).where(and(eq(geoAreas.state, "MO"), eq(geoAreas.source, "tl_fixture")))).toHaveLength(1);
+      expect(await db.select().from(geoAreas).where(eq(geoAreas.state, "MO"))).toHaveLength(4);
     });
     it("rejects an incomplete layer download before it can replace indexed shapes", async () => {
       const directory = await mkdtemp(path.join(tmpdir(), "otr-range-polygons-"));
@@ -157,12 +163,12 @@ describe("indexed polygons", () => {
   });
   afterAll(async()=>{
     vi.unstubAllGlobals();
-    await db.delete(taxJurisdictionSets).where(and(eq(taxJurisdictionSets.state,'CA'),eq(taxJurisdictionSets.districts,'tac:TEST-TAC')));
-    await db.delete(rateBoundaries).where(and(eq(rateBoundaries.state,'CA'),like(rateBoundaries.fips,'held:ca-tax-history:%')));
+    await db.delete(taxSets).where(and(eq(taxSets.state,'CA'),eq(taxSets.districts,'tac:TEST-TAC')));
+    await db.delete(geoAreas).where(and(eq(geoAreas.state,'CA'),like(geoAreas.region,'held:ca-tax-history:%')));
     await db.delete(taxRates).where(and(eq(taxRates.state,'CA'),eq(taxRates.code,'TEST-TAC')));
-    await db.delete(taxJurisdictions).where(and(eq(taxJurisdictions.state,'CA'),eq(taxJurisdictions.code,'TEST-TAC')));
-    await db.delete(taxJurisdictionSets).where(eq(taxJurisdictionSets.state,'ZZ'));
-    if(ids.length) await db.delete(taxSourceSnapshots).where(inArray(taxSourceSnapshots.id,ids));
+    await db.delete(taxDefinitions).where(and(eq(taxDefinitions.state,'CA'),eq(taxDefinitions.code,'TEST-TAC')));
+    await db.delete(taxSets).where(eq(taxSets.state,'ZZ'));
+    if(ids.length) await db.delete(sourceSnapshots).where(inArray(sourceSnapshots.id,ids));
    
   });
   describe('verified polygons in existing lookup tables',()=>{
@@ -189,12 +195,12 @@ describe("indexed polygons", () => {
     });
     it('reruns safely and keeps raw evidence out of lookup dependencies',async()=>{
       await indexVerifiedPolygons({states:['CA'],log:()=>{}});
-      expect((await db.select().from(rateBoundaries).where(and(eq(rateBoundaries.state,'CA'),eq(rateBoundaries.name,'CDTFA tax area TEST-TAC'))))).toHaveLength(1);
+      expect((await db.select().from(geoAreas).where(and(eq(geoAreas.state,'CA'),eq(geoAreas.name,'CDTFA tax area TEST-TAC'))))).toHaveLength(1);
       // The tax area is an ordinary area built by verification, its district the TAC.
-      expect(await db.select().from(taxJurisdictionSets).where(and(eq(taxJurisdictionSets.state,'CA'),eq(taxJurisdictionSets.districts,'tac:TEST-TAC')))).toHaveLength(1);
+      expect(await db.select().from(taxSets).where(and(eq(taxSets.state,'CA'),eq(taxSets.districts,'tac:TEST-TAC')))).toHaveLength(1);
       // Removing downloaded evidence doesn't remove verified ordinary-table data.
-      const [current] = await db.select().from(taxSourceSnapshots).where(eq(taxSourceSnapshots.id,ids[0]));
-      await db.delete(taxSourceSnapshots).where(eq(taxSourceSnapshots.id,current.id));
+      const [current] = await db.select().from(sourceSnapshots).where(eq(sourceSnapshots.id,ids[0]));
+      await db.delete(sourceSnapshots).where(eq(sourceSnapshots.id,current.id));
       expect(await californiaIndexedRate(point,'2026-10-21')).toMatchObject({status:'verified',rate:.0875});
       const next = await loadEvidence({...source,id:'ca-tax-areas'},[{id:'current',attributes:{RATE:.09,DateStamp:stamp},rings}],{quarter:'2026Q4'});
       ids.push(next.id);
@@ -205,14 +211,14 @@ describe("indexed polygons", () => {
     });
     it('narrows candidates and automatically removes polygons when areas are rebuilt',async()=>{
       const id=99099999;
-      await db.insert(taxJurisdictionSets).values({id,state:'ZZ',districts:''});
-      await db.execute(sql`insert into rate_boundaries(state,kind,fips,name,geom,file,area_id,starts_on,ends_on)
+      await db.insert(taxSets).values({id,state:'ZZ',districts:''});
+      await db.execute(sql`insert into geo_areas(state,kind,region,name,geom,source,area_id,starts_on,ends_on)
       values('ZZ','district','area:fixture','fixture',st_multi(st_geomfromtext('POLYGON((-120 38,-119 38,-119 39,-120 39,-120 38))',4326)),'fixture',${id},'2026-10-01','2026-12-31')`);
       expect(await indexedTaxAreas('ZZ',[id],point,'2026-10-21')).toMatchObject({status:'verified',areas:[id]});
       expect(await indexedTaxAreas('ZZ',[123],point,'2026-10-21')).toMatchObject({status:'verified',areas:[]});
       expect(await indexedTaxAreas('ZZ',[id],point,'2027-01-01')).toBeNull();
       expect(await indexedTaxAreas('ZZ',[id],{...point,lon:-119.00001},'2026-10-21')).toMatchObject({status:'near_edge',held:false});
-      await db.delete(taxJurisdictionSets).where(eq(taxJurisdictionSets.id,id));
+      await db.delete(taxSets).where(eq(taxSets.id,id));
       expect(await indexedTaxAreas('ZZ',[id],point,'2026-10-21')).toBeNull();
     });
     it('asks neither geocoder nor live service for an uncovered past California date',async()=>{
@@ -264,9 +270,9 @@ describe("verified tax areas and held coverage", () => {
   };
   const index = () => indexVerifiedPolygons({ states: ['MN'], log: () => {} });
   const evidence = async (list = features) => snapshots.push((await loadEvidence(source, list, { quarter: '2026Q4' })).id);
-  const shapes = () => db.select({ fips: rateBoundaries.fips, areaId: rateBoundaries.areaId, startsOn: rateBoundaries.startsOn })
-    .from(rateBoundaries).where(and(eq(rateBoundaries.state, 'MN'), sql`${rateBoundaries.file} not like 'tl\\_%'`));
-  const builtAreas = async () => (await db.select({ id: taxJurisdictionSets.id }).from(taxJurisdictionSets).where(eq(taxJurisdictionSets.state, 'MN')))
+  const shapes = () => db.select({ fips: geoAreas.region, areaId: geoAreas.areaId, startsOn: geoAreas.startsOn })
+    .from(geoAreas).where(and(eq(geoAreas.state, 'MN'), sql`${geoAreas.source} not like 'tl\\_%'`));
+  const builtAreas = async () => (await db.select({ id: taxSets.id }).from(taxSets).where(eq(taxSets.state, 'MN')))
     .map((a) => a.id).filter(isBuiltArea);
   const setDistrictRate = async (startsOn: string | null) => {
     await db.delete(taxRates).where(and(eq(taxRates.state, 'MN'), eq(taxRates.code, '99001')));
@@ -276,18 +282,18 @@ describe("verified tax areas and held coverage", () => {
     { state: 'MN', kind: 'rates', file: 'MN-fixture-rates', rows: 4 }, { state: 'MN', kind: 'boundaries', file: 'MN-fixture-boundaries', rows: 2 },
   ]).onConflictDoNothing();
   const areas = async () => {
-    await db.insert(taxJurisdictionSets).values([{ id: A, state: 'MN', county: '109', districts: '' }, { id: B, state: 'MN', county: '111', districts: '' }]).onConflictDoNothing();
-    await db.delete(taxZipRanges).where(eq(taxZipRanges.state, 'MN'));
-    await db.insert(taxZipRanges).values([A, B].map((areaId) => ({ state: 'MN', zip5: '55999', plus4Low: 0, plus4High: 9999, kind: 'zip5', areaId, ...span })));
+    await db.insert(taxSets).values([{ id: A, state: 'MN', county: '109', districts: '' }, { id: B, state: 'MN', county: '111', districts: '' }]).onConflictDoNothing();
+    await db.delete(zipRanges).where(eq(zipRanges.state, 'MN'));
+    await db.insert(zipRanges).values([A, B].map((areaId) => ({ state: 'MN', zip5: '55999', plus4Low: 0, plus4High: 9999, kind: 'zip5', areaId, ...span })));
   };
 
   async function clean() {
-    await db.delete(rateBoundaries).where(eq(rateBoundaries.state, 'MN'));
-    await db.delete(taxZipRanges).where(eq(taxZipRanges.state, 'MN'));
-    await db.delete(taxJurisdictionSets).where(eq(taxJurisdictionSets.state, 'MN'));
+    await db.delete(geoAreas).where(eq(geoAreas.state, 'MN'));
+    await db.delete(zipRanges).where(eq(zipRanges.state, 'MN'));
+    await db.delete(taxSets).where(eq(taxSets.state, 'MN'));
     await db.delete(taxRates).where(eq(taxRates.state, 'MN'));
     await db.delete(salesTaxDataReleases).where(eq(salesTaxDataReleases.state, 'MN'));
-    await db.delete(taxSourceSnapshots).where(eq(taxSourceSnapshots.source, 'mn-tax-areas'));
+    await db.delete(sourceSnapshots).where(eq(sourceSnapshots.source, 'mn-tax-areas'));
   }
 
   beforeAll(async () => {
@@ -304,7 +310,7 @@ describe("verified tax areas and held coverage", () => {
     await areas();
     // Census county outlines: the ordinary map's fallback.
     for (const [fips, x] of [['109', -120], ['111', -119]] as const)
-      await db.execute(sql`insert into rate_boundaries(state,kind,fips,name,geom,file)
+      await db.execute(sql`insert into geo_areas(state,kind,region,name,geom,source)
       values('MN','county',${fips},${`County ${fips}`},st_multi(st_geomfromtext(${`POLYGON((${x} 38,${x + 1} 38,${x + 1} 39,${x} 39,${x} 38))`},4326)),'tl_fixture')`);
   });
   afterAll(async () => {
@@ -369,7 +375,7 @@ describe("verified tax areas and held coverage", () => {
       await evidence();
       await index();
       // The loader replaces a state's areas: their outlines go by cascade, held coverage stays.
-      await db.delete(taxJurisdictionSets).where(eq(taxJurisdictionSets.state, 'MN'));
+      await db.delete(taxSets).where(eq(taxSets.state, 'MN'));
       expect((await shapes()).filter((s) => s.fips.startsWith('held:'))).toHaveLength(1);
       expect((await shapes()).some((s) => s.fips.startsWith('area:'))).toBe(false);
       // No release loaded: nothing can be validated, and nothing indexed is dropped.
@@ -418,8 +424,8 @@ describe("verified tax areas and held coverage", () => {
 
   it('consults nothing before ingestion', async () => {
     expect(await indexedTaxAreas('MN', [A], { ...at.district, accuracy: 'rooftop' }, '2026-10-21')).toBeNull();
-    expect(await db.select().from(rateBoundaries).where(and(eq(rateBoundaries.state, 'MN'), like(rateBoundaries.fips, 'held:%')))).toEqual([]);
-    expect(await db.select().from(taxSourceSnapshots).where(inArray(taxSourceSnapshots.id, snapshots))).toEqual([]);
+    expect(await db.select().from(geoAreas).where(and(eq(geoAreas.state, 'MN'), like(geoAreas.region, 'held:%')))).toEqual([]);
+    expect(await db.select().from(sourceSnapshots).where(inArray(sourceSnapshots.id, snapshots))).toEqual([]);
   });
 });
 
@@ -436,7 +442,7 @@ describe("vendor-only taxes", () => {
     ({ state: "XW", type, code, rate: String(value), startsOn: "2020-01-01", endsOn: "9999-12-31" });
 
   async function clear() {
-    for (const table of [taxRates, taxJurisdictionSets]) await db.delete(table).where(inArray(table.state, ["XW"]));
+    for (const table of [taxRates, taxSets]) await db.delete(table).where(inArray(table.state, ["XW"]));
   }
 
   const given = PARAMS.vendorOnlyTaxes;
@@ -446,7 +452,7 @@ describe("vendor-only taxes", () => {
     await clear();
     await db.insert(taxRates).values([rate("45", "98", 0.04), rate("00", "039", 0.03), rate("69", "02290", 0.02)]);
     // Teton County, and Teton Village's resort district within it.
-    await db.insert(taxJurisdictionSets).values([
+    await db.insert(taxSets).values([
       { id: 98000001, state: "XW", county: "039", place: null, districts: "" },
       { id: 98000002, state: "XW", county: "039", place: "02290", districts: "" },
     ]);

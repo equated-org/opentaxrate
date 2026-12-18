@@ -10,7 +10,7 @@
  * meals, Massachusetts's local meals tax, Maryland's IT services) are not the
  * general rate and are not here.
  *
- * Montana has no state sales tax, but its resort areas levy their own; they
+ * Montana has no state sales tax, but its resort areas charge their own; they
  * are read from the map (ingest/states/montana.ts, rates/index.ts). Alaska
  * has no state tax and many local ones, so it is not statewide.
  */

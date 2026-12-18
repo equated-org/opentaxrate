@@ -50,13 +50,13 @@ export const SUPPLEMENTAL_POLYGONS: PolygonSource[] = [
   { id: "va-tax-crosscheck", state: "VA", url: "https://services7.arcgis.com/uqPgn4wEg9kvR2OC/arcgis/rest/services/DetailedCountyforLookupSearchPopup/FeatureServer/4", role: "validation", note: "Validate current workbook/county joins; GIS rate attributes can lag." },
   { id: "wv-communities", state: "WV", url: "https://services.wvgis.wvu.edu/arcgis/rest/services/Boundaries/wv_political_boundary/MapServer/1", role: "civil-boundary", note: "Includes unincorporated communities; only DOR-listed taxing municipalities qualify." },
   { id: "ut-transit", state: "UT", url: `${ut}/TransitSpecialTaxAreas/FeatureServer/0`, role: "validation", note: "Transit can already be included in general rates; never add a second time." },
-  { id: "al-montgomery-pj", state: "AL", url: "https://gis.montgomeryal.gov/server/rest/services/OneView/Police_Jurisdiction/MapServer/4", role: "conditional-charge", note: "Local coverage only; confirm levy/ordinance and dates, police coverage alone does not establish a tax." },
+  { id: "al-montgomery-pj", state: "AL", url: "https://gis.montgomeryal.gov/server/rest/services/OneView/Police_Jurisdiction/MapServer/4", role: "conditional-charge", note: "Local coverage only; confirm tax/ordinance and dates, police coverage alone does not establish a tax." },
 ];
 
 /** Acquisition gaps are explicit, not successful empty datasets. Existing
  * native adapters (TX, IL, AZ, NM, LA/EBR, etc.) continue in refresh. */
 export const SOURCE_ACQUISITION_GAPS = [
-  ["AL", "Other police jurisdictions", "Annual official PDF/JPG maps need georeferencing and levy/ordinance reconciliation", "https://www.revenue.alabama.gov/sales-use/police-jurisdictions/"],
+  ["AL", "Other police jurisdictions", "Annual official PDF/JPG maps need georeferencing and tax/ordinance reconciliation", "https://www.revenue.alabama.gov/sales-use/police-jurisdictions/"],
   ["KS", "CID/TDD/STAR districts", "County exports and KDOR reporting-code crosswalk; no verified statewide public bulk layer", "https://ksrevenue.gov/webservices.html"],
   ["LA", "Parish tax domiciles outside EBR", "Supported bulk export/access agreement; public lookup uses CAPTCHA", "https://rates.salestaxportal.com/public"],
   ["FL", "PointMatch address database", "Qualified-user bulk access workflow", "https://pointmatch.floridarevenue.com/User/Display.aspx"],

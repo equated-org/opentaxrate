@@ -26,6 +26,18 @@ export interface RateRow {
   endsOn: string;
 }
 
+/** Keep the raw layout above for source corrections. Expand after correcting
+ * dates so general and food/drug always cover exactly the same source span. */
+export function schedulesOf(row: RateRow) {
+  const { foodDrugRate, foodDrugRateInterstate, ...general } = row;
+  const rows = [{ ...general, class: "general" }];
+  if (foodDrugRate !== null)
+    rows.push({ ...general, class: "sst_food_drug", rate: foodDrugRate, rateInterstate: foodDrugRateInterstate });
+  else if (foodDrugRateInterstate !== null)
+    throw new Error(`Interstate food/drug rate without an intrastate value for ${row.type}:${row.code}`);
+  return rows;
+}
+
 /** The jurisdictions one boundary row places an address in. */
 export interface Area {
   county: string | null;

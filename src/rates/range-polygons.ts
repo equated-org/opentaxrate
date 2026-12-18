@@ -3,14 +3,14 @@
 import { and, eq, gte, inArray, like, lte } from "drizzle-orm";
 import { PARAMS } from "../params.js";
 import { db } from "../db/client.js";
-import { taxJurisdictionSets, taxRates, taxJurisdictions, rateBoundaries } from "../db/schema.js";
+import { taxSets, taxRates, taxDefinitions, geoAreas, rateArea } from "../db/schema.js";
 import { RANGE_POLYGON_SOURCES, rangePolygonPrefix, type RangePolygonState } from "../range-polygon-sources.js";
 import { marginOf, type LocatedPoint } from "../geocoding/types.js";
 import { traceOutline, type Trace } from "./types.js";
 import { WHOLE_CODE_TYPE } from "../coverage.js";
 import { isHeld, outlinesAt, padAround, type NearbyOutline } from "./shapes.js";
 
-type Area = typeof taxJurisdictionSets.$inferSelect;
+type Area = typeof taxSets.$inferSelect;
 
 /** A known non-containing requirement excludes a candidate. An unindexed
  * requirement cannot exclude it, even if the layer has no shapes nearby. */
@@ -57,18 +57,18 @@ export async function rangePolygonAreas(
   // A boundary snapshot must not be projected backward onto earlier sales.
   if (date < source.from) return null;
   const prefix = rangePolygonPrefix(state);
-  const legacy = await db.select({ fips: rateBoundaries.fips, file: rateBoundaries.file }).from(rateBoundaries)
-    .where(and(eq(rateBoundaries.state, state), like(rateBoundaries.fips, `${prefix}%`)));
+  const legacy = await db.select({ fips: geoAreas.region, file: geoAreas.source }).from(geoAreas)
+    .where(and(rateArea, eq(geoAreas.state, state), like(geoAreas.region, `${prefix}%`)));
   if (!legacy.length || legacy.some((s) => s.file !== source.file)) return null;
   const known = new Set(legacy.map((s) => s.fips));
   const margin = marginOf(point);
   const rows = await outlinesAt(state, point, date, "zones", padAround(point));
   if (!rows.some((s) => s.inside)) return null;
-  const areas = await db.select().from(taxJurisdictionSets).where(and(eq(taxJurisdictionSets.state, state), inArray(taxJurisdictionSets.id, areaIds)));
+  const areas = await db.select().from(taxSets).where(and(eq(taxSets.state, state), inArray(taxSets.id, areaIds)));
   let selected: number[] | null;
   if (state === "MO") {
-    const jurisdictions = await db.select({ code: taxJurisdictions.code, ids: taxJurisdictions.ids })
-      .from(taxJurisdictions).where(and(eq(taxJurisdictions.state, state), eq(taxJurisdictions.type, WHOLE_CODE_TYPE)));
+    const jurisdictions = await db.select({ code: taxDefinitions.code, ids: taxDefinitions.ids })
+      .from(taxDefinitions).where(and(eq(taxDefinitions.state, state), eq(taxDefinitions.type, WHOLE_CODE_TYPE)));
     selected = missouriPolygonCandidates(areas, new Map(jurisdictions.map((j) => [j.code, j.ids])), known,
       new Set(rows.filter((s) => s.inside).map((s) => s.fips)));
   } else {
@@ -79,9 +79,9 @@ export async function rangePolygonAreas(
     // are retained verbatim; no name-based guesses about special districts.
     const town = place.startsWith("99") ? null : place;
     selected = areas.filter((a) => a.county === county && a.place === town && !a.districts).map((a) => a.id);
-    // A town that levies nothing of its own has no row in the rate file,
+    // A town that charges nothing of its own has no row in the rate file,
     // so its addresses are filed with the county's, without a town.
-    if (!selected.length && town && PARAMS.zoneBeyondZip && !(await mayLevy(state, town, date)))
+    if (!selected.length && town && PARAMS.zoneBeyondZip && !(await mayCharge(state, town, date)))
       selected = areas.filter((a) => a.county === county && a.place === null && !a.districts).map((a) => a.id);
   }
   if (!selected?.length) return null;
@@ -93,12 +93,12 @@ export async function rangePolygonAreas(
  *  state's rate file for it, or for a code beside it (Utah codes the part of
  *  a town in another county next to the town's: Park City East 58071 beside
  *  Park City 58070), or a special zone's code (97xxx), whose taxes the file
- *  keeps under neighbouring codes. Only a town that plainly levies nothing
+ *  keeps under neighbouring codes. Only a town that plainly charges nothing
  *  is read as the county without a town. */
-async function mayLevy(state: string, town: string, date: string) {
+async function mayCharge(state: string, town: string, date: string) {
   if (town.startsWith("97")) return true;
   const rows = await db.select({ code: taxRates.code }).from(taxRates)
-    .where(and(eq(taxRates.state, state), like(taxRates.code, `${town.slice(0, 4)}%`),
+    .where(and(eq(taxRates.state, state), eq(taxRates.class, "general"), like(taxRates.code, `${town.slice(0, 4)}%`),
       lte(taxRates.startsOn, date), gte(taxRates.endsOn, date)));
   return rows.some((r) => /^\d{5}$/.test(r.code));
 }

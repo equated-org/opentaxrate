@@ -59,10 +59,13 @@ it("lists only named codes, keeps their SST references and still answers for an 
 
 it("accepts every published value through either spelling, including false", () => {
   const all = definitionsFor(new Set(Object.keys(saleFacts.shape) as FactField[]));
-  expect(Object.keys(all)).toHaveLength(17);
+  expect(Object.keys(all)).toHaveLength(Object.keys(saleFacts.shape).length);
   for (const [path, definition] of Object.entries(all)) {
     const [group, key] = path.split(".");
-    for (const value of definition.type === "enum" ? definition.values : [true, false]) {
+    // A number's bounds are values too: 0 must survive both spellings.
+    const values = definition.type === "enum" ? definition.values
+      : definition.type === "number" ? [definition.min, definition.max ?? 1000] : [true, false];
+    for (const value of values) {
       const flat = { [key]: value };
       const nested = { [group]: flat };
       expect(parseFacts(flat)).toEqual(flat);
@@ -100,12 +103,42 @@ it("retains the original product keys on multi-code requests", async () => {
   expect(JSON.stringify(answer)).not.toContain("neededFacts");
 });
 
+it("takes a number within its bounds and nothing else for a number field", () => {
+  expect(parseFacts({ sale: { sellerPreparedFoodShare: 80 }, item: { unitPrice: 109.99, servings: 6, abv: 0 } }))
+    .toEqual({ sellerPreparedFoodShare: 80, unitPrice: 109.99, servings: 6, abv: 0 });
+  expect(parseFacts({ sellerPreparedFoodShare: 100, sellerAnnualSales: 2_500_000, sellerRooms: 0, rentalDays: 0.5 }))
+    .toEqual({ sellerPreparedFoodShare: 100, sellerAnnualSales: 2_500_000, sellerRooms: 0, rentalDays: 0.5 });
+  expect(() => parseFacts({ abv: 0, item: { abv: 5 } })).toThrow("Conflicting");
+  for (const bad of [
+    { sellerPreparedFoodShare: 100.1 }, { sellerPreparedFoodShare: -1 }, { sellerPreparedFoodShare: "80" },
+    { sellerPreparedFoodShare: { gt: 50 } }, { sellerPreparedFoodShare: true }, { sellerPreparedFoodShare: null },
+    { abv: 101 }, { unitPrice: -0.01 }, { sellerAnnualSales: -1 }, { rentalDays: -1 },
+    { servings: 1.5 }, { servings: -1 }, { sellerRooms: 49.5 },
+    { sale: { unitPrice: 5 } }, { item: { sellerRooms: 5 } },
+  ]) expect(() => parseFacts(bad), JSON.stringify(bad)).toThrow();
+  expect(() => parseFacts(JSON.parse('{"unitPrice":1e999}'))).toThrow();
+  expect(definitionsFor(new Set<FactField>(["sellerPreparedFoodShare", "unitPrice", "servings"]))).toEqual({
+    "item.servings": { type: "number", unit: "count", min: 0, integer: true, question: expect.any(String) },
+    "item.unitPrice": { type: "number", unit: "dollars", min: 0, question: expect.any(String) },
+    "sale.sellerPreparedFoodShare": { type: "number", unit: "percent", min: 0, max: 100, question: expect.any(String) },
+  });
+});
+
+it("describes the sale in general terms: no field names a city, state or law", () => {
+  expect(Object.keys(saleFacts.shape).filter(k => /chicago|illinois|mpea|michigan|mpls|giants|minneapolis/i.test(k))).toEqual([]);
+  for (const gone of ["chicagoPlaceForEating", "illinoisRetailTaxable", "mpeaReceiptsOverHalf", "lakeMichiganRoundTrip",
+    "mplsFoodSeller", "mplsWineZoneExemption", "publicLivePerformance", "giantsRidgeFoodSeller"])
+    expect(() => parseFacts({ [gone]: true }), gone).toThrow();
+});
+
 it("refuses conflicting, misplaced and invalid facts", async () => {
   for (const bad of [
     { use: "mixed", buyer: { use: "personal" } }, { item: { use: "personal" } },
     { buyer: { use: "private" } }, { buyer: { businessBuyer: "false" } }, { sale: null },
     { buyer: { unknown: true } }, { "buyer.use": "personal" },
+    { sale: { sellerPreparedFoodShare: 101 } }, { sale: { sellerPreparedFoodShare: "80" } }, { sale: { mplsFoodSeller: true } },
   ]) expect((await app.request(saas + facts(bad))).status).toBe(400);
+  expect((await app.request(saas + facts({ sale: { sellerPreparedFoodShare: 80 } }))).status).toBe(200);
 });
 
 it("keeps flat and grouped keyed requests interchangeable in history and separates opt-in responses", async () => {
@@ -129,4 +162,33 @@ it("publishes the discovery contract in OpenAPI", async () => {
   expect(spec.paths["/v1/products/{code}"].get.responses["200"]).toBeDefined();
   expect(spec.components.schemas.FactDefinitions.additionalProperties).toBeDefined();
   expect(spec.components.schemas.Taxability.properties.neededFacts).toBeDefined();
+});
+
+it("tests an enum by one value, by any of several, or by any but some", async () => {
+  const { both, factMatch, holds } = await import("./facts.js");
+  const { validDecisions } = await import("./decisions.js");
+  expect(holds("bar", { in: ["restaurant", "bar"] })).toBe(true);
+  expect(holds("grocery", { in: ["restaurant", "bar"] })).toBe(false);
+  expect(holds("grocery", { not: ["restaurant", "bar"] })).toBe(true);
+  expect(holds("bar", { not: ["restaurant", "bar"] })).toBe(false);
+  // An unknown value never passes "any other".
+  expect(holds(undefined, { not: ["restaurant"] })).toBe(false);
+  // What two tests share: nothing, one value, several, or what either leaves out.
+  expect(both<"sellerType">("bar", { not: ["bar"] })).toBeNull();
+  expect(both<"sellerType">({ in: ["restaurant", "bar"] }, { in: ["bar", "bakery"] })).toBe("bar");
+  expect(both<"sellerType">({ in: ["restaurant", "bar", "bakery"] }, { not: ["bakery"] })).toEqual({ in: ["restaurant", "bar"] });
+  expect(both<"sellerType">({ not: ["bar"] }, { not: ["bakery"] })).toEqual({ not: ["bar", "bakery"] });
+  expect(factMatch.safeParse({ sellerType: { in: ["restaurant", "bar"] } }).success).toBe(true);
+  expect(factMatch.safeParse({ sellerType: { in: ["restaurant", "diner"] } }).success).toBe(false);
+  expect(factMatch.safeParse({ heated: { not: [true] } }).success).toBe(false);
+
+  const facts = (match: object[]) => ({ kind: "facts" as const, match }) as never;
+  const restaurant = { when: "A restaurant or bar", treatment: "taxable" as const, resolve: facts([{ sellerType: { in: ["restaurant", "bar"] } }]) };
+  // "Any other seller" is apart from the sellers named, and stays so when the field gains a value.
+  expect(validDecisions({ treatment: "conditional", conditions: [restaurant,
+    { when: "Any other seller", treatment: "exempt", resolve: facts([{ sellerType: { not: ["restaurant", "bar"] } }]) }] })).toBe(true);
+  // Two branches a sale can fall in at once must give one answer.
+  const hot = (treatment: "taxable" | "exempt") => ({ when: "Sold hot", treatment, resolve: facts([{ heated: true }]) });
+  expect(validDecisions({ treatment: "conditional", conditions: [restaurant, hot("taxable")] })).toBe(true);
+  expect(validDecisions({ treatment: "conditional", conditions: [restaurant, hot("exempt")] })).toBe(false);
 });

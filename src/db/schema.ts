@@ -12,9 +12,9 @@
  * falls.
  */
 
-export * from "./schema/runtime.js";
+export * from "./schema/areas.js";
+export * from "./schema/taxes.js";
 export * from "./schema/ranges.js";
-export * from "./schema/rates.js";
-export * from "./schema/geography.js";
-export * from "./schema/taxability.js";
-export { rateBoundaries } from "./rate-boundaries.js";
+export * from "./schema/sources.js";
+export * from "./schema/runtime.js";
+export { rateArea } from "./rate-areas.js";

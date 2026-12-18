@@ -16,13 +16,17 @@ export interface GeoRateRow {
   rate: number;
   startsOn: string;
   endsOn: string;
+  /** Independently published correction, when a provider row is outdated. */
+  source?: string;
 }
 
 /** One jurisdiction a rate row names, as its source describes it (see
- *  taxJurisdictions): its name and identifying columns, keyed by the
+ *  taxDefinitions): its name and identifying columns, keyed by the
  *  source's own column name, values verbatim. A rate summed from several
  *  source rows gives each row's value, comma-separated. */
 export interface JurisdictionRow {
+  /** Optional reviewed subset of the usual broad taxability scopes, in order. */
+  scopes?: string[];
   /** The rate row's type and code it describes. */
   type: string;
   code: string;
@@ -59,8 +63,13 @@ export interface GeoStateData {
   ratesFirstListed?: string;
 }
 
+/** A publisher's keys that differ from the ordinary part-type convention. */
+export type RateKindOf = (type: string, code: string) => "general" | "combined" | undefined;
+
 export interface GeoState {
   state: string;
+  /** Classifies keys from this source before the general registry is stored. */
+  rateKind?: RateKindOf;
   /** Reads the state's newest published data, or the copies in `dir`. */
   fetch(dir?: string): Promise<GeoStateData>;
 }

@@ -8,8 +8,12 @@
  */
 import { z } from "@hono/zod-openapi";
 import { RATE_ERROR_CODES } from "./errors.js";
-import { saleFacts } from "./taxability/decisions.js";
+import rateClasses from "./rates/rate-classes.json" with { type: "json" };
+import { RATE_CLASSES } from "./rates/types.js";
+import { factMatch } from "./taxability/decisions.js";
 import { PUBLIC_CODES } from "./taxability/codes.js";
+import { PER } from "./taxability/amounts.js";
+import { CATALOG_KEYS, type Catalog } from "./taxability/catalog-code.js";
 
 const rate = (description: string, example = 0.1055) => z.number().openapi({ description, example });
 
@@ -57,10 +61,7 @@ export const RatePartSchema = z
     rate: rate("This part's rate.", 0.065),
     byType: RatesByTypeSchema.optional(),
     classRates: z
-      .object({
-        restaurant: z.number().optional().openapi({ description: "Food and drink sold by a restaurant or bar: Arizona's restaurants and bars class (business code 011, plus a city's additional 111), or Utah's county restaurant tax added to the county's rate.", example: 0.039 }),
-        grocery: z.number().optional().openapi({ description: "Food for home consumption: Arizona's city rate on it (business code 062), Alabama's local food rate (GROC), Illinois's local grocery rate from 2026.", example: 0.025 }),
-      })
+      .object(Object.fromEntries(RATE_CLASSES.map((key) => [key, z.number().optional().openapi({ description: rateClasses[key] })])))
       .optional()
       .openapi({
         description:
@@ -68,10 +69,7 @@ export const RatePartSchema = z
         example: { restaurant: 0.039, grocery: 0.025 },
       }),
     classCases: z
-      .object({
-        restaurant: z.array(z.object({ when: z.string(), rate: z.number() })).optional(),
-        grocery: z.array(z.object({ when: z.string(), rate: z.number() })).optional(),
-      })
+      .object(Object.fromEntries(RATE_CLASSES.map((key) => [key, z.array(z.object({ when: z.string(), rate: z.number() })).optional()])))
       .optional()
       .openapi({
         description:
@@ -146,6 +144,15 @@ export const RegionsSchema = z
 
 const TREATMENTS = ["taxable", "special_rate", "exempt", "zero_rated", "conditional", "not_a_sale"] as const;
 
+/** A fixed amount a separate tax charges, never part of a rate. */
+const FlatAmountSchema = z.object({
+  amount: z.number().openapi({ description: "In dollars, per unit.", example: 5 }),
+  per: z.enum(PER).openapi({ description: "What it is charged per: night (a room-night), day (a day of a rental), rental (a rental contract) or item." }),
+}).openapi("FlatAmount");
+const ChargedAmountSchema = FlatAmountSchema.extend({
+  tax: z.string().openapi({ description: "The tax (taxes[].tax) that charges it.", example: "GA:additional:hotel-fee" }),
+}).openapi("ChargedAmount");
+
 export const TaxabilityRuleSchema = z
   .object({
     from: z.string().openapi({ description: "First day the rule answers for.", example: "2019-04-08" }),
@@ -155,17 +162,20 @@ export const TaxabilityRuleSchema = z
     }),
     treatment: z.enum(TREATMENTS),
     rate: z.number().optional().openapi({ description: "For special_rate: the rate this tax charges on the code instead of its general rate (lower, like a grocery rate, or higher, like a meals tax).", example: 0.04 }),
-    rateClass: z.enum(["restaurant", "grocery"]).optional().openapi({ description: "For special_rate, in place of rate: each part this rule decides is taxed at its own rate for this class, the part's classRates entry (Arizona's city restaurant rates). A part with no rate for the class is not researched.", example: "restaurant" }),
+    rateClass: z.enum(RATE_CLASSES).optional().openapi({ description: "For special_rate, in place of rate: each part this rule decides is taxed at its own rate for this class, the part's classRates entry (Arizona's city restaurant rates). A part with no rate for the class is not researched.", example: "restaurant" }),
     base: z.number().optional().openapi({ description: "The share of the charge taxed, where the law taxes only part of it (0 < base < 1): Texas taxes 80% of a data processing charge. The answer's rates already apply it, on the whole charge (6.6% where the general rate is 8.25%); don't reduce the amount as well. Absent: the whole charge.", example: 0.8 }),
+    amount: FlatAmountSchema.optional().openapi({ description: "On a taxable separate tax charged as a fixed amount (Georgia's $5 a room-night): that amount, which the rate leaves out." }),
     summary: z.string().openapi({ example: "Catering is taxable, including staff, rentals and service charges on the bill." }),
     conditions: z.array(
       z.object({
         when: z.string(),
         treatment: z.enum(["taxable", "special_rate", "exempt", "zero_rated"]),
         rate: z.number().optional().openapi({ description: "The part's rate in this case, where it isn't the part's full rate." }),
-        rateClass: z.enum(["restaurant", "grocery"]).optional().openapi({ description: "In this case, each part is taxed at its rate for this class (its classRates entry), as on the rule." }),
+        rateClass: z.enum(RATE_CLASSES).optional().openapi({ description: "In this case, each part is taxed at its rate for this class (its classRates entry), as on the rule." }),
         base: z.number().optional().openapi({ description: "In this case, the share of the charge taxed, where the law taxes only part of it (0 < base < 1), as on the rule; the outcomes apply it.", example: 0.8 }),
+        bands: z.array(z.object({ above: z.number().optional(), upTo: z.number().optional() })).optional().openapi({ description: "In place of base: the slices of the price this case's rate applies to, each counted once (above is exclusive, upTo inclusive, in dollars; a band with neither is the whole price). Send item.unitPrice to settle the share: Massachusetts taxes clothing only above $175, { above: 175 }.", example: [{ above: 175 }] }),
         code: z.string().optional().openapi({ description: "In an answer for a broad code: the narrower code this case is; send it to settle the answer.", example: "service.professional.design" }),
+        amount: FlatAmountSchema.optional().openapi({ description: "In this case, the fixed amount a separate tax charges, as on the rule." }),
       }),
     ).openapi({ description: "For a conditional rule, each fact the outcome turns on; for a settled one, exceptions worth knowing: a numeric rate holds unless one of them fits the sale (Kentucky's grandfathered fixed-price contracts)." }),
     citations: z
@@ -189,6 +199,11 @@ export const TaxabilityRuleSchema = z
 const FactDefinitionsSchema = z.record(z.string(), z.discriminatedUnion("type", [
   z.object({ type: z.literal("boolean"), question: z.string() }),
   z.object({ type: z.literal("enum"), question: z.string(), values: z.array(z.string()) }),
+  z.object({
+    type: z.literal("number"), question: z.string(),
+    unit: z.enum(["percent", "dollars", "count", "days", "fluid_ounces"]).openapi({ description: "percent runs 0 to 100: send 80 for 80%." }),
+    min: z.number(), max: z.number().optional(), integer: z.literal(true).optional(),
+  }),
 ])).openapi("FactDefinitions");
 
 export const ProductSchema = z.object({
@@ -220,9 +235,13 @@ export const TaxabilitySchema = z
           treatment: z.enum([...TREATMENTS, "not_researched"]),
           rate: z.number().nullable().openapi({ description: "What these parts add to the sale's rate; null when conditional or not researched." }),
           rule: TaxabilityRuleSchema.nullable().openapi({ description: "Null only when not researched." }),
+          amount: FlatAmountSchema.optional().openapi({ description: "A separate tax charged as a fixed amount, where it charges it: that amount. Its rate is 0; the amount is never in any rate." }),
         })
         .openapi("TaxGroup"),
     ),
+    amounts: z.array(ChargedAmountSchema).optional().openapi({
+      description: "The fixed amounts the settled taxes charge beside rate (Georgia's $5 a room-night state fee), each with its tax: never part of rate; multiply by the nights, days, rentals or items yourself. Absent when there are none.",
+    }),
     neededFacts: FactDefinitionsSchema.optional().openapi({
       description: "With include=facts, missing fields used by the remaining priced alternatives. Any one alternative may need only a subset.",
     }),
@@ -232,10 +251,11 @@ export const TaxabilitySchema = z
         z.object({
           id: z.string().optional().openapi({ description: "Opaque display identifier scoped to the dated conditions." }),
           label: z.string().optional().openapi({ description: "Display label. Keep when available for the full qualifications." }),
-          facts: saleFacts.optional().openapi({ description: "All facts required for this case. Send as JSON in facts." }),
-          anyOf: z.array(saleFacts).optional().openapi({ description: "Alternative fact sets. Send one complete set that matches the sale." }),
+          facts: factMatch.optional().openapi({ description: "All facts required for this case. A boolean or enum field is the value to send; a number field is the range the sale's number must fall in ({\"gt\":50}: send any number over 50). A predicate {\"absent\":true} requires that the field be omitted. Send known values as JSON in facts." }),
+          anyOf: z.array(factMatch).optional().openapi({ description: "Alternative fact sets. Send one applicable set of sale values, omitting any field whose predicate is absent." }),
           when: z.string().openapi({ description: "The case, as the rules state it. Where several taxes are undecided, only cases that describe the same sale are combined: one wording where the taxes' rules say it alike, else each tax's case joined by \"; and\". On an independent answer, prefixed by its tax." }),
           rate: z.number().openapi({ description: "The sale's combined rate in this case. On an independent answer: this case's rate for its tax plus the settled taxes'.", example: 0.12 }),
+          amounts: z.array(ChargedAmountSchema).optional().openapi({ description: "The fixed amounts charged in this case, beside its rate." }),
           code: z.string().optional().openapi({ description: "The narrower code this case is, where it is one: send it instead to get this answer settled." }),
           tax: z.string().optional().openapi({ description: "Only on an independent answer: the tax (taxes[].tax) this case is for.", example: "VT:local" }),
         }),
@@ -396,7 +416,7 @@ export const RateQuerySchema = z.object({
   }),
   site: z.literal("seller").optional().openapi({ description: "For on-site sales, confirm this address is the seller's premises for additional taxes." }),
   facts: z.string().max(2000).optional().openapi({
-    description: "JSON object of known sale facts for one code, without describe. Send flat fields or group them under item, sale, buyer or order. Omit unknown facts. See /v1/products/{code} and outcomes[].facts or anyOf.",
+    description: "JSON object of known sale facts for one code, without describe. Facts describe the sale in general terms: what the item is like (item), who sells it and how (sale), who buys it (buyer) and how it is billed and delivered (order). A field is a boolean, one of a list of values, or a number: send the amount itself, such as {\"sale\":{\"sellerType\":\"restaurant\",\"sellerPreparedFoodShare\":80}} for a seller whose sales are 80% prepared food; each place's rule holds its own threshold. Send flat fields or group them under item, sale, buyer or order. Omit unknown facts. An unknown field or a value outside a field's type or bounds is a 400. See /v1/products/{code} and outcomes[].facts or anyOf.",
     example: '{"use":"business","businessBuyer":true}',
   }),
   describe: z.string().trim().min(1).max(200).optional().openapi({

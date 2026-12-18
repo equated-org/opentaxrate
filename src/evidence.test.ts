@@ -49,6 +49,35 @@ describe("the evidence catalog", () => {
     expect(Object.keys(catalog.urls)).toEqual([keyOf('{"date":"2026-01-01"}')]);
   });
 
+  it("pins a cited product decision to the compressed response for its query", async () => {
+    await setup();
+    const first = '{"place":17}';
+    const second = '{"place":209}';
+    const quote = '{"place":17,"product":"Diapers","decision":"Taxable"}';
+    await archiveResponse({ url, method: "POST", body: first }, quote, "decision.json");
+    await archiveResponse({ url, method: "POST", body: second }, '{"place":209,"product":"Diapers","decision":"Exempt"}', "decision.json");
+    const citation = { title: "Published decisions", url, quote };
+    await writeFile(path.join(root!, "us-CO.json"), JSON.stringify([{
+      tax: "CO:local:01:ttr17",
+      code: "hygiene.child_diaper",
+      from: "2026-01-01",
+      fromIs: "effective",
+      treatment: "taxable",
+      summary: "Children's diapers are taxable.",
+      conditions: [],
+      citations: [citation],
+    }]));
+    const { readRuleFiles } = await import("./taxability/rules/index.js");
+    const { pinCitation, updateEvidenceTexts } = await import("./evidence-text.js");
+    const { catalog, files } = await buildCatalog(readRuleFiles(root));
+    expect(catalog.urls[keyOf(first)].citedBy).toHaveLength(1);
+    expect(catalog.urls[keyOf(second)].citedBy).toHaveLength(0);
+    const { texts } = updateEvidenceTexts(catalog, files);
+    const pinned = pinCitation(citation, catalog, texts);
+    expect(pinned.sha256).toBe(catalog.urls[keyOf(first)].captures[0].sha256);
+    expect(pinned.archived).toContain("?view=text#q-");
+  });
+
   it("files an answer saved earlier with its download time and where it was read from", async () => {
     const sources = await setup();
     const url = "https://lookup.example/results.php";
@@ -70,6 +99,73 @@ describe("the evidence catalog", () => {
     await writeFile(path.join(sources, "KNOWN-BAD.md"), `| sha256 | file | marked as | why |\n| --- | --- | --- | --- |\n| \`${sha}\` | census.example/tl_2026_51059_addrfeat.zip | request rejected | an HTML refusal, not a ZIP |\n`);
     const { catalog } = await buildCatalog();
     expect(catalog.urls[page].captures).toEqual([expect.objectContaining({ sha256: sha, bad: "request rejected", type: "text/html; charset=utf-8" })]);
+  });
+});
+
+describe("browser transcriptions", () => {
+  const page = "https://library.example/codes/code_of_ordinances?nodeId=CH3.24";
+  const account = `Read in the Aside browser on 2026-12-18 from ${page}\n\n### § 3.24.010: Tax imposed.\n\n> There is imposed a fifteen (15) percent tax on any fees for parking.\n`;
+
+  it("files one read in a browser marked via browser, typed and catalogued as a Markdown transcription", async () => {
+    const sources = await setup();
+    const { keepLocalCopy, manifestEntries } = await import("./ingest/archive.js");
+    const file = path.join(root!, "answer.md");
+    await writeFile(file, account);
+    expect(await keepLocalCopy(page, file, "code_of_ordinances.md", "browser")).toBe(true);
+    expect(manifestEntries(sources)[0]).toMatchObject({ url: page, via: "browser" });
+    const { catalog } = await buildCatalog();
+    expect(catalog.urls[page].captures).toEqual([expect.objectContaining({ via: "browser", type: "text/markdown; charset=utf-8" })]);
+  });
+
+  it("keeps both marks on a browser read of an Internet Archive capture: a transcription, through the Archive", async () => {
+    await setup();
+    const { keepLocalCopy } = await import("./ingest/archive.js");
+    const capture = `https://web.archive.org/web/20251010001329/${page}`;
+    const file = path.join(root!, "answer.md");
+    await writeFile(file, account);
+    await keepLocalCopy(capture, file, "code_of_ordinances.md", "browser");
+    const { catalog } = await buildCatalog();
+    expect(catalog.urls[page].captures).toEqual([expect.objectContaining({ via: "browser", wayback: capture, at: "2025-10-10T00:13:29Z" })]);
+    expect(catalog.urls[capture].captures).toEqual([expect.objectContaining({ via: "browser" })]);
+  });
+
+  it("marks an earlier one by its first line, never touching the file, and again finds nothing to mark", async () => {
+    const sources = await setup();
+    const { keepLocalCopy, manifestEntries, markBrowserReads, archivedByUrl } = await import("./ingest/archive.js");
+    const file = path.join(root!, "answer.md"), plain = path.join(root!, "plain.html");
+    await writeFile(file, account);
+    await writeFile(plain, "<p>Read in the Aside browser on 2026-12-18 from a page that is HTML</p>");
+    // Filed before the flag, under the page's .html name, as research agents did.
+    await keepLocalCopy(page, file, "code_of_ordinances.html");
+    await keepLocalCopy("https://codes.example/other", plain);
+    // Unmarked, the catalog still says what it is.
+    expect((await buildCatalog()).catalog.urls[page].captures[0]).toMatchObject({ via: "browser", type: "text/markdown; charset=utf-8" });
+    const [entry] = manifestEntries(sources);
+    expect(await markBrowserReads(sources)).toEqual([{ url: page, file: entry.file }]);
+    expect(manifestEntries(sources).map((e) => e.via)).toEqual(["browser", undefined]);
+    expect(await readFile(path.join(sources, entry.file), "utf8")).toBe(account);
+    expect(await markBrowserReads(sources)).toEqual([]);
+    // Still the URL's own copy, which citations link as `archived`.
+    expect(archivedByUrl().get(page)).toMatchObject({ sha256: createHash("sha256").update(account).digest("hex") });
+    // And its text, as typed by its bytes, has the quoted sentence a citation's mark link opens at.
+    const { documentText, findMark } = await import("./evidence-text.js");
+    const { typeOf } = await import("./evidence.js");
+    const held = path.join(sources, entry.file);
+    const text = documentText(entry.sha256, held, typeOf(held, Buffer.from(account)));
+    expect(text?.kind).toBe("text");
+    expect(findMark(text!.pages, "There is imposed a fifteen (15) percent tax on any fees for parking.")).not.toBeNull();
+  });
+
+  it("keeps a fetched copy as the URL's copy when a browser transcription is filed after it", async () => {
+    await setup();
+    const { keepLocalCopy, copiesByUrl, archivedByUrl } = await import("./ingest/archive.js");
+    const fetched = path.join(root!, "fetched.html"), file = path.join(root!, "answer.md");
+    await writeFile(fetched, "<p>There is imposed a fifteen (15) percent tax on any fees for parking.</p>");
+    await writeFile(file, account);
+    await keepLocalCopy(page, fetched);
+    await keepLocalCopy(page, file, "code_of_ordinances.md", "browser");
+    expect(copiesByUrl().get(page)?.map((c) => c.browser ?? false)).toEqual([false, true]);
+    expect(archivedByUrl().get(page)).toMatchObject({ sha256: createHash("sha256").update(await readFile(fetched)).digest("hex") });
   });
 });
 
@@ -387,6 +483,44 @@ describe("marks: where each cited quote is in a copy's text", () => {
     expect(markLink("a".repeat(64), "a quote")).toBe(`https://evidence.opentaxrate.com/sha256/${"a".repeat(64)}?view=text#${quoteId("a quote")}`);
   });
 
+  it("rejects a separate rate with an unsupported quote before replacing any data", async () => {
+    await setup();
+    const { loadTaxabilityRules } = await import("./taxability/ingest.js");
+    const { db } = await import("./db/client.js");
+    const tx = vi.spyOn(db, "transaction").mockRejectedValue(new Error("Unexpected database transaction"));
+    try {
+      const url = "https://example.gov/city.html";
+      await downloadedBytes(url, new Response("<p>Rooms are taxable.</p>"), "city.html");
+      const tax = "ZZ:additional:hotel", from = "2025-01-01";
+      const rule = { tax, from, code: "travel.lodging", treatment: "taxable", fromIs: "effective", conditions: [],
+        summary: "The room charge is taxable.", citations: [{ title: "Room tax", url, quote: "Rooms are taxable." }] };
+      const area = { state: "ZZ", area: "Town", kind: "place", ids: ["7"], taxes: [tax] };
+      const rate = { tax, rates: [{ from, rate: 0.08, source: { url, quote: "Room tax is 8%." } }] };
+      for (const [name, data] of Object.entries({ "us-ZZ": rule, areas: area, taxes: rate }))
+        await writeFile(path.join(root!, name + ".json"), JSON.stringify([data]));
+      await expect(loadTaxabilityRules({ dir: root, fetch: false })).rejects.toThrow(/Cannot link 1 .*Room tax is 8%/s);
+      expect(tx).not.toHaveBeenCalled();
+    } finally {
+      tx.mockRestore();
+    }
+  });
+
+  it("links a table row to the latest good edition with a matching printed row", async () => {
+    const { markQuotes, pinCitation, markLink } = await import("./evidence-text.js");
+    const url = "https://example.gov/rates.pdf";
+    const capture = { at: "2026-01-01", sha256: "a".repeat(64), type: "application/pdf", bytes: 120 };
+    const catalog = { generatedAt: "", urls: { [url]: { citedBy: [], captures: [
+      capture, { ...capture, sha256: "b".repeat(64) }, { ...capture, sha256: "c".repeat(64), bad: "error" },
+    ] } } };
+    const text = { sha256: capture.sha256, pages: ["City A\nCity B\n8%\n9%"], layout: ["City A    8%\nCity B    9%"], scanned: false, extractedWith: "", extractedAt: "" };
+    const quote = "City A 8%";
+    markQuotes(text, [quote]);
+    const texts = new Map([[capture.sha256, text], ["c".repeat(64), text]]);
+    const citation = { title: "Table", url, quote };
+    expect(pinCitation(citation, catalog, texts)).toEqual({ ...citation, sha256: capture.sha256, page: 1, archived: markLink(capture.sha256, quote) });
+    expect(pinCitation({ ...citation, quote: "City A 9%" }, catalog, texts).archived).toBeUndefined();
+  });
+
   it("keeps a web page's text as the checks read it, and marks it again only when its quotes change", async () => {
     const sources = await setup();
     await downloadedBytes("https://law.example.gov/tax/1210.html", new Response("<html><body><div>Search</div><p>Such taxes shall\nbe identical, except as to rate.</p></body></html>"));
@@ -412,6 +546,8 @@ describe("marks: where each cited quote is in a copy's text", () => {
     const { typeOf } = await import("./evidence.js");
     expect(typeOf("legis.la.gov/legis/ViewDocument.aspx", Buffer.from("%PDF-1.7\n"))).toBe("application/pdf");
     expect(typeOf("apps.sos.wv.gov/readfile.aspx", Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0, 0]))).toBe("application/msword");
+    expect(typeOf("statutes.asp", Buffer.from("<p>Statute</p>"))).toBe("text/html; charset=utf-8");
+    expect(typeOf("rule.ashx", Buffer.from('<div><p>Rule text</p></div>'))).toBe("text/html; charset=utf-8");
     expect(typeOf("rates.xls", Buffer.from([0xd0, 0xcf, 0x11, 0xe0, 0, 0]))).toBe("application/vnd.ms-excel");
     expect(typeOf("page.html", Buffer.from("<html>"))).toBe("text/html; charset=utf-8");
   });

@@ -17,12 +17,12 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 import { inArray, like, sql } from "drizzle-orm";
 import { db } from "../src/db/client.js";
 import {
-  taxJurisdictionSets,
+  taxSets,
   salesTaxDataReleases,
   taxRates,
-  rateBoundaries,
-  taxStreetRanges,
-  taxZipRanges,
+  geoAreas,
+  addressRanges,
+  zipRanges,
   zipAreas,
   zipStreetNames,
 } from "../src/db/schema.js";
@@ -69,10 +69,10 @@ function shape(
   return {
     state,
     kind,
-    fips,
+    region: fips,
     name: `${kind} ${fips}`,
     geom: geometryOf(square(lon0, lon1)),
-    file: "fixture",
+    source: "fixture",
   };
 }
 
@@ -116,11 +116,11 @@ const DISTRICT_AREA = 56_999_003;
 
 async function clear() {
   for (const table of [
-    taxStreetRanges,
-    taxZipRanges,
+    addressRanges,
+    zipRanges,
     taxRates,
-    taxJurisdictionSets,
-    rateBoundaries,
+    taxSets,
+    geoAreas,
     salesTaxDataReleases,
   ])
     await db.delete(table).where(inArray(table.state, STATES));
@@ -147,12 +147,12 @@ beforeAll(async () => {
     { state: "XT", kind: "rates", file: "XT-fixture", rows: 6 },
     { state: "MT", kind: "rates", file: "MT-fixture", rows: 2 },
   ]);
-  await db.insert(taxJurisdictionSets).values([
+  await db.insert(taxSets).values([
     { id: COUNTY_AREA, state: "WY", county: "021", place: null, districts: "" },
     { id: CITY_AREA, state: "WY", county: "021", place: "13900", districts: "" },
     { id: DISTRICT_AREA, state: "WY", county: "021", place: "02290", districts: "" },
   ]);
-  await db.insert(taxStreetRanges).values([
+  await db.insert(addressRanges).values([
     street(100, 198, CITY_AREA, "82001", "1234"),
     street(200, 298, COUNTY_AREA),
     street(100, 198, COUNTY_AREA, "82009"),
@@ -166,7 +166,7 @@ beforeAll(async () => {
     listed(121, CITY_AREA),
     listed(141, COUNTY_AREA),
   ]);
-  await db.insert(taxZipRanges).values([
+  await db.insert(zipRanges).values([
     { state: "WY", zip5: "82001", plus4Low: 1000, plus4High: 1999, kind: "zip4", startsOn: "2020-01-01", endsOn: "9999-12-31", areaId: CITY_AREA },
     { state: "WY", zip5: "82001", plus4Low: 5000, plus4High: 5999, kind: "zip4", startsOn: "2020-01-01", endsOn: "9999-12-31", areaId: COUNTY_AREA },
     { state: "WY", zip5: "82002", plus4Low: 0, plus4High: 9999, kind: "zip4", startsOn: "2020-01-01", endsOn: "9999-12-31", areaId: COUNTY_AREA },
@@ -187,7 +187,7 @@ beforeAll(async () => {
     rate("MT", "rt", "WHITEFISH", 0.03),
     rate("MT", "no", "CRAIG", 0),
   ]);
-  await db.insert(rateBoundaries).values([
+  await db.insert(geoAreas).values([
     shape("WY", "county", "021", -105, -104),
     shape("WY", "place", "13900", -105, -104.5),
     shape("XT", "county", "001", 0, 2),
@@ -435,7 +435,7 @@ describe("a map-read state's address", () => {
   it("lets a city's own rate stand in for its county's, and a county's remainder rate stop at city lines", async () => {
     expect((await geoRateAt("XT", at(1.5), ON)).rate).toBe(0.08);
     expect((await geoRateAt("XT", at(2.5), ON)).rate).toBe(0.06);
-    // City 30000 levies nothing, so the county's remainder rate still applies.
+    // City 30000 charges nothing, so the county's remainder rate still applies.
     expect((await geoRateAt("XT", at(3.5), ON)).rate).toBe(0.06);
   });
 
@@ -487,7 +487,7 @@ describe("a trace of how the address was placed", () => {
     });
   });
 
-  it("records each outline around a map point and which ones levy", async () => {
+  it("records each outline around a map point and which ones charge", async () => {
     const trace = emptyTrace();
     await geoRateAt("XT", at(0.25), ON, undefined, trace);
     const byKey = Object.fromEntries(trace.outlines.map((o) => [`${o.kind}:${o.fips}`, o]));
@@ -526,17 +526,17 @@ describe("a statewide state's address", () => {
     await expect(whitefish(11.0001)).rejects.toThrow(/within 15 m of the district WHITEFISH line/);
     await expect(
       addressRates.at({ state: "MT", street: "418 E 2nd St", city: "Whitefish", locate: async () => null }, ON),
-    ).rejects.toThrow(/Whitefish levies its own local tax, and this address couldn't be placed/);
+    ).rejects.toThrow(/Whitefish charges its own local tax, and this address couldn't be placed/);
     expect(await whitefish(11.5)).toMatchObject({ rate: 0, match: "map" });
     // Craig publishes no outline: an address there that can't be placed is
     // refused by name; another Montana town is 0%.
     await expect(
       addressRates.at({ state: "MT", street: "375 Augusta St", city: "Craig" }, ON),
-    ).rejects.toThrow(/Craig levies its own local tax and publishes no outline/);
+    ).rejects.toThrow(/Craig charges its own local tax and publishes no outline/);
     // Placed or not.
     await expect(
       addressRates.at({ state: "MT", street: "375 Augusta St", city: "Craig", locate: async () => at(11.5) }, ON),
-    ).rejects.toThrow(/Craig levies its own local tax/);
+    ).rejects.toThrow(/Craig charges its own local tax/);
     expect(
       (await addressRates.at({ state: "MT", street: "1 Main St", city: "Helena" }, ON)).rate,
     ).toBe(0);

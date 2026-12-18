@@ -5,7 +5,7 @@
  */
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "../db/client.js";
-import { taxStreetRanges, zipStreetNames } from "../db/schema.js";
+import { addressRanges, zipStreetNames } from "../db/schema.js";
 import type { AddressToLocate } from "./types.js";
 
 export async function streetsInZip(a: AddressToLocate): Promise<ReadonlySet<string> | null> {
@@ -13,8 +13,8 @@ export async function streetsInZip(a: AddressToLocate): Promise<ReadonlySet<stri
   if (!zip5) return null;
   const state = a.state.toUpperCase();
   const [ranges, names] = await Promise.all([
-    db.selectDistinct({ key: taxStreetRanges.streetKey }).from(taxStreetRanges)
-      .where(and(eq(taxStreetRanges.state, state), eq(taxStreetRanges.zip5, zip5), sql`${taxStreetRanges.endsOn} >= current_date`)),
+    db.selectDistinct({ key: addressRanges.streetKey }).from(addressRanges)
+      .where(and(eq(addressRanges.state, state), eq(addressRanges.zip5, zip5), sql`${addressRanges.endsOn} >= current_date`)),
     db.select({ key: zipStreetNames.streetKey }).from(zipStreetNames)
       .where(and(eq(zipStreetNames.state, state), eq(zipStreetNames.zip5, zip5))),
   ]);
@@ -31,9 +31,9 @@ export async function streetDirectionsInZip(a: AddressToLocate): Promise<Readonl
   if (!zip5) return null;
   const state = a.state.toUpperCase();
   const [ranges, names] = await Promise.all([
-    db.selectDistinct({ key: taxStreetRanges.streetKey, pre: taxStreetRanges.preDirectional, post: taxStreetRanges.postDirectional })
-      .from(taxStreetRanges)
-      .where(and(eq(taxStreetRanges.state, state), eq(taxStreetRanges.zip5, zip5), sql`${taxStreetRanges.endsOn} >= current_date`)),
+    db.selectDistinct({ key: addressRanges.streetKey, pre: addressRanges.preDirectional, post: addressRanges.postDirectional })
+      .from(addressRanges)
+      .where(and(eq(addressRanges.state, state), eq(addressRanges.zip5, zip5), sql`${addressRanges.endsOn} >= current_date`)),
     db.select({ key: zipStreetNames.streetKey, directions: zipStreetNames.directions }).from(zipStreetNames)
       .where(and(eq(zipStreetNames.state, state), eq(zipStreetNames.zip5, zip5))),
   ]);

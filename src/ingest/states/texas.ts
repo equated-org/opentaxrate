@@ -35,6 +35,8 @@ const TAID = /^\d{7}$/;
 
 export const texas: GeoState = {
   state: "TX",
+  // An x key names either a city (2…) or a combined area (6…).
+  rateKind: (type, code) => type === "x" ? (code.startsWith("6") ? "combined" : "general") : undefined,
   async fetch(dir) {
     const { quarters, leadByName, nameById } = await quarterLines(dir);
     const sheet = readXlsx(

@@ -17,8 +17,9 @@
 import { createHash } from "node:crypto";
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { EVIDENCE, pageText, quoteFinder, quoteOnPage } from "./taxability/fetch.js";
+import { EVIDENCE, pageText, quoteFinder } from "./taxability/fetch.js";
 import { isWordDoc, pdfText, textDir, type PdfText, type TextMark } from "./pdf-text.js";
+import type { Citation } from "./taxability/rules/index.js";
 import type { Catalog } from "./evidence.js";
 
 /** The anchor a quote is marked with: "q-" and the first 10 hex of the
@@ -65,7 +66,7 @@ export function documentText(sha256: string, file: string, type = ""): PdfText |
   const start = head(file);
   if (start.toString("latin1").includes("%PDF-") || isWordDoc(new Uint8Array(start))) return pdfText(sha256, file);
   if (type.startsWith("text/html")) return htmlText(sha256, file);
-  if (/^(text\/|application\/(json|xml))/.test(type)) return htmlText(sha256, file, "text");
+  if (isTextData(type)) return htmlText(sha256, file, "text");
   return null;
 }
 
@@ -102,13 +103,18 @@ const quotesKey = (quotes: string[]) => createHash("sha256").update([...new Set(
 /** A text with marks for exactly these quotes: each one found (findMark),
  *  in order of place; true when the marks changed. A scan has none. */
 export function markQuotes(record: PdfText, quotes: string[]): boolean {
-  const key = quotesKey(quotes);
+  const key = quotesKey(["layout-v1", ...quotes]);
   if (record.marksFor === key && Array.isArray(record.marks)) return false;
   const finders: Finders = new Map();
+  const layoutFinders: Finders = new Map();
   const marks: TextMark[] = [];
   for (const quote of [...new Set(quotes)].sort()) {
     const at = record.scanned ? null : findMark(record.pages, quote, finders);
     if (at) marks.push({ id: quoteId(quote), quote, ...at });
+    else if (!record.scanned && record.layout.length) {
+      const row = findMark(record.layout, quote, layoutFinders);
+      if (row) marks.push({ id: quoteId(quote), quote, layout: true, ...row });
+    }
   }
   marks.sort((a, b) => a.page - b.page || a.start - b.start || a.end - b.end);
   record.marks = marks;
@@ -116,16 +122,32 @@ export function markQuotes(record: PdfText, quotes: string[]): boolean {
   return true;
 }
 
-/** The copy a citation is pinned to: the newest copy whose text has the
- *  quote (an older edition for an older rule), else, for a citation with no
- *  quote, the newest copy; undefined when no copy has the quote. */
-export function pinnedCopy<T extends { file: string }>(held: T[], quote: string | undefined, textOf: (file: string) => string | null): T | undefined {
-  return quote ? [...held].reverse().find((k) => { const t = textOf(k.file); return t !== null && quoteOnPage(t, quote); }) : held.at(-1);
+/** Use the newest usable capture with the exact mark the viewer will show.
+ * An uncited passage must never link to a different edition by default. */
+export function pinCitation(c: Citation, catalog: Catalog, texts: Map<string, PdfText>): Citation {
+  const pin = (captures: Catalog["urls"][string]["captures"]) => {
+    for (let i = captures.length - 1; i >= 0; i--) {
+      const { sha256, bad } = captures[i];
+      if (bad) continue;
+      if (!c.quote) return { ...c, sha256, archived: `${EVIDENCE}/sha256/${sha256}` };
+      const text = texts.get(sha256);
+      const mark = text?.marks?.find(m => m.quote === c.quote);
+      if (mark) return { ...c, sha256, archived: markLink(sha256, c.quote), ...(text?.kind === undefined ? { page: mark.page } : {}) };
+    }
+  };
+  const direct = pin(catalog.urls[c.url]?.captures ?? []);
+  if (direct || !c.quote) return direct ?? c;
+  const responses = Object.entries(catalog.urls)
+    .filter(([key, record]) => key.startsWith(`${c.url} (`) && record.citedBy.some((by) => by.quote === c.quote))
+    .flatMap(([, record]) => record.captures)
+    .sort((a, b) => a.at.localeCompare(b.at));
+  return pin(responses) ?? c;
 }
 
 /** Types whose text the archive shows (and marks): documents always, and a
  *  text file or an API's JSON answer when a rule quotes it. */
-export const hasTextView = (type: string) => /^(text\/|application\/(pdf|msword|json|xml))/.test(type);
+const isTextData = (type: string) => /^(text\/|application\/(json|xml|gzip|vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet))/.test(type);
+export const hasTextView = (type: string) => isTextData(type) || isDocument(type);
 const isDocument = (type: string) => /^(text\/html|application\/(pdf|msword))/.test(type);
 
 /**

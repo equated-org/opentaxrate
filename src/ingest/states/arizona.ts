@@ -162,41 +162,65 @@ function addSpans(base: TableRow[], extra: TableRow[]): TableRow[] {
   return out;
 }
 
-/** The rates ADOR's tables give each region for two classes of sale, from
- *  the same tables the retail rates were loaded from:
- *    restaurant  restaurants and bars (business code 011), plus the
- *                "additional tax" a few cities levy on it (111; the
- *                table's note: "Additional Tax" means in addition to
- *                Restaurant Tax); a county's, like its retail rate, less
- *                the state's 5.6%;
- *    grocery     food for home consumption (062), which only cities that
- *                tax it list; a county or city with no 062 row has none,
- *                rather than a zero read into the gap.
- *  A region's kind (county or city) is its loaded retail rate's. */
+/** The business codes each class of sale is read from, and the state's own
+ *  rate on it, which a county's figure (like its retail rate) includes:
+ *    restaurant      restaurants and bars (011), plus the "additional tax" a
+ *                    few cities charge on it (111; the table's note:
+ *                    "Additional Tax" means in addition to Restaurant Tax);
+ *    grocery         food for home consumption (062), which only cities
+ *                    that tax it list;
+ *    lodging         a county's transient lodging (025), a city's hotels
+ *                    (044) plus its additional hotel tax (144; the note: a
+ *                    city reporting under 044 "has an Additional Hotel tax
+ *                    rate that must be applied"); the state's rate on it is
+ *                    5.5% (the table's state-only accounting credit, .055%
+ *                    for 025 against .056% for retail, and Mohave's 025 of
+ *                    5.50%, a county with no tax of its own);
+ *    vehicle_rental  a county's personal property rental (014), a city's
+ *                    rental of tangible personal property (214) plus its
+ *                    short-term motor vehicle tax (114; the note: "When
+ *                    reporting for Short Term Motor Vehicle you must report
+ *                    Business Code 214 and 114 for this City").
+ *  Codes not read: the rental car surcharges (053 and 055 per contract, 153
+ *  "the greater of $2.50 or 3.25%"), online lodging marketplaces (325, 300,
+ *  344), extended stays (244), transient non-hotel rentals (544) and
+ *  peer-to-peer car sharing (414), each a different sale or not a rate. */
+const CLASS_CODES: Array<{ class: RateClass; codes: string[]; state: number }> = [
+  { class: "restaurant", codes: ["011", "111"], state: STATE },
+  { class: "grocery", codes: ["062"], state: STATE },
+  { class: "lodging", codes: ["025", "044", "144"], state: 0.055 },
+  { class: "vehicle_rental", codes: ["014", "214", "114"], state: STATE },
+];
+
+/** The rates ADOR's tables give each region for each class of sale
+ *  (CLASS_CODES), from the same tables the retail rates were loaded from:
+ *  a region's codes for the class added where several are in force, a
+ *  county's less the state's rate. A region with no row of the class has
+ *  none, rather than a zero read into the gap. A region's kind (county or
+ *  city) is its loaded retail rate's. */
 export const arizonaClasses: ClassRateSource = {
   state: "AZ",
   async fetch(dir, loaded) {
     const last = /TPT_RATETABLE_ALL_\d{8}/.exec(loaded.ratesFile ?? "")?.[0];
-    const found = { "011": new Map<string, TableRow>(), "111": new Map<string, TableRow>(), "062": new Map<string, TableRow>() };
-    const latest = await readTables(
-      dir,
-      (c, row) => {
-        if (c[2] === "011" || c[2] === "111" || c[2] === "062") found[c[2]].set(`${row.code}|${row.from}|${row.rate}`, row);
-      },
-      last && `${last}.csv`,
-    );
+    const found = new Map<string, Map<string, TableRow>>();
+    for (const c of CLASS_CODES) for (const code of c.codes) found.set(code, new Map());
+    const latest = await readTables(dir, (c, row) => found.get(c[2])?.set(`${row.code}|${row.from}|${row.rate}`, row), last && `${last}.csv`);
     const kinds = new Map(loaded.rates.filter((r) => r.type === "00" || r.type === "01").map((r) => [r.code, r.type]));
-    const [restaurant, additional, food] = [found["011"], found["111"], found["062"]].map((m) => spansByRegion(m.values()));
     const rows: ClassRateRow[] = [];
-    const push = (rateClass: RateClass, code: string, spans: TableRow[], source: string) => {
-      const type = kinds.get(code);
-      if (!type) return;
-      for (const r of spans)
-        rows.push({ type, code, class: rateClass, rate: Math.round((type === "00" ? r.rate - STATE : r.rate) * 1e6) / 1e6, startsOn: r.from, endsOn: r.to, source: `AZ ${latest.replace(".csv", "")} and earlier, ${source}` });
-    };
-    for (const [code, spans] of restaurant) push("restaurant", code, addSpans(spans, additional.get(code) ?? []), additional.has(code) ? "business codes 011 + 111" : "business code 011");
-    for (const [code, spans] of food) push("grocery", code, spans, "business code 062");
-    return { rows, file: `AZ ${latest.replace(".csv", "")} (business codes 011, 111, 062)` };
+    for (const c of CLASS_CODES) {
+      const byCode = c.codes.map((code) => spansByRegion(found.get(code)!.values()));
+      for (const region of new Set(byCode.flatMap((m) => [...m.keys()]))) {
+        const type = kinds.get(region);
+        if (!type) continue;
+        const listed = c.codes.filter((_, i) => byCode[i].has(region));
+        const [first, ...extra] = byCode.filter((m) => m.has(region)).map((m) => m.get(region)!);
+        const spans = extra.reduce(addSpans, first);
+        const source = `AZ ${latest.replace(".csv", "")} and earlier, business code${listed.length > 1 ? "s" : ""} ${listed.join(" + ")}`;
+        for (const r of spans)
+          rows.push({ type, code: region, class: c.class, rate: Math.round((type === "00" ? r.rate - c.state : r.rate) * 1e6) / 1e6, startsOn: r.from, endsOn: r.to, source });
+      }
+    }
+    return { rows, file: `AZ ${latest.replace(".csv", "")} (business codes ${CLASS_CODES.flatMap((c) => c.codes).join(", ")})` };
   },
 };
 

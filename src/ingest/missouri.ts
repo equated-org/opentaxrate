@@ -24,10 +24,12 @@ import { fetchFile, readXlsx } from "./states/sources.js";
 import { sstFileLines } from "./downloads.js";
 import { HISTORY_FROM, WHOLE_CODE_TYPE } from "../coverage.js";
 import type { StateFiles } from "./load.js";
-import type { JurisdictionRow } from "./states/index.js";
+import type { JurisdictionRow, RateKindOf } from "./states/index.js";
 
 const DOCUMENTS = "https://dor.mo.gov/taxation/business/tax-types/sales-use/documents";
 const STATE_RATE = 0.04225;
+/** The whole-code row is the publisher's total less the state part. */
+export const missouriRateKind: RateKindOf = (type) => type === WHOLE_CODE_TYPE ? "combined" : undefined;
 /** Where the DOR moves a quarter's files once it is no longer current. */
 const ARCHIVE = "https://dor.mo.gov/taxation/business/tax-types/sales-use/archived-reports";
 
@@ -128,6 +130,7 @@ export async function missouriFiles(dir?: string): Promise<StateFiles> {
 
   return {
     state: "MO",
+    rateKind: missouriRateKind,
     rates: { name: `MO total rates ${loaded.at(-1)} to ${loaded[0]}`, lines: rateLines },
     boundaries: {
       name: newestBoundary.replace(/\.csv$/, ""),

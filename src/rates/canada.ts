@@ -2,7 +2,7 @@
  * Canada's provinces and territories, answered like a statewide state: no
  * province has local sales taxes, so the rate follows the province alone and
  * the address is never placed. The parts are the federal GST, or the HST in
- * its place, and the province's own PST, QST or RST where it levies one; a
+ * its place, and the province's own PST, QST or RST where it charges one; a
  * province's code never collides with a state's.
  *
  * Each rate is dated from April 1, 2013; an earlier sale is refused, as is

@@ -1,7 +1,7 @@
 /** Supplemental geography, exposed as published evidence rather than tax calculations. */
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "./db/client.js";
-import { taxSourceSnapshots } from "./db/schema.js";
+import { sourceSnapshots } from "./db/schema.js";
 import { marginOf, validPoint, type LocatedPoint, type Locate } from "./geocoding/types.js";
 import { SUPPLEMENTAL_POLYGONS } from "./ingest/supplemental-sources.js";
 
@@ -62,7 +62,7 @@ export interface RegionCoverage {
   details?: RegionSource;
 }
 export interface Regions { matches: RegionMatch[]; coverage: RegionCoverage[] }
-type Snapshot = typeof taxSourceSnapshots.$inferSelect;
+type Snapshot = typeof sourceSnapshots.$inferSelect;
 
 /** Quarter/year editions are explicit coverage. An undated snapshot makes no historical claim. */
 export function regionSource(d: Definition, s: Snapshot): RegionSource {
@@ -101,9 +101,9 @@ export async function regionsAt(state: string, date: string, locate: Locate, now
   const today = now.toISOString().slice(0, 10);
   let snapshots: Snapshot[];
   try {
-    snapshots = await db.select().from(taxSourceSnapshots)
-      .where(and(eq(taxSourceSnapshots.state, state.toUpperCase()), inArray(taxSourceSnapshots.source, definitions.map(d => d.id))))
-      .orderBy(desc(taxSourceSnapshots.observedAt), desc(taxSourceSnapshots.id));
+    snapshots = await db.select().from(sourceSnapshots)
+      .where(and(eq(sourceSnapshots.state, state.toUpperCase()), inArray(sourceSnapshots.source, definitions.map(d => d.id))))
+      .orderBy(desc(sourceSnapshots.observedAt), desc(sourceSnapshots.id));
   } catch (error) {
     console.error("Regional source query failed", error);
     return { matches: [], coverage: definitions.map(d => ({ source: d.id, status: "error" })) };
@@ -154,7 +154,7 @@ async function nearbyRegions(snapshotId: string, point: LocatedPoint) {
     with p as (select st_setsrid(st_point(${point.lon}, ${point.lat}), 4326) as g)
     select f.feature_id, f.attributes, st_covers(f.geom, p.g) as inside,
       st_distance(st_boundary(f.geom)::geography, p.g::geography) as edge_metres
-    from tax_source_features f cross join p
+    from source_shapes f cross join p
     where f.snapshot_id = ${snapshotId} and f.geom && st_expand(p.g, ${pad})
       and (st_covers(f.geom, p.g) or st_dwithin(f.geom::geography, p.g::geography, ${margin}))
     order by f.feature_id`);

@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
+import { gzipSync } from "node:zlib";
 import { looseForTest, pageText, quoteOnPage, quoteSpan } from "./fetch.js";
 
 describe("quotes on a cited page", () => {
+  it("reads a compressed JSON response without stripping HTML from its strings", () => {
+    const record = { placeId: 17, item: "Children's Diapers", decision: "Taxable" };
+    const raw = JSON.stringify({ answers: [{ explanation: "<p>Published guidance</p>" }, record] });
+    const text = pageText(gzipSync(raw));
+    expect(text).toBe(raw);
+    expect(quoteOnPage(text!, JSON.stringify(record))).toBe(true);
+    expect(pageText(new Uint8Array([0x1f, 0x8b, 0x00]))).toBeNull();
+  });
   it("reads a page's text the way its quotes were copied: entities decoded once, daily columns ignored", () => {
     const html = new TextEncoder().encode("<html><body><p>Under Tax Law &sect;1105(c) the caterer&#8217;s charge &mdash; staff &amp; rentals &#x2013; is taxable; &amp;sect; stays.</p><script>x()</script></body></html>");
     expect(pageText(html)).toBe("Under Tax Law §1105(c) the caterer’s charge — staff & rentals – is taxable; &sect; stays.");

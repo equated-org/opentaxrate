@@ -3,7 +3,7 @@
  * city and district lines rather than published address ranges: the address
  * is placed on the map, and each outline it falls in adds its rate.
  *
- * A state's rates are rows keyed by type and code (see LEVY_TYPES):
+ * A state's rates are rows keyed by type and code:
  *   - 45: the state's own rate, everywhere;
  *   - 00: a county's, across the county, unless the address's city has a
  *     rate that stands in for it (01x);
@@ -23,7 +23,7 @@
  *   - no: a county whose rates depend on lines no one publishes outlines for
  *     (Alabama's counties split by city limits and police jurisdictions);
  *     an address in it is refused;
- *   - pj: a city's police jurisdiction rate, levied up to three miles
+ *   - pj: a city's police jurisdiction rate, charged up to three miles
  *     outside its limits with no published outline; an address outside the
  *     city but that close to it, give or take its geocode's margin, is
  *     refused;
@@ -55,7 +55,8 @@ import { db } from "../db/client.js";
 import {
   salesTaxDataReleases,
   taxRates,
-  rateBoundaries,
+  geoAreas,
+  rateArea,
 } from "../db/schema.js";
 import { RateError } from "../errors.js";
 import { sameBreakdown, traceOutline, type Breakdown, type RatePart, type Trace, type TracedOutline } from "./types.js";
@@ -130,8 +131,8 @@ export async function geoRateAt(
   const keptCodes = new Set(
     [...rates.values()].filter((r) => r.type === "kx").map((r) => r.code.split(">")[1]),
   );
-  const levied = shapes.filter(
-    (s) => leviesOf(s, rates).length || keptCodes.has(s.fips),
+  const charging = shapes.filter(
+    (s) => ratesOf(s, rates).length || keptCodes.has(s.fips),
   );
   // Recorded before any refusal, so a refused address still shows its lines.
   const traced = new Map<Shape, TracedOutline>();
@@ -142,7 +143,7 @@ export async function geoRateAt(
       `This address's map point isn't inside any ${state} county this service has an outline for. Verify the address.`,
       422,
     );
-  const inside = new Set(levied.filter((s) => s.inside));
+  const inside = new Set(charging.filter((s) => s.inside));
   for (const s of shapes) {
     if (!rates.has(`no:${s.fips}`)) continue;
     if (s.kind === "county" && s.inside)
@@ -154,7 +155,7 @@ export async function geoRateAt(
     // that it could be, there is no rate to give.
     if (s.kind === "district" && (s.inside || s.edgeMetres < marginOf(point)))
       throw new RateError(
-        `This address is ${s.inside ? "in" : `within ${marginOf(point)} m of`} ${s.name}, which levies its own tax at a rate no published source confirms. Confirm the rate with ${s.name}.`,
+        `This address is ${s.inside ? "in" : `within ${marginOf(point)} m of`} ${s.name}, which charges its own tax at a rate no published source confirms. Confirm the rate with ${s.name}.`,
         422,
       );
   }
@@ -173,14 +174,14 @@ export async function geoRateAt(
     }
   const parsed = street ? parseStreet(street) : null;
   const addressKey = parsed ? `${parsed.house ?? parsed.houseText}|${parsed.streetKey}` : null;
-  const levying = new Set<Shape>();
-  const answer = rateOf(state, inside, rates, addressKey, levying);
-  for (const s of levying) {
+  const charged = new Set<Shape>();
+  const answer = rateOf(state, inside, rates, addressKey, charged);
+  for (const s of charged) {
     const outline = traced.get(s);
     if (outline) outline.levies = true;
   }
   if (PARAMS.refuseBeforeFirstRate) {
-    const later = await ratedOnlyLater(state, date, shapes.filter((s) => s.inside && !levying.has(s)), answer.parts);
+    const later = await ratedOnlyLater(state, date, shapes.filter((s) => s.inside && !charged.has(s)), answer.parts);
     if (later)
       throw new RateError(
         `This address is in ${later.shape.name.trim() || `${later.shape.kind} ${later.shape.fips}`}, whose tax this service has on record only from ${later.from}, so it can't tell whether it applied on ${date}. Confirm the rate with the state.`,
@@ -204,14 +205,14 @@ export async function geoRateAt(
   // parts: kept as an alternative, or refused with breakdownMustAgree.
   const margin = marginOf(point) + outlineMargin;
   const alternatives: Breakdown[] = [];
-  for (const s of levied) {
+  for (const s of charging) {
     if (s.edgeMetres >= Math.max(margin, PARAMS.breakdownMarginMetres)) continue;
     // Past the margin, only a breakdown is in question, never the rate.
     const breakdownOnly = s.edgeMetres >= margin;
     // Two metres over, so a narrow outline just past the line isn't skipped.
     for (const beyond of pointsAcross(point, s.foot, s.edgeMetres, 2)) {
       const holding = await shapesHolding(state, beyond, date);
-      const across = new Set(levied.filter((l) => holding.has(`${l.kind}:${l.fips}`)));
+      const across = new Set(charging.filter((l) => holding.has(`${l.kind}:${l.fips}`)));
     // Across the line may be no rated area at all, which is a different rate.
     let other: { rate: number; parts: RatePart[]; locationCode: string };
     try {
@@ -249,7 +250,7 @@ async function ratesOn(state: string, date: string) {
     .from(taxRates)
     .where(
       and(
-        eq(taxRates.state, state),
+        eq(taxRates.state, state), eq(taxRates.class, "general"),
         lte(taxRates.startsOn, date),
         gte(taxRates.endsOn, date),
       ),
@@ -277,18 +278,18 @@ async function wholeZipRate(
 ): Promise<Omit<GeoRate, "files" | "alternatives"> & { alternatives?: Breakdown[] } | null> {
   const widened = sql`(select st_buffer(geom::geography, ${PARAMS.zipMarginMetres})::geometry as g from zip_areas where zip5 = ${zip5})`;
   const rows = await db.execute<{ kind: Shape["kind"]; fips: string; name: string; area: number; holds: boolean }>(sql`
-    select s.kind, s.fips, s.name, st_area(s.geom) as area, st_covers(s.geom, z.g) as holds
-    from rate_boundaries s cross join ${widened} z
-    where s.state = ${state} and ${date} between s.starts_on and s.ends_on and st_intersects(s.geom, z.g)`);
+    select s.kind, s.region as fips, s.name, st_area(s.geom) as area, st_covers(s.geom, z.g) as holds
+    from geo_areas s cross join ${widened} z
+    where s.purpose = 'rate' and s.state = ${state} and ${date} between s.starts_on and s.ends_on and st_intersects(s.geom, z.g)`);
   if (!rows.length) return null;
   // All of it in the state: its counties together hold it. Which county
-  // matters only where one levies, and a levying one must hold all of it.
+  // matters only where one charges, and a charging one must hold all of it.
   // Counties simplified apart can leave slivers between them;
   // zipAreaGapSquareMetres of the area left uncovered still counts as held.
   const [within] = await db.execute<{ held: boolean | null }>(sql`
     select st_area(st_difference(z.g, st_union(s.geom))::geography) <= ${PARAMS.zipAreaGapSquareMetres} as held
-    from rate_boundaries s cross join ${widened} z
-    where s.state = ${state} and s.kind = 'county' and ${date} between s.starts_on and s.ends_on and st_intersects(s.geom, z.g)
+    from geo_areas s cross join ${widened} z
+    where s.purpose = 'rate' and s.state = ${state} and s.kind = 'county' and ${date} between s.starts_on and s.ends_on and st_intersects(s.geom, z.g)
     group by z.g`);
   if (!within?.held) return null;
 
@@ -296,8 +297,8 @@ async function wholeZipRate(
   if (typedCity) {
     const [named] = await db.execute<{ reaches: boolean | null }>(sql`
       select bool_or(st_intersects(s.geom, z.g)) as reaches
-      from rate_boundaries s cross join ${widened} z
-      where s.state = ${state} and s.kind in ('place', 'cousub') and ${date} between s.starts_on and s.ends_on
+      from geo_areas s cross join ${widened} z
+      where s.purpose = 'rate' and s.state = ${state} and s.kind in ('place', 'cousub') and ${date} between s.starts_on and s.ends_on
         and regexp_replace(upper(s.name), '[^A-Z0-9]', '', 'g') = ${typedCity}`);
     if (named?.reaches === false) return null;
   }
@@ -316,15 +317,15 @@ async function wholeZipRate(
     edgeMetres: Infinity, foot: { lon: 0, lat: 0 },
   }));
   const keptCodes = new Set([...rates.values()].filter((r) => r.type === "kx").map((r) => r.code.split(">")[1]));
-  const levied = shapes.filter((s) => leviesOf(s, rates).length || keptCodes.has(s.fips));
+  const charging = shapes.filter((s) => ratesOf(s, rates).length || keptCodes.has(s.fips));
   if (shapes.some((s) => rates.has(`no:${s.fips}`) || rates.has(`maybe:${s.fips}`))) return null;
   const addressKey = parsed ? `${parsed.house ?? parsed.houseText}|${parsed.streetKey}` : null;
   try {
-    if (!levied.some((s) => !s.inside)) return rateOf(state, new Set(levied), rates, addressKey);
+    if (!charging.some((s) => !s.inside)) return rateOf(state, new Set(charging), rates, addressKey);
     if (!PARAMS.zipSameTotal) return null;
-    // Counties too, levying or not: a city's rate may be set by county.
-    const counties = shapes.filter((s) => s.kind === "county" && !levied.includes(s));
-    return await sameTotalAcross(state, zip5, [...levied, ...counties], rates, date, addressKey);
+    // Counties too, charging or not: a city's rate may be set by county.
+    const counties = shapes.filter((s) => s.kind === "county" && !charging.includes(s));
+    return await sameTotalAcross(state, zip5, [...charging, ...counties], rates, date, addressKey);
   } catch (error) {
     if (error instanceof RateError) return null;
     throw error;
@@ -358,8 +359,8 @@ async function sameTotalAcross(
     with z as (select st_buffer(geom::geography, ${PARAMS.zipMarginMetres})::geometry as g from zip_areas where zip5 = ${zip5}),
     s as (
       select key, geom, g, st_area(g::geography) as reach from (
-        select s.kind || ':' || s.fips as key, s.geom, st_intersection(s.geom, z.g) as g from rate_boundaries s, z
-        where s.state = ${state} and ${date} between s.starts_on and s.ends_on and (s.kind || ':' || s.fips) in ${keys}
+        select s.kind || ':' || s.region as key, s.geom, st_intersection(s.geom, z.g) as g from geo_areas s, z
+        where s.purpose = 'rate' and s.state = ${state} and ${date} between s.starts_on and s.ends_on and (s.kind || ':' || s.region) in ${keys}
           and st_intersects(s.geom, z.g)) clipped),
     edges as (select st_union(e) as e from (select st_boundary(g) as e from s union all select st_boundary(g) from z) b),
     faces as (select (st_dump(st_polygonize(e))).geom as f from edges),
@@ -401,7 +402,7 @@ async function ratedOnlyLater(state: string, date: string, holding: Shape[], par
   const fips = holding.map((s) => s.fips);
   const rows = await db.execute<{ type: string; code: string; from: string }>(sql`
     select type, code, min(starts_on)::text as from from tax_rates
-    where state = ${state} and starts_on = ${listed}
+    where state = ${state} and class = 'general' and starts_on = ${listed}
       and (split_part(code, '@', 1) in ${fips} or split_part(code, '>', 2) in ${fips})
     group by type, code order by 3`);
   const fits = (s: Shape, type: string) =>
@@ -421,7 +422,7 @@ async function ratedOnlyLater(state: string, date: string, holding: Shape[], par
 /** Whether the point is inside a city with its own rate. */
 function inRatedCity(inside: Set<Shape>, rates: Map<string, RateRow>) {
   return [...inside].some(
-    (s) => (s.kind === "place" || s.kind === "cousub") && leviesOf(s, rates).some((r) => r.type === "01" || r.type === "01x"),
+    (s) => (s.kind === "place" || s.kind === "cousub") && ratesOf(s, rates).some((r) => r.type === "01" || r.type === "01x"),
   );
 }
 
@@ -429,7 +430,7 @@ function inRatedCity(inside: Set<Shape>, rates: Map<string, RateRow>) {
 const NOT_DISTRICT = ["45", "00", "rc", "01", "01x", "0c", "kx", "addr", "need", "no", "pj", "pjnear", "maybe"];
 
 /** The rate rows a shape could carry, by its kind. */
-function leviesOf(shape: Shape, rates: Map<string, RateRow>): RateRow[] {
+function ratesOf(shape: Shape, rates: Map<string, RateRow>): RateRow[] {
   const types =
     shape.kind === "county"
       ? ["00", "rc"]
@@ -465,7 +466,7 @@ function rateOf(
   rates: Map<string, RateRow>,
   addressKey: string | null,
   /** Collects the shapes whose rows were added. */
-  levying?: Set<Shape>,
+  charged?: Set<Shape>,
 ) {
   const stateRow = [...rates.values()].find((r) => r.type === "45");
   if (!stateRow)
@@ -483,7 +484,7 @@ function rateOf(
     const code = `${row.type}:${row.code}`;
     if (parts.some((p) => p.code === code)) return;
     parts.push({ kind: kindOf(s), name: s.name.trim() || null, code, rate });
-    levying?.add(s);
+    charged?.add(s);
   };
   const sorted = [...inside].sort(byKind);
 
@@ -493,7 +494,7 @@ function rateOf(
   const area = (s: Shape) => s.area;
   const exclusive = sorted
     .flatMap((s) =>
-      leviesOf(s, rates)
+      ratesOf(s, rates)
         .filter((r) => r.type === "x")
         .map((row) => ({ shape: s, row })),
     )
@@ -519,13 +520,13 @@ function rateOf(
 
   const cityRows = sorted
     .filter((s) => s.kind === "place" || s.kind === "cousub")
-    .flatMap((s) => leviesOf(s, rates))
+    .flatMap((s) => ratesOf(s, rates))
     .filter((r) => r.type !== "0c");
   const replacesCounty = cityRows.some((r) => r.type === "01x");
   const inRatedCity = cityRows.length > 0;
   const counties = sorted.filter((s) => s.kind === "county").map((s) => s.fips);
   for (const s of sorted)
-    for (const row of leviesOf(s, rates)) {
+    for (const row of ratesOf(s, rates)) {
       if (s.kind === "place" || s.kind === "cousub") {
         const own = forCounty(rates, row, s.fips, counties);
         if (!own) continue;
@@ -563,7 +564,7 @@ async function hasRows(state: string, type: string) {
   const [row] = await db
     .select({ code: taxRates.code })
     .from(taxRates)
-    .where(and(eq(taxRates.state, state), eq(taxRates.type, type)))
+    .where(and(eq(taxRates.state, state), eq(taxRates.class, "general"), eq(taxRates.type, type)))
     .limit(1);
   return Boolean(row);
 }
@@ -577,13 +578,13 @@ export async function districtNamed(state: string, city: string, date: string): 
   const [row] = await db
     .select({ code: taxRates.code })
     .from(taxRates)
-    .where(and(eq(taxRates.state, state), inArray(taxRates.type, ["no", "rt"]),
+    .where(and(eq(taxRates.state, state), eq(taxRates.class, "general"), inArray(taxRates.type, ["no", "rt"]),
       eq(taxRates.code, code), lte(taxRates.startsOn, date), gte(taxRates.endsOn, date)));
   if (!row) return null;
   const [outline] = await db
-    .select({ fips: rateBoundaries.fips })
-    .from(rateBoundaries)
-    .where(and(eq(rateBoundaries.state, state), eq(rateBoundaries.kind, "district"), eq(rateBoundaries.fips, code)))
+    .select({ fips: geoAreas.region })
+    .from(geoAreas)
+    .where(and(rateArea, eq(geoAreas.state, state), eq(geoAreas.kind, "district"), eq(geoAreas.region, code)))
     .limit(1);
   return { outlined: Boolean(outline) };
 }

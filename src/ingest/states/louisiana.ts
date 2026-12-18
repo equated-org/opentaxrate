@@ -34,7 +34,7 @@ import { latestTigerFiles } from "../downloads.js";
 import { readTigerZip, type Shape } from "../tiger.js";
 import type { GeoRateRow, GeoState, GeoStateData, JurisdictionRow } from "./index.js";
 import { bboxOf, ringsOf } from "./sources.js";
-import { archiveResponse, downloadedBytes } from "../archive.js";
+import { archiveResponse, downloadedBytes, savedBytes, savedResponse } from "../archive.js";
 
 const LOOKUP = "https://remotesellersfiling.louisiana.gov/lookup/lookup.aspx";
 /** The site serves its certificate without GoDaddy's intermediate, so the
@@ -180,6 +180,8 @@ const UNINCORPORATED = /Unincorp|\bOutside\b|Balance of Parish|\bRural\b|^Wards?
 
 export const louisiana: GeoState = {
   state: "LA",
+  // A city replacing its parish rate and a parish remainder are both totals.
+  rateKind: (type) => type === "01x" || type === "rc" ? "combined" : undefined,
   async fetch(dir) {
     const today = new Date();
     const period = `${String(today.getUTCMonth() + 1).padStart(2, "0")}-01-${today.getUTCFullYear()}`;
@@ -535,7 +537,19 @@ interface Form {
  *  menu lists them (Washington is 5906, not 5900), keyed by the code's first
  *  two digits. */
 async function readLookup(period: string) {
-  let form = await page();
+  // Use a complete saved filing period without establishing a TLS session.
+  // If one page is missing, start a new live session from the beginning;
+  // saved ASP.NET form state and cookies cannot be mixed with a live POST.
+  const saved = await readLookupPages(period, savedPage).catch(() => null);
+  if (saved) return saved;
+  const live = await readLookupPages(period, page);
+  if (!live) throw new Error("Louisiana lookup did not return its filing period");
+  return live;
+}
+
+async function readLookupPages(period: string, getPage: (previous?: Form, fields?: Record<string, string>) => Promise<Form | null>) {
+  let form = await getPage();
+  if (!form) return null;
   const parishes = new Map<string, { key: string; value: string; name: string }>();
   for (const [, value, label] of form.html.matchAll(/<option[^>]*value="(\d{4})"[^>]*>\s*([^<(]+? Parish)\s*\(\d{4}\)/g)) {
     const name = SPELLINGS[label.trim()] ?? label.trim();
@@ -544,7 +558,8 @@ async function readLookup(period: string) {
   if (parishes.size !== PARISHES) throw new Error(`Louisiana lookup lists ${parishes.size} parishes`);
   const domiciles = new Map<string, { name: string; rate: number }>();
   for (const parish of parishes.values()) {
-    form = await page(form, { ddlJurisdiction: parish.value, ddlFilingPeriod: period, __EVENTTARGET: "ddlJurisdiction" });
+    form = await getPage(form, { ddlJurisdiction: parish.value, ddlFilingPeriod: period, __EVENTTARGET: "ddlJurisdiction" });
+    if (!form) return null;
     let found = 0;
     for (const [, name, code, rate] of form.html.matchAll(
       /<td[^>]*>\s*([^<]+?)\s*\((\d{4})\)\s*<\/td>\s*<td[^>]*>\s*([\d.]+)%/g,
@@ -558,6 +573,19 @@ async function readLookup(period: string) {
 }
 
 const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+
+function pageSource(previous: Form | undefined, fields: Record<string, string>) {
+  return {
+    request: previous ? { url: LOOKUP, method: "POST", body: new URLSearchParams(fields).toString() } : { url: LOOKUP },
+    name: `lookup-${fields.ddlJurisdiction ?? "start"}-${(fields.ddlFilingPeriod ?? "").replace(/\D/g, "")}.html`,
+  };
+}
+
+async function savedPage(previous?: Form, fields: Record<string, string> = {}): Promise<Form | null> {
+  const { request, name } = pageSource(previous, fields);
+  const bytes = savedResponse(request, name);
+  return bytes ? { html: Buffer.from(bytes).toString("utf8"), cookie: "" } : null;
+}
 
 /** The lookup page, after posting `fields` back with its form state. */
 async function page(previous?: Form, fields: Record<string, string> = {}): Promise<Form> {
@@ -599,12 +627,8 @@ async function page(previous?: Form, fields: Record<string, string> = {}): Promi
             return reject(new Error(`Louisiana lookup answered ${response.statusCode}`));
           const cookie = (response.headers["set-cookie"] ?? []).map((c) => c.split(";")[0]).join("; ");
           // Kept by what was asked, not the form state, which changes every time.
-          const asked = new URLSearchParams(fields).toString();
-          void archiveResponse(
-            previous ? { url: LOOKUP, method: "POST", body: asked } : { url: LOOKUP },
-            html,
-            `lookup-${fields.ddlJurisdiction ?? "start"}-${(fields.ddlFilingPeriod ?? "").replace(/\D/g, "")}.html`,
-          ).then(() => resolve({ html, cookie: cookie || previous?.cookie || "" }));
+          const { request, name } = pageSource(previous, fields);
+          void archiveResponse(request, html, name).then(() => resolve({ html, cookie: cookie || previous?.cookie || "" }));
         });
       },
     );
@@ -620,6 +644,9 @@ let intermediatePem: Promise<string> | null = null;
  *  and filed in the archive like any other download (a network input to the
  *  load, so a rebuild can audit it). */
 export function intermediate() {
-  intermediatePem ??= fetch(INTERMEDIATE).then(async (r) => Buffer.from(await downloadedBytes(INTERMEDIATE, r)).toString("utf8"));
+  intermediatePem ??= (async () => {
+    const bytes = savedBytes(INTERMEDIATE) ?? await downloadedBytes(INTERMEDIATE, await fetch(INTERMEDIATE));
+    return Buffer.from(bytes).toString("utf8");
+  })();
   return intermediatePem;
 }

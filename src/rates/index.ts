@@ -199,8 +199,8 @@ async function rateAt(query: AddressRateQuery, date: string): Promise<EngineRate
     if (area && (!area.outlined || !placed))
       throw new RateError(
         area.outlined
-          ? `${query.city} levies its own local tax, and this address couldn't be placed on the map to tell whether it is inside it. Confirm the rate with ${query.city}.`
-          : `${query.city} levies its own local tax and publishes no outline of where it applies. Confirm the rate with ${query.city}.`,
+          ? `${query.city} charges its own local tax, and this address couldn't be placed on the map to tell whether it is inside it. Confirm the rate with ${query.city}.`
+          : `${query.city} charges its own local tax and publishes no outline of where it applies. Confirm the rate with ${query.city}.`,
         422,
       );
   }
@@ -442,7 +442,7 @@ async function loadedStateRate(state: string, date: string): Promise<number> {
     .from(taxRates)
     .where(
       and(
-        eq(taxRates.state, state),
+        eq(taxRates.state, state), eq(taxRates.class, "general"),
         eq(taxRates.type, "45"),
         lte(taxRates.startsOn, date),
         gte(taxRates.endsOn, date),

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { inArray, sql, and, eq, like } from "drizzle-orm";
 import { client, db } from "../src/db/client.js";
-import { salesTaxDataReleases, taxRates, taxJurisdictions, rateBoundaries, zipAreas } from "../src/db/schema.js";
+import { salesTaxDataReleases, taxRates, taxDefinitions, geoAreas, zipAreas } from "../src/db/schema.js";
 import { loadGeoState } from "../src/ingest/load.js";
 import { geoRateAt } from "../src/rates/map.js";
 import { PARAMS } from "../src/params.js";
@@ -35,7 +35,7 @@ describe("a settled rate near a line between districts", () => {
   const nearLine = { lon: 1.0001, lat: 1, accuracy: "rooftop" as const };
 
   async function clear() {
-    for (const table of [taxRates, taxJurisdictions, rateBoundaries, salesTaxDataReleases])
+    for (const table of [taxRates, taxDefinitions, geoAreas, salesTaxDataReleases])
       await db.delete(table).where(inArray(table.state, ["XL"]));
   }
 
@@ -126,7 +126,7 @@ describe("an Alabama-style police jurisdiction", () => {
   const east = (metres: number, x0: number) => ({ lon: x0 + metres / 111_320, lat: 0.5, accuracy: "rooftop" as const });
 
   async function clear() {
-    for (const table of [taxRates, taxJurisdictions, rateBoundaries, salesTaxDataReleases])
+    for (const table of [taxRates, taxDefinitions, geoAreas, salesTaxDataReleases])
       await db.delete(table).where(inArray(table.state, ["XP"]));
   }
 
@@ -253,12 +253,12 @@ describe("outlines as dated editions", () => {
   });
   const at = (lon: number, lat: number) => ({ lon, lat, accuracy: "rooftop" as const });
   const rows = () =>
-    db.select({ kind: rateBoundaries.kind, fips: rateBoundaries.fips, startsOn: rateBoundaries.startsOn, endsOn: rateBoundaries.endsOn })
-      .from(rateBoundaries).where(eq(rateBoundaries.state, "XK"))
-      .orderBy(rateBoundaries.kind, rateBoundaries.fips, rateBoundaries.startsOn);
+    db.select({ kind: geoAreas.kind, fips: geoAreas.region, startsOn: geoAreas.startsOn, endsOn: geoAreas.endsOn })
+      .from(geoAreas).where(eq(geoAreas.state, "XK"))
+      .orderBy(geoAreas.kind, geoAreas.region, geoAreas.startsOn);
 
   async function clear() {
-    for (const table of [taxRates, taxJurisdictions, rateBoundaries, salesTaxDataReleases])
+    for (const table of [taxRates, taxDefinitions, geoAreas, salesTaxDataReleases])
       await db.delete(table).where(inArray(table.state, ["XK"]));
   }
 
@@ -325,8 +325,8 @@ describe("outlines as dated editions", () => {
       // The district's outline ended 2026-06-30: after it, nothing says the
       // address is in it.
       expect((await geoRateAt("XK", at(1.5, 1.6), "2026-08-01")).rate).toBe(0.05);
-      const [district] = await db.select().from(rateBoundaries)
-        .where(and(eq(rateBoundaries.state, "XK"), eq(rateBoundaries.fips, "D1")));
+      const [district] = await db.select().from(geoAreas)
+        .where(and(eq(geoAreas.state, "XK"), eq(geoAreas.region, "D1")));
       expect(district.endsOn).toBe("2026-06-30");
     });
   });
@@ -344,7 +344,7 @@ describe("an unplaced address in a ZIP that outlines cross", () => {
 
 
   async function clear() {
-    for (const table of [taxRates, taxJurisdictions, rateBoundaries, salesTaxDataReleases])
+    for (const table of [taxRates, taxDefinitions, geoAreas, salesTaxDataReleases])
       await db.delete(table).where(inArray(table.state, ["XZ"]));
     await db.delete(zipAreas).where(like(zipAreas.zip5, "998%"));
   }

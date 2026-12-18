@@ -14,7 +14,7 @@
  */
 import { and, eq, gte, lte } from "drizzle-orm";
 import { db } from "../../db/client.js";
-import { taxStreetRanges } from "../../db/schema.js";
+import { addressRanges } from "../../db/schema.js";
 import { parseStreet, type StreetParts } from "../../address.js";
 import { jevChoice, type StreetPicker } from "./jev.js";
 import { PARAMS } from "../../params.js";
@@ -41,14 +41,14 @@ export async function correctedStreet(
   pick: StreetPicker | null = jevChoice,
 ): Promise<Correction | null> {
   const rows = await db
-    .selectDistinct({ street: taxStreetRanges.street })
-    .from(taxStreetRanges)
+    .selectDistinct({ street: addressRanges.street })
+    .from(addressRanges)
     .where(
       and(
-        eq(taxStreetRanges.state, state),
-        eq(taxStreetRanges.zip5, zip5),
-        lte(taxStreetRanges.startsOn, date),
-        gte(taxStreetRanges.endsOn, date),
+        eq(addressRanges.state, state),
+        eq(addressRanges.zip5, zip5),
+        lte(addressRanges.startsOn, date),
+        gte(addressRanges.endsOn, date),
       ),
     );
   const all = rows.map((r) => r.street).filter(Boolean);

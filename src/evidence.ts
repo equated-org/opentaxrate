@@ -28,7 +28,9 @@
  * Content-addressed, so a citation pinned to a hash always means the same
  * bytes, an unchanged page is stored once, and uploading again sends only
  * what's new. Nothing is transformed: a readable view is the Worker's,
- * made when a page is asked for.
+ * made when a page is asked for. A capture with `via: "browser"` is not the
+ * page's bytes but a written account of it read in a browser (the site
+ * refuses automated downloads), typed text/markdown and shown as one.
  *
  * Settings: R2_ACCOUNT_ID, an R2 key (OPENTAXRATE_R2_ACCESS_KEY_ID and
  * OPENTAXRATE_R2_SECRET_ACCESS_KEY, else R2_ACCESS_KEY_ID and
@@ -39,20 +41,26 @@ import { createHash } from "node:crypto";
 import { closeSync, existsSync, openSync, readFileSync, readSync, statSync } from "node:fs";
 import path from "node:path";
 import { AwsClient } from "aws4fetch";
-import { captureRuns, holding, manifestEntries, sourceHashes, sourcesRoot, waybackCapture, type ManifestEntry } from "./ingest/archive.js";
-import { readRuleFiles } from "./taxability/rules/index.js";
+import { captureRuns, holding, isBrowserRead, manifestEntries, sourceHashes, sourcesRoot, waybackCapture, type ManifestEntry } from "./ingest/archive.js";
+import { evidenceRows, readRuleFiles } from "./taxability/rules/index.js";
 import { textDir } from "./pdf-text.js";
 import { updateEvidenceTexts } from "./evidence-text.js";
 import { cropPages } from "./evidence-crop.js";
+import { pageText, quoteFinder } from "./taxability/fetch.js";
 
 export interface Capture {
   at: string;
   sha256: string;
   bytes: number;
   type: string;
-  /** The Internet Archive capture this copy came through (the site blocked
-   *  downloads, or the edition is gone); `at` is then the capture's day. */
+  /** "browser": a transcription of the page as a browser showed it, not
+   *  the page's bytes (src/ingest/archive.ts, Via). Catalogs written before
+   *  `wayback` held the Internet Archive capture's address here. */
   via?: string;
+  /** The Internet Archive capture this copy came through (the site blocked
+   *  downloads, or the edition is gone); `at` is then the capture's day. A
+   *  browser read of a capture keeps both marks. */
+  wayback?: string;
   /** What this copy is instead of the page (KNOWN-BAD.md): "request rejected",
    *  "error answer", a fragment. Kept, never deleted, but not evidence of it. */
   bad?: string;
@@ -65,7 +73,7 @@ export interface Catalog {
 
 const TYPES: Array<[RegExp, string]> = [
   [/\.pdf$/i, "application/pdf"],
-  [/\.(html?|aspx|php|jsp)$/i, "text/html; charset=utf-8"],
+  [/\.(html?|aspx?|php|jsp)$/i, "text/html; charset=utf-8"],
   [/\.json$/i, "application/json"],
   [/\.geojson$/i, "application/geo+json"],
   [/\.csv$/i, "text/csv; charset=utf-8"],
@@ -80,14 +88,17 @@ const TYPES: Array<[RegExp, string]> = [
 
 /** A file's type from its name, else from its first bytes; a PDF by its
  *  bytes whatever its name, and a Word file named like a page
- *  (".../readfile.aspx?Format=WORD") by its bytes too. */
+ *  (".../readfile.aspx?Format=WORD") by its bytes too, and a browser
+ *  transcription (Markdown, filed under the page's .html name) by its first
+ *  line. */
 export function typeOf(file: string, head: Buffer): string {
   const start = head.toString("latin1", 0, 512).trimStart().toLowerCase();
   const compound = head[0] === 0xd0 && head[1] === 0xcf && head[2] === 0x11 && head[3] === 0xe0;
   if (start.startsWith("%pdf-")) return "application/pdf";
+  if (isBrowserRead(head)) return "text/markdown; charset=utf-8";
   for (const [pattern, type] of TYPES) if (pattern.test(file)) return compound && type.startsWith("text/html") ? "application/msword" : type;
   if (compound) return "application/msword";
-  if (start.startsWith("<!doctype html") || start.startsWith("<html") || start.includes("<head")) return "text/html; charset=utf-8";
+  if (start.startsWith("<!doctype html") || start.startsWith("<html") || start.includes("<head") || /^<(?:div|p|table)\b/.test(start)) return "text/html; charset=utf-8";
   if (start.startsWith("{") || start.startsWith("[")) return "application/json";
   return "application/octet-stream";
 }
@@ -174,12 +185,13 @@ export function knownBad(root: string): Map<string, string> {
  *  are still here, found by hash wherever they are) and the rules that cite
  *  it; a URL's captures ordered and deduplicated as copiesByUrl's
  *  (captureRuns), each with its file's real size. */
-export async function buildCatalog(): Promise<{ catalog: Catalog; files: Map<string, string> }> {
+export async function buildCatalog(policy = readRuleFiles()): Promise<{ catalog: Catalog; files: Map<string, string> }> {
   const root = sourcesRoot();
   const hashes = sourceHashes(root);
   const files = new Map<string, string>();
   const bad = knownBad(root);
   const observed = new Map<string, Capture[]>();
+  const requestKeys = new Map<string, Set<string>>();
   const observe = (key: string, capture: Capture) => {
     const list = observed.get(key);
     if (list) list.push(capture);
@@ -197,22 +209,55 @@ export async function buildCatalog(): Promise<{ catalog: Catalog; files: Map<str
     // An API's answer to one posted query isn't a version of a page: each
     // query is its own entry, keyed by the request (catalogKey).
     const key = catalogKey(entry, root);
+    if (key !== entry.url) {
+      const keys = requestKeys.get(entry.url) ?? new Set<string>();
+      keys.add(key);
+      requestKeys.set(entry.url, keys);
+    }
     const marked = bad.get(entry.sha256);
     // A file named .zip or .pdf that is an HTML error page is typed by its bytes.
     const type = marked ? typeOf("", head) : typeOf(entry.file, head);
-    const capture: Capture = { at: entry.at, sha256: entry.sha256, bytes: hashes.sizeOf.get(held)!, type, ...(marked ? { bad: marked } : {}) };
+    // A browser transcription says so, marked in the manifest or not.
+    const via = entry.via ?? (isBrowserRead(head) ? "browser" : undefined);
+    const capture: Capture = { at: entry.at, sha256: entry.sha256, bytes: hashes.sizeOf.get(held)!, type, ...(via ? { via } : {}), ...(marked ? { bad: marked } : {}) };
     observe(key, capture);
     // An Internet Archive capture is also a copy of the page it captured,
     // on the day it was captured: citations name the original page.
     const archived = waybackCapture(entry.url);
-    if (archived) observe(archived.original, { ...capture, at: archived.at, via: entry.url });
+    if (archived) observe(archived.original, { ...capture, at: archived.at, wayback: entry.url });
   }
   const urls: Catalog["urls"] = {};
   for (const [key, captures] of observed) urls[key] = { captures: captureRuns(captures), citedBy: [] };
-  for (const r of readRuleFiles().rules)
+  const requestTexts = new Map<string, string | null>();
+  const requestFinders = new Map<string, ReturnType<typeof quoteFinder>>();
+  const requestText = (capture: Capture) => {
+    if (capture.bad) return null;
+    if (!requestTexts.has(capture.sha256)) {
+      const file = files.get(capture.sha256);
+      requestTexts.set(capture.sha256, file ? pageText(readFileSync(file)) : null);
+    }
+    return requestTexts.get(capture.sha256) ?? null;
+  };
+  const contains = (capture: Capture, quote: string) => {
+    const text = requestText(capture);
+    if (text === null) return false;
+    if (text.includes(quote)) return true;
+    if (!requestFinders.has(capture.sha256)) requestFinders.set(capture.sha256, quoteFinder(text));
+    return requestFinders.get(capture.sha256)!(quote) !== null;
+  };
+  for (const r of evidenceRows(policy))
     for (const c of r.citations) {
-      const record = urls[c.url];
-      if (record) record.citedBy.push({ rule: `${r.tax} ${r.code} from ${r.from}${r.to ? ` to ${r.to}` : ""}`, tax: r.tax, code: r.code, from: r.from, ...(r.to ? { to: r.to } : {}), ...(c.quote ? { quote: c.quote } : {}) });
+      const citedBy = { rule: `${r.tax} ${r.code} from ${r.from}${r.to ? ` to ${r.to}` : ""}`, tax: r.tax, code: r.code, from: r.from, ...(r.to ? { to: r.to } : {}), ...(c.quote ? { quote: c.quote } : {}) };
+      urls[c.url]?.citedBy.push(citedBy);
+      // A citation names the original URL and quotes its particular answer.
+      // Keep the request identities distinct, and associate it only with a
+      // response containing that quote.
+      if (c.quote) {
+        const keys = [...(requestKeys.get(c.url) ?? [])];
+        const exact = keys.filter((key) => urls[key].captures.some((capture) => requestText(capture)?.includes(c.quote!)));
+        const matches = exact.length ? exact : keys.filter((key) => urls[key].captures.some((capture) => contains(capture, c.quote!)));
+        for (const key of matches) urls[key].citedBy.push(citedBy);
+      }
     }
   return { catalog: { generatedAt: new Date().toISOString(), urls }, files };
 }

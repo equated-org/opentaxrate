@@ -142,7 +142,7 @@
 <div class="layout">
 <nav class="toc" aria-label="Contents"><p class="toc-title">Map engine</p><ol>
 <li><a href="#georateat-state-point-date-street-trace">geoRateAt(state, point, date, street?, trace?)</a></li>
-<li><a href="#levy-types">Levy types</a></li>
+<li><a href="#rate-types">Rate types</a></li>
 <li><a href="#edges-and-margins-geocoding-index-ts-end-of-geor">Edges and margins (geocoding/index.ts, end of geoRateAt)</a></li>
 <li><a href="#history">Dates and history</a></li>
 <li><a href="#outlines-shapes-ts">Outlines (shapes.ts)</a></li>
@@ -166,9 +166,9 @@
 <li>History check (below): with <code>refuseBeforeFirstRate</code>, refuse inside an outline that adds nothing on <code>date</code> though its rate starts on the release's <code>first_listed</code> day, after <code>date</code>.</li>
 <li>Edge check (below), then return <code>{ rate, parts, locationCode, files, alternatives }</code>.</li>
 </ol>
-<p>With a trace, every shape from step 2 is recorded (<code>traceOutline</code>, <code>types.ts</code>) before any refusal in step 4, so a refused address still shows its lines. After step 5, <code>rateOf</code> collects in <code>levying</code> the shapes whose rows it added, and those outlines get <code>levies: true</code>. The trace never changes the answer.</p>
-<h2 id="levy-types">Levy types</h2>
-<p>Rows are <code>(type, code)</code> in <code>tax_rates</code>. <code>leviesOf(shape, rates)</code> picks which types a shape can carry: counties <code>00</code>, <code>rc</code>; places and county subdivisions <code>01</code>, <code>01x</code>, <code>x</code>, <code>0c</code>; districts any other type with their code.</p>
+<p>With a trace, every shape from step 2 is recorded (<code>traceOutline</code>, <code>types.ts</code>) before any refusal in step 4, so a refused address still shows its lines. After step 5, <code>rateOf</code> collects in <code>charged</code> the shapes whose rows it added, and those outlines get <code>levies: true</code>. The trace never changes the answer.</p>
+<h2 id="rate-types">Rate types</h2>
+<p>The map reads <code>(type, code)</code> from <code>tax_rates</code> with <code>class = 'general'</code>. <code>ratesOf(shape, rates)</code> picks which types a shape can carry: counties <code>00</code>, <code>rc</code>; places and county subdivisions <code>01</code>, <code>01x</code>, <code>x</code>, <code>0c</code>; districts any other type with their code.</p>
 <div class="scroll"><table class="grid-table">
 <thead>
 <tr>
@@ -215,7 +215,7 @@
 </tr>
 <tr>
 <td><code>no</code></td>
-<td>county refused (AL split counties)</td>
+<td>county or district refused when published rate or geographic evidence is incomplete</td>
 </tr>
 <tr>
 <td><code>pj</code></td>
@@ -239,7 +239,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>Stacking in <code>rateOf</code>: if any <code>x</code> area holds the point, the smallest by <code>area</code> wins; add it (or its <code>addr</code> row for this street), then each <code>kx</code> row it keeps, and stop. Otherwise add every levy, skipping <code>00</code> when a <code>01x</code> city holds the point and <code>rc</code> when any rated city does; a city's <code>@county</code> row wins for that county. A city matched as both place and county subdivision counts once.</p>
+<p>Stacking in <code>rateOf</code>: if any <code>x</code> area holds the point, the smallest by <code>area</code> wins; add it (or its <code>addr</code> row for this street), then each <code>kx</code> row it keeps, and stop. Otherwise add every rate row, skipping <code>00</code> when a <code>01x</code> city holds the point and <code>rc</code> when any rated city does; a city's <code>@county</code> row wins for that county. A city matched as both place and county subdivision counts once.</p>
 <p><code>locationCode</code> is the state code, then each part's code (without <code>@county</code>), joined by dashes.</p>
 <h2 id="edges-and-margins-geocoding-index-ts-end-of-geor">Edges and margins (<code>geocoding/index.ts</code>, end of <code>geoRateAt</code>)</h2>
 <p><code>EDGE_METRES</code> by geocode accuracy: rooftop 15, parcel 25, point 40, interpolated 75. <code>marginOf(p)</code> is <code>p.metres</code> when set (geocoders disagreed, see <a href="geocoding.html">geocoding.html</a>) else <code>EDGE_METRES[p.accuracy]</code>.</p>
@@ -260,7 +260,7 @@
 <tbody>
 <tr>
 <td><code>outlinesAt(state, p, date, which, padDegrees)</code></td>
-<td>The one point-in-outline query every engine uses. <code>st_dwithin</code> on the GiST index, outlines in force on <code>date</code> (every family is dated); per outline: <code>kind</code>, <code>fips</code>, <code>name</code>, <code>areaId</code>, <code>file</code>, <code>inside</code> (<code>st_covers</code>), <code>edgeMetres</code> (distance to <code>st_boundary</code> on the spheroid), <code>foot</code> (<code>st_closestpoint</code>), <code>area</code>. <code>which</code> picks the family: <code>all</code> (every outline but held markers: the map engine and the range engine's Census step), <code>indexed</code> (verified area outlines and <code>held:</code> markers: <code>indexedTaxAreas</code> and California), <code>zones</code> (Missouri's and Utah's <code>rp:</code> zones). Each caller keeps only its decision rule. <code>wholeZipRate</code> (a ZIP's whole area against outlines; with <code>zipSameTotal</code>, on by default, a ZIP that rated outlines cross is cut along their edges by <code>sameTotalAcross</code> and answered when every piece has the same total; a piece under <code>zipSameTotalSliverSquareMetres</code> is left out only where every outline it lies in reaches a hundred times that into the area (a gap or overlap between neighbours), never in a small outline, the largest piece's jurisdictions first and the others' as alternatives) and <code>nearbyRegions</code> (raw <code>tax_source_features</code>, never a rate) ask other questions and keep their own queries.</td>
+<td>The one point-in-outline query every engine uses. <code>st_dwithin</code> on the GiST index, outlines in force on <code>date</code> (every family is dated); per outline: <code>kind</code>, <code>fips</code>, <code>name</code>, <code>areaId</code>, <code>file</code>, <code>inside</code> (<code>st_covers</code>), <code>edgeMetres</code> (distance to <code>st_boundary</code> on the spheroid), <code>foot</code> (<code>st_closestpoint</code>), <code>area</code>. <code>which</code> picks the family: <code>all</code> (every outline but held markers: the map engine and the range engine's Census step), <code>indexed</code> (verified area outlines and <code>held:</code> markers: <code>indexedTaxAreas</code> and California), <code>zones</code> (Missouri's and Utah's <code>rp:</code> zones). Each caller keeps only its decision rule. <code>wholeZipRate</code> (a ZIP's whole area against outlines; with <code>zipSameTotal</code>, on by default, a ZIP that rated outlines cross is cut along their edges by <code>sameTotalAcross</code> and answered when every piece has the same total; a piece under <code>zipSameTotalSliverSquareMetres</code> is left out only where every outline it lies in reaches a hundred times that into the area (a gap or overlap between neighbours), never in a small outline, the largest piece's jurisdictions first and the others' as alternatives) and <code>nearbyRegions</code> (raw <code>source_shapes</code>, never a rate) ask other questions and keep their own queries.</td>
 </tr>
 <tr>
 <td><code>shapesHolding(state, p, date)</code></td>

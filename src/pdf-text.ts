@@ -58,6 +58,8 @@ export interface PdfText {
  *  end: `end` counts on into the next page, after one character for the
  *  break (pages[page - 1] + "\n" + pages[page]). */
 export interface TextMark {
+  /** Offsets in the printed table layout instead of reading order. */
+  layout?: true;
   /** "q-" and the first 10 hex of the SHA-256 of the quote as cited. */
   id: string;
   quote: string;

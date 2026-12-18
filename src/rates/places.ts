@@ -5,7 +5,7 @@
  */
 import { and, eq, gte, lte, or, sql } from "drizzle-orm";
 import { db } from "../db/client.js";
-import { taxStreetRanges, taxZipRanges } from "../db/schema.js";
+import { addressRanges, zipRanges } from "../db/schema.js";
 
 /** The areas in a ZIP, or in one ZIP+4 of it: the ZIP+4 ranges covering it,
  *  or for a whole ZIP every ZIP and street range in it. */
@@ -16,33 +16,33 @@ export async function zipAreas(
   plus4?: number,
 ): Promise<number[]> {
   const zipRows = await db
-    .selectDistinct({ areaId: taxZipRanges.areaId })
-    .from(taxZipRanges)
+    .selectDistinct({ areaId: zipRanges.areaId })
+    .from(zipRanges)
     .where(
       and(
-        eq(taxZipRanges.state, state),
-        eq(taxZipRanges.zip5, zip5),
-        lte(taxZipRanges.startsOn, date),
-        gte(taxZipRanges.endsOn, date),
+        eq(zipRanges.state, state),
+        eq(zipRanges.zip5, zip5),
+        lte(zipRanges.startsOn, date),
+        gte(zipRanges.endsOn, date),
         plus4 === undefined
           ? undefined
           : and(
-              eq(taxZipRanges.kind, "zip4"),
-              lte(taxZipRanges.plus4Low, plus4),
-              gte(taxZipRanges.plus4High, plus4),
+              eq(zipRanges.kind, "zip4"),
+              lte(zipRanges.plus4Low, plus4),
+              gte(zipRanges.plus4High, plus4),
             ),
       ),
     );
   if (plus4 !== undefined) return zipRows.map((r) => r.areaId);
   const streetRows = await db
-    .selectDistinct({ areaId: taxStreetRanges.areaId })
-    .from(taxStreetRanges)
+    .selectDistinct({ areaId: addressRanges.areaId })
+    .from(addressRanges)
     .where(
       and(
-        eq(taxStreetRanges.state, state),
-        eq(taxStreetRanges.zip5, zip5),
-        lte(taxStreetRanges.startsOn, date),
-        gte(taxStreetRanges.endsOn, date),
+        eq(addressRanges.state, state),
+        eq(addressRanges.zip5, zip5),
+        lte(addressRanges.startsOn, date),
+        gte(addressRanges.endsOn, date),
       ),
     );
   return [...new Set([...zipRows, ...streetRows].map((r) => r.areaId))];
@@ -53,7 +53,7 @@ export async function zipAreas(
  *  ZIP (a ZIP row, or a ZIP+4 row spanning 0000-9999), which the Streamlined
  *  files apply to any address they don't list more closely. */
 export async function zipDefaultAreas(state: string, zip5: string, date: string): Promise<number[]> {
-  const z = taxZipRanges;
+  const z = zipRanges;
   const rows = await db
     .selectDistinct({ areaId: z.areaId })
     .from(z)
@@ -72,15 +72,15 @@ export async function zipDefaultAreas(state: string, zip5: string, date: string)
 /** The cities a ZIP's street ranges name, as normalizeCity writes them. */
 export async function citiesInZip(state: string, zip5: string, date: string) {
   const rows = await db
-    .selectDistinct({ city: taxStreetRanges.city })
-    .from(taxStreetRanges)
+    .selectDistinct({ city: addressRanges.city })
+    .from(addressRanges)
     .where(
       and(
-        eq(taxStreetRanges.state, state),
-        eq(taxStreetRanges.zip5, zip5),
-        lte(taxStreetRanges.startsOn, date),
-        gte(taxStreetRanges.endsOn, date),
-        sql`${taxStreetRanges.city} <> ''`,
+        eq(addressRanges.state, state),
+        eq(addressRanges.zip5, zip5),
+        lte(addressRanges.startsOn, date),
+        gte(addressRanges.endsOn, date),
+        sql`${addressRanges.city} <> ''`,
       ),
     );
   return rows.map((r) => normalizeCity(r.city));

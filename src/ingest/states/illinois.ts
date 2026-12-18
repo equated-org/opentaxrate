@@ -22,6 +22,7 @@
  * so the keys are the fields' names in IDOR's file layout.
  */
 import { parseStreet } from "../../address.js";
+import type { RateClass } from "../../rates/types.js";
 import type { ClassRateRow, ClassRateSource } from "../class-rates.js";
 import type { GeoRateRow, GeoState, GeoStateData, JurisdictionRow } from "./index.js";
 import { bboxOf, fetchLayer, fetchText, isoDay, shiftDay } from "./sources.js";
@@ -157,72 +158,132 @@ const MED_CASES = {
 /** The counties of the Metro East district, where the guide sets the flag. */
 const MED_COUNTIES = /^(MADISON|ST\. CLAIR)$/;
 
-/** Each location's local rate on groceries, from IDOR's grocery rate files
- *  (grocerymache, the current edition and two earlier), as class rates on
- *  its location part. Only periods from GROCERY_FROM count: the files'
- *  earlier periods read 0 even in Cook County, where the RTA taxed food
- *  before the repeal. Where a rate doesn't apply to the whole location
- *  (the override flag, set in the Metro East district), the file gives a
- *  high rate, for a retailer liable for the district's tax, and a low one:
- *  both are kept, each as its case (applies_when), so the answer there is
- *  conditional on the retailer's liability; neither is chosen. A flag
- *  outside the district's counties, which the guide doesn't explain,
- *  leaves the location with no grocery rate. A business district's address
- *  has no grocery rate here (the files list locations only). */
+/** The state's 1% on qualifying drugs and medical appliances, which the
+ *  location files' Drug & Medical rates include as their general rates
+ *  include its 6.25%. */
+const STATE_MEDICINE = 0.01;
+
+/** Each location's local class rates, on its location part (and, for
+ *  medicines, on a business district's address):
+ *
+ *    grocery   IDOR's grocery rate files (grocerymache, the current edition
+ *              and two earlier). Only periods from GROCERY_FROM count: the
+ *              files' earlier periods read 0 even in Cook County, where the
+ *              RTA taxed food before the repeal. A business district's
+ *              address has no grocery rate (the files list locations only).
+ *    medicine  the Receipts Drug & Medical rates of the location and
+ *              address files the general rates come from (ordmache,
+ *              ordmacha), less the state's 1%.
+ *
+ *  Where a rate doesn't apply to the whole location (the override flag, set
+ *  in the Metro East district), the file gives a high rate, for a retailer
+ *  liable for the district's tax, and a low one: both are kept, each as its
+ *  case (applies_when), so the answer there is conditional on the retailer's
+ *  liability; neither is chosen. A flag outside the district's counties,
+ *  which the guides don't explain, leaves the location with no rate of that
+ *  class. */
 export const illinoisClasses: ClassRateSource = {
   state: "IL",
   async fetch(dir) {
     type Period = { from: string; to?: string; rates: Array<{ rate: number; when?: string }> };
-    const periods = new Map<string, Map<string, Period>>();
-    const add = (code: string, county: string, from: string | null, high: number | null, low: number | null, flag: string, to?: string | null) => {
-      if (!from || high === null || (to && to < GROCERY_FROM)) return;
-      const start = from < GROCERY_FROM ? GROCERY_FROM : from;
-      const list = periods.get(code) ?? new Map<string, Period>();
-      periods.set(code, list);
+    type Key = { class: RateClass; type: string; code: string };
+    const periods = new Map<string, { key: Key; list: Map<string, Period> }>();
+    /** One period of one class at one location or address: `high` and `low` are the file's two rates, `flag` its override flag. */
+    const add = (key: Key, county: string, from: string | null, high: number | null, low: number | null, flag: string, to?: string | null) => {
+      if (!from || high === null) return;
+      const id = `${key.class}|${key.type}|${key.code}`;
+      const list = periods.get(id)?.list ?? new Map<string, Period>();
+      periods.set(id, { key, list });
       // Editions are read newest first, so the first one seen is kept.
-      if (list.has(start)) return;
+      if (list.has(from)) return;
       let rates: Period["rates"];
       if (flag !== "Y" || low === high) rates = [{ rate: high }];
       else if (low !== null && MED_COUNTIES.test(county)) rates = [{ rate: high, when: MED_CASES.high }, { rate: low, when: MED_CASES.low }];
       else {
-        console.warn(`IL: grocery location ${code} (${county}) is flagged outside the Metro East district; no grocery rate there from ${start}`);
+        console.warn(`IL: ${key.class} location ${key.code} (${county}) is flagged outside the Metro East district; no ${key.class} rate there from ${from}`);
         rates = [];
       }
-      list.set(start, { from: start, ...(to ? { to } : {}), rates });
+      list.set(from, { from, ...(to ? { to } : {}), rates });
     };
-    const read: string[] = [];
-    for (const edition of ["current", "prior-070126", "prior-010126"]) {
-      let text: string;
-      try {
-        text = await fetchText(`${FILES}/grocerymache-${edition}.txt`, dir);
-      } catch (error) {
-        if (edition !== "current" && /answered 404/.test((error as Error).message)) continue;
-        throw error;
+    /** Each edition of one file that IDOR still serves, newest first; the current one must load. */
+    const editionsOf = async (file: string, editions: string[]) => {
+      const texts: Array<{ edition: string; lines: string[] }> = [];
+      for (const edition of editions) {
+        try {
+          texts.push({ edition, lines: (await fetchText(`${FILES}/${file}-${edition}.txt`, dir)).split(/\r?\n/) });
+        } catch (error) {
+          if (edition !== "current" && /answered 404/.test((error as Error).message)) continue;
+          throw error;
+        }
       }
-      read.push(edition);
-      // Fields by IDOR's file guide: the current rate's day, high rate, low
-      // rate and override flag, then the prior rate's days, rates and flag.
-      for (const line of text.split(/\r?\n/)) {
+      return texts;
+    };
+    const sources = new Map<RateClass, string>();
+
+    // Fields by IDOR's grocery file guide: the current rate's day, high rate,
+    // low rate and override flag, then the prior rate's days, rates and flag.
+    const groceries = await editionsOf("grocerymache", ["current", "prior-070126", "prior-010126"]);
+    sources.set("grocery", `IL IDOR grocerymache (${groceries.map((g) => g.edition).join(", ")})`);
+    for (const { lines } of groceries)
+      for (const line of lines) {
         const code = locationCode(line.slice(0, 10));
         if (!code || line.length < 106) continue;
+        const key: Key = { class: "grocery", type: "x", code };
         const county = line.slice(35, 60).trim();
-        add(code, county, isoDay(line.slice(60, 68)), percent(line.slice(68, 73)), percent(line.slice(73, 78)), line[78]);
-        add(code, county, isoDay(line.slice(79, 87)), percent(line.slice(95, 100)), percent(line.slice(100, 105)), line[105], isoDay(line.slice(87, 95)));
+        const grocery = (from: string | null, high: number | null, low: number | null, flag: string, to?: string | null) => {
+          if (!from || (to && to < GROCERY_FROM)) return;
+          add(key, county, from < GROCERY_FROM ? GROCERY_FROM : from, high, low, flag, to);
+        };
+        grocery(isoDay(line.slice(60, 68)), percent(line.slice(68, 73)), percent(line.slice(73, 78)), line[78]);
+        grocery(isoDay(line.slice(79, 87)), percent(line.slice(95, 100)), percent(line.slice(100, 105)), line[105], isoDay(line.slice(87, 95)));
       }
-    }
+
+    // Fields by IDOR's location and address file guides: the current rate's
+    // day, then the receipts rates (general high, drug and medical high,
+    // general low, drug and medical low) and their override flag; the prior
+    // rate's days and the same five fields, `priorAt` characters on.
+    const local = (field: string) => {
+      const rate = percent(field);
+      return rate === null || rate < STATE_MEDICINE ? null : Math.round((rate - STATE_MEDICINE) * 1e6) / 1e6;
+    };
+    const medicine = (key: Key, county: string, line: string, at: number, priorAt: number) => {
+      add(key, county, isoDay(line.slice(at, at + 8)), local(line.slice(at + 13, at + 18)), local(line.slice(at + 23, at + 28)), line[at + 28]);
+      const p = at + priorAt;
+      add(key, county, isoDay(line.slice(p, p + 8)), local(line.slice(p + 21, p + 26)), local(line.slice(p + 31, p + 36)), line[p + 36], isoDay(line.slice(p + 8, p + 16)));
+    };
+    const editions = ["current", "prior", "prior-010126"];
+    const locations = await editionsOf("ordmache", editions);
+    sources.set("medicine", `IL IDOR ordmache + ordmacha (${locations.map((l) => l.edition).join(", ")})`);
+    for (const { lines } of locations)
+      for (const line of lines) {
+        const code = locationCode(line.slice(0, 10));
+        // A location with listed addresses has its rates in the address file.
+        if (code && line.length >= 150 && line[60] !== "Y") medicine({ class: "medicine", type: "x", code }, line.slice(35, 60).trim(), line, 61, 71);
+      }
+    for (const { lines } of await editionsOf("ordmacha", editions))
+      for (const line of lines) {
+        const code = locationCode(line.slice(0, 10));
+        if (!code || line.length < 148) continue;
+        const address = line.slice(63, 98).trim();
+        const street = address ? parseStreet(address) : null;
+        if (address && !street) continue;
+        const key: Key = street ? { class: "medicine", type: "addr", code: `${code}|${street.house ?? street.houseText}|${street.streetKey}` } : { class: "medicine", type: "x", code };
+        medicine(key, line.slice(38, 63).trim(), line, 98, 50);
+      }
+
     const rows: ClassRateRow[] = [];
-    const source = `IL IDOR grocerymache (${read.join(", ")})`;
-    for (const [code, list] of periods) {
+    for (const { key, list } of periods.values()) {
       const sorted = [...list.values()].sort((a, b) => a.from.localeCompare(b.from));
+      const field = key.class === "grocery" ? "Receipts Grocery" : "Receipts Drug & Medical";
       sorted.forEach((p, i) => {
         const next = sorted[i + 1]?.from;
         const end = p.to ?? "9999-12-31";
         const endsOn = next && next <= end ? shiftDay(next, -1) : end;
         for (const r of p.rates)
-          rows.push({ type: "x", code, class: "grocery", rate: r.rate, startsOn: p.from, endsOn, ...(r.when ? { appliesWhen: r.when } : {}), source: `${source}, Receipts Grocery ${r.when === MED_CASES.low ? "Low" : "High"}-Rate` });
+          rows.push({ type: key.type, code: key.code, class: key.class, rate: r.rate, startsOn: p.from, endsOn, ...(r.when ? { appliesWhen: r.when } : {}), source: `${sources.get(key.class)}, ${field} ${r.when === MED_CASES.low ? "Low" : "High"}-Rate` });
       });
     }
-    return { rows, file: source };
+    return { rows, file: [...sources.values()].join("; ") };
   },
 };
 

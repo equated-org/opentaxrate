@@ -19,14 +19,16 @@
  * to pick. Rates add up: state, then county, city and each special district
  * on the date asked.
  */
+import { alias } from "drizzle-orm/pg-core";
 import { and, eq, gte, inArray, lte, sql } from "drizzle-orm";
 import { db } from "../db/client.js";
 import {
-  taxJurisdictionSets,
+  taxSets,
   salesTaxDataReleases,
   taxRates,
-  rateBoundaries,
-  taxStreetRanges,
+  geoAreas,
+  rateArea,
+  addressRanges,
 } from "../db/schema.js";
 import { parseStreet } from "../address.js";
 import { RateError } from "../errors.js";
@@ -304,13 +306,13 @@ export async function sstRateAt(input: Lookup, date: string): Promise<SstRate> {
   // the Streamlined files rank them, where the ZIP's other areas add only
   // special districts: a district is the streets listed for it (Teton
   // County's resort districts, around a 7% default), but a city or county
-  // levies on every street in it, and a default without one (West
+  // charges on every street in it, and a default without one (West
   // Virginia's state-only rows) is a fallback, not the street's rate. A
   // listed street whose house isn't listed doesn't take it either.
   if (inZip.length > 1 && cityNamed) {
     const byDefault = await zipDefaultAreas(input.state, zip5, date);
     const rated = byDefault.length === 1 ? await rateAreas(input.state, fips, inZip, date).catch(() => []) : [];
-    const levies = (a: (typeof rated)[number]) =>
+    const charges = (a: (typeof rated)[number]) =>
       // By the publisher's type: a place filed as a district (WY's 69) is one.
       a.parts.filter((p) => /^0[01]:/.test(p.code)).map((p) => p.code).sort().join();
     const base = rated.find((a) => a.areaId === byDefault[0]);
@@ -318,7 +320,7 @@ export async function sstRateAt(input: Lookup, date: string): Promise<SstRate> {
     // code, so it can't show that only districts set it apart.
     const wholeCode = rated.some((a) => a.parts.some((p) => p.code.startsWith(`${WHOLE_CODE_TYPE}:`)));
     const districtsApart =
-      !!base && !wholeCode && rated.length === inZip.length && rated.every((a) => levies(a) === levies(base));
+      !!base && !wholeCode && rated.length === inZip.length && rated.every((a) => charges(a) === charges(base));
     if (districtsApart && !(await listedInZip({ ...input, zip5, date }))) {
       notes.push(`street not in ZIP ${zip5}'s file; the ZIP's default`);
       const answered = await answer(byDefault, "zip5");
@@ -406,7 +408,7 @@ function unresolved(state: string, date: string, file: string) {
 
 /** The candidate areas whose county and city (or town) hold the point. An
  *  area with no city fits a point outside every candidate city, since the
- *  files leave out cities that levy nothing. */
+ *  files leave out cities that charge nothing. */
 async function mapAreas(
   state: string,
   areaIds: number[],
@@ -416,8 +418,8 @@ async function mapAreas(
 ): Promise<number[] | "near_edge"> {
   const areas = await db
     .select()
-    .from(taxJurisdictionSets)
-    .where(inArray(taxJurisdictionSets.id, areaIds));
+    .from(taxSets)
+    .where(inArray(taxSets.id, areaIds));
   const candidatePlaces = [
     ...new Set(areas.map((a) => a.place).filter((p): p is string => !!p)),
   ];
@@ -428,13 +430,14 @@ async function mapAreas(
   let unoutlined = new Set<string>();
   if (candidatePlaces.length) {
     const outlined = await db
-      .selectDistinct({ fips: rateBoundaries.fips })
-      .from(rateBoundaries)
+      .selectDistinct({ fips: geoAreas.region })
+      .from(geoAreas)
       .where(
         and(
-          eq(rateBoundaries.state, state),
-          inArray(rateBoundaries.kind, ["place", "cousub"]),
-          inArray(rateBoundaries.fips, candidatePlaces),
+          rateArea,
+          eq(geoAreas.state, state),
+          inArray(geoAreas.kind, ["place", "cousub"]),
+          inArray(geoAreas.region, candidatePlaces),
         ),
       );
     const have = new Set(outlined.map((o) => o.fips));
@@ -481,7 +484,7 @@ async function mapAreas(
 
 const NOT_DISTRICTS = ["00", "01", "45"];
 /** Each area's combined rate on `date`, with its parts. A jurisdiction with
- *  no rate on the date levies none. Some states file a place or district
+ *  no rate on the date charges none. Some states file a place or district
  *  under a different type in the two files, so a code not found under its
  *  own type is looked up among the district types. */
 export async function rateAreas(
@@ -492,20 +495,32 @@ export async function rateAreas(
 ) {
   const areas = await db
     .select()
-    .from(taxJurisdictionSets)
-    .where(inArray(taxJurisdictionSets.id, areaIds));
+    .from(taxSets)
+    .where(inArray(taxSets.id, areaIds));
   const codes = new Set([fips]);
   for (const a of areas) {
     if (a.county) codes.add(a.county);
     if (a.place) codes.add(a.place);
     for (const d of districtsOf(a.districts)) codes.add(d.code);
   }
+  // Pair the exact source span. Where general spans overlap, a later
+  // blank food schedule must not inherit an older span's percentage.
+  const food = alias(taxRates, "food");
   const rateRows = await db
-    .select()
+    .select({
+      type: taxRates.type, code: taxRates.code, rate: taxRates.rate,
+      rateInterstate: taxRates.rateInterstate,
+      foodDrugRate: food.rate, foodDrugRateInterstate: food.rateInterstate,
+    })
     .from(taxRates)
+    .leftJoin(food, and(
+      eq(food.state, taxRates.state), eq(food.type, taxRates.type), eq(food.code, taxRates.code),
+      eq(food.class, "sst_food_drug"), eq(food.appliesWhen, ""),
+      eq(food.startsOn, taxRates.startsOn), eq(food.endsOn, taxRates.endsOn),
+    ))
     .where(
       and(
-        eq(taxRates.state, state),
+        eq(taxRates.state, state), eq(taxRates.class, "general"),
         inArray(taxRates.code, [...codes]),
         lte(taxRates.startsOn, date),
         gte(taxRates.endsOn, date),
@@ -578,7 +593,10 @@ export async function rateAreas(
   });
 }
 
-function byTypeOf(row: typeof taxRates.$inferSelect): RatesByType {
+function byTypeOf(row: {
+  rate: string; rateInterstate: string | null;
+  foodDrugRate: string | null; foodDrugRateInterstate: string | null;
+}): RatesByType {
   const optional = (r: string | null) => (r === null ? null : Number(r));
   return {
     general: Number(row.rate),
@@ -640,15 +658,15 @@ async function refusal(
 async function citiesOf(state: string, areaIds: number[]) {
   const rows = await db
     .selectDistinct({
-      areaId: taxStreetRanges.areaId,
-      city: taxStreetRanges.city,
+      areaId: addressRanges.areaId,
+      city: addressRanges.city,
     })
-    .from(taxStreetRanges)
+    .from(addressRanges)
     .where(
       and(
-        eq(taxStreetRanges.state, state),
-        inArray(taxStreetRanges.areaId, areaIds),
-        sql`${taxStreetRanges.city} <> ''`,
+        eq(addressRanges.state, state),
+        inArray(addressRanges.areaId, areaIds),
+        sql`${addressRanges.city} <> ''`,
       ),
     )
     .limit(50);
@@ -681,7 +699,7 @@ async function rangeAt(
 ): Promise<{ trace: NonNullable<Trace["range"]>; zip4: string | null } | undefined> {
   const street = parseStreet(line);
   if (!street || street.house === null || !areaIds.length) return undefined;
-  const r = taxStreetRanges;
+  const r = addressRanges;
   const [row] = await db
     .select()
     .from(r)

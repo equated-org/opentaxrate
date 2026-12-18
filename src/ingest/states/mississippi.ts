@@ -1,7 +1,7 @@
 /**
  * Mississippi: 7% state, plus the two city taxes the Department of Revenue
  * lists on general retail sales: Jackson's 1% special infrastructure tax and
- * Tupelo's 0.25% water procurement tax. Every other local levy is on
+ * Tupelo's 0.25% water procurement tax. Every other local tax is on
  * hotels or restaurants only. Jackson's tax follows where the seller is,
  * not the buyer, which is the caller's to apply.
  */

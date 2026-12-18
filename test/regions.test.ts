@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { inArray, sql } from "drizzle-orm";
 import { client, db } from "../src/db/client.js";
-import { taxSourceSnapshots } from "../src/db/schema.js";
+import { sourceSnapshots } from "../src/db/schema.js";
 import { loadEvidence } from "../src/ingest/supplemental.js";
 import { REGION_SOURCES, regionMatch, regionSource, regionsAt } from "../src/regions.js";
 import { SUPPLEMENTAL_POLYGONS } from "../src/ingest/supplemental-sources.js";
@@ -27,7 +27,7 @@ beforeAll(async () => {
   await fixture("tn-cbid-2027", {}, { Name: "2027 district" });
 });
 afterAll(async () => {
-  if (snapshots.length) await db.delete(taxSourceSnapshots).where(inArray(taxSourceSnapshots.id, snapshots));
+  if (snapshots.length) await db.delete(sourceSnapshots).where(inArray(sourceSnapshots.id, snapshots));
   await client.end();
 });
 

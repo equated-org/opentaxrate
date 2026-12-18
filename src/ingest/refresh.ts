@@ -17,13 +17,15 @@
  */
 import { and, eq, sql } from "drizzle-orm";
 import { db } from "../db/client.js";
-import { salesTaxDataReleases, rateBoundaries, zipAreas, zipStreetNames } from "../db/schema.js";
+import { salesTaxDataReleases, geoAreas, rateArea, zipAreas, zipStreetNames } from "../db/schema.js";
 import { latestSstFiles, latestTigerAddressFiles, latestTigerFiles, sstFileLines, ZIP_AREA_FILE, zipAreaFile } from "./downloads.js";
 import { loadZipAreas, statesWithoutZipAreas } from "./zip-areas.js";
 import { loadStreetNames } from "./street-names.js";
 import { GEO_STATES } from "./states/index.js";
 import { refreshClassRates } from "./class-rates.js";
 import { loadGeoState, loadSstState, loadTigerShapes } from "./load.js";
+import { loadRoadRanges } from "./road-range-corrections.js";
+import { pointRangeEdition } from "./point-range-overrides.js";
 import { fetchRangePolygons, loadRangePolygons } from "./range-polygons.js";
 import { RANGE_POLYGON_SOURCES, type RangePolygonState } from "../range-polygon-sources.js";
 import { missouriFiles } from "./missouri.js";
@@ -58,17 +60,22 @@ export async function refreshAddressRates({ states = [], dir, force = false, log
       log(`${state}: missing its ${rates ? "boundary" : "rate"} file`);
       continue;
     }
-    if (!force && loaded.get(`${state}:rates`) === rates.name && loaded.get(`${state}:boundaries`) === boundaries.name) {
-      log(`${state}: ${rates.name} + ${boundaries.name} already loaded`);
+    const roads = await loadRoadRanges(state, dir);
+    const points = pointRangeEdition(state);
+    const boundaryName = [boundaries.name, roads?.source, points?.name].filter(Boolean).join(" + ");
+    if (!force && loaded.get(`${state}:rates`) === rates.name && loaded.get(`${state}:boundaries`) === boundaryName) {
+      log(`${state}: ${rates.name} + ${boundaryName} already loaded`);
       continue;
     }
     const started = Date.now();
     const counts = await loadSstState({
       state,
       rates: { name: rates.name, lines: sstFileLines(rates) },
-      boundaries: { name: boundaries.name, lines: sstFileLines(boundaries) },
+      boundaries: { name: boundaryName, lines: sstFileLines(boundaries) },
+      roadRanges: roads?.ranges,
+      pointRanges: points,
     });
-    log(`${state}: ${rates.name} + ${boundaries.name} → ${ranges(counts)} in ${seconds(started)}`);
+    log(`${state}: ${rates.name} + ${boundaryName} → ${ranges(counts)} in ${seconds(started)}`);
   }
 
   if (wanted("MO")) {
@@ -81,7 +88,7 @@ export async function refreshAddressRates({ states = [], dir, force = false, log
     if (!wanted(geo.state)) continue;
     const started = Date.now();
     const data = await geo.fetch(dir);
-    const counts = await loadGeoState(geo.state, data);
+    const counts = await loadGeoState(geo.state, data, geo.rateKind);
     const from = [data.files.rates, data.files.boundaries].filter(Boolean).join(" + ");
     log(`${geo.state}: ${from} → ${counts.rates} rates, ${counts.jurisdictions} jurisdictions, ${counts.shapes} outlines in ${seconds(started)}`);
   }
@@ -94,10 +101,11 @@ export async function refreshAddressRates({ states = [], dir, force = false, log
   for (const state of Object.keys(RANGE_POLYGON_SOURCES) as RangePolygonState[]) {
     if (!wanted(state)) continue;
     const source = RANGE_POLYGON_SOURCES[state];
-    const existing = await db.select({ file: rateBoundaries.file }).from(rateBoundaries)
+    const existing = await db.select({ file: geoAreas.source }).from(geoAreas)
       .where(and(
-        eq(rateBoundaries.state, state),
-        eq(rateBoundaries.file, source.file),
+        rateArea,
+        eq(geoAreas.state, state),
+        eq(geoAreas.source, source.file),
       )).limit(1);
     if (!force && existing.length) {
       log(`${state}: ${source.file} already loaded`);
@@ -131,7 +139,7 @@ export async function refreshAddressRates({ states = [], dir, force = false, log
 
   const shapeStates = [...Object.keys(RANGE_FIPS), ...GEO_STATES.map((g) => g.state)].filter(wanted);
   const loadedShapes = new Set(
-    (await db.selectDistinct({ state: rateBoundaries.state, file: rateBoundaries.file }).from(rateBoundaries)).map(
+    (await db.selectDistinct({ state: geoAreas.state, file: geoAreas.source }).from(geoAreas).where(rateArea)).map(
       (r) => `${r.state}:${r.file}`,
     ),
   );
@@ -151,7 +159,7 @@ export async function refreshAddressRates({ states = [], dir, force = false, log
   // kept depends on the counties loaded, so not until all of them are.
   const geoStates = GEO_STATES.map((g) => g.state);
   const counties = new Set(
-    (await db.selectDistinct({ state: rateBoundaries.state }).from(rateBoundaries).where(eq(rateBoundaries.kind, "county"))).map((r) => r.state),
+    (await db.selectDistinct({ state: geoAreas.state }).from(geoAreas).where(and(rateArea, eq(geoAreas.kind, "county")))).map((r) => r.state),
   );
   const missing = geoStates.filter((s) => !counties.has(s));
   const [zipLoaded] = await db.select({ file: zipAreas.file }).from(zipAreas).limit(1);

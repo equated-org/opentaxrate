@@ -43,7 +43,7 @@ export async function ingestBoundaries(year: string, offline: boolean) {
     const records = readDbf(zip[name + ".dbf"]);
     const rows = records.map((r, i) => ({ r, i })).filter(({ r }) => states.has(r.STATEFP));
     if (!rows.length || (id === "us" && new Set(rows.map((x) => x.r.STATEFP)).size !== states.size)) throw Error("Incomplete " + name);
-    const [held] = await db.execute<{ n: number }>(sql`select count(*)::int n from geo_boundaries
+    const [held] = await db.execute<{ n: number }>(sql`select count(*)::int n from geo_areas
       where purpose='reference' and source=${source} and sha256=${digest} and starts_on=${day}`);
     if (held.n === rows.length) {
       total += held.n;
@@ -55,10 +55,10 @@ export async function ingestBoundaries(year: string, offline: boolean) {
       // A file is a complete edition of one layer within its footprint.
       const prefix = "census:" + kind + ":%";
       const scope = sql`purpose='reference' and region like ${prefix} and ${id === "us" ? sql`true` : sql`state=${states.get(id)}`}`;
-      const future = await tx.execute(sql`select 1 from geo_boundaries where ${scope} and starts_on>${day} limit 1`);
+      const future = await tx.execute(sql`select 1 from geo_areas where ${scope} and starts_on>${day} limit 1`);
       if (future.length) throw Error("Load editions in chronological order: " + name);
-      await tx.execute(sql`delete from geo_boundaries where ${scope} and starts_on=${day}`);
-      await tx.execute(sql`update geo_boundaries set ends_on=${day}::date-1
+      await tx.execute(sql`delete from geo_areas where ${scope} and starts_on=${day}`);
+      await tx.execute(sql`update geo_areas set ends_on=${day}::date-1
         where ${scope} and starts_on<${day} and ends_on>=${day}`);
       for (let at = 0; at < rows.length; at += 25) {
         const values = rows.slice(at, at + 25).map(({ r, i }) => {
@@ -70,10 +70,10 @@ export async function ingestBoundaries(year: string, offline: boolean) {
           return sql`('reference',${"census:" + kind + ":" + r.GEOID},${states.get(r.STATEFP)},${kind},${r.NAMELSAD || r.NAME},
             ${day},${source},${digest},${attrs}::jsonb,st_multi(st_buildarea(st_setsrid(st_geomfromgeojson(${lines}),4326))))`;
         });
-        await tx.execute(sql`insert into geo_boundaries(purpose,region,state,kind,name,starts_on,source,sha256,attributes,geom)
+        await tx.execute(sql`insert into geo_areas(purpose,region,state,kind,name,starts_on,source,sha256,attributes,geom)
           values ${sql.join(values, sql`,`)}`);
       }
-      const invalid = await tx.execute(sql`select region from geo_boundaries where purpose='reference' and source=${source} and not st_isvalid(geom) limit 1`);
+      const invalid = await tx.execute(sql`select region from geo_areas where purpose='reference' and source=${source} and not st_isvalid(geom) limit 1`);
       if (invalid.length) throw Error("Invalid boundary " + invalid[0].region);
     });
     total += rows.length;
@@ -93,6 +93,7 @@ export const boundaryFile = z.object({
       z.object({
         type: z.literal("Feature"),
         properties: z.object({
+          uncertaintyMetres: z.number().finite().nonnegative().optional(),
           id: z.string().regex(/^custom:[A-Za-z0-9:_-]+$/),
           state: z.string().refine((s) => Object.hasOwn(STATE_FIPS, s)),
           name: z.string().min(1),
@@ -117,13 +118,14 @@ export async function ingestDistricts(file: string) {
   if (editions.size !== features.length) throw Error("Duplicate district edition in " + file);
   await db.transaction(async (tx) => {
     for (const { properties: p, geometry } of features) {
+      const attrs = p.uncertaintyMetres === undefined ? {} : { uncertaintyMetres: p.uncertaintyMetres };
       const rows = await tx.execute(sql`
-        insert into geo_boundaries(purpose,region,state,kind,name,starts_on,ends_on,source,sha256,attributes,geom)
-        select 'reference',${p.id},${p.state},'district',${p.name},${p.startsOn}::date,${p.endsOn}::date,${p.source},${sha},'{}'::jsonb,g
+        insert into geo_areas(purpose,region,state,kind,name,starts_on,ends_on,source,sha256,attributes,geom)
+        select 'reference',${p.id},${p.state},'district',${p.name},${p.startsOn}::date,${p.endsOn}::date,${p.source},${sha},${JSON.stringify(attrs)}::jsonb,g
         from (select st_multi(st_setsrid(st_geomfromgeojson(${JSON.stringify(geometry)}),4326)) g) f
         where st_isvalid(g)
         on conflict (region,starts_on) where purpose='reference' do update set sha256=excluded.sha256
-        where geo_boundaries.sha256=excluded.sha256 returning region`);
+        where geo_areas.sha256=excluded.sha256 returning region`);
       if (!rows.length) throw Error("Invalid or conflicting district edition " + p.id);
     }
   });

@@ -1,0 +1,10 @@
+{
+  "sst_food_drug": "Streamlined food and drug schedule for byType only. It does not establish product eligibility.",
+  "restaurant": "Food and drink sold by a restaurant or bar.",
+  "grocery": "Food for home consumption.",
+  "medicine": "Qualifying drugs and medical appliances.",
+  "vending": "Sales through vending machines.",
+  "amusement": "Amusements and entertainment.",
+  "vehicle_rental": "Rental of motor vehicles.",
+  "lodging": "Short-term lodging."
+}

@@ -15,6 +15,9 @@ import {
 import type { SourcedPoint } from "../../geocoding/types.js";
 
 /** Runtime-only tables: refresh never reads or replaces these rows. */
+
+// Answers: Where did this provider place this address?
+// Key: (address_key, provider).
 export const geocodeResults = pgTable("geocode_results", {
   addressKey: text("address_key").notNull(),
   provider: text("provider").notNull(),
@@ -23,6 +26,8 @@ export const geocodeResults = pgTable("geocode_results", {
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
 }, t => [primaryKey({ columns: [t.addressKey, t.provider] }), index("idx_geocode_results_expiry").on(t.expiresAt)]);
 
+// Answers: How many calls did this provider take on this day?
+// Key: (provider, day).
 export const geocoderUsage = pgTable("geocoder_usage", {
   provider: text("provider").notNull(),
   day: date("day").notNull(),
@@ -30,6 +35,8 @@ export const geocoderUsage = pgTable("geocoder_usage", {
   nextCallAt: timestamp("next_call_at", { withTimezone: true }).notNull(),
 }, t => [primaryKey({ columns: [t.provider, t.day] })]);
 
+// Answers: What did this key look up, and what was it charged?
+// Key: id.
 /**
  * Every lookup made with a key: one table that is the caller's history (the
  * dashboard), their answer cache (a repeat within a day is answered from
@@ -63,6 +70,8 @@ export const apiRequests = pgTable("api_requests", {
   index("idx_api_requests_at").on(t.at),
 ]);
 
+// Answers: What credit was added to this account, and why?
+// Key: id; unique stripe_id.
 /** Credit added to an account: the trial, a Stripe purchase, a refund
  *  (negative), or a correction. A purchase's Stripe session id is unique, so
  *  a webhook sent twice credits once. */

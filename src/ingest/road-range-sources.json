@@ -1,0 +1,17 @@
+[
+  {
+    "state": "VT",
+    "url": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Emergency_RoadCenterLine_line_SP_v1_VIEW/FeatureServer/0",
+    "authority": "https://vcgi.vermont.gov/data-release/new-e911-address-point-data-available-old-esites-layer-be-retired-september-8",
+    "taxScope": "https://tax.vermont.gov/business/local-option-tax",
+    "id": "OBJECTID",
+    "street": "PRIMARYNAME",
+    "town": "VCGI_TWNNM",
+    "geoid": "VCGI_TGID",
+    "updated": "DateUpdate",
+    "sides": [
+      { "low": "FromAddr_L", "high": "ToAddr_L", "parity": "Parity_L", "town": "IncMuni_L", "zip": "PostCode_L" },
+      { "low": "FromAddr_R", "high": "ToAddr_R", "parity": "Parity_R", "town": "IncMuni_R", "zip": "PostCode_R" }
+    ]
+  }
+]

@@ -4,7 +4,7 @@ import type { Table } from "../src/ingest/states/tables.js";
 import { florida } from "../src/ingest/states/florida.js";
 import { idaho } from "../src/ingest/states/idaho.js";
 import { resortRates } from "../src/ingest/states/montana.js";
-import { ensureStateRate } from "../src/ingest/states/ttr.js";
+import { ensureStateRate, recordPlaceStates, sourceOwnerIsForeign } from "../src/ingest/states/ttr.js";
 import { statewideRate } from "../src/rates/statewide.js";
 import { ruleSet, taxabilityOf, type Rule } from "../src/taxability/index.js";
 import { readRuleFiles } from "../src/taxability/rules/index.js";
@@ -14,7 +14,8 @@ vi.mock("../src/ingest/states/tables.js", () => ({
   stateTable: (_state: string, load: () => Table) => ({ fetch: load }),
 }));
 
-const rules = ruleSet(readRuleFiles().rules as Rule[]);
+const { rules: rows, separate } = readRuleFiles();
+const rules = ruleSet(rows as Rule[], separate);
 const on = (table: Table, date: string) =>
   table.locals.filter((r) => r.from <= date && (!r.to || r.to >= date));
 const resort = (code: string, date: string) =>
@@ -46,7 +47,7 @@ describe("dated state and local rates", () => {
       { kind: "state", code: "45:16", rate: 0.06 },
       { kind: "city", code, rate: 0.01 },
     ] }, "food.grocery", date, rules);
-    expect(groceries("01:13150", "2026-12-31").treatment).toBe("conditional");
+    expect(groceries("01:13150", "2026-12-31")).toMatchObject({ rate: 0.07, treatment: "taxable" });
     expect(groceries("01:13150", "2027-01-01").rate).toBe(0.06);
     expect(groceries("01:other", "2027-01-01").treatment).toBe("conditional");
   });
@@ -62,6 +63,25 @@ describe("dated state and local rates", () => {
     expect(() => ensureStateRate("CO", [{ ...co, rate: 0.029, endsOn: "2026-12-15" }], today)).toThrow(/statewide/);
     expect(() => ensureStateRate("CO", [{ ...co, rate: 0.029 }], today)).not.toThrow();
   });
+
+  it("only identifies a jurisdiction as foreign when every observation names another state", () => {
+    const foreign = new Map<number, boolean>();
+    recordPlaceStates(foreign, [1, 2, 3, 4], ["Neighbour"], "Own");
+    recordPlaceStates(foreign, [2], ["Own"], "Own");
+    recordPlaceStates(foreign, [3], ["Neighbour", "Own"], "Own");
+    recordPlaceStates(foreign, [4, 5], [], "Own");
+    recordPlaceStates(foreign, [1, 2, 3, 4, 5], ["Neighbour"], "Own");
+    expect([...foreign]).toEqual([[1, true], [2, false], [3, false], [4, false], [5, false]]);
+  });
+
+  it("uses researched exclusive ownership only when the publisher's identifiers still agree", () => {
+    const owners = [{ placeId: "12", placeTypeId: "5", name: "A district", states: ["AA", "BB"] }];
+    expect(sourceOwnerIsForeign("CC", "12", "5", "A district", owners)).toBe(true);
+    expect(sourceOwnerIsForeign("AA", "12", "5", "A district", owners)).toBe(false);
+    expect(sourceOwnerIsForeign("CC", "12", "4", "A district", owners)).toBe(false);
+    expect(sourceOwnerIsForeign("CC", "12", "5", "A different district", owners)).toBe(false);
+    expect(sourceOwnerIsForeign("CC", "13", "5", "A district", owners)).toBe(false);
+  });
 });
 
 describe("Montana resort taxes", () => {
@@ -70,7 +90,8 @@ describe("Montana resort taxes", () => {
     expect(resort("WEST_YELLOWSTONE", "2020-01-01")).toMatchObject([{ rate: 0.04 }]);
     const date = "2026-12-16";
     const [row] = resort("WEST_YELLOWSTONE", date);
-    const sale = { state: "MT", parts: [
+    // This seller is in West Yellowstone, outside the separate Columbia Falls tax.
+    const sale = { state: "MT", taxAreas: new Map([["MT:additional:columbia-falls-resort", "outside" as const]]), parts: [
       { kind: "state" as const, code: "45:30", rate: 0 },
       { kind: "district" as const, code: `${row.type}:${row.code}`, rate: row.rate },
     ] };

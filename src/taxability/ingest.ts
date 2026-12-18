@@ -1,28 +1,28 @@
 /**
  * Loads the taxability rules: the reviewed files (artifacts/taxability/rules/*.json, checked by
- * readRuleFiles) into `product_tax_rules`, with every page they cite filed
- * in the raw-source archive (artifacts/raw-sources), so the evidence is backed
- * up and versioned with the rest.
+ * readRuleFiles) into `tax_rules`, and the separate taxes beside
+ * them (areas.json, taxes.json) into `tax_definitions` (kind "additional"), their
+ * areas into `tax_areas` and their rates into `tax_rates` (class
+ * "additional"), with every page they cite filed in the raw-source archive
+ * (artifacts/evidence/raw), so the evidence is backed up and versioned with
+ * the rest.
  *
- * The table is replaced whole, in one transaction, so a load is all or
- * nothing and loading the same files twice leaves the same rows. A cited
+ * The rules and separate taxes are replaced whole, in one transaction, so a
+ * load is all or nothing and loading the same files twice leaves the same
+ * rows. A refresh of the general rates never touches them. A cited
  * page is fetched once, politely, only when the archive holds no copy of
- * it; a page that can't be fetched is reported, never a reason to drop its
- * rule.
+ * it. Missing evidence stops replacement before any database writes.
  */
-import { bindings, installAreaLinks } from "./geography.js";
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { installAreaLinks } from "./geography.js";
 import { db } from "../db/client.js";
-import { taxRates, productTaxRules } from "../db/schema.js";
-import { eq, sql } from "drizzle-orm";
-import { copiesByUrl, downloadedBytes, sourcesRoot } from "../ingest/archive.js";
-import { challenged, evidenceLink, pdfParagraphs, fileName, pageText, politeFetch, quoteOnPage, trustListedIntermediates } from "./fetch.js";
-import { RULES_DIR, parseTaxKey, readRuleFiles, type Citation } from "./rules/index.js";
+import { taxRates, taxRules, taxDefinitions } from "../db/schema.js";
+import { and, eq, sql } from "drizzle-orm";
+import { copiesByUrl, downloadedBytes } from "../ingest/archive.js";
+import { challenged, fileName, pageText, politeFetch, trustListedIntermediates } from "./fetch.js";
+import { fileRate, lostRates, parseTaxKey, perOf, rateCitation, readRuleFiles, type Citation } from "./rules/index.js";
 import { SELF_COLLECTED } from "./self-collected.js";
-import { pageOf } from "../pdf-text.js";
-import { documentText, findMark, hasTextView, markLink, pinnedCopy } from "../evidence-text.js";
-import { typeOf } from "../evidence.js";
+import { pinCitation, updateEvidenceTexts } from "../evidence-text.js";
+import { buildCatalog } from "../evidence.js";
 
 /** Files every cited page in the archive, fetching one only when the
  *  archive has none. Returns the URLs that couldn't be filed. */
@@ -64,59 +64,61 @@ export async function archiveEvidence(urls: string[], options: { fetch?: boolean
   return missing;
 }
 
-/** Each citation with the archived copy that shows its quote: the newest
- *  copy of the page whose text has the sentence (an older edition for an
- *  older rule), else the newest copy; none when the page isn't archived.
- *  Its link opens the copy's text view at the quote's mark (#q-…, made from
- *  the same text by src/evidence-text.ts); a text fragment only when the
- *  copy has no text view that holds the quote. */
-function pinned(citations: Citation[], copies: ReturnType<typeof copiesByUrl>, textOf: (file: string) => string | null): Citation[] {
-  return citations.map((c) => {
-    const copy = pinnedCopy(copies.get(c.url) ?? [], c.quote, textOf);
-    if (!copy) return c;
-    const file = path.join(sourcesRoot(), copy.file);
-    // The copy's text as the archive shows it, typed as the catalog types it:
-    // an HTML page's, a PDF's or a Word document's (nothing else has a text view).
-    const type = typeOf(copy.file, readFileSync(file).subarray(0, 512));
-    const text = hasTextView(type) ? documentText(copy.sha256, file, type) : null;
-    const mark = text && c.quote && !text.scanned ? findMark(text.pages, c.quote) : null;
-    // A PDF's page with the quote, for linking into the PDF itself.
-    const page = text && text.kind === undefined && mark ? mark.page : 0;
-    if (mark) return { ...c, archived: markLink(copy.sha256, c.quote!), sha256: copy.sha256, ...(page > 0 ? { page } : {}) };
-    // No mark: a text fragment, a quote outside one of a PDF's paragraphs
-    // linking to its opening words only (a browser won't match across them).
-    const inOneParagraph = !text || text.kind === "html" || text.kind === "text" || !c.quote || text.pages.some((pg) => pdfParagraphs(pg).some((para) => quoteOnPage(para, c.quote!)));
-    const pdfPage = text && text.kind === undefined && c.quote ? pageOf(text.pages, c.quote, quoteOnPage) : 0;
-    return { ...c, archived: evidenceLink(copy.sha256, c.quote, { startOnly: !inOneParagraph }), sha256: copy.sha256, ...(pdfPage > 0 ? { page: pdfPage } : {}) };
-  });
-}
-
-/** Replaces `product_tax_rules` with the rules in `dir`. */
+/** Replaces `tax_rules` and the separate taxes with the files in `dir`. */
 export async function loadTaxabilityRules(options: { dir?: string; fetch?: boolean } = {}) {
-  const { rules, files } = readRuleFiles(options.dir);
+  const policy = readRuleFiles(options.dir);
+  const { rules, files, separate, areas, entries } = policy;
   if (!rules.length) throw Error("Empty policy package");
-  const taxes = new Set(rules.filter((r) => parseTaxKey(r.tax)?.scope === "additional").map((r) => r.tax));
-  const areas = taxes.size ? bindings.parse(JSON.parse(readFileSync(path.join(options.dir ?? RULES_DIR, "areas.json"), "utf8"))) : [];
-  const mapped = new Set(areas.flatMap((a) => a.taxes));
-  if (mapped.size !== taxes.size || [...taxes].some((t) => !mapped.has(t))) throw Error("Area mappings and additional taxes disagree");
-  const missing = await archiveEvidence(rules.flatMap((r) => r.citations.map((c) => c.url)), { fetch: options.fetch });
-  // Read once per file: many rules cite one page.
-  const copies = copiesByUrl();
-  const texts = new Map<string, string | null>();
-  const textOf = (file: string) => {
-    if (!texts.has(file)) texts.set(file, pageText(new Uint8Array(readFileSync(path.join(sourcesRoot(), file)))));
-    return texts.get(file)!;
+  const rates = entries.flatMap((e) => e.rates.map((r) => ({ tax: e.tax, ...r })));
+  const missing = await archiveEvidence([...rules.flatMap((r) => r.citations.map((c) => c.url)), ...rates.map((r) => r.source.url)], { fetch: options.fetch });
+  // Build links from the same marks used by the viewer and archive audit.
+  const { catalog, files: paths } = await buildCatalog(policy);
+  const { texts } = updateEvidenceTexts(catalog, paths);
+  const unresolved = new Set<string>();
+  const pin = (c: Citation) => {
+    const ref = pinCitation(c, catalog, texts);
+    if (!ref.archived) unresolved.add(`${c.url} — ${c.quote?.slice(0, 100) ?? "missing copy"}`);
+    return ref;
   };
+  const priced = rates.map(r => ({ ...r, evidence: `taxes.json ${JSON.stringify(pin(rateCitation(r.tax, r)))}` }));
+  const cited = rules.map(r => ({ ...r, citations: r.citations.map(pin) }));
+  if (unresolved.size) {
+    const errors = [...missing.map(m => `${m.url} (${m.reason})`), ...unresolved];
+    throw Error(`Cannot link ${unresolved.size} citations to the evidence archive. No rules changed.\n${errors.join("\n")}`);
+  }
   await db.transaction(async (tx) => {
-    const previous = await tx.selectDistinct({ file: productTaxRules.file }).from(productTaxRules);
+    const previous = await tx.selectDistinct({ file: taxRules.file }).from(taxRules);
     for (const row of previous) if (!files.some((f) => f.file === row.file)) throw Error("Missing policy file " + row.file);
+    // A tax still mapped keeps a rate it has now: a package whose taxes.json
+    // lost a tax's rates is partial, not a change to apply.
+    const before = await tx.selectDistinct({ state: taxRates.state, code: taxRates.code }).from(taxRates)
+      .where(and(eq(taxRates.class, "additional"), eq(taxRates.type, "additional")));
+    const dropped = lostRates(before.map((r) => `${r.state}:additional:${r.code}`), separate);
+    if (dropped.length) throw Error(`taxes.json has no rate for ${dropped.length} mapped taxes that have rates now (${dropped.slice(0, 5).join(", ")}${dropped.length > 5 ? ", ..." : ""}): remove the tax from areas.json, or restore its rates`);
     const version = areas.length ? await installAreaLinks(areas, tx) : null;
-    await tx.delete(productTaxRules);
+    await tx.delete(taxDefinitions).where(eq(taxDefinitions.type, "additional"));
+    const registry = Array.from(separate, ([tax, t]) => ({
+      // The whole rest of the key is the code, colons and all.
+      state: tax.slice(0, 2), type: "additional", code: tax.slice("XX:additional:".length),
+      kind: "additional" as const, scopes: t.scopes, file: "areas.json",
+    }));
+    for (let i = 0; i < registry.length; i += 500)
+      await tx.insert(taxDefinitions).values(registry.slice(i, i + 500));
+    await tx.delete(taxRates).where(eq(taxRates.class, "additional"));
+    for (let i = 0; i < rates.length; i += 500)
+      await tx.insert(taxRates).values(
+        priced.slice(i, i + 500).map((r) => ({
+          state: r.tax.slice(0, 2), type: "additional", code: r.tax.slice("XX:additional:".length), class: "additional",
+          // A fixed amount is its dollars, marked "per <unit>" (storedRate).
+          rate: String(r.amount ?? r.rate), appliesWhen: perOf(fileRate(r)), startsOn: r.from, endsOn: r.to ?? "9999-12-31", source: r.evidence,
+        })),
+      );
+    await tx.delete(taxRules);
     for (let i = 0; i < rules.length; i += 500)
-      await tx.insert(productTaxRules).values(
-        rules.slice(i, i + 500).map((r) => ({
+      await tx.insert(taxRules).values(
+        cited.slice(i, i + 500).map((r) => ({
           tax: r.tax,
-          areaVersion: taxes.has(r.tax) ? version : null,
+          areaVersion: parseTaxKey(r.tax)?.scope === "additional" ? version : null,
           code: r.code,
           startsOn: r.from,
           endsOn: r.to ?? "9999-12-31",
@@ -128,18 +130,14 @@ export async function loadTaxabilityRules(options: { dir?: string; fetch?: boole
           follows: r.follows ?? null,
           summary: r.summary,
           conditions: r.conditions,
-          citations: pinned(r.citations, copies, textOf),
+          citations: r.citations,
           notes: r.notes ?? null,
           file: r.file,
         })),
       );
   });
   for (const f of files) console.log(`${f.file.padEnd(18)} ${String(f.rules).padStart(4)} rules  sha256 ${f.sha256.slice(0, 12)}`);
-  console.log(`Loaded ${rules.length} taxability rules from ${files.length} files.`);
-  if (missing.length) {
-    console.warn(`${missing.length} cited pages aren't in the archive:`);
-    for (const m of missing) console.warn(`  ${m.url}  (${m.reason})`);
-  }
+  console.log(`Loaded ${rules.length} taxability rules from ${files.length} files; ${separate.size} separate taxes, ${rates.length} of their rates.`);
   for (const unknown of await unknownParts(rules.map((r) => r.tax))) console.warn(`A rule is keyed to part ${unknown}, which this database's rates don't have: check the part's code.`);
   const listed = Object.entries(SELF_COLLECTED).flatMap(([state, list]) => Object.keys(list.parts).map((code) => `${state}:local:${code}`));
   for (const unknown of await unknownParts(listed)) console.warn(`The self-collected list (self-collected.ts) names part ${unknown}, which this database's rates don't have.`);
@@ -161,7 +159,7 @@ async function unknownParts(taxes: string[]): Promise<string[]> {
     const [row] = await db
       .select({ any: sql<number>`count(*)::int`, part: sql<number>`count(*) filter (where ${taxRates.type} = ${type} and ${taxRates.code} = ${code})::int` })
       .from(taxRates)
-      .where(eq(taxRates.state, state));
+      .where(and(eq(taxRates.state, state), eq(taxRates.class, "general")));
     if (row.any > 0 && row.part === 0) unknown.push(tax);
   }
   return unknown;

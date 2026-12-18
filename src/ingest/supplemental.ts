@@ -1,8 +1,8 @@
 /**
  * Downloads the supplemental polygon layers (supplemental-sources.ts, plus
  * Washington's dated boundary ZIPs found on its DOR page) and stores each as
- * an immutable snapshot: tax_source_snapshots for the layer, with
- * tax_source_features for every polygon and its attributes as published.
+ * an immutable snapshot: source_snapshots for the layer, with
+ * source_shapes for every polygon and its attributes as published.
  * An unchanged layer is the same snapshot; a changed one is a new one, and
  * a failed download keeps the last. Nothing here reaches a lookup:
  * verify-polygons.ts decides what does.
@@ -11,7 +11,7 @@ import { createHash } from "node:crypto";
 import { unzipSync, strFromU8 } from "fflate";
 import { eq, sql } from "drizzle-orm";
 import { db } from "../db/client.js";
-import { taxSourceFeatures, taxSourceSnapshots } from "../db/schema.js";
+import { sourceShapes, sourceSnapshots } from "../db/schema.js";
 import { geometryOf } from "./geometry.js";
 import { fetchFile, fetchText } from "./states/sources.js";
 import { readDbf, readPolygons, type Shape } from "./tiger.js";
@@ -93,17 +93,17 @@ export async function loadEvidence(source: Pick<PolygonSource, "id" | "state" | 
   const id = `${source.id}:${sha256}`;
   await db.transaction(async (tx) => {
     // Concurrent refreshes serialize on the snapshot's unique identifier.
-    const inserted = await tx.insert(taxSourceSnapshots).values({ id, source: source.id, state: source.state,
-      url: source.url, sha256, metadata, rows: features.length }).onConflictDoNothing().returning({ id: taxSourceSnapshots.id });
+    const inserted = await tx.insert(sourceSnapshots).values({ id, source: source.id, state: source.state,
+      url: source.url, sha256, metadata, rows: features.length }).onConflictDoNothing().returning({ id: sourceSnapshots.id });
     if (!inserted.length) {
-      await tx.update(taxSourceSnapshots).set({ observedAt: new Date() }).where(eq(taxSourceSnapshots.id, id));
+      await tx.update(sourceSnapshots).set({ observedAt: new Date() }).where(eq(sourceSnapshots.id, id));
       return;
     }
     for (let i = 0; i < features.length; i += 20)
-      await tx.insert(taxSourceFeatures).values(features.slice(i, i + 20).map((f) => ({
+      await tx.insert(sourceShapes).values(features.slice(i, i + 20).map((f) => ({
         snapshotId: id, featureId: f.id, attributes: f.attributes, geom: geometryOf(f.rings),
       })));
-    const [bad] = await tx.execute<{ count: string }>(sql`select count(*) as count from tax_source_features
+    const [bad] = await tx.execute<{ count: string }>(sql`select count(*) as count from source_shapes
       where snapshot_id = ${id} and (geom is null or st_isempty(geom) or not st_isvalid(geom))`);
     if (Number(bad.count)) throw new Error(`${source.id}: repaired geometry is empty or invalid`);
   });

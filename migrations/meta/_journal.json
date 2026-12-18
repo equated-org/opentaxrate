@@ -176,6 +176,13 @@
       "when": 1797491640593,
       "tag": "0024_unified_boundaries",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797573784348,
+      "tag": "0025_taxes_and_rates",
+      "breakpoints": true
     }
   ]
 }

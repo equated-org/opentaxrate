@@ -16,8 +16,11 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import tls from "node:tls";
+import { gunzipSync } from "node:zlib";
+import { unzipSync } from "fflate";
 import { copiesByUrl, downloadedBytes, sourcesRoot } from "../ingest/archive.js";
-import { readRuleFiles, RULES_DIR } from "./rules/index.js";
+import { readXlsx } from "../ingest/states/sources.js";
+import { evidenceRows, readRuleFiles, RULES_DIR } from "./rules/index.js";
 
 export const WATCH_FILE = path.join(RULES_DIR, "watch.json");
 const INTERMEDIATES_FILE = new URL("../../../src/taxability/rules/intermediates.pem", import.meta.url).pathname;
@@ -100,7 +103,7 @@ export const snapshot = (url: string) => /^https?:\/\/web\.archive\.org\/web\/\d
 export function fileName(url: string, bytes: Uint8Array): string | undefined {
   const last = decodeURIComponent(new URL(url).pathname).split("/").filter(Boolean).at(-1);
   if (!last || /\.[a-z0-9]{2,5}$/i.test(last)) return undefined;
-  return `${last}.${Buffer.from(bytes.slice(0, 5)).toString("latin1") === "%PDF-" ? "pdf" : "html"}`;
+  return `${last}.${Buffer.from(bytes.slice(0, 5)).toString("latin1") === "%PDF-" ? "pdf" : isXlsx(bytes) ? "xlsx" : "html"}`;
 }
 
 /** The name a page is filed under from a local copy: always the URL's,
@@ -228,6 +231,15 @@ export function decodeText(bytes: Uint8Array): string {
   return out + valid.decode(bytes.subarray(start));
 }
 
+/** A spreadsheet (.xlsx): a zip holding a workbook. */
+function isXlsx(bytes: Uint8Array): boolean {
+  if (!(bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04)) return false;
+  try {
+    return Object.keys(unzipSync(bytes, { filter: (f) => f.name === "xl/workbook.xml" })).length > 0;
+  } catch {
+    return false;
+  }
+}
 /** An OLE2 compound file (a Word 97–2003 .doc, an old .xls): D0 CF 11 E0. */
 const isCompoundFile = (bytes: Uint8Array) => bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0;
 
@@ -313,7 +325,15 @@ function csvFields(line: string): string[] {
  *  a PDF through pdftotext, a Word .doc through wordText, HTML without
  *  scripts, styles and tags, one line per block, any text in its own
  *  encoding (decodeText); null when it can't be read. */
-export function pageText(bytes: Uint8Array, options: { ignoreColumns?: string[] } = {}): string | null {
+export function pageText(bytes: Uint8Array, options: { ignoreColumns?: string[]; layout?: boolean } = {}): string | null {
+  // Archived response bodies can be gzip-compressed on disk.
+  if (bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    try {
+      bytes = gunzipSync(bytes);
+    } catch {
+      return null;
+    }
+  }
   const head = Buffer.from(bytes.slice(0, 5)).toString("latin1");
   if (head === "%PDF-") {
     const dir = mkdtempSync(path.join(tmpdir(), "otr-page-"));
@@ -321,7 +341,8 @@ export function pageText(bytes: Uint8Array, options: { ignoreColumns?: string[] 
       writeFileSync(path.join(dir, "page.pdf"), bytes);
       // Reading order, not the page's layout: a two-column page laid out
       // side by side splits every sentence across its columns.
-      return execFileSync("pdftotext", [path.join(dir, "page.pdf"), "-"], { maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
+      const extract = (...args: string[]) => execFileSync("pdftotext", [...args, path.join(dir, "page.pdf"), "-"], { maxBuffer: 64 << 20, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8");
+      return options.layout ? extract() + "\n" + extract("-layout") : extract();
     } catch {
       return null;
     } finally {
@@ -330,7 +351,19 @@ export function pageText(bytes: Uint8Array, options: { ignoreColumns?: string[] 
   }
   // A Word .doc (Florida's rules): its text, never its binary.
   if (isCompoundFile(bytes)) return wordText(bytes);
+  // A spreadsheet: each row's cells joined by commas, a CSV line, sheet by sheet.
+  if (isXlsx(bytes)) return [...readXlsx(bytes).values()].map((rows) => rows.map((r) => r.join(",")).join("\n")).join("\n\n");
   const text = decodeText(bytes);
+  // A structured response can contain HTML in string values. Preserve the
+  // original JSON so a quote can identify its exact record and decision.
+  if (/^\s*[{\[]/.test(text)) {
+    try {
+      JSON.parse(text);
+      return text;
+    } catch {
+      // Other kinds of text may also start with a brace or bracket.
+    }
+  }
   if (options.ignoreColumns?.length) {
     const [header, ...rows] = text.split(/\r?\n/);
     const names = csvFields(header);
@@ -373,6 +406,7 @@ const unhyphenated = (looseText: string) => looseText.replace(/-/g, "").replace(
  *  failing that, whether it is once hyphens are left out on both sides (a
  *  line-end hyphen extraction dropped). Nothing else is loosened. */
 export const quoteOnPage = (text: string, quote: string) => {
+  if (text.includes(quote)) return true;
   const page = loose(text), wanted = loose(quote);
   if (page.includes(wanted)) return true;
   const bare = unhyphenated(wanted).trim();
@@ -497,7 +531,7 @@ export interface SourceCheck {
  * on it. A challenge or error page is never filed over a good copy.
  */
 export async function fetchTaxabilitySources(options: { dir?: string; watchFile?: string } = {}): Promise<SourceCheck[]> {
-  const { rules } = readRuleFiles(options.dir);
+  const rules = evidenceRows(readRuleFiles(options.dir));
   const watch = JSON.parse(readFileSync(options.watchFile ?? WATCH_FILE, "utf8")) as Watched[];
   const ignoreColumns = new Map(watch.filter((w) => w.ignoreColumns).map((w) => [w.url, w.ignoreColumns!]));
   trustListedIntermediates();
@@ -527,7 +561,7 @@ export async function fetchTaxabilitySources(options: { dir?: string; watchFile?
     lastAsked.set(host, Date.now());
     // The newest copy, from a fetch or an Internet Archive capture.
     const before = copies.get(url)?.at(-1);
-    const reading = { ignoreColumns: ignoreColumns.get(url) };
+    const reading = { layout: true, ignoreColumns: ignoreColumns.get(url) };
     const oldText = before ? pageText(new Uint8Array(readFileSync(path.join(root, before.file))), reading) : null;
     if (before && snapshot(url)) {
       const missing = (quotes.get(url) ?? []).filter((q) => oldText !== null && !quoteOnPage(oldText, q.quote));
@@ -603,10 +637,10 @@ export function describeSourceChecks(checks: SourceCheck[]): string {
 export function verifyChangedRules(baseline: string, dir = RULES_DIR): { changed: string[]; removed: string[]; problems: string[] } {
   const key = (r: { tax: string; code: string; from: string }) => `${r.tax} ${r.code} ${r.from}`;
   const before = new Map<string, string>();
-  const previous = readRuleFiles(baseline).rules;
+  const previous = evidenceRows(readRuleFiles(baseline));
   if (!previous.length || path.resolve(baseline) === path.resolve(dir)) throw Error("Expected a separate, populated policy baseline");
   for (const { file, ...rule } of previous) before.set(key(rule), canonical(rule));
-  const { rules } = readRuleFiles(dir);
+  const rules = evidenceRows(readRuleFiles(dir));
   const copies = copiesByUrl();
   const root = sourcesRoot();
   const changed: string[] = [];
@@ -614,7 +648,7 @@ export function verifyChangedRules(baseline: string, dir = RULES_DIR): { changed
   // Many rules cite one page: read each once.
   const texts = new Map<string, string | null>();
   const textOf = (file: string) => {
-    if (!texts.has(file)) texts.set(file, pageText(new Uint8Array(readFileSync(path.join(root, file)))));
+    if (!texts.has(file)) texts.set(file, pageText(new Uint8Array(readFileSync(path.join(root, file))), { layout: true }));
     return texts.get(file)!;
   };
   for (const r of rules) {
@@ -634,7 +668,8 @@ export function verifyChangedRules(baseline: string, dir = RULES_DIR): { changed
         problems.push(`${where}: the page isn't archived (run ingest --kind taxability, which files it)`);
         continue;
       }
-      if (!held.some((copy) => { const text = textOf(copy.file); return text !== null && quoteOnPage(text, c.quote!); }))
+      if (!held.some((copy) => textOf(copy.file)?.includes(c.quote!))
+        && !held.some((copy) => { const text = textOf(copy.file); return text !== null && quoteOnPage(text, c.quote!); }))
         problems.push(`${where}: the quote isn't on any archived copy of the page`);
     }
   }

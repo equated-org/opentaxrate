@@ -39,7 +39,7 @@
  *   rules/          the reviewed rule files (one per place), the watch list
  *                   and certificates the fortnightly fetch uses, and the table
  *                   loader the lookup reads (index.ts)
- *   ingest.ts       files → checked → product_tax_rules, cited pages archived
+ *   ingest.ts       files → checked → tax_rules, cited pages archived
  *   fetch.ts        the fortnightly re-download of cited and watched pages
  *   evaluate.ts     the benchmark: the rules against the agencies' examples
  */
@@ -47,14 +47,14 @@ import type { AddressRate, RatePart } from "../rates/index.js";
 import { TAX_CODES, type TaxCode } from "./codes.js";
 import type { FactDefinitions } from "./facts.js";
 import { extendOutcomes } from "./outcomes.js";
-import { decide, decisionInput, shownCondition, type SaleFacts } from "./decisions.js";
+import { decide, decisionInput, exceptionFor, shownCondition, type FactMatch, type SaleFacts } from "./decisions.js";
 import { caseWordsOf, compiledOf, differs, keysFor, type TaxAreas } from "./compile.js";
-import { loadRules as loadRuleSet, type Condition, type Rule, type RuleSet, type PartTreatment } from "./rules/index.js";
+import { loadRules as loadRuleSet, type Band, type Condition, type FlatAmount, type Rule, type RuleSet, type PartTreatment } from "./rules/index.js";
 import { matrixEvidence } from "./matrix.js";
 import { SELF_COLLECTED } from "./self-collected.js";
 
 export { TAX_CODES, PUBLIC_CODES, isPublicCode, isTaxCode, parentOf, publicDescription, subcodesOf, type TaxCode } from "./codes.js";
-export { ruleSet, type Rule, type RuleSet, type PartTreatment, type Citation, type Condition } from "./rules/index.js";
+export { fileRules, ruleSet, type Rule, type RuleSet, type PartTreatment, type Citation, type Condition, type FlatAmount, type SeparateTax } from "./rules/index.js";
 export { caseWordsOf, compiledOf, type CaseWords, type CompiledRules, type Segment } from "./compile.js";
 
 /** Every rule in the database, read once, and resolved (compiledOf) as it
@@ -77,7 +77,19 @@ export interface TaxGroup {
   rate: number | null;
   /** Null only when not researched. */
   rule: ShownRule | null;
+  /** A separate tax charged as a fixed amount, where it charges it: that
+   *  amount, beside its rate (0), never in it. */
+  amount?: FlatAmount;
 }
+
+/** The case used to price a settled group, alongside the original cited rule.
+ * Kept outside the serialized answer so part-level checks can use the same
+ * rate class and taxable share as the calculation. */
+const selectedCases = new WeakMap<TaxGroup, Condition>();
+export const selectedCaseOf = (group: TaxGroup): Condition | undefined => selectedCases.get(group);
+
+/** A fixed amount the sale bears, and the tax (TaxGroup.tax) that charges it. */
+export type ChargedAmount = FlatAmount & { tax: string };
 
 export interface Taxability {
   neededFacts?: FactDefinitions;
@@ -89,6 +101,9 @@ export interface Taxability {
   treatment: "taxable" | "partial" | "not_taxed" | "conditional" | "not_researched";
   /** The combined rate on this sale; null unless every part is settled. */
   rate: number | null;
+  /** The fixed amounts the settled taxes charge beside the rate (Georgia's
+   *  $5 a room-night): never part of `rate`. Absent where there are none. */
+  amounts?: ChargedAmount[];
   taxes: TaxGroup[];
   /** On a conditional answer, each case the rules list with the sale's
    *  combined rate in it, and the narrower code that is that case, where
@@ -105,10 +120,13 @@ export interface Taxability {
 export interface Outcome {
   id?: string;
   label?: string;
-  facts?: SaleFacts;
-  anyOf?: SaleFacts[];
+  /** Every field must hold: a value, or for a number the range it must fall in. */
+  facts?: FactMatch;
+  anyOf?: FactMatch[];
   when: string;
   rate: number;
+  /** The fixed amounts charged in this case, beside its rate. */
+  amounts?: ChargedAmount[];
   code?: string;
   /** On an independent answer: the tax this case is for. */
   tax?: string;

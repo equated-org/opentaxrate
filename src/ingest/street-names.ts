@@ -38,7 +38,13 @@ export async function loadStreetNames(state: string, dir?: string, log: (line: s
         for (const zip5 of new Set([r.ZIPL, r.ZIPR]))
           if (/^\d{5}$/.test(zip5 ?? "")) {
             const known = streets.get(`${zip5}|${key}`);
-            if (known) known.directions.add(direction);
+            if (known) {
+              known.directions.add(direction);
+              // Adjacent county files can spell the same normalized street
+              // differently. Choose a stable display name regardless of
+              // the order in which concurrent downloads finish.
+              if (r.FULLNAME < known.street) known.street = r.FULLNAME;
+            }
             else streets.set(`${zip5}|${key}`, { zip5, streetKey: key, street: r.FULLNAME, directions: new Set([direction]) });
           }
       }

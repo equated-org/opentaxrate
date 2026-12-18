@@ -27,14 +27,31 @@ export const TAX_CODES = {
   "food.refrigerated_confection": "Confectionery requiring refrigeration, packaged for retail and not prepared at the store.",
   "fee.card": "A retailer's separately stated credit card processing charge to a customer on a taxable retail purchase.",
   "travel.lodging": "Short-term overnight accommodation at a hotel or motel.",
-  "travel.vehicle": "A short-term rental of a passenger car without a driver.",
-  "travel.parking": "A charge to park a passenger vehicle in a commercial lot or garage.",
+  "travel.vehicle": "A short-term rental of a passenger car without a driver (the subcodes): from a rental company, a replacement car while the customer's own is repaired, or through a car-sharing platform.",
+  "travel.vehicle.replacement": "A rental car provided while the customer's own vehicle is repaired, paid for by the repairer, dealer, insurer or a warranty.",
+  "travel.vehicle.car_sharing": "A privately owned car rented through a peer-to-peer car-sharing platform.",
+  "travel.vehicle.other": "A short-term passenger car rental paid for by the renter, from a rental company or other lessor: none of the kinds listed under travel.vehicle, neither a replacement car paid for by a repairer, insurer or warranty nor peer-to-peer car sharing.",
+  "travel.parking": "A charge to park a passenger vehicle in a lot or garage (the subcodes): commercial parking, or residents' parking under their lease.",
+  "travel.parking.residential": "Parking in a building's lot or garage for its residents, provided under or with their lease.",
+  "travel.parking.other": "Parking in a commercial lot or garage, by the hour, day, week or month: none of the kinds listed under travel.parking, not residents' parking provided under or with their lease.",
+  "fee.handling": "A separately stated handling or packing charge on a sale of goods, without transportation. A charge that includes transportation is delivery.",
+  "hygiene.oral": "Oral hygiene products for personal use, without a prescription: toothpaste, tooth powder, toothbrushes, dental floss and picks, mouthwash (Streamlined definition 51300).",
+  "hygiene.menstrual.pad_tampon_cup": "Menstrual pads and liners, tampons and menstrual cups. Not menstrual discs, sponges or other collection devices, which are the rest of hygiene.menstrual.",
   "goods.general": "Tangible goods sold at retail that no narrower code here describes: furniture, tools, electronics, household goods. Not food, clothing or alcohol (each has its own codes), not a rental (rental), and not medicine or other goods a jurisdiction treats on their own.",
 
   clothing: "Clothing and footwear for people to wear, and the accessories and gear worn with them (the subcodes): shirts, trousers, dresses, coats, underwear, hats, gloves, shoes, uniforms, costumes, formal wear. Not diapers, fabric or sewing supplies, or a costume mask sold alone.",
   "clothing.accessories": "Things worn or carried with clothing for adornment or convenience: jewelry, watches, handbags and purses, wallets, briefcases, non-prescription sunglasses, umbrellas, hair ornaments. Belts and scarves are clothing, not accessories.",
-  "clothing.equipment": "Gear worn for protection or for a sport, not suited to everyday wear: helmets and hard hats, safety glasses, protective gloves, pads and guards, ski boots, skates, cleats, wetsuits, sport gloves. Not steel-toed work shoes, rainwear or athletic uniforms, which are everyday clothing.",
-  "clothing.other": "Everyday clothing and footwear: a kind of clothing that is none of the kinds listed under clothing, neither an accessory nor protective or sport gear.",
+  "clothing.equipment": "Gear worn for protection or for a sport, not suited to everyday wear: helmets, pads and guards, ski boots, skates, cleats, wetsuits, sport gloves. Not safety clothing and gear made for work (clothing.work_safety), and not rainwear or athletic uniforms, which are everyday clothing.",
+  "clothing.equipment.bicycle_helmet": "A helmet made for cycling.",
+  "clothing.equipment.sport_wear": "Sport gear worn like clothing, in any size: cleated, ski, golf and bowling shoes, ski boots, waders, wetsuits and dry suits, sport gloves.",
+  "clothing.equipment.other": "Other protective or sport gear: a helmet not made for cycling, pads and guards, a life jacket, skates; none of the kinds listed under clothing.equipment.",
+  "clothing.baby": "Clothing and footwear in baby and toddler sizes: up to 5T, and shoes up to toddler size 13. A costume of any size is clothing.costume.",
+  "clothing.children": "Clothing and footwear in children's sizes above toddler: girls' to 16, boys' to 20, or XS to L where the maker uses no such sizes. A costume is clothing.costume, and sport footwear clothing.equipment.sport_wear, whatever the size.",
+  "clothing.costume": "A costume, for any age or size. Not a costume mask sold alone.",
+  "clothing.formal_wear": "Formal day or evening wear sold to the wearer: a tuxedo, an evening gown, a bridal gown. Renting it is rental.",
+  "clothing.fur": "Clothing made of fur: required to be labelled as a fur product, the fur worth more than three times its next most valuable component. Not imitation fur.",
+  "clothing.work_safety": "Clothing and gear made to protect the wearer at work: steel-toed boots, hard hats, safety glasses, high-visibility vests, protective work gloves.",
+  "clothing.other": "Everyday clothing and footwear in adult sizes: a kind of clothing that is none of the kinds listed under clothing; not an accessory, protective, sport or work-safety gear, a baby's or child's size, a costume, formal wear or fur.",
 
   alcohol: "Alcoholic beverages: beer, wine, spirits, hard cider and drinks mixed with them, sold in a container or served. Not alcohol-free beer or wine.",
   "alcohol.off_premises": "Alcoholic beverages sold in their containers to take away or have delivered: from a liquor, grocery or convenience store, a winery's or brewery's shop, or online.",
@@ -49,12 +66,16 @@ export const TAX_CODES = {
   "food.prepared.hot": "Prepared food sold heated, above the room's temperature, to go or to stay: a hot meal, a rotisserie chicken from the warmer, a hot sandwich, coffee.",
   "food.prepared.dine_in": "Prepared food, hot or cold, served to be eaten at the seller's tables, counters or premises, or on its plates and tableware. An alcoholic drink served there is alcohol.on_premises.",
   "food.prepared.sandwich": "A cold sandwich, wrap, sub or similar, sold to go.",
-  "food.prepared.cold": "Other cold food the seller prepared, sold to go by a grocery, deli or other food store: salads, cut fruit, a cooked chicken sold cold, food sold by weight from the deli counter.",
-  "food.prepared.cold_restaurant": "Cold food the seller prepared, sold to go by a restaurant, café or other food-service business: a salad, a cold meal, a cold drink from the counter.",
+  "food.prepared.cold": "Other cold food the seller prepared, sold to go by a grocery, deli or other food store: cut fruit, a cooked chicken sold cold, food sold by weight from the deli counter. A salad is food.prepared.salad.",
+  "food.prepared.cold_restaurant": "Cold food the seller prepared, sold to go by a restaurant, café or other food-service business: a cold meal, a cold drink from the counter. A salad is food.prepared.salad.",
   "food.prepared.bakery": "Bakery items the seller baked, sold without eating utensils: bread, pastries, muffins, cookies, cakes and pies, even if warmed.",
+  "food.prepared.bakery.bread": "Bread, rolls, bagels, buns and other bread products the seller baked, without a sweet filling or coating.",
+  "food.prepared.salad": "A salad the seller prepared, sold cold to go: a deli salad, a salad from a salad bar, a fruit salad.",
   "food.prepared.platter": "Prepared food arranged on a platter or tray to go: party trays of sandwiches, cheese, cold cuts, fruit or vegetables.",
 
-  "food.catering": "Food and drink the seller prepares and serves at the customer's event, with the service on the same bill: staff, setup, rentals and service charges.",
+  "food.catering": "Food and drink the seller prepares and serves at the customer's event, and the charges billed for it (the subcodes): the catered food and drink, and a separately stated charge for staff, setup or cleanup.",
+  "food.catering.service": "A caterer's or food seller's separately stated charge for serving staff, setup or cleanup at the event. Not a gratuity.",
+  "food.catering.other": "Catered food and drink served at the customer's event, with the service, setup and rentals billed in one price with it: none of the kinds listed under food.catering, not a separately stated charge for staff, setup or cleanup.",
 
   "software.saas": "Prewritten software the customer uses remotely, by subscription or access, without receiving a copy.",
   "software.prewritten": "Prewritten (off-the-shelf) software the customer receives a copy of, downloaded or on media, with its license.",
@@ -63,10 +84,22 @@ export const TAX_CODES = {
   "software.custom.modification": "Changes made to prewritten software for one customer, charged separately from the prewritten copy.",
 
   rental: "Renting or leasing tangible goods to the customer for a charge, short term or long: equipment and tools, a tent, a generator, party glassware, linens and furniture. Not a motor vehicle, which most places tax apart; not lodging, storage space or other real property; and not goods sold on installment.",
+  "rental.recreational": "Renting recreational equipment: skis, bicycles, golf clubs, boats, all-terrain vehicles.",
+  "rental.household": "Renting household furniture, fixtures and furnishings.",
 
   "service.goods": "Work done for a charge on tangible goods the customer owns and keeps: repairing, cleaning or customizing them (the subcodes). The charge for the work; parts or materials separately stated are goods.general. Not work on a building or land (construction.real_property).",
   "service.goods.repair": "Repairing, maintaining, servicing or altering the customer's goods: an appliance or computer repair, auto repair labor, a watch or shoe repair, tailoring and clothing alterations.",
+  "service.goods.repair.footwear": "Repairing shoes and boots: resoling, reheeling, stitching, replacing parts.",
+  "service.goods.repair.clothing": "Tailoring, altering and mending clothing and other textiles.",
+  "service.goods.repair.other": "Repairing, maintaining or servicing the customer's other goods: an appliance, computer, vehicle, watch or jewelry; none of the kinds listed under service.goods.repair, neither footwear nor clothing and textiles.",
   "service.goods.cleaning": "Cleaning the customer's goods: laundry, dry cleaning, rug and upholstery cleaning, a car wash.",
+  "service.goods.cleaning.laundry": "Laundering, dry cleaning or pressing clothing and household textiles (bedding, linens, towels, drapes) by the cleaner, wash-and-fold included. Not machines the customer runs, and not rugs or upholstery.",
+  "service.goods.cleaning.self_service_laundry": "The use of coin-, card- or token-operated washers, dryers or dry-cleaning machines that the customer runs.",
+  "service.goods.cleaning.car_wash": "Washing, waxing, vacuuming or detailing a vehicle by the seller's staff.",
+  "service.goods.cleaning.self_service_car_wash": "A car wash bay, vacuum or other vehicle-cleaning equipment the customer operates.",
+  "service.goods.cleaning.automatic_car_wash": "An automatic or tunnel car wash run by machine, with no staff washing the vehicle.",
+  "service.goods.cleaning.rug": "Cleaning rugs, carpets or upholstery, at the cleaner's plant or on the customer's premises.",
+  "service.goods.cleaning.other": "Cleaning the customer's other goods: jewelry, a computer or other equipment; none of the kinds listed under service.goods.cleaning, neither laundry, rugs or upholstery nor a vehicle.",
   "service.goods.other": "Other work on the customer's goods: engraving, embroidery, monogramming, printing or painting on them, framing them; none of the kinds listed under service.goods.",
 
   "service.professional": "Professional advice or work sold to the customer: legal, accounting, consulting, engineering and similar, where the product is the professional's work rather than goods or software.",
@@ -76,17 +109,30 @@ export const TAX_CODES = {
   "service.professional.accounting.other": "Accounting, auditing or bookkeeping other than preparing a person's own income tax return alone.",
   "service.professional.consulting": "Management and business consulting: strategy, operations, finance or human-resources advice, not IT and not advertising.",
   "service.professional.it": "Information technology services: IT consulting, systems integration, network and help-desk support, IT training; not writing software.",
+  "service.professional.it.hardware": "Installing, repairing or maintaining computer hardware for the customer.",
+  "service.professional.it.software": "Installing, configuring, updating or maintaining prewritten software for the customer; not writing it.",
+  "service.professional.it.other": "IT consulting, training and help-desk advice with no hardware or software work: none of the kinds listed under service.professional.it.",
   "service.professional.engineering": "Engineering and architectural design services.",
   "service.professional.design": "Interior design and decorating services.",
   "service.professional.advertising": "Advertising agency services: advice on, design of and placement of advertising.",
+  "service.professional.advertising.placement": "Buying media space or time for the client: in newspapers, on broadcast, on billboards or online.",
+  "service.professional.advertising.printed": "Producing printed or other physical advertising materials delivered to the client: brochures, signs, catalogs, promotional items.",
+  "service.professional.advertising.digital": "Finished advertising delivered to the client electronically: artwork, audio or video files.",
+  "service.professional.advertising.other": "Advertising services with nothing delivered: advice, concepts, copywriting, public relations; none of the kinds listed under service.professional.advertising.",
   "service.professional.lobbying": "Lobbying a government on the customer's behalf.",
   "service.professional.other": "A professional service that is none of the kinds listed under service.professional: not legal, accounting, consulting, IT, engineering, design, advertising or lobbying.",
 
-  "construction.real_property": "Building, repairing, painting or improving the customer's building or land, labour and materials billed together, sold to the owner (not to another contractor).",
+  "construction.real_property": "Building, repairing, painting, improving, cleaning or landscaping the customer's building or land, labour and materials billed together, sold to the owner (not to another contractor).",
   "construction.real_property.improvement": "New construction, or a capital improvement or remodel that becomes part of the building or land and adds to its value or life: an addition, a new roof, a kitchen remodel.",
   "construction.real_property.improvement.flooring": "Supplying and installing floor covering in a building: wall-to-wall carpet, vinyl, tile, hardwood or laminate.",
+  "construction.real_property.improvement.flooring.carpet": "Wall-to-wall or other installed carpet.",
+  "construction.real_property.improvement.flooring.resilient": "Vinyl, linoleum and other resilient floor covering.",
+  "construction.real_property.improvement.flooring.wood": "Hardwood, engineered wood or laminate flooring.",
+  "construction.real_property.improvement.flooring.tile": "Ceramic tile, stone, marble, terrazzo, finished concrete and other hard-set flooring.",
   "construction.real_property.improvement.other": "New construction or a capital improvement other than installing floor covering.",
   "construction.real_property.repair": "Repair, maintenance or repainting of an existing building or its fixtures: fixing a leak, replacing a broken step, repainting.",
+  "construction.real_property.landscaping": "Lawn care, tree work, planting and landscape installation on the customer's land.",
+  "construction.real_property.cleaning": "Janitorial and other cleaning of the customer's building on its premises, including the goods inside it.",
 
   delivery: "A separately stated charge for delivering goods to the buyer.",
   "delivery.taxable_goods": "A separately stated charge for delivering goods that are taxable at that sale.",
@@ -101,6 +147,38 @@ export const TAX_CODES = {
 export type TaxCode = keyof typeof TAX_CODES;
 
 export const isTaxCode = (code: string): code is TaxCode => Object.hasOwn(TAX_CODES, code);
+
+/** A kind cut out of sibling codes that covered it before it had a code of
+ *  its own: a salad to go was cold prepared food from a store or from a
+ *  restaurant; a costume was everyday clothing. Where no rule names the kind
+ *  (or a narrower code), it answers as those siblings do, alike or
+ *  conditional on which of them it was, and a broad code answered from its
+ *  kinds reads it through them. A rule filed for the kind replaces that.
+ *
+ *  An empty list marks a kind added to its parent's scope that no earlier
+ *  code covered (landscaping and building cleaning beside improvement and
+ *  repair). It inherits a rule on its parent like any subcode; where the
+ *  parent has none, it isn't researched until a rule names it, and a broad
+ *  code answered from its kinds answers for the kinds that were researched.
+ *
+ *  A kind that only narrows its parent (a car wash under cleaning) inherits
+ *  the parent's rule and needs no entry. */
+export const SPLIT_FROM: Partial<Record<TaxCode, readonly TaxCode[]>> = {
+  "food.prepared.salad": ["food.prepared.cold", "food.prepared.cold_restaurant"],
+  "clothing.baby": ["clothing.other"],
+  "clothing.children": ["clothing.other"],
+  "clothing.costume": ["clothing.other"],
+  "clothing.formal_wear": ["clothing.other"],
+  "clothing.fur": ["clothing.other"],
+  "clothing.work_safety": ["clothing.other", "clothing.equipment"],
+  "construction.real_property.landscaping": [],
+  "construction.real_property.cleaning": [],
+};
+
+// A kind is split from its own siblings only.
+for (const [code, sources] of Object.entries(SPLIT_FROM) as Array<[TaxCode, readonly TaxCode[]]>)
+  for (const source of sources)
+    if (parentOf(source) !== parentOf(code) || source === code) throw new Error(`${code} is split from ${source}, not a sibling`);
 
 export { isPublicCode };
 /** The codes the public listings show (isPublicCode): every named code. */

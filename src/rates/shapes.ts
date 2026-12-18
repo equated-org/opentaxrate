@@ -53,10 +53,10 @@ export type OutlineFamily = "all" | "indexed" | "zones";
 
 const inFamily = (state: string, which: OutlineFamily) =>
   which === "all"
-    ? sql`s.fips not like ${`${HELD_PREFIX}%`}`
+    ? sql`s.region not like ${`${HELD_PREFIX}%`}`
     : which === "indexed"
-      ? sql`(s.area_id is not null or s.fips like ${`${HELD_PREFIX}%`})`
-      : sql`s.fips like ${`rp:${state}:%`}`;
+      ? sql`(s.area_id is not null or s.region like ${`${HELD_PREFIX}%`})`
+      : sql`s.region like ${`rp:${state}:%`}`;
 
 /** How far around a point to look, in degrees: about 300 m, or the point's
  *  margin where that is wider. */
@@ -87,17 +87,17 @@ export async function outlinesAt(
     foot_lat: number;
   }>(sql`
     with p as (select st_setsrid(st_point(${p.lon}, ${p.lat}), 4326) as g)
-    select s.kind, s.fips, s.name, s.area_id, s.file, st_area(s.geom) as area,
+    select s.kind, s.region as fips, s.name, s.area_id, s.source as file, st_area(s.geom) as area,
            st_covers(s.geom, p.g) as inside,
            st_distance(b.edge::geography, p.g::geography) as edge_m,
            st_x(b.foot) as foot_lon, st_y(b.foot) as foot_lat
-    from rate_boundaries s
+    from geo_areas s
     cross join p
     cross join lateral (
       select st_boundary(s.geom) as edge,
              st_closestpoint(st_boundary(s.geom), p.g) as foot
     ) b
-    where s.state = ${state} and ${inFamily(state, which)}
+    where s.purpose = 'rate' and s.state = ${state} and ${inFamily(state, which)}
       and ${date} between s.starts_on and s.ends_on
       and st_dwithin(s.geom, p.g, ${padDegrees})`);
   return rows.map((r) => ({
@@ -116,8 +116,8 @@ export async function outlinesAt(
 /** The outlines in force on `date` holding a point, as "kind:fips". */
 export async function shapesHolding(state: string, p: Point, date: string): Promise<Set<string>> {
   const rows = await db.execute<{ kind: string; fips: string }>(sql`
-    select kind, fips from rate_boundaries
-    where state = ${state} and fips not like ${`${HELD_PREFIX}%`} and ${date} between starts_on and ends_on
+    select kind, region as fips from geo_areas
+    where purpose = 'rate' and state = ${state} and region not like ${`${HELD_PREFIX}%`} and ${date} between starts_on and ends_on
       and st_covers(geom, st_setsrid(st_point(${p.lon}, ${p.lat}), 4326))`);
   return new Set(rows.map((r) => `${r.kind}:${r.fips}`));
 }
@@ -142,14 +142,14 @@ export async function outlineGeometry(
   const rows = await db.execute<{ kind: string; fips: string; geojson: string }>(sql`
     with box as (
       select st_envelope(st_buffer(st_setsrid(st_point(${p.lon}, ${p.lat}), 4326)::geography, ${metres})::geometry) as g)
-    select s.kind, s.fips, st_asgeojson(c.g, 5) as geojson
-    from rate_boundaries s
+    select s.kind, s.region as fips, st_asgeojson(c.g, 5) as geojson
+    from geo_areas s
     cross join box
     cross join lateral (
       select st_collectionextract(st_makevalid(st_simplifypreservetopology(
         st_intersection(s.geom, box.g), ${DISPLAY_SIMPLIFY_DEGREES * Math.max(1, metres / 3_000)})), 3) as g) c
-    where s.state = ${state} and ${date} between s.starts_on and s.ends_on
-      and s.kind || ':' || s.fips in (${sql.join(keys.map((k) => sql`${k}`), sql`, `)})
+    where s.purpose = 'rate' and s.state = ${state} and ${date} between s.starts_on and s.ends_on
+      and s.kind || ':' || s.region in (${sql.join(keys.map((k) => sql`${k}`), sql`, `)})
       and s.geom && box.g
       and not st_isempty(c.g)`);
   return new Map(rows.map((r) => [`${r.kind}:${r.fips}`, JSON.parse(r.geojson) as OutlineGeometry]));

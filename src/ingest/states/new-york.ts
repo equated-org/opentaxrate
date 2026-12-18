@@ -58,4 +58,4 @@ export const newYork = stateTable("NY", () => ({
     { url: "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf", name: "pub718.pdf" },
     { url: "https://www.tax.ny.gov/pdf/publications/sales/pub718a.pdf", name: "pub718a.pdf" },
   ],
-}));
+}), (type) => type === "00" || type === "01x" ? "combined" : undefined);

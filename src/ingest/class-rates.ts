@@ -2,17 +2,23 @@
  * Class rates: a part's rate on a class of sale its publisher rates apart
  * from the general sale (RATE_CLASSES in rates/types.ts), read from the
  * same published files as the general rates and stored beside them in
- * tax_class_rates, keyed by the same "type:code", dated like them.
+ * tax_rates, keyed by the same "type:code", dated like them.
  * The lookup only reads them onto parts (rates/names.ts) for taxability
  * rules that name a class; the general rate never reads them.
  *
  *   AZ  ADOR's monthly rate tables: restaurants and bars (business code
  *       011, plus a city's additional tax, 111) for every county and city;
- *       food for home consumption (062) where a city lists it.
- *   AL  ALDOR's taxrates.csv: the GROC rows, each county's and city's rate
- *       on food, through the same county rules as its general rate.
+ *       food for home consumption (062) where a city lists it; transient
+ *       lodging (a county's 025, a city's 044 plus 144); personal property
+ *       rental (a county's 014, a city's 214 plus 114).
+ *   AL  ALDOR's taxrates.csv, the edition the general rates came from:
+ *       each county's and city's rate on food (ST GROC), vending machine
+ *       food (ST VEND), amusements (ST AMUSE), its lodgings tax (LL GENER)
+ *       and its rental tax on automotive vehicles (RT AUTO), through the
+ *       same county rules as its general rate.
  *   IL  IDOR's grocery rate files: each location's local rate on groceries
- *       from 2026-01-01, when the state's 1% ended.
+ *       from 2026-01-01, when the state's 1% ended; its location and address
+ *       files' Drug & Medical rates, less the state's 1% (medicine).
  *   UT  the Tax Commission's quarterly rate chart: its prepared food
  *       (restaurant) rate, the county restaurant tax on top of the combined
  *       rate, on the county's part; every other part's restaurant rate is
@@ -22,10 +28,10 @@
  * general rates are loaded: a row whose type:code no general rate of the
  * state has is left out, with a warning, since no part could carry it.
  */
-import { and, eq } from "drizzle-orm";
+import { and, eq, notInArray, ne } from "drizzle-orm";
 import { db } from "../db/client.js";
-import { taxClassRates, salesTaxDataReleases, taxRates } from "../db/schema.js";
-import type { RateClass } from "../rates/types.js";
+import { salesTaxDataReleases, taxRates } from "../db/schema.js";
+import { isRateClass, NOT_CLASS_RATES, type RateClass } from "../rates/types.js";
 import { alabamaClasses } from "./states/alabama.js";
 import { arizonaClasses } from "./states/arizona.js";
 import { illinoisClasses } from "./states/illinois.js";
@@ -39,7 +45,7 @@ export interface ClassRateRow {
   startsOn: string;
   endsOn: string;
   /** Where the rate applies only in one case, beside another case's row,
-   *  that case as the publisher states it (tax_class_rates.applies_when). */
+   *  that case as the publisher states it (tax_rates.applies_when). */
   appliesWhen?: string;
   /** The file and the publisher's key for the class it was read from. */
   source: string;
@@ -72,7 +78,7 @@ async function loadedRates(state: string): Promise<LoadedRates> {
       endsOn: taxRates.endsOn,
     })
     .from(taxRates)
-    .where(eq(taxRates.state, state));
+    .where(and(eq(taxRates.state, state), eq(taxRates.class, "general")));
   const [release] = await db
     .select({ file: salesTaxDataReleases.file })
     .from(salesTaxDataReleases)
@@ -88,11 +94,14 @@ export async function loadClassRates(state: string, rows: ClassRateRow[], loaded
   const dropped = [...new Set(rows.filter((r) => !known.has(`${r.type}:${r.code}`)).map((r) => `${r.type}:${r.code}`))];
   if (dropped.length) console.warn(`${state}: ${dropped.length} class-rate codes no general rate has, left out: ${dropped.slice(0, 12).join(", ")}${dropped.length > 12 ? ", …" : ""}`);
   // A difference row (Alabama's county rate inside a city, 0c) may be negative.
-  for (const r of kept) if (!(r.rate > -1 && r.rate < 1) || r.endsOn < r.startsOn) throw new Error(`${state}: a bad class rate ${JSON.stringify(r)}`);
+  for (const r of kept) if (!isRateClass(r.class) || !(r.rate > -1 && r.rate < 1) || r.endsOn < r.startsOn) throw new Error(`${state}: a bad class rate ${JSON.stringify(r)}`);
   await db.transaction(async (tx) => {
-    await tx.delete(taxClassRates).where(eq(taxClassRates.state, state));
+    await tx.delete(taxRates).where(and(
+      eq(taxRates.state, state), ne(taxRates.type, "additional"),
+      notInArray(taxRates.class, NOT_CLASS_RATES),
+    ));
     for (let i = 0; i < kept.length; i += 500)
-      await tx.insert(taxClassRates).values(
+      await tx.insert(taxRates).values(
         kept.slice(i, i + 500).map((r) => ({ state, type: r.type, code: r.code, class: r.class, rate: String(Math.round(r.rate * 1e6) / 1e6), startsOn: r.startsOn, endsOn: r.endsOn, appliesWhen: r.appliesWhen ?? "", source: r.source })),
       );
   });

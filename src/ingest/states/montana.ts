@@ -52,7 +52,7 @@ const PERIODS: Record<string, Period[]> = {
 };
 
 /** Explicit refusals before and after verified coverage. Only Gardiner's
- *  known off-season and dates before its first levy have no local row. */
+ *  known off-season and dates before its first tax have no local row. */
 export function resortRates(code: string, outlined: boolean): GeoRateRow[] {
   const unknown = (startsOn: string, endsOn: string) => ({ type: "no", code, rate: 0, startsOn, endsOn });
   const periods = outlined && PERIODS[code];
@@ -112,7 +112,7 @@ export const montana: GeoState = {
   },
 };
 
-/** Names only. The directory's rate and enactment year cannot date a levy. */
+/** Names only. The directory's rate and enactment year cannot date a tax. */
 function resortAreas(html: string) {
   const cells = (row: string) =>
     [...row.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((m) => m[1].replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim());
