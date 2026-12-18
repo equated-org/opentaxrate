@@ -10,8 +10,8 @@
  * bucket as text/<sha256>.json. Beside it, machine-made readings that are
  * never evidence and never checked against (docs/data.md#evidence):
  * <sha256>.machine.json, a scan's transcription by two models
- * (scripts/transcribe-scans.mts), and <sha256>.formatted.json, table
- * pages as Markdown (scripts/format-tables.mts).
+ * (scripts/evidence/transcribe-scans.mts), and <sha256>.formatted.json, table
+ * pages as Markdown (scripts/evidence/format-tables.mts).
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";

@@ -4,10 +4,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { copiesByUrl, sourcesRoot } from "../src/ingest/archive.js";
-import { isTaxCode } from "../src/taxability/codes.js";
-import { FORMS } from "../src/taxability/matrix-2026.js";
-import { PRODUCTS } from "../src/taxability/matrix-products.js";
+import { copiesByUrl, sourcesRoot } from "../../src/ingest/archive.js";
+import { isTaxCode } from "../../src/taxability/codes.js";
+import { FORMS } from "../../src/taxability/matrix-2026.js";
+import { PRODUCTS } from "../../src/taxability/matrix-products.js";
 
 // The closest existing categories. The definitions can differ, so don't
 // attach these checkmarks to a lookup or substitute them for a rule.

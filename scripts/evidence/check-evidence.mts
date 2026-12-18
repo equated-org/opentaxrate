@@ -3,9 +3,9 @@
  * archive makes (docs/data.md#evidence); the script prints every check with
  * its count and each failure, and exits 1 if any check fails.
  *
- *   npx tsx scripts/check-evidence.mts            # local checks (artifacts/raw-sources)
- *   npx tsx scripts/check-evidence.mts --public-citations  # public cited copies and highlights
- *   npx tsx scripts/check-evidence.mts --public   # also: every copy is on evidence.opentaxrate.com
+ *   npx tsx scripts/evidence/check-evidence.mts            # local checks (artifacts/raw-sources)
+ *   npx tsx scripts/evidence/check-evidence.mts --public-citations  # public cited copies and highlights
+ *   npx tsx scripts/evidence/check-evidence.mts --public   # also: every copy is on evidence.opentaxrate.com
  *
  * Check 15 verifies the public quote anchors with either public option.
  * Checks:
@@ -43,14 +43,14 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { copiesByUrl, holding, manifestEntries, sourceHashes, sourcesRoot } from "../src/ingest/archive.js";
-import { buildCatalog, catalogKey, requestBody, sidecarBody } from "../src/evidence.js";
-import { markedText, pinnedCopy, quoteId, updateEvidenceTexts } from "../src/evidence-text.js";
-import { EVIDENCE, pageText, quoteOnPage } from "../src/taxability/fetch.js";
-import { RULES_DIR, readRuleFiles } from "../src/taxability/rules/index.js";
-import { pageOf, pdfText, textDir } from "../src/pdf-text.js";
+import { copiesByUrl, holding, manifestEntries, sourceHashes, sourcesRoot } from "../../src/ingest/archive.js";
+import { buildCatalog, catalogKey, requestBody, sidecarBody } from "../../src/evidence.js";
+import { markedText, pinnedCopy, quoteId, updateEvidenceTexts } from "../../src/evidence-text.js";
+import { EVIDENCE, pageText, quoteOnPage } from "../../src/taxability/fetch.js";
+import { RULES_DIR, readRuleFiles } from "../../src/taxability/rules/index.js";
+import { pageOf, pdfText, textDir } from "../../src/pdf-text.js";
 
-const repo = path.resolve(import.meta.dirname, "..");
+const repo = path.resolve(import.meta.dirname, "../..");
 const root = sourcesRoot();
 // The benchmark cases sit beside the sources, under the same artifacts
 // folder (OPENTAXRATE_DOWNLOAD_DIR, else artifacts/).

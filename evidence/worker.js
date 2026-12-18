@@ -31,7 +31,7 @@
  * drawn by CSS, so a browser's text search never lands on them.
  *
  * A cited original that's gone (the site's offline-originals.json, written by
- * scripts/check-links.mts) is named but not linked, and said to be gone.
+ * scripts/evidence/check-links.mts) is named but not linked, and said to be gone.
  */
 import offlineList from '../client/src/lib/offline-originals.json';
 

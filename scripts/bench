@@ -74,7 +74,7 @@ case "$command" in
     trial "$split" "$name" "${3:-}" ;;
   boundary)
     boundary "$(name_or_default "${1:-}")" "${2:-}" ;;
-  regions) pnpm exec tsx scripts/bench-regions.mts ;;
+  regions) pnpm exec tsx scripts/tuning/bench-regions.mts ;;
   taxability)
     # --describe asks Jev for cases its cache (artifacts/taxability/research/describe-picks.json) lacks.
     TYPESAFE_API_KEY=${TYPESAFE_API_KEY:-$(grep -s '^TYPESAFE_API_KEY=' .env | cut -d= -f2-)}
@@ -104,7 +104,7 @@ case "$command" in
       const dollars = Object.entries(calls).reduce((s, [p, n]) => s + (price[p] || 0) * n, 0);
       console.log(`$${dollars.toFixed(2)}`, JSON.stringify(calls));' ;;
   competitors) npx tsx scripts/bench.ts "$@" ;;
-  export) npx tsx scripts/bench-data.mts export "${1:-${BENCH_REPO_DIR:-../opentaxrate-bench}}" ;;
+  export) npx tsx scripts/tuning/bench-data.mts export "${1:-${BENCH_REPO_DIR:-../opentaxrate-bench}}" ;;
   publish)
     # The dataset repository's checkout beside this one; a version is a tag
     # and a release with its tarball and SHA-256, and is never replaced.
@@ -113,7 +113,7 @@ case "$command" in
     git -C "$dir" pull -q --ff-only 2>/dev/null || true
     git -C "$dir" rev-parse -q --verify "refs/tags/v$VERSION" > /dev/null &&
       die "v$VERSION is already published; set a new version in bench/benchmark.json."
-    npx tsx scripts/bench-data.mts export "$dir"
+    npx tsx scripts/tuning/bench-data.mts export "$dir"
     git -C "$dir" add -A
     git -C "$dir" commit -q -m "v$VERSION"
     git -C "$dir" tag "v$VERSION"
@@ -133,7 +133,7 @@ case "$command" in
       die "Can't download $REPO v$VERSION."
     (cd "$tmp" && sha256sum -c --quiet "$name.sha256") || die "$name fails its SHA-256."
     mkdir -p "$tmp/data" && tar -xzf "$tmp/$name" -C "$tmp/data"
-    npx tsx scripts/bench-data.mts import "$tmp/data"
+    npx tsx scripts/tuning/bench-data.mts import "$tmp/data"
     rm -rf "$tmp" ;;
   # Everything not published: the eval splits, recorded geocodes and state
   # lookups, other services' answers, and every run. Needs the restic

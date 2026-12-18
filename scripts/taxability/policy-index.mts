@@ -1,6 +1,6 @@
 /** Public catalog only. Never include policy conditions or quoted evidence. */
 import { writeFileSync } from "node:fs";
-import { readRuleFiles } from "../src/taxability/rules/index.js";
+import { readRuleFiles } from "../../src/taxability/rules/index.js";
 type CitedPage = { url: string; title: string; rules: number };
 const { files, rules: all } = readRuleFiles();
 const codes = [...new Set(all.map((r) => r.code))].sort();

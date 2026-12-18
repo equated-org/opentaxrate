@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import { caseWordsOf, compiledOf, TAX_CODES, type TaxCode } from "../src/taxability/index.js";
-import { client } from "../src/db/client.js";
-import { loadRules, readRuleFiles, ruleOn, ruleSet } from "../src/taxability/rules/index.js";
-import { decide, decisionInput, validDecisions } from "../src/taxability/decisions.js";
+import { caseWordsOf, compiledOf, TAX_CODES, type TaxCode } from "../../src/taxability/index.js";
+import { client } from "../../src/db/client.js";
+import { loadRules, readRuleFiles, ruleOn, ruleSet } from "../../src/taxability/rules/index.js";
+import { decide, decisionInput, validDecisions } from "../../src/taxability/decisions.js";
 
 const { rules } = readRuleFiles();
 if (process.argv.includes("--loaded")) {

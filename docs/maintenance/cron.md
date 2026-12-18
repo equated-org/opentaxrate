@@ -163,7 +163,7 @@ publishes without asking only when all of these hold; otherwise it stops
 here, as an attended run does, and leaves the report for a human:
 
 - `check` passed: no failed invariant;
-- `npx tsx scripts/check-evidence.mts` passes: every citation, watched page and
+- `npx tsx scripts/evidence/check-evidence.mts` passes: every citation, watched page and
   case source has an archived copy with its quote on it, every citation's quote
   has a mark on the copy its link opens, and the manifest and the files agree.
 - `bench` shows no `REGRESSION` against the accepted run, and its geocoder
@@ -189,7 +189,7 @@ an explicit approval of this run.
 
 ```bash
 MAINT_APPROVED=yes pnpm rates maintain publish data-<run>   # or MAINT_AUTO_PUBLISH=yes, unattended
-pnpm exec tsx scripts/check-evidence.mts --public-citations
+pnpm exec tsx scripts/evidence/check-evidence.mts --public-citations
 # Only after verifying public citations
 pnpm rates maintain accept
 ```
@@ -211,7 +211,7 @@ Keep the run's database until production serves the release, then
 ### Verify public citations
 
 After publication and before accepting the baseline, run
-`pnpm exec tsx scripts/check-evidence.mts --public-citations` from the
+`pnpm exec tsx scripts/evidence/check-evidence.mts --public-citations` from the
 checkout used for the upload. Also run it after a standalone evidence sync.
 Record checks 13 and 15 in the run report. Check 13 verifies the cited files
 are available. Check 15 opens each public text view and checks the highlight
@@ -235,15 +235,15 @@ report:
    quote on it, never by hand: a re-fetched page with new bytes gets a new
    link. The backup's `npx tsx src/cli.ts evidence` uploads every new copy
    and text with its quote marks (and, with the key, each new web page's
-   content crop: line numbers only, `scripts/crop-pages.mts`).
+   content crop: line numbers only, `scripts/evidence/crop-pages.mts`).
    `check-evidence` (a gate, step 3) fails if a citation's copy, quote or
    mark is missing.
 2. **PDF text.** Each new PDF's text is extracted by `pdftotext`, as read
    and as laid out, with no model involved. Then its table pages are
-   formatted as Markdown by `scripts/format-tables.mts`, kept only at 99% or
+   formatted as Markdown by `scripts/evidence/format-tables.mts`, kept only at 99% or
    more of the page's words.
 3. **Scans.** Every scanned page is transcribed by two models through
-   `scripts/transcribe-scans.mts`, and every word they read differently is
+   `scripts/evidence/transcribe-scans.mts`, and every word they read differently is
    highlighted. That covers a scanned PDF and an image-only page in a typed
    one alike. The PDF itself is always kept and linked: it is the evidence.
 
@@ -255,11 +255,11 @@ reads them. Report the spend and counts each script prints. To run them by
 hand (after a backup failed, say):
 
 ```bash
-npx tsx scripts/transcribe-scans.mts --budget 2    # new scanned pages: two-model transcription, unreviewed
-npx tsx scripts/format-tables.mts --budget 2       # new table pages: Markdown, kept only at >= 99% word recall
-npx tsx scripts/crop-pages.mts --budget 3          # new web pages: where their content starts and ends
+npx tsx scripts/evidence/transcribe-scans.mts --budget 2    # new scanned pages: two-model transcription, unreviewed
+npx tsx scripts/evidence/format-tables.mts --budget 2       # new table pages: Markdown, kept only at >= 99% word recall
+npx tsx scripts/evidence/crop-pages.mts --budget 3          # new web pages: where their content starts and ends
 npx tsx src/cli.ts evidence                        # upload texts, marks and views
-pnpm exec tsx scripts/check-evidence.mts --public-citations  # verify live copies and highlights
+pnpm exec tsx scripts/evidence/check-evidence.mts --public-citations  # verify live copies and highlights
 ```
 
 Machine output is never evidence. Never use it to write or check a quote.

@@ -10,10 +10,10 @@
  *      and must still pass the geocoder matcher against the address as filed.
  * Every failure is a reading rule missing; the report groups them by kind.
  *
- *   npx tsx scripts/audit-address.ts <nad.jsonl> [report.md]
+ *   npx tsx scripts/tuning/audit-address.ts <nad.jsonl> [report.md]
  *
- * The sample comes from NAD's public feature service, by scripts/nad-parts.py
- * (python3 -I scripts/nad-parts.py <probe.json> <nad.jsonl>); a run makes no
+ * The sample comes from NAD's public feature service, by scripts/tuning/nad-parts.py
+ * (python3 -I scripts/tuning/nad-parts.py <probe.json> <nad.jsonl>); a run makes no
  * network calls. On 9,200 addresses from 46 states, 49 of 57,262 typings
  * fail, all rare forms: a street named North ("211 East North"), a word after
  * the type ("Forest Avenue Extension"), a letter before the number ("E 30
@@ -21,8 +21,8 @@
  * Broadway").
  */
 import fs from "node:fs";
-import { parseStreet, type StreetParts } from "../src/address.js";
-import { matchesAddress } from "../src/geocoding/providers/match.js";
+import { parseStreet, type StreetParts } from "../../src/address.js";
+import { matchesAddress } from "../../src/geocoding/providers/match.js";
 
 interface Nad {
   State: string;

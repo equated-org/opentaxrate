@@ -20,7 +20,7 @@ rule files (`../artifacts/taxability/rules/{us,ca}-*.json`), which `/sources`
 reduces to the pages they cite; the code list (`../src/taxability/codes.ts`)
 for `/docs/taxability` (regrouped into about ten categories by `src/lib/docs/categories.ts`; the picker keeps `src/lib/codes.ts`'s groups), the Streamlined rows and their broader named codes (`matrix-products.ts`, `matrix-mapping.ts`) for `/docs/code-mapping`, the shared Streamlined item labels in `matrix-products.ts` for the picker, and the `TaxCode` type, which `src/lib/codes.ts`
 checks its names against. `src/lib/offline-originals.json` lists the cited
-pages that are no longer online (written by `scripts/check-links.mts
+pages that are no longer online (written by `scripts/evidence/check-links.mts
 --write-offline`, see [data maintenance](../docs/data.md#links)): a lookup's
 citations and `/sources` name those originals without linking them, beside
 the archived copy.

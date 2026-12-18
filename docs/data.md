@@ -198,7 +198,7 @@ Release publication stops if either step fails.
 
 ### Evidence
 
-Run `pnpm exec tsx scripts/check-evidence.mts` to verify local copies,
+Run `pnpm exec tsx scripts/evidence/check-evidence.mts` to verify local copies,
 quotes, PDF text, request hashes and manifest entries. Missing benchmark
 sets or failed checks return exit code 1.
 
@@ -229,8 +229,8 @@ The evidence upload refreshes text and marks. With `OPENROUTER_API_KEY`,
 it also crops pages up to `OPENTAXRATE_CROP_BUDGET` (default $1).
 
 ```bash
-npx tsx scripts/crop-pages.mts --dry-run
-npx tsx scripts/crop-pages.mts --budget 3
+npx tsx scripts/evidence/crop-pages.mts --dry-run
+npx tsx scripts/evidence/crop-pages.mts --budget 3
 ```
 
 #### PDFs: the evidence, and the views beside it
@@ -255,8 +255,8 @@ Set `OPENROUTER_API_KEY` in the environment. Add `--dry-run` to preview the
 work. Budgets are in US dollars.
 
 ```bash
-npx tsx scripts/transcribe-scans.mts --budget 2
-npx tsx scripts/format-tables.mts --budget 8
+npx tsx scripts/evidence/transcribe-scans.mts --budget 2
+npx tsx scripts/evidence/format-tables.mts --budget 8
 ```
 
 Two models transcribe image-only pages and flag disagreements. Tables must
@@ -274,7 +274,7 @@ Set `RELEASE_DB` to the release database name to check the site, docs, citations
 
 ```bash
 pnpm --dir client build
-npx tsx --env-file-if-exists=.env scripts/check-links.mts --db "$RELEASE_DB"
+npx tsx --env-file-if-exists=.env scripts/evidence/check-links.mts --db "$RELEASE_DB"
 ```
 
 Read `/tmp/otr-links/report.md` for redirects, broken links and temporary

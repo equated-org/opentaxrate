@@ -1,6 +1,6 @@
 // Every link a reader or an API caller can click, checked:
 //
-//   npx tsx --env-file-if-exists=.env scripts/check-links.mts [--out DIR] [--db URL] [--write-offline]
+//   npx tsx --env-file-if-exists=.env scripts/evidence/check-links.mts [--out DIR] [--db URL] [--write-offline]
 //
 // Collects links from the built site (client/build: run `pnpm --dir client
 // build` first), docs/**/*.{html,md}, README.md, the citations in
@@ -31,17 +31,17 @@
 //     collected) keeps its mark and pending entry untouched, and a filtered
 //     run leaves `checked` (the date the site shows) as it was.
 //
-//   npx tsx scripts/check-links.mts --self-test   tests the merge and the
+//   npx tsx scripts/evidence/check-links.mts --self-test   tests the merge and the
 //   error classes offline (no build, no network) and exits.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { RULES_DIR } from "../src/taxability/rules/index.js";
+import { RULES_DIR } from "../../src/taxability/rules/index.js";
 import { X509Certificate } from "node:crypto";
 import tls from "node:tls";
-import { trustListedIntermediates } from "../src/taxability/fetch.js";
+import { trustListedIntermediates } from "../../src/taxability/fetch.js";
 
-const ROOT = path.resolve(import.meta.dirname, "..");
+const ROOT = path.resolve(import.meta.dirname, "../..");
 const BUILD = path.join(ROOT, "client/build");
 const EVIDENCE = "https://evidence.opentaxrate.com";
 const SITE = "https://opentaxrate.com";
@@ -111,7 +111,7 @@ function mergeOffline(before: OfflineFile | undefined, results: Pick<Result, "ur
   const sort = <T,>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
   return {
     checked: complete || !before?.checked ? today : before.checked,
-    note: `Cited pages no longer online, from scripts/check-links.mts --write-offline. The archived copy is the evidence. \`pending\`: seen gone once, listed when a run ${CONFIRM_AFTER_DAYS}+ days later sees it gone again.`,
+    note: `Cited pages no longer online, from scripts/evidence/check-links.mts --write-offline. The archived copy is the evidence. \`pending\`: seen gone once, listed when a run ${CONFIRM_AFTER_DAYS}+ days later sees it gone again.`,
     urls: sort(urls),
     ...(Object.keys(pending).length ? { pending: sort(pending) } : {}),
   };

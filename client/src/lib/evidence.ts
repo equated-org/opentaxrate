@@ -8,7 +8,7 @@ import offlineList from './offline-originals.json';
 export const EVIDENCE = 'https://evidence.opentaxrate.com';
 
 /** Cited pages that were gone when last checked (404/410, no DNS, or a
- *  certificate no browser accepts), written by `scripts/check-links.mts
+ *  certificate no browser accepts), written by `scripts/evidence/check-links.mts
  *  --write-offline`. Their archived copy is the evidence; the original is
  *  named but not linked. */
 export const offlineChecked: string = offlineList.checked;

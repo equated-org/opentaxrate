@@ -7,10 +7,10 @@
  *
  *   <sha256>.machine.json    a scan's transcription, page by page, by two
  *                            models, with every word they read differently
- *                            (scripts/transcribe-scans.mts)
+ *                            (scripts/evidence/transcribe-scans.mts)
  *   <sha256>.formatted.json  table-heavy pages as Markdown, kept only when
  *                            they keep the text layer's words
- *                            (scripts/format-tables.mts)
+ *                            (scripts/evidence/format-tables.mts)
  *
  * The models read each page as a one-page PDF through OpenRouter.
  */

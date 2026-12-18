@@ -4,11 +4,11 @@ import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { eq, sql } from "drizzle-orm";
-import { client, db } from "../src/db/client.js";
-import { productTaxRules, taxBoundaryLinks } from "../src/db/schema.js";
-import { RULES_DIR, readRuleFiles } from "../src/taxability/rules/index.js";
-import { copiesByUrl, sourcesRoot } from "../src/ingest/archive.js";
-import { bindings } from "../src/taxability/geography.js";
+import { client, db } from "../../src/db/client.js";
+import { productTaxRules, taxBoundaryLinks } from "../../src/db/schema.js";
+import { RULES_DIR, readRuleFiles } from "../../src/taxability/rules/index.js";
+import { copiesByUrl, sourcesRoot } from "../../src/ingest/archive.js";
+import { bindings } from "../../src/taxability/geography.js";
 
 try {
   const { rules, files } = readRuleFiles();

@@ -13,7 +13,7 @@
  *
  * Kept in the page's text record (artifacts/evidence-text/<sha256>.json) as
  * `crop: { firstLine, lastLine, model, cost, at, answers }`, by the page's
- * hash, so a page is asked about once. Run by scripts/crop-pages.mts, and
+ * hash, so a page is asked about once. Run by scripts/evidence/crop-pages.mts, and
  * by `opentaxrate evidence` when OPENROUTER_API_KEY is set.
  */
 import { writeFileSync } from "node:fs";

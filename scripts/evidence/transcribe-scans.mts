@@ -10,18 +10,19 @@
  * Never reviewed, never evidence: quotes are never checked against it
  * (docs/data.md#evidence).
  *
- *   OPENROUTER_API_KEY=… npx tsx scripts/transcribe-scans.mts [--budget 2] [--limit N] [--dry-run]
+ *   OPENROUTER_API_KEY=… npx tsx scripts/evidence/transcribe-scans.mts [--budget 2] [--limit N] [--dry-run]
  *
  * Writes artifacts/evidence-text/<sha256>.machine.json once a PDF's pages
  * are all read; a PDF already transcribed is skipped (cached by hash), so a
  * monthly run reads only new scans. Stops starting pages once the spend,
  * with what's still being asked, could pass --budget (US dollars).
  */
+import { pageOptions } from "./options.mjs";
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { onePagePdf, readPage, TRANSCRIBE_PROMPT, wordDiff, type MachinePage, type MachineTranscription } from "../src/pdf-machine.js";
-import { pdfFilesByHash, textDir, type PdfText } from "../src/pdf-text.js";
+import { onePagePdf, readPage, TRANSCRIBE_PROMPT, wordDiff, type MachinePage, type MachineTranscription } from "../../src/pdf-machine.js";
+import { pdfFilesByHash, textDir, type PdfText } from "../../src/pdf-text.js";
 
 const PRIMARY = "google/gemini-3.1-flash-lite";
 const ALTERNATE = "google/gemini-2.5-flash-lite";
@@ -33,18 +34,7 @@ const WORST_CALL = (MAX_TOKENS * 1.5) / 1e6 + 0.002;
 /** A looping model's tail: a long run of dot leaders to the end. */
 const DOT_LOOP = /(?:[ \t]*\.){40,}\s*$/;
 
-const arg = (name: string) => {
-  const i = process.argv.indexOf(name);
-  return i >= 0 ? process.argv[i + 1] : undefined;
-};
-const budget = Number(arg("--budget") ?? 2);
-const limit = Number(arg("--limit") ?? Infinity);
-const dryRun = process.argv.includes("--dry-run");
-const key = process.env.OPENROUTER_API_KEY;
-if (!key && !dryRun) {
-  console.error("Needs OPENROUTER_API_KEY in the environment (docs/data.md#evidence).");
-  process.exit(1);
-}
+const { budget, limit, dryRun, key } = pageOptions(2);
 
 /** The pages (1-based) with an image on them, by pdfimages. */
 const imagePages = (file: string) => {

@@ -6,29 +6,19 @@
  * docs/data.md#evidence). Brings every copy's text and marks up to date
  * first (src/evidence-text.ts), as `opentaxrate evidence` does.
  *
- *   OPENROUTER_API_KEY=… npx tsx scripts/crop-pages.mts [--budget 3] [--limit N] [--dry-run]
+ *   OPENROUTER_API_KEY=… npx tsx scripts/evidence/crop-pages.mts [--budget 3] [--limit N] [--dry-run]
  *
  * Cached by the page's hash in its text record: a monthly run asks only
  * about new pages. Stops starting pages once the spend, with what's still
  * being asked, could pass --budget (US dollars). The key is read from the
  * environment and never written or printed.
  */
-import { buildCatalog } from "../src/evidence.js";
-import { updateEvidenceTexts } from "../src/evidence-text.js";
-import { CROP_MODELS, cropDone, croppable, cropPages, cropSpan, worstCropCost } from "../src/evidence-crop.js";
+import { pageOptions } from "./options.mjs";
+import { buildCatalog } from "../../src/evidence.js";
+import { updateEvidenceTexts } from "../../src/evidence-text.js";
+import { CROP_MODELS, cropDone, croppable, cropPages, cropSpan, worstCropCost } from "../../src/evidence-crop.js";
 
-const arg = (name: string) => {
-  const i = process.argv.indexOf(name);
-  return i >= 0 ? process.argv[i + 1] : undefined;
-};
-const budget = Number(arg("--budget") ?? 3);
-const limit = Number(arg("--limit") ?? Infinity);
-const dryRun = process.argv.includes("--dry-run");
-const key = process.env.OPENROUTER_API_KEY;
-if (!key && !dryRun) {
-  console.error("Needs OPENROUTER_API_KEY in the environment (docs/data.md#evidence).");
-  process.exit(1);
-}
+const { budget, limit, dryRun, key } = pageOptions(3);
 
 const { catalog, files } = await buildCatalog();
 const { texts, changed, marks } = updateEvidenceTexts(catalog, files);

@@ -149,9 +149,9 @@ For the full rule replay and additional cited examples, run
 
 ```sh
 # Structural coverage and branch replay, independent of the agency examples
-pnpm exec tsx scripts/check-tax-decisions.mts
+pnpm exec tsx scripts/taxability/check-tax-decisions.mts
 mkdir -p artifacts/taxability/research
-pnpm exec tsx scripts/evaluate-tax-rules.mts > artifacts/taxability/research/rules.jsonl
+pnpm exec tsx scripts/taxability/evaluate-tax-rules.mts > artifacts/taxability/research/rules.jsonl
 pnpm bench taxability --files --cases artifacts/taxability/research/examples-followup
 ```
 
@@ -304,7 +304,7 @@ package. It writes `checks.jsonl` and `summary.json` in
   of each other. A pair is a slice of the data, not an extra test.
 
 Earlier rule-derived and synthetic probes remain diagnostics only.
-`pnpm taxability:geo` and `scripts/evaluate-tax-rules.mts` check internal
+`pnpm taxability:geo` and `scripts/taxability/evaluate-tax-rules.mts` check internal
 consistency. Do not combine those totals with source-backed results.
 
 For a paired comparison on the private address sample, run the following

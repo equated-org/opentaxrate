@@ -1,5 +1,5 @@
 /**
- * The public benchmark export (scripts/bench-data.mts): only dev rows, from
+ * The public benchmark export (scripts/tuning/bench-data.mts): only dev rows, from
  * allow-listed fields, never an eval address, never another service's
  * answers, and each source in the file its licence allows. Runs on a
  * scratch artifacts folder; no database.
@@ -31,7 +31,7 @@ function split(name: string, rows: string[], answers: Record<string, string> = {
 }
 const label = (id: string, state: string, rate: number) =>
   JSON.stringify({ id, state, at: "2026-10-23T02:13:08Z", rate, raw: { oracle: "state service", detail: {} } }) + "\n";
-const run = () => execFileSync("npx", ["tsx", "scripts/bench-data.mts", "export", out], {
+const run = () => execFileSync("npx", ["tsx", "scripts/tuning/bench-data.mts", "export", out], {
   env: { ...process.env, BENCH_ARTIFACTS: artifacts, BENCH_CONFIG: config }, encoding: "utf8", stdio: "pipe",
 });
 const rows = (file: string) => fs.readFileSync(path.join(out, "dev", file), "utf8").trim().split("\n").map((l) => JSON.parse(l));

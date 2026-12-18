@@ -49,7 +49,7 @@ Library of Definitions CSV and the corresponding Certificate of Compliance.
 Check question 302010 and any exceptions before extending a state rule to
 local taxes. An X alone cannot establish a numeric rate.
 
-Run `pnpm exec tsx scripts/check-taxability-matrices.mts` against the archive.
+Run `pnpm exec tsx scripts/taxability/check-taxability-matrices.mts` against the archive.
 It verifies the product references and reproduces the marks in
 `src/taxability/matrix-2026.ts`. Reference 32000 is state-specific free text.
 Eight related categories already have codes whose definitions may differ.
@@ -58,7 +58,7 @@ When updating the snapshot, retain historical evidence and review the
 applicable dates in `matrix.ts`. Add cited examples under `artifacts/taxability/research/examples-2026-12`
 and score them with `pnpm bench taxability --files --cases artifacts/taxability/research/examples-2026-12`.
 The standard check runs the example tests before checking the private evals.
-`pnpm exec tsx scripts/check-evidence.mts` checks the archived source and
+`pnpm exec tsx scripts/evidence/check-evidence.mts` checks the archived source and
 quotation of each local example alongside the private case sources.
 
 For medical and software exemptions, verify the exact product, prescription,
@@ -352,7 +352,7 @@ copy and its quote with the rule. Generated broad-code choices come from
 the compiler. Narrow the product first. A rate table can also supply
 conditional class cases at lookup time. Neither requires another authored row.
 
-Run `pnpm exec tsx scripts/check-tax-decisions.mts` before ingest. It checks
+Run `pnpm exec tsx scripts/taxability/check-tax-decisions.mts` before ingest. It checks
 every reviewed row, exercises fact alternatives and scoped choices, and
 checks all compiled conditional segments. Report the counts by method and
 any change in blockers. Full classification includes unresolved cases.
@@ -366,7 +366,7 @@ pnpm rates maintain taxability-check    # loads the rules into this run's databa
 ```
 
 The check loads the rule files into this run's database and files any newly
-cited page in the archive. It runs `scripts/check-tax-decisions.mts --loaded`
+cited page in the archive. It runs `scripts/taxability/check-tax-decisions.mts --loaded`
 to compare every stored condition with the reviewed file and replay the
 decisions. It checks every rule changed since the run’s `policy-before` snapshot
 (`npx tsx src/cli.ts taxability verify --since "$dir/policy-before"`: each citation quotes its page, the page is

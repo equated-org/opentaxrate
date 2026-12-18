@@ -6,7 +6,7 @@
  * machine-made and unverified; citations never link to it, and quotes are
  * never checked against it (docs/data.md#evidence).
  *
- *   OPENROUTER_API_KEY=… npx tsx scripts/format-tables.mts [--budget 8] [--limit N] [--dry-run]
+ *   OPENROUTER_API_KEY=… npx tsx scripts/evidence/format-tables.mts [--budget 8] [--limit N] [--dry-run]
  *
  * A page looks like a table when its pdftotext -layout text has at least 8
  * lines with two or more gaps of 3+ spaces between words (src/pdf-machine.ts
@@ -21,12 +21,13 @@
  * once (cached by hash): a monthly run reads only new PDFs. Stops starting
  * pages once the spend, with what's still being asked, could pass --budget.
  */
+import { pageOptions } from "./options.mjs";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { copiesByUrl } from "../src/ingest/archive.js";
-import { FORMAT_PROMPT, looksTabular, onePagePdf, readPage, wordCount, wordRecall, type MachineFormatted } from "../src/pdf-machine.js";
-import { pdfFilesByHash, textDir, type PdfText } from "../src/pdf-text.js";
-import { readRuleFiles } from "../src/taxability/rules/index.js";
+import { copiesByUrl } from "../../src/ingest/archive.js";
+import { FORMAT_PROMPT, looksTabular, onePagePdf, readPage, wordCount, wordRecall, type MachineFormatted } from "../../src/pdf-machine.js";
+import { pdfFilesByHash, textDir, type PdfText } from "../../src/pdf-text.js";
+import { readRuleFiles } from "../../src/taxability/rules/index.js";
 
 const MODEL = "google/gemini-3.1-flash-lite";
 const MIN_RECALL = 0.99;
@@ -37,18 +38,7 @@ const maxTokens = (words: number) => Math.min(20_000, Math.max(1_500, Math.ceil(
 /** The most one call can cost (output at $1.50 a million tokens, and the page in). */
 const worstCall = (words: number) => (maxTokens(words) * 1.5) / 1e6 + 0.002;
 
-const arg = (name: string) => {
-  const i = process.argv.indexOf(name);
-  return i >= 0 ? process.argv[i + 1] : undefined;
-};
-const budget = Number(arg("--budget") ?? 8);
-const limit = Number(arg("--limit") ?? Infinity);
-const dryRun = process.argv.includes("--dry-run");
-const key = process.env.OPENROUTER_API_KEY;
-if (!key && !dryRun) {
-  console.error("Needs OPENROUTER_API_KEY in the environment (docs/data.md#evidence).");
-  process.exit(1);
-}
+const { budget, limit, dryRun, key } = pageOptions(8);
 
 // The PDFs rules cite, and how many citations each has.
 const copies = copiesByUrl();
@@ -69,7 +59,7 @@ for (const name of readdirSync(textDir())) {
   if (text.scanned || !text.layout) continue;
   const keptFile = path.join(textDir(), `${m[1]}.formatted.json`);
   const kept = existsSync(keptFile) ? (JSON.parse(readFileSync(keptFile, "utf8")) as MachineFormatted) : null;
-  const pages = text.layout.map((l, i) => i + 1).filter((n) => looksTabular(text.layout[n - 1]) && text.pages[n - 1].trim() && !(kept && String(n) in kept.recall));
+  const pages = text.layout.map((_, i) => i + 1).filter((n) => looksTabular(text.layout[n - 1]) && text.pages[n - 1].trim() && !(kept && String(n) in kept.recall));
   if (pages.length) todo.push({ sha256: m[1], text, kept, pages });
 }
 todo.sort((a, b) => (citations.get(b.sha256) ?? 0) - (citations.get(a.sha256) ?? 0) || a.sha256.localeCompare(b.sha256));

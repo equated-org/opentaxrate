@@ -1,9 +1,9 @@
 // Rule-derived regression checks. The agency examples are scored separately.
-import { caseWordsOf } from "../src/taxability/compile.js";
+import { caseWordsOf } from "../../src/taxability/compile.js";
 import assert from "node:assert/strict";
-import { settleCases, taxabilityOf, type Rule } from "../src/taxability/index.js";
-import { parseTaxKey, readRuleFiles, ruleOn, ruleSet } from "../src/taxability/rules/index.js";
-import type { RatePart } from "../src/rates/types.js";
+import { settleCases, taxabilityOf, type Rule } from "../../src/taxability/index.js";
+import { parseTaxKey, readRuleFiles, ruleOn, ruleSet } from "../../src/taxability/rules/index.js";
+import type { RatePart } from "../../src/rates/types.js";
 
 const rows = readRuleFiles().rules;
 const rules = ruleSet(rows);

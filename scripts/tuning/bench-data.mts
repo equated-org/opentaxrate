@@ -1,8 +1,8 @@
 // The public benchmark dataset (equated-org/opentaxrate-bench): written from
 // this machine's artifacts, and read back into them on another.
 //
-//   npx tsx scripts/bench-data.mts export OUT       the dev sets of bench/benchmark.json into OUT
-//   npx tsx scripts/bench-data.mts import DIR       a downloaded dataset into artifacts/bench
+//   npx tsx scripts/tuning/bench-data.mts export OUT       the dev sets of bench/benchmark.json into OUT
+//   npx tsx scripts/tuning/bench-data.mts import DIR       a downloaded dataset into artifacts/bench
 //
 // `pnpm bench export|fetch` call these. Export writes only dev sets, from an
 // allow-list of fields, and stops if any eval address would be published or
@@ -23,7 +23,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
 
-const ROOT = new URL("..", import.meta.url).pathname;
+const ROOT = new URL("../..", import.meta.url).pathname;
 // BENCH_ARTIFACTS and BENCH_CONFIG point elsewhere, for tests and for
 // reading a dataset back into a scratch folder.
 const ARTIFACTS = process.env.BENCH_ARTIFACTS || path.join(ROOT, "artifacts");

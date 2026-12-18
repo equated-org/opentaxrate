@@ -3,11 +3,11 @@ import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { readRuleFiles } from "../src/taxability/rules/index.js";
-import { quoteId } from "../src/evidence-text.js";
-import { archiveResponse, downloadedBytes } from "../src/ingest/archive.js";
+import { readRuleFiles } from "../../src/taxability/rules/index.js";
+import { quoteId } from "../../src/evidence-text.js";
+import { archiveResponse, downloadedBytes } from "../../src/ingest/archive.js";
 
-// scripts/check-evidence.mts run against a small archive of its own.
+// scripts/evidence/check-evidence.mts run against a small archive of its own.
 let root: string | undefined;
 afterEach(async () => {
   vi.unstubAllEnvs();
