@@ -155,6 +155,7 @@
 
 
 <h2 id="dispatch">Dispatch</h2>
+<p>Lookup thresholds and product description settings live beside their defaults in <code>src/params.ts</code>. TypeScript derives <code>Params</code> from <code>DEFAULTS</code>. Set <code>OTR_PARAMS</code> to a JSON object before startup to override individual keys for a trial. For example, <code>{"minMarginMetres":{"rooftop":10}}</code> keeps the other accuracy margins unchanged.</p>
 <p><code>rateAt</code> first answers a Canadian province or territory (<code>isProvince</code>, <code>src/rates/canada.ts</code>) like a statewide state: no province has local sales taxes, so <code>provinceParts(code, date, zip)</code> gives the GST or HST and the province's own PST, QST or RST as <code>state</code> parts, named (<code>"GST"</code>, <code>"British Columbia PST"</code>, <code>"Ontario HST"</code>), with <code>stateRate</code> their sum and <code>locationCode</code> the province code. It refuses (422) a date before 2013-04-01 and a postal code whose first letter isn't the province's; the address is never placed. <code>reportingFor</code> reads <code>PROVINCE_REPORTING</code> for it (the CRA's GST34, a note where a PST or RST is filed separately; Revenu Québec's FPZ-500 in Quebec). A US state given a Canadian postal code is refused. Then <code>addressRates.at(query, date)</code> checks in this order:</p>
 <div class="scroll"><table class="grid-table">
 <thead>
