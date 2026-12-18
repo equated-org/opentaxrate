@@ -71,7 +71,8 @@ export async function scoreDescribed(rules: RuleSet, options: { dir?: string; pi
   // Second models (describeSecond), replayed from the same file; asked only
   // with OPENROUTER_API_KEY.
   const second = PARAMS.describeSecond.map((m) => cachedPicker(openRouterPicker(m) ?? { model: m, pick: async () => null }, store));
-  const cases = loadCases(options.dir).filter((c) => !options.half || halfOf(c) === options.half);
+  // A description cannot supply a verified establishment point.
+  const cases = loadCases(options.dir).filter(c => !c.seller).filter((c) => !options.half || halfOf(c) === options.half);
   const scored: DescribedScore[] = [];
   try {
     for (const mode of ["code", "text"] as const) {

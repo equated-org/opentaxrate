@@ -53,7 +53,7 @@ it("reuses a point for an explicit on-site sale and never carries it to another 
   const rules = policy.ruleSet([{
     tax:"WA:additional:example",code:"goods.general",from:"2020-01-01",fromIs:"effective",
     treatment:"special_rate",rate:0.01,summary:"Sample",conditions:[],citations:[]
-  }]);
+  }], new Map([["WA:additional:example",{scopes:[],rates:[]}]]));
   rules.areaVersion = "batch";
   vi.spyOn(policy,"loadRules").mockResolvedValue(rules);
   const match = vi.spyOn(geography,"matchSellerAreas").mockResolvedValue(new Map([["seller",new Map()]]));

@@ -2,14 +2,16 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { compiledOf, parentOf, parseCodes, ruleSet, settleCases, subcodesOf, TAX_CODES, taxabilityByCode, taxabilityOf, taxabilityWithFacts, type Rule, type Taxability, type TaxCode } from "./index.js";
-import { readRuleFiles } from "./rules/index.js";
+import { compiledOf, parentOf, parseCodes, partShare, ruleSet, selectedCaseOf, settleCases, subcodesOf, TAX_CODES, taxabilityByCode, taxabilityOf, taxabilityWithFacts, type Rule, type Taxability, type TaxCode } from "./index.js";
+import { lostRates, parseTaxKey, perOf, readRuleFiles, storedRate } from "./rules/index.js";
 import { SELF_COLLECTED } from "./self-collected.js";
 import { answerKey } from "../cache.js";
 import { AddressRateSchema, TaxabilitySchema } from "../api-schema.js";
 import { provinceParts } from "../rates/canada.js";
 import type { RatePart } from "../rates/types.js";
-import { validDecisions } from "./decisions.js";
+import { addNeededFacts, saleFacts, type FactMatch, type SaleFacts } from "./facts.js";
+import { resolution, validDecisions } from "./decisions.js";
+import type { TaxAreas } from "./compile.js";
 import { partsAt, scoreCase } from "./evaluate.js";
 
 const ny: RatePart[] = [
@@ -23,8 +25,14 @@ const tx: RatePart[] = [
 ];
 const CODES = Object.keys(TAX_CODES) as TaxCode[];
 // The reviewed files, read and checked as ingest reads them.
-const { rules: rows } = readRuleFiles();
-const RULES = ruleSet(rows as Rule[]);
+const { rules: rows, separate: SEPARATE } = readRuleFiles();
+const RULES = ruleSet(rows as Rule[], SEPARATE);
+/** Where the seller stands for every separately mapped tax in the files:
+ *  inside those named, outside the rest. Rate parts alone can't place a
+ *  seller against a tax keyed to a mapped area (a Census place, a district),
+ *  so without this such a tax is unknown and the sale isn't researched. */
+const areasOf = (...inside: string[]): TaxAreas =>
+  new Map(rows.filter((r) => r.tax.includes(":additional:")).map((r) => [r.tax, inside.includes(r.tax) ? "inside" : "outside"] as const));
 
 /** No outcome pairs conditions of different cases. Where several taxes are
  *  undecided, a combined outcome is one wording every undecided tax's rule
@@ -51,6 +59,21 @@ function expectSameCases(t: ReturnType<typeof taxabilityOf>, where: string) {
 }
 
 describe("taxability", () => {
+  it("accepts composite local part identifiers and resolves only the named component", () => {
+    for (const part of ["0c:12345@678", "kx:1234567>4001009", "x:AREA-A-CITY NAME"]) {
+      const tax = `ZZ:local:${part}`;
+      expect(parseTaxKey(tax)).toEqual({ scope: "part", state: "ZZ", part });
+      expect(parseTaxKey(`ZZ:additional:${part}:lodging`)).toEqual({ scope: "additional", state: "ZZ", part });
+      const rules = ruleSet([
+        { tax: "ZZ", code: "goods.general", from: "2026-01-01", fromIs: "effective", treatment: "taxable", summary: "Ordinary sale", conditions: [], citations: [] },
+        { tax, code: "goods.general", from: "2026-01-01", fromIs: "effective", treatment: "exempt", summary: "Local exemption", conditions: [], citations: [] },
+      ]);
+      const result = taxabilityOf({ state: "ZZ", parts: [{ kind: "city", code: part, rate: 0.02 }, { kind: "county", code: "00:678", rate: 0.01 }] }, "goods.general", "2026-12-18", rules);
+      expect(result.rate).toBeCloseTo(0.01);
+      expect(result.taxes.find((group) => group.parts.includes(part))?.treatment).toBe("exempt");
+    }
+    expect(parseTaxKey("ZZ:local:00:123:accidental-tag")).toBeNull();
+  });
   it("never falls back: a state with no rules is not researched, with the general rate untouched", () => {
     const t = taxabilityOf({ state: "ZZ", parts: tx }, "food.catering", "2026-06-15", RULES);
     expect(t).toMatchObject({ treatment: "not_researched", rate: null });
@@ -74,8 +97,9 @@ describe("taxability", () => {
           expect(TaxabilitySchema.parse(t)).toBeTruthy();
           if (t.rate !== null) {
             const general = parts.reduce((s, p) => s + p.rate, 0);
-            // A class rate can exceed the general one: New York City taxes parking at 6%, not its general 4.5%.
-            if (!(state === "NY" && code === "travel.parking")) expect(t.rate).toBeLessThanOrEqual(general + 1e-9);
+            // A class rate can exceed the general one: New York City taxes parking at 6%, not its general 4.5%,
+            // and the state's two 6% car rental taxes sit on its 4% part (16%); their subcodes inherit those rates.
+            if (!(state === "NY" && /^travel\.(parking|vehicle)\b/.test(code))) expect(t.rate).toBeLessThanOrEqual(general + 1e-9);
             if (t.treatment === "taxable") expect(t.rate).toBeCloseTo(general, 9);
             if (t.treatment === "not_taxed") expect(t.rate).toBe(0);
           }
@@ -108,13 +132,17 @@ describe("taxability", () => {
   });
 
   it("has clothing and alcohol codes, each kind under its broad code", () => {
-    expect(subcodesOf("clothing")).toEqual(["clothing.accessories", "clothing.equipment", "clothing.other"]);
+    expect(subcodesOf("clothing")).toEqual([
+      "clothing.accessories", "clothing.equipment", "clothing.baby", "clothing.children", "clothing.costume",
+      "clothing.formal_wear", "clothing.fur", "clothing.work_safety", "clothing.other",
+    ]);
+    expect(subcodesOf("clothing.equipment")).toEqual(["clothing.equipment.bicycle_helmet", "clothing.equipment.sport_wear", "clothing.equipment.other"]);
     expect(subcodesOf("alcohol")).toEqual(["alcohol.off_premises", "alcohol.on_premises"]);
     expect(parentOf("clothing.other")).toBe("clothing");
     expect(parentOf("alcohol.on_premises")).toBe("alcohol");
     expect(parentOf("clothing")).toBeNull();
     expect(subcodesOf("service.goods")).toEqual(["service.goods.repair", "service.goods.cleaning", "service.goods.other"]);
-    expect(subcodesOf("rental")).toEqual([]);
+    expect(subcodesOf("rental")).toEqual(["rental.recreational", "rental.household"]);
     expect(parentOf("service.goods.repair")).toBe("service.goods");
     expect(parentOf("service.goods")).toBeNull();
   });
@@ -132,7 +160,7 @@ describe("taxability", () => {
     const ma: RatePart[] = [{ kind: "state", name: "Massachusetts", code: "25", rate: 0.0625, ids: {} }];
     const maClothing = at("MA", ma, "clothing.other");
     expect(maClothing.treatment).toBe("conditional");
-    expect(maClothing.taxes[0].rule!.conditions.some((c) => c.when.startsWith("The first $175") && c.treatment === "exempt")).toBe(true);
+    expect(maClothing.taxes[0].rule!.conditions.some((c) => c.when.startsWith("An item of clothing or footwear: the first $175") && c.treatment === "taxable" && c.bands?.[0]?.above === 175)).toBe(true);
     // Pennsylvania: everyday clothing is exempt at any price; accessories are taxed.
     const pa: RatePart[] = [{ kind: "state", name: "Pennsylvania", code: "42", rate: 0.06, ids: {} }];
     expect(at("PA", pa, "clothing.other")).toMatchObject({ treatment: "not_taxed", rate: 0 });
@@ -143,9 +171,13 @@ describe("taxability", () => {
     // Texas: packaged alcohol is taxed at the general rate; a mixed beverage permittee's drink isn't under the sales tax.
     expect(at("TX", tx, "alcohol.off_premises")).toMatchObject({ treatment: "taxable", rate: 0.0825 });
     expect(at("TX", tx, "alcohol").treatment).toBe("conditional");
-    // Ontario: children's clothing pays only the 5% federal part of the HST.
-    const on = at("ON", provinceParts("ON", "2026-10-30"), "clothing.other");
-    expect(on.outcomes?.map((o) => o.rate).sort()).toEqual([0.05, 0.13]);
+    // Ontario: children's clothing pays only the 5% federal part of the HST; everyday clothing in adult sizes
+    // (clothing.other) the full 13%, and the broad code asks which kind it is.
+    const onParts = provinceParts("ON", "2026-10-30");
+    expect(at("ON", onParts, "clothing.other")).toMatchObject({ rate: 0.13 });
+    expect(at("ON", onParts, "clothing.children")).toMatchObject({ rate: 0.05 });
+    expect(at("ON", onParts, "clothing.baby")).toMatchObject({ rate: 0.05 });
+    expect(new Set(at("ON", onParts, "clothing").outcomes?.map((o) => o.rate))).toEqual(new Set([0.05, 0.13]));
   });
 
   it("answers rentals and work on goods from the researched rules", () => {
@@ -154,10 +186,14 @@ describe("taxability", () => {
     // Renting goods is taxed like their sale in New York; Alabama taxes it by a separate rental tax, not the sales tax.
     expect(at("NY", ny, "rental")).toMatchObject({ treatment: "taxable", rate: 0.08875 });
     expect(at("AL", one("01", 0.04), "rental")).toMatchObject({ treatment: "not_taxed", rate: 0 });
-    // New York taxes repairs but not shoe repair or tailoring: a case each.
+    // New York taxes repairs but not shoe repair or tailoring: a case for each kind, the rest taxed.
     const nyRepair = at("NY", ny, "service.goods.repair");
     expect(nyRepair.treatment).toBe("conditional");
-    expect(nyRepair.taxes[0].rule!.conditions.map((c) => c.treatment).sort()).toEqual(["exempt", "taxable"]);
+    expect(nyRepair.taxes[0].rule!.conditions.map((c) => [c.code, c.treatment])).toEqual([
+      ["service.goods.repair.footwear", "exempt"], ["service.goods.repair.clothing", "exempt"], ["service.goods.repair.other", "taxable"],
+    ]);
+    expect(at("NY", ny, "service.goods.repair.other")).toMatchObject({ treatment: "taxable", rate: 0.08875 });
+    expect(at("NY", ny, "service.goods.repair.clothing")).toMatchObject({ treatment: "not_taxed", rate: 0 });
     // Laundry and dry cleaning are exempt in Georgia; Hawaii's GET reaches every kind of work.
     expect(at("GA", one("13", 0.04), "service.goods.cleaning")).toMatchObject({ treatment: "not_taxed", rate: 0 });
     expect(at("HI", one("15", 0.04), "service.goods")).toMatchObject({ treatment: "taxable" });
@@ -179,7 +215,7 @@ describe("taxability", () => {
     expect(ns).toMatchObject({ treatment: "taxable", rate: 0.14 });
     expect(ns.taxes[0].tax).toBe("CA:GST/HST");
     expect(ns.taxes[0].rule?.citations.some((c) => c.url.includes("reason-code-16"))).toBe(true);
-    const without = ruleSet(rows.filter((r) => r.tax !== "NS/CA:HST") as Rule[]);
+    const without = ruleSet(rows.filter((r) => r.tax !== "NS/CA:HST") as Rule[], SEPARATE);
     expect(taxabilityOf({ state: "NS", parts: provinceParts("NS", "2026-06-15") }, "food.catering", "2026-06-15", without).treatment).toBe("not_researched");
   });
 
@@ -198,9 +234,11 @@ describe("taxability", () => {
   it("refuses rule files that can't be right: an impossible day, a zero rate, overlaps, a special rate whose local parts go uncovered", () => {
     const cite = [{ title: "A bulletin", url: "https://example.gov/x", quote: "Groceries are exempt." }];
     const base = { fromIs: "effective", summary: "How groceries are taxed here.", conditions: [], citations: cite };
-    const problems = (rules: object[]) => {
+    const problems = (rules: object[], taxes?: object[] | null) => {
       const dir = mkdtempSync(path.join(tmpdir(), "otr-rules-"));
       writeFileSync(path.join(dir, "us-ZZ.json"), JSON.stringify(rules));
+      writeFileSync(path.join(dir, "areas.json"), JSON.stringify([{ state: "ZZ", area: "seven", kind: "place", ids: ["7"], taxes: ["ZZ:additional:01:7:food", "ZZ:additional:01:8:food"] }]));
+      if (taxes !== null) writeFileSync(path.join(dir, "taxes.json"), JSON.stringify(taxes ?? []));
       try {
         readRuleFiles(dir);
         return "";
@@ -224,10 +262,29 @@ describe("taxability", () => {
     // A taxed share of the charge is a fraction, and only of a taxed case.
     const taxed = { ...base, tax: "ZZ", code: "food.grocery", from: "2021-01-01", treatment: "taxable" };
     const extra = { ...taxed, tax: "ZZ:additional:01:7:food" };
-    expect(problems([extra])).toContain("additional taxes");
-    expect(problems([{ ...extra, treatment: "special_rate", rateClass: "restaurant" }])).toContain("additional taxes");
-    expect(problems([{ ...extra, treatment: "conditional", conditions: [{ when: "Local sale", treatment: "taxable" }] }])).toContain("additional taxes");
+    // A separate tax is taxable at its own rate, or at a rate its rule states; never a part's class rate.
+    expect(problems([extra])).toBe("");
+    expect(problems([{ ...extra, treatment: "special_rate", rateClass: "restaurant" }])).toContain("a separate tax");
+    expect(problems([{ ...extra, treatment: "conditional", conditions: [{ when: "Local sale", treatment: "taxable" }, { when: "Other", treatment: "zero_rated" }] }])).toContain("a separate tax");
     expect(problems([{ ...extra, treatment: "special_rate", rate: 0.01 }])).toBe("");
+    // An exemption on a narrower code, so the tax's broader rule doesn't reach it.
+    expect(problems([{ ...extra, code: "food.prepared" }, { ...extra, code: "food.prepared.hot", treatment: "exempt" }])).toBe("");
+    // A package mapping separate taxes states their rates: no taxes.json is a partial package.
+    expect(problems([extra], null)).toContain("taxes.json is missing");
+    expect(lostRates(["ZZ:additional:01:7:food", "ZZ:additional:01:9:food"], new Map([["ZZ:additional:01:7:food", { scopes: [], rates: [] }]]))).toEqual(["ZZ:additional:01:7:food"]);
+    expect(lostRates(["ZZ:additional:01:7:food"], new Map([["ZZ:additional:01:7:food", { scopes: [], rates: [{ from: "2020-01-01", to: "9999-12-31", rate: 0.01 }] }]]))).toEqual([]);
+    // Its rule key must be a mapped tax, or a shared key a tax lists.
+    expect(problems([{ ...extra, tax: "ZZ:additional:01:9:food" }])).toContain("no tax answers to");
+    expect(problems([{ ...extra, tax: "ZZ:additional:food" }])).toContain("no tax answers to");
+    expect(problems([{ ...extra, tax: "ZZ:additional:food" }], [{ tax: "ZZ:additional:01:7:food", shared: ["ZZ:additional:food"] }])).toBe("");
+    // Scopes: only its own state's separate-tax keys, never itself, never a tax, never twice.
+    for (const shared of [["AA:additional:food"], ["ZZ"], ["ZZ:local"], ["ZZ:additional:01:7:food"], ["ZZ:additional:01:8:food"], ["ZZ:additional:food", "ZZ:additional:food"]])
+      expect(problems([extra], [{ tax: "ZZ:additional:01:7:food", shared }])).not.toBe("");
+    // Rates: one in force on a day, and only for a mapped tax.
+    const source = { url: "https://example.gov/x" };
+    expect(problems([extra], [{ tax: "ZZ:additional:01:7:food", rates: [{ rate: 0.01, from: "2020-01-01", to: "2020-12-31", source }, { rate: 0.02, from: "2021-01-01", source }] }])).toBe("");
+    expect(problems([extra], [{ tax: "ZZ:additional:01:7:food", rates: [{ rate: 0.01, from: "2020-01-01", source }, { rate: 0.02, from: "2021-01-01", source }] }])).toContain("two rates in force on 2021-01-01");
+    expect(problems([extra], [{ tax: "ZZ:additional:01:9:food", rates: [{ rate: 0.01, from: "2020-01-01", source }] }])).toContain("isn't mapped");
     expect(problems([{ ...taxed, base: 0.8 }])).toBe("");
     expect(problems([{ ...taxed, base: 1 }])).not.toBe("");
     expect(problems([{ ...taxed, treatment: "exempt", base: 0.8 }])).toContain("base");
@@ -264,6 +321,50 @@ describe("taxability", () => {
     const zz: RatePart[] = [{ kind: "state", name: "Z", code: "ZZ", rate: 0.07, ids: {} }];
     expect(taxabilityOf({ state: "ZZ", parts: zz }, "construction.real_property", "2026-01-01", set).treatment).toBe("conditional");
     expect(taxabilityOf({ state: "ZZ", parts: zz }, "construction.real_property.improvement.flooring", "2026-01-01", set)).toMatchObject({ treatment: "taxable", rate: 0.07 });
+  });
+
+  it("answers a kind split from siblings as they are until a rule names it, and leaves a broad code's answer as it was", () => {
+    const cite = [{ title: "A bulletin", url: "https://example.gov/x", quote: "q" }];
+    const r = (code: string, treatment: Rule["treatment"], tax = "ZZ") => ({ tax, code, from: "2021-01-01", fromIs: "effective", treatment, summary: "s", conditions: [], citations: cite }) as Rule;
+    const zz: RatePart[] = [{ kind: "state", name: "Z", code: "ZZ", rate: 0.07, ids: {} }];
+    const at = (code: TaxCode, set: ReturnType<typeof ruleSet>) => taxabilityOf({ state: "ZZ", parts: zz }, code, "2026-01-01", set);
+    // A costume was everyday clothing: it follows clothing.other's own rule, not the broad clothing rule.
+    const clothing = ruleSet([r("clothing", "taxable"), r("clothing.other", "exempt")]);
+    expect(at("clothing.costume", clothing)).toMatchObject({ treatment: "not_taxed", rate: 0 });
+    expect(at("clothing.costume", ruleSet([...clothing.values()].flat().concat(r("clothing.costume", "taxable"))))).toMatchObject({ treatment: "taxable", rate: 0.07 });
+    // A salad to go was cold food from a store or a restaurant: conditional on which, each case sending that code.
+    const kinds = ["hot", "dine_in", "sandwich", "cold", "cold_restaurant", "bakery", "platter"] as const;
+    const food = ruleSet(kinds.map((k) => r(`food.prepared.${k}`, k === "cold" ? "exempt" : "taxable")));
+    const salad = at("food.prepared.salad", food);
+    expect(salad.treatment).toBe("conditional");
+    expect(salad.taxes[0].rule!.conditions.map((c) => [c.code, c.treatment])).toEqual([["food.prepared.cold", "exempt"], ["food.prepared.cold_restaurant", "taxable"]]);
+    // The broad code, answered from its kinds, lists the same kinds as before the salad had a code.
+    expect(at("food.prepared", food).taxes[0].rule!.conditions.map((c) => c.code)).toEqual(kinds.map((k) => `food.prepared.${k}`));
+    const alike = ruleSet(kinds.map((k) => r(`food.prepared.${k}`, "taxable")));
+    expect(at("food.prepared", alike)).toMatchObject({ treatment: "taxable", rate: 0.07 });
+    expect(at("food.prepared.salad", alike)).toMatchObject({ treatment: "taxable", rate: 0.07 });
+  });
+
+  it("an added kind inherits its parent's rule, and a broad code answered from its kinds answers for those researched", () => {
+    const cite = [{ title: "A bulletin", url: "https://example.gov/x", quote: "q" }];
+    const r = (code: string, treatment: Rule["treatment"]) => ({ tax: "ZZ", code, from: "2021-01-01", fromIs: "effective", treatment, summary: "s", conditions: [], citations: cite }) as Rule;
+    const zz: RatePart[] = [{ kind: "state", name: "Z", code: "ZZ", rate: 0.07, ids: {} }];
+    const at = (code: TaxCode, set: ReturnType<typeof ruleSet>) => taxabilityOf({ state: "ZZ", parts: zz }, code, "2026-01-01", set);
+    const kinds = ruleSet([r("construction.real_property.improvement", "exempt"), r("construction.real_property.repair", "exempt")]);
+    expect(at("construction.real_property", kinds)).toMatchObject({ treatment: "not_taxed", rate: 0 });
+    expect(at("construction.real_property.landscaping", kinds).treatment).toBe("not_researched");
+    expect(at("construction.real_property.landscaping", ruleSet([r("construction.real_property", "exempt")]))).toMatchObject({ treatment: "not_taxed" });
+  });
+
+  it("a separate tax on a code reaches its narrower codes, and a split kind's siblings' tax reaches it", () => {
+    const parts: RatePart[] = [{ kind: "state", code: "45:37", rate: 0.0475 }, { kind: "county", code: "00:183", rate: 0.02 }];
+    const here = { state: "NC", parts, taxAreas: areasOf("NC:additional:00:183:prepared-food") };
+    const result = taxabilityByCode(here, ["food.prepared.cold", "food.prepared.cold_restaurant", "food.prepared.salad"], "2026-12-17", RULES);
+    const extra = (code: string) => result[code].taxes.find((g) => g.tax === "NC:additional:00:183:prepared-food");
+    expect(extra("food.prepared.cold_restaurant")).toMatchObject({ rate: 0.01 });
+    // Wake County's tax treats store and restaurant cold food apart, so a salad's share of it is conditional on which.
+    expect(extra("food.prepared.salad")?.treatment).toBe("conditional");
+    expect(extra("food.prepared.salad")?.rule?.conditions.some((c) => c.code === "food.prepared.cold_restaurant" && c.rate === 0.01)).toBe(true);
   });
 
   it("a conditional answer lists each case with its combined rate, and the code to send where a case is one", () => {
@@ -347,6 +448,46 @@ describe("taxability", () => {
     expectSameCases(t, "VT food.uncooked");
   });
 
+  describe("bands of the price a rate applies to", () => {
+    const cite = [{ title: "A bulletin", url: "https://example.gov/x" }];
+    const parts: RatePart[] = [{ kind: "state", code: "45:99", rate: 0.0625 }, { kind: "city", code: "01:1", rate: 0.02 }];
+    const at = (conditions: Rule["conditions"], facts: SaleFacts = {}) =>
+      taxabilityWithFacts({ state: "ZZ", parts }, "clothing", "2026-06-01", ruleSet([{ tax: "ZZ", code: "clothing", from: "2020-01-01", fromIs: "effective", treatment: "conditional", summary: "Clothing by price", conditions, citations: cite }]), { facts }).answer;
+    const above = { resolve: { kind: "facts" as const, match: [{ unitPrice: { gt: 0 } }] }, when: "Taxed only on the price above $175", treatment: "taxable" as const, bands: [{ above: 175 }] };
+
+    it("taxes only the slice of the price inside the band, at the item's price", () => {
+      expect(at([above], { unitPrice: 200 })).toMatchObject({ treatment: "partial", rate: 0.010313 });
+      expect(at([above], { unitPrice: 175 })).toMatchObject({ treatment: "not_taxed", rate: 0 });
+      expect(at([above], { unitPrice: 50 }).rate).toBe(0);
+      // Without the price nothing is charged, and no case is priced.
+      const open = at([above]);
+      expect(open).toMatchObject({ treatment: "conditional", rate: null });
+      expect(open.outcomes).toBeUndefined();
+    });
+
+    it("counts each band once: two whole-price bands charge the part's rate twice, with no price needed", () => {
+      const twice = { resolve: { kind: "facts" as const, match: [{ rentalDays: { lt: 30 } }] }, when: "Its sales tax and a tax equal to it", treatment: "taxable" as const, bands: [{}, {}] };
+      expect(at([twice], { rentalDays: 1 }).rate).toBe(0.165);
+      expect(at([twice]).outcomes?.map((o) => o.rate)).toEqual([0.165]);
+      expect(at([{ ...above, bands: [{ upTo: 100 }, { above: 100, upTo: 300 }] }], { unitPrice: 400 }).rate).toBe(0.061875);
+    });
+
+    it("refuses bands a file can't price: a limit without the price, beside base, on an exemption", () => {
+      const rule = (k: object) => ({ tax: "ZZ", code: "clothing", from: "2020-01-01", fromIs: "effective", treatment: "conditional", summary: "Clothing by price", conditions: [k], citations: cite });
+      const dir = mkdtempSync(path.join(tmpdir(), "otr-bands-"));
+      const problems = (k: object) => {
+        writeFileSync(path.join(dir, "us-ZZ.json"), JSON.stringify([rule(k)]));
+        try { readRuleFiles(dir); return ""; } catch (error) { return (error as Error).message; }
+      };
+      expect(problems(above)).toBe("");
+      expect(problems({ ...above, resolve: { kind: "facts", match: [{ rentalDays: { lt: 30 } }] } })).toContain("needs the price");
+      expect(problems({ ...above, base: 0.5 })).toContain("bands");
+      expect(problems({ ...above, treatment: "exempt" })).toContain("bands");
+      expect(problems({ ...above, bands: [{ above: 300, upTo: 100 }] })).toContain("upTo");
+      expect(problems({ ...above, resolve: { kind: "facts", match: [{ rentalDays: { lt: 30 } }] }, bands: [{}, {}] })).toBe("");
+    });
+  });
+
   it("taxes a share of the charge where the law does (base), on the whole charge", () => {
     const base = { from: "2020-01-01", fromIs: "effective" as const, summary: "A test rule, nothing more.", citations: [{ title: "t", url: "https://example.gov/t" }] };
     const zz: RatePart[] = [{ kind: "state", name: "Z", code: "ZZ", rate: 0.0625, ids: {} }, { kind: "city", name: "Zc", code: "ZZ1", rate: 0.02, ids: {} }];
@@ -361,7 +502,9 @@ describe("taxability", () => {
     // Texas's SaaS and data processing, on 8.25%.
     const tx: RatePart[] = [{ kind: "state", name: "Texas", code: "TX-S", rate: 0.0625, ids: {} }, { kind: "city", name: "Austin", code: "TX-C", rate: 0.02, ids: {} }];
     expect(taxabilityOf({ state: "TX", parts: tx }, "software.saas", "2026-11-02", RULES)).toMatchObject({ treatment: "partial", rate: 0.066 });
-    expect(taxabilityOf({ state: "TX", parts: tx }, "service.professional.it", "2026-11-02", RULES).outcomes?.map((o) => o.rate)).toEqual([0.066, 0.0825, 0]);
+    // Hardware repair is its own kind (taxed in full); the rest of IT keeps the data-processing share.
+    expect(taxabilityOf({ state: "TX", parts: tx }, "service.professional.it.other", "2026-11-02", RULES).outcomes?.map((o) => o.rate)).toEqual([0.066, 0.0825, 0]);
+    expect(taxabilityOf({ state: "TX", parts: tx }, "service.professional.it.hardware", "2026-11-02", RULES)).toMatchObject({ treatment: "taxable", rate: 0.0825 });
     expect(TaxabilitySchema.parse(saas)).toBeTruthy();
   });
 
@@ -456,18 +599,19 @@ describe("taxability", () => {
       { kind: "district", name: "Scientific and Cultural Facilities District", code: "d:ttr555", rate: 0.001 },
     ];
     // Hot takeaway lasagna: CO 2.9% + RTD 1% + SCFD 0.1% + Denver 4%.
-    const hot = taxabilityOf({ state: "CO", parts: denver }, "food.prepared.hot", "2026-11-03", RULES);
+    // Denver is outside the mapped restaurant excise tax areas.
+    const hot = taxabilityOf({ state: "CO", parts: denver, taxAreas: areasOf() }, "food.prepared.hot", "2026-11-03", RULES);
     expect(hot).toMatchObject({ treatment: "partial", rate: 0.08 });
     expect(hot.taxes.find((g) => g.parts.includes("01:ttr17"))).toMatchObject({ tax: "CO:local:01:ttr17", parts: ["01:ttr17"], treatment: "special_rate", rate: 0.04 });
     // An unopened six-pack of ginger ale from a store: state and district taxes only.
-    const pop = taxabilityOf({ state: "CO", parts: denver }, "food.soft_drink", "2026-11-03", RULES);
+    const pop = taxabilityOf({ state: "CO", parts: denver, taxAreas: areasOf() }, "food.soft_drink", "2026-11-03", RULES);
     expect(pop).toMatchObject({ treatment: "partial", rate: 0.04 });
     expect(pop.taxes.find((g) => g.parts.includes("01:ttr17"))).toMatchObject({ treatment: "exempt", rate: 0 });
     // A general sale is still at Denver's general rate.
-    expect(taxabilityOf({ state: "CO", parts: denver }, "goods.general", "2026-11-03", RULES)).toMatchObject({ treatment: "taxable", rate: 0.0915 });
+    expect(taxabilityOf({ state: "CO", parts: denver, taxAreas: areasOf() }, "goods.general", "2026-11-03", RULES)).toMatchObject({ treatment: "taxable", rate: 0.0915 });
     // Another Colorado city's part keeps the CO rules.
     const elsewhere = denver.map((p) => (p.code === "01:ttr17" ? { ...p, code: "01:ttr999999" } : p));
-    expect(taxabilityOf({ state: "CO", parts: elsewhere }, "food.prepared.hot", "2026-11-03", RULES)).toMatchObject({ treatment: "taxable", rate: 0.0915 });
+    expect(taxabilityOf({ state: "CO", parts: elsewhere, taxAreas: areasOf() }, "food.prepared.hot", "2026-11-03", RULES)).toMatchObject({ treatment: "taxable", rate: 0.0915 });
   });
 
   it("a state's administered-only rule never decides a self-collected home-rule city's part", () => {
@@ -513,6 +657,14 @@ describe("taxability", () => {
     // A case naming a class counts each part's rate for it.
     const hot = taxabilityOf({ state: "ZZ", parts }, "food.prepared.hot", "2026-01-01", set);
     expect(hot.outcomes).toEqual([{ when: "Sold by a restaurant", rate: 0.102 }, { when: "Sold by a store", rate: 0.092 }]);
+    const zeroClass = parts.map((p) => p.kind === "city" ? { ...p, classRates: { restaurant: 0 } } : p);
+    const open = taxabilityOf({ state: "ZZ", parts: zeroClass }, "food.prepared.hot", "2026-01-01", set);
+    const settled = settleCases(open, zeroClass, new Map([[1, open.taxes[1].rule!.conditions[0]]]));
+    const chosen = selectedCaseOf(settled.taxes[1]);
+    expect(chosen).toMatchObject({ treatment: "special_rate", rateClass: "restaurant" });
+    expect(partShare(chosen!, zeroClass[1], true)).toBe(0.007);
+    expect(partShare(chosen!, zeroClass[2], false)).toBe(0);
+    expect(settled.taxes[1].rule).toEqual(open.taxes[1].rule);
     // A part with no restaurant rate isn't taxed at its general rate: it's not researched.
     const missing = parts.map((p) => (p.code === "01:7" ? { ...p, classRates: { grocery: 0.025 } } : p));
     const unknown = taxabilityOf({ state: "ZZ", parts: missing }, "food.prepared.dine_in", "2026-01-01", set);
@@ -563,11 +715,16 @@ describe("taxability", () => {
 
   it("compiles the rules into chains and dated segments: parts without a rule of their own share a chain, Boulder's starts on its verified day", () => {
     const c = compiledOf(RULES);
-    expect(c.chainOf("CO", { kind: "state", code: "45:1" })).toEqual(["CO:administered", "CO"]);
+    expect(c.chainOf("CO", { kind: "state", code: "45:1" })).toEqual(["CO:state", "CO:administered", "CO"]);
     // Any two local parts without a key of their own ask the same chain; a
     // self-collected city's skips CO:administered; Boulder's starts with its own.
-    expect(c.chainOf("CO", { kind: "district", code: "d:ttr528" })).toEqual(c.chainOf("CO", { kind: "county", code: "00:ttr16" }));
-    expect(c.chainOf("CO", { kind: "city", code: "01:ttr255" })).toEqual(["CO:local", "CO"]);
+    // (The codes are made up: real districts and counties now have rules of their own.)
+    const shared = c.chainOf("CO", { kind: "district", code: "d:unkeyed" });
+    expect(shared).toEqual(["CO:local", "CO:administered", "CO"]);
+    expect(c.chainOf("CO", { kind: "county", code: "00:unkeyed" })).toEqual(shared);
+    expect(c.chainOf("CO", { kind: "district", code: "d:ttr528" })).toEqual(["CO:local:d:ttr528", ...shared]);
+    // The published city product matrix now supplies this city's own rules.
+    expect(c.chainOf("CO", { kind: "city", code: "01:ttr255" })).toEqual(["CO:local:01:ttr255", "CO:local", "CO"]);
     const boulder = c.chainOf("CO", { kind: "city", code: "01:ttr209" });
     expect(boulder).toEqual(["CO:local:01:ttr209", "CO:local", "CO"]);
     expect(c.chains.map((k) => k.join(" "))).toContain(boulder.join(" "));
@@ -586,11 +743,13 @@ describe("taxability", () => {
       { kind: "district", code: "d:ttr528", rate: 0.01 },
       { kind: "district", code: "d:ttr555", rate: 0.001 },
     ];
-    const before = taxabilityOf({ state: "CO", parts: boulder }, "food.prepared.dine_in", "2026-05-31", RULES);
+    // The seller is outside every separately mapped restaurant tax (Telluride's, Mountain Village's).
+    const taxAreas = areasOf();
+    const before = taxabilityOf({ state: "CO", parts: boulder, taxAreas }, "food.prepared.dine_in", "2026-05-31", RULES);
     expect(before).toMatchObject({ treatment: "not_researched", rate: null });
     expect(before.taxes.find((g) => g.parts.includes("01:ttr209"))).toMatchObject({ treatment: "not_researched" });
     expect(before.taxes.find((g) => g.parts.includes("45:1"))).toMatchObject({ treatment: "taxable" });
-    expect(taxabilityOf({ state: "CO", parts: boulder }, "food.prepared.dine_in", "2026-06-01", RULES)).toMatchObject({ rate: 0.09345 });
+    expect(taxabilityOf({ state: "CO", parts: boulder, taxAreas }, "food.prepared.dine_in", "2026-06-01", RULES)).toMatchObject({ rate: 0.09345 });
     // A code Boulder has no rule of its own for still answers by Colorado's.
     expect(taxabilityOf({ state: "CO", parts: boulder }, "goods.general", "2026-05-31", RULES)).toMatchObject({ treatment: "taxable", rate: 0.09195 });
     const denver: RatePart[] = [{ kind: "state", code: "45:1", rate: 0.029 }, { kind: "city", code: "01:ttr17", rate: 0.0515 }, { kind: "district", code: "d:ttr528", rate: 0.01 }];
@@ -617,13 +776,16 @@ describe("taxability", () => {
 
   it("adds only the product taxes for that part and day, preserving the general answer", () => {
     const parts: RatePart[] = [{ kind: "state", code: "45:17", rate: 0.0625 }, { kind: "district", code: "x:0160001", rate: 0.0425 }];
-    const answer = { state: "IL", parts };
+    // In Chicago and the MPEA district, outside every other city's mapped tax.
+    const taxAreas = areasOf("IL:additional:x:0160001:restaurant", "IL:additional:x:0160001:soft-drink", "IL:additional:mpea");
+    const answer = { state: "IL", parts, taxAreas };
     const before = structuredClone(answer);
     const date = "2026-12-04";
     const results = taxabilityByCode(answer, ["food.prepared.dine_in", "food.soft_drink", "goods.general", "food.prepared"], date, RULES);
     const meal = results["food.prepared.dine_in"];
     expect(meal).toMatchObject({ treatment: "conditional", rate: null, independent: true });
-    expect(meal.taxes.map((g) => g.tax)).toEqual(["IL", "IL:additional:x:0160001:restaurant", "IL:additional:x:0160001:mpea"]);
+    // Separate taxes in key order.
+    expect(meal.taxes.map((g) => g.tax)).toEqual(["IL", "IL:additional:mpea", "IL:additional:x:0160001:restaurant"]);
     expect(meal.taxes.flatMap((g) => g.parts)).toEqual(parts.map((p) => p.code));
     expect(meal.taxes.slice(1).every((g) => g.rule?.citations.length && !("notes" in g.rule))).toBe(true);
     expect(TaxabilitySchema.parse(meal)).toMatchObject({ rate: null });
@@ -631,13 +793,14 @@ describe("taxability", () => {
       settleCases(t, parts, new Map(choices.map((choice, i) => [i + 1, t.taxes[i + 1].rule!.conditions[choice]]))).rate;
     expect(pick(meal, [0])).toBeNull();
     expect(pick(meal, [0, 0])).toBe(0.12);
-    expect(pick(meal, [0, 1])).toBe(0.11);
+    expect(pick(meal, [1, 0])).toBe(0.11);
+    expect(results["food.soft_drink"].taxes.map((g) => g.tax)).toEqual(["IL", "IL:additional:mpea", "IL:additional:x:0160001:restaurant", "IL:additional:x:0160001:soft-drink"]);
     expect(pick(results["food.soft_drink"], [0, 0, 0])).toBe(0.15);
     expect(pick(results["food.soft_drink"], [1, 1, 0])).toBe(0.135);
     expect(results["goods.general"].rate).toBe(0.105);
     expect(results["food.prepared"].rate).toBeNull();
     expect(taxabilityOf(answer, "food.soft_drink", "2026-11-02", RULES)).toMatchObject({ treatment: "not_researched", rate: null });
-    expect(taxabilityOf({ state: "IL", parts: [parts[0], { ...parts[1], code: "x:other" }] }, "food.prepared.dine_in", date, RULES).rate).toBe(0.105);
+    expect(taxabilityOf({ state: "IL", parts: [parts[0], { ...parts[1], code: "x:other" }] }, "food.prepared.dine_in", date, RULES).rate).toBeNull();
     expect(answer).toEqual(before);
   });
 
@@ -653,38 +816,148 @@ describe("taxability", () => {
     expect(t["goods.general"].rate).toBe(0.07875);
   });
 
+  // Wake County's tax is dated from its 1993 effective day, so it stacks the
+  // day before too; Aberdeen's is verified only from the July 2026 Municipal
+  // Tax Guide, so the day before that edition isn't researched; Medina's
+  // starts on its effective day.
   it.each([
-    ["NC", "45:37", 0.0475, "00:183", 0.02, "county", 0.0825],
-    ["SD", "45:46", 0.042, "01:00100", 0.02, "city", 0.072],
-    ["ND", "45:38", 0.05, "01:51860", 0.01, "city", 0.07],
-  ] as const)("stacks the %s meal tax only on the identified part", (state, stateCode, rate, code, local, kind, combined) => {
+    ["NC", "45:37", 0.0475, "00:183", 0.02, "county", 0.0825, "prepared-food", "2026-12-17", "2026-12-16", 0.0825],
+    ["SD", "45:46", 0.042, "01:00100", 0.02, "city", 0.072, "municipal-gross-receipts", "2026-12-17", "2026-06-30", null],
+    ["ND", "45:38", 0.05, "01:51860", 0.01, "city", 0.07, "lodging-restaurant", "2026-01-01", "2025-12-31", 0.06],
+  ] as const)("stacks the %s meal tax only on the identified part", (state, stateCode, rate, code, local, kind, combined, tag, day, prior, earlierRate) => {
     const parts: RatePart[] = [{ kind: "state", code: stateCode, rate }, { kind, code, rate: local }];
     if (state === "NC") parts.push({ kind: "district", code: "79:99183", rate: 0.005 });
-    const day = state === "ND" ? "2026-01-01" : "2026-12-17";
-    const result = taxabilityByCode({ state, parts }, ["food.prepared.dine_in", "goods.general"], day, RULES);
+    const tax = `${state}:additional:${code}:${tag}`;
+    // The seller is in this tax's area and outside every other mapped tax of the state.
+    const here = { state, parts, taxAreas: areasOf(tax) };
+    const result = taxabilityByCode(here, ["food.prepared.dine_in", "goods.general"], day, RULES);
     const meal = result["food.prepared.dine_in"];
     expect(meal.rate).toBe(combined);
-    expect(meal.taxes.at(-1)).toMatchObject({ rate: 0.01, parts: [], treatment: "special_rate" });
+    expect(meal.taxes.at(-1)).toMatchObject({ tax, rate: 0.01, parts: [], treatment: "special_rate" });
     expect(result["goods.general"].rate).toBeCloseTo(combined - 0.01);
-    const prior = state === "ND" ? "2025-12-31" : "2026-12-16";
-    const earlier = taxabilityOf({ state, parts }, "food.prepared.dine_in", prior, RULES);
-    if (state === "ND") expect(earlier.rate).toBe(0.06);
-    else expect(earlier.treatment).toBe("not_researched");
+    const earlier = taxabilityOf(here, "food.prepared.dine_in", prior, RULES);
+    if (earlierRate === null) expect(earlier).toMatchObject({ treatment: "not_researched", rate: null });
+    else expect(earlier.rate).toBe(earlierRate);
     const elsewhere = parts.map((p) => p.code === code ? { ...p, code: "01:other" } : p);
-    expect(taxabilityOf({ state, parts: elsewhere }, "food.prepared.dine_in", day, RULES).rate).toBeCloseTo(combined - 0.01);
+    expect(taxabilityOf({ state, parts: elsewhere, taxAreas: areasOf() }, "food.prepared.dine_in", day, RULES).rate).toBeCloseTo(combined - 0.01);
+    // Without seller geography the rate part alone identifies this tax: charged with it, absent without it.
+    const taxOf = (sale: { state: string; parts: RatePart[] }) => taxabilityOf(sale, "food.prepared.dine_in", day, RULES).taxes.find((g) => g.tax === tax);
+    expect(taxOf({ state, parts })).toMatchObject({ rate: 0.01, treatment: "special_rate" });
+    expect(taxOf({ state, parts: elsewhere })).toBeUndefined();
   });
 
   it("limits extra charges to the named part, inclusive dates and product", () => {
     const parts: RatePart[] = [{ kind: "city", code: "01:77", rate: 0.03 }];
     const answer = { state: "ZZ", parts };
     const base: Rule = { tax: "ZZ", code: "food.prepared", treatment: "taxable", from: "2025-01-01", fromIs: "effective", summary: "General rate", conditions: [], citations: [] };
-    const levy: Rule = { ...base, tax: "ZZ:additional:01:77:meal", code: "food.prepared.hot", treatment: "special_rate", rate: 0.01, from: "2026-06-01", to: "2026-06-30" };
-    const rules = ruleSet([base, levy]);
+    const meal: Rule = { ...base, tax: "ZZ:additional:01:77:meal", code: "food.prepared.hot", treatment: "special_rate", rate: 0.01, from: "2026-06-01", to: "2026-06-30" };
+    const registry = new Map([[meal.tax, { scopes: [], rates: [] }]]);
+    const rules = ruleSet([base, meal], registry);
     const hot = (day: string) => taxabilityOf(answer, "food.prepared.hot", day, rules).rate;
     expect(["2026-05-31", "2026-06-01", "2026-06-30", "2026-07-01"].map(hot)).toEqual([0.03, 0.04, 0.04, 0.03]);
     expect(taxabilityOf(answer, "food.prepared", "2026-06-10", rules).rate).toBeNull();
     expect(taxabilityOf(answer, "food.prepared.cold", "2026-06-10", rules).rate).toBe(0.03);
-    expect(taxabilityOf(answer, "food.prepared.hot", "2026-06-10", ruleSet([levy])).rate).toBeNull();
+    expect(taxabilityOf(answer, "food.prepared.hot", "2026-06-10", ruleSet([meal], registry)).rate).toBeNull();
+    // A rule key no registered tax answers to charges nothing.
+    expect(taxabilityOf(answer, "food.prepared.hot", "2026-06-10", ruleSet([base, meal])).rate).toBe(0.03);
+  });
+
+  describe("separate taxes at their own dated rate", () => {
+    const parts: RatePart[] = [{ kind: "city", code: "01:77", rate: 0.03 }];
+    const answer = { state: "ZZ", parts };
+    const base: Rule = { tax: "ZZ", code: "food.prepared", treatment: "taxable", from: "2020-01-01", fromIs: "effective", summary: "General rate", conditions: [], citations: [] };
+    const tax = "ZZ:additional:01:77:meal";
+    const shared = "ZZ:additional:meal";
+    const taxed = (key: string, treatment: Rule["treatment"] = "taxable"): Rule => ({ ...base, tax: key, treatment, summary: "Meals tax" });
+    const rates = [{ from: "2025-01-01", to: "2026-06-30", rate: 0.01 }, { from: "2026-07-01", to: "9999-12-31", rate: 0.02 }];
+    const of = (rules: Rule[], scopes: string[] = [], day = "2026-06-10") =>
+      taxabilityOf(answer, "food.prepared", day, ruleSet([base, ...rules], new Map([[tax, { scopes, rates }]])));
+
+    it("cites the shared rule and only the separate rate in force on the sale date", () => {
+      const rule = { title: "Taxability", url: "https://example.gov/law" };
+      const dated = rates.map(r => ({ ...r, citation: { title: r.from, url: "https://example.gov/" + r.from } }));
+      const set = ruleSet([base, { ...taxed(shared), citations: [rule] }], new Map([[tax, { scopes: [shared], rates: dated }]]));
+      for (const row of dated) {
+        const result = taxabilityOf(answer, "food.prepared", row.from, set);
+        expect(result.taxes.find(g => g.tax === tax)?.rule?.citations).toEqual([rule, row.citation]);
+      }
+    });
+
+    it("answers from the rate row, and from the new row once the rate changes", () => {
+      const before = of([taxed(tax)], [], "2026-06-30");
+      expect(before.rate).toBe(0.04);
+      expect(before.taxes.find((g) => g.tax === tax)).toMatchObject({ treatment: "special_rate", rate: 0.01, parts: [] });
+      expect(of([taxed(tax)], [], "2026-07-01").rate).toBe(0.05);
+    });
+
+    it("is not researched, never 0 or the general rate, on a date with no rate row", () => {
+      expect(of([taxed(tax)], [], "2024-06-01")).toMatchObject({ treatment: "not_researched", rate: null });
+      // An exemption needs no rate.
+      expect(of([taxed(tax, "exempt")], [], "2024-06-01").rate).toBe(0.03);
+    });
+
+    it("follows a shared rule through its scopes, its own rule first, and counts once", () => {
+      expect(of([taxed(shared)]).rate).toBe(0.03);
+      expect(of([taxed(shared)], [shared]).rate).toBe(0.04);
+      expect(of([taxed(tax, "exempt"), taxed(shared)], [shared]).rate).toBe(0.03);
+      const both = of([taxed(tax), taxed(shared)], [shared]);
+      expect(both.rate).toBe(0.04);
+      expect(both.taxes.filter((g) => g.tax === tax)).toHaveLength(1);
+    });
+
+    it("asks its keys by date: an own rule that has ended leaves the shared one in force", () => {
+      const ended = { ...taxed(tax, "special_rate"), rate: 0.04, to: "2025-12-31" };
+      expect(of([ended, taxed(shared)], [shared], "2025-12-31").rate).toBe(0.07);
+      expect(of([ended, taxed(shared)], [shared], "2026-01-01").rate).toBe(0.04);
+      // Before its own key's earliest verified day the tax stays unknown, never the shared rule's.
+      const later = { ...taxed(tax, "exempt"), from: "2026-01-01", fromIs: "earliest_verified" as const };
+      expect(of([later, taxed(shared)], [shared], "2025-06-01")).toMatchObject({ treatment: "not_researched", rate: null });
+    });
+
+    it("charges a fixed amount beside the rate, never in it, and only where its rule taxes the sale", () => {
+      const fee = "ZZ:additional:01:77:room-fee";
+      const night = { amount: 5, per: "night" as const };
+      const feeRates = new Map([[fee, { scopes: [], rates: [{ from: "2025-01-01", to: "9999-12-31", amount: night }] }]]);
+      const lodging = { ...base, code: "travel.lodging" as TaxCode };
+      const short = { when: "A stay under 30 days", treatment: "taxable" as const, resolve: { kind: "facts" as const, match: [{ rentalDays: { lt: 30 } }] } };
+      const long = { when: "A stay of 30 days or more", treatment: "exempt" as const, resolve: { kind: "facts" as const, match: [{ rentalDays: { gte: 30 } }] } };
+      const set = ruleSet([lodging, { ...lodging, tax: fee, summary: "Room fee", treatment: "conditional", conditions: [short, long] }], feeRates);
+      const ask = (facts?: SaleFacts, day = "2026-06-10") => taxabilityWithFacts(answer, "travel.lodging", day, set, { facts }).answer;
+      const stay = ask({ rentalDays: 2 });
+      expect(stay).toMatchObject({ treatment: "taxable", rate: 0.03, amounts: [{ tax: fee, amount: 5, per: "night" }] });
+      expect(stay.taxes.find((g) => g.tax === fee)).toMatchObject({ treatment: "taxable", rate: 0, amount: night });
+      expect(ask({ rentalDays: 40 })).toMatchObject({ rate: 0.03 });
+      expect(ask({ rentalDays: 40 }).amounts).toBeUndefined();
+      // Undecided: each case says what it charges.
+      const open = ask();
+      expect(open.rate).toBeNull();
+      expect(open.amounts).toBeUndefined();
+      expect(open.outcomes).toEqual([
+        expect.objectContaining({ rate: 0.03, amounts: [{ tax: fee, amount: 5, per: "night" }] }),
+        expect.not.objectContaining({ amounts: expect.anything() }),
+      ]);
+      // No amount on the date: not researched, never nothing.
+      expect(ask({ rentalDays: 2 }, "2024-06-10")).toMatchObject({ treatment: "not_researched", rate: null });
+      expect(TaxabilitySchema.safeParse(stay).success).toBe(true);
+    });
+
+    it("stores a fixed amount as its dollars marked per unit, and reads it back", () => {
+      const amount = { from: "2025-01-01", to: "9999-12-31", amount: { amount: 2.5, per: "night" as const } };
+      expect(perOf(amount)).toBe("per night");
+      expect(storedRate(amount.from, amount.to, 2.5, perOf(amount))).toEqual(amount);
+      expect(storedRate("2025-01-01", "9999-12-31", 0.07, "")).toEqual({ from: "2025-01-01", to: "9999-12-31", rate: 0.07 });
+      expect(() => storedRate("2025-01-01", "9999-12-31", 2.5, "per week")).toThrow(/not a unit/);
+    });
+
+    it("lets a narrower code's own exemption win, and makes the broad code conditional on the kind", () => {
+      const hot = { ...taxed(tax, "exempt"), code: "food.prepared.hot" as TaxCode };
+      const at = (code: TaxCode) => taxabilityOf(answer, code, "2026-06-10", ruleSet([base, taxed(tax), hot], new Map([[tax, { scopes: [], rates }]])));
+      expect(at("food.prepared.hot").rate).toBe(0.03);
+      expect(at("food.prepared.cold").rate).toBe(0.04);
+      const broad = at("food.prepared");
+      expect(broad.treatment).toBe("conditional");
+      expect(broad.outcomes?.map((o) => o.rate).sort()).toEqual([0.03, 0.04]);
+    });
   });
 
   it("keeps its promises for every place, every code and dates from 2013 to 2027, on the real rules", () => {
@@ -774,11 +1047,39 @@ describe("a broad code whose kinds are treated alike", () => {
       ]);
     }
   });
+
+  it("asks which product where one kind's exception, decided by facts, can set it apart", () => {
+    // Parking taxed at 8%; residential parking alike, except exempt for 30 days or more.
+    const P = [{ kind: "state" as const, name: "Z", code: "ZZ", rate: 0.08, ids: {} }];
+    const longStay = { when: "Parking rented for 30 days or more", treatment: "exempt" as const, resolve: { kind: "facts" as const, match: [{ rentalDays: { gte: 30 } }] } };
+    const residential = { ...BASE, tax: "ZZ", code: "travel.parking.residential", treatment: "taxable", conditions: [longStay] };
+    for (const rules of [
+      [{ ...BASE, tax: "ZZ", code: "travel.parking", treatment: "taxable", conditions: [] }, residential],
+      [residential, { ...BASE, tax: "ZZ", code: "travel.parking.other", treatment: "taxable", conditions: [] }],
+    ]) {
+      const set = ruleSet(rules as Rule[]);
+      const at = (facts?: SaleFacts) => taxabilityWithFacts({ state: "ZZ", parts: P }, "travel.parking", "2026-11-02", set, { facts });
+      // Residential would be 0%, any other kind 8%: the broad code can't answer 8%.
+      const long = at({ rentalDays: 31 });
+      expect(long.answer.rate).toBeNull();
+      expect(long.pending.map((p) => p.decision.kind)).toEqual(["product"]);
+      // Facts outside the exception settle every kind alike; with none, each kind's usual treatment does.
+      expect(at({ rentalDays: 3 }).answer).toMatchObject({ treatment: "taxable", rate: 0.08 });
+      expect(at().answer).toMatchObject({ treatment: "taxable", rate: 0.08 });
+      expect(taxabilityWithFacts({ state: "ZZ", parts: P }, "travel.parking.residential", "2026-11-02", set, { facts: { rentalDays: 31 } }).answer.rate).toBe(0);
+    }
+    // Every kind with the same exception, in its own words: the facts settle the broad code, no question.
+    const kinds = [residential, { ...residential, code: "travel.parking.other", conditions: [{ ...longStay, when: "Monthly parking, 30 days or more" }] }];
+    const same = (facts?: SaleFacts) => taxabilityWithFacts({ state: "ZZ", parts: P }, "travel.parking", "2026-11-02", ruleSet(kinds as Rule[]), { facts }).answer;
+    expect(same()).toMatchObject({ treatment: "taxable", rate: 0.08 });
+    expect(same({ rentalDays: 31 })).toMatchObject({ treatment: "not_taxed", rate: 0 });
+    expect(JSON.stringify(same())).not.toContain('"resolve"');
+  });
 });
 
 describe("sale facts and choices", () => {
   const rows = readRuleFiles().rules;
-  const rules = ruleSet(rows.map(({ file, ...rule }) => rule));
+  const rules = ruleSet(rows.map(({ file, ...rule }) => rule), SEPARATE);
   const place = (state: string) => ({
     state, parts: [{ kind: "state" as const, name: state, code: state, rate: 0.06, ids: {} }],
   });
@@ -822,20 +1123,66 @@ describe("sale facts and choices", () => {
     expect(() => lookup(choices, { ...rule, from: "2024-12-15" })).toThrow();
   });
 
-  it("refuses calculations and never applies child facts to a compiled parent", () => {
-    expect(taxabilityWithFacts(place("MA"), "clothing.other", date, rules).pending[0].decision.kind).toBe("calculation");
-    const result = taxabilityWithFacts(place("OH"), "food.prepared", date, rules, { facts: { consumption: "on_premises" } });
-    expect(result.pending[0].decision.kind).toBe("product");
-    expect(result.answer.rate).toBeNull();
-    expect(JSON.stringify(result.answer)).not.toContain('"resolve"');
+  it("refuses calculations and settles a broad code only where every kind agrees under the facts", () => {
+    // Massachusetts taxes only the part of an item's price above $175: the price settles it, never a single rate without one.
+    expect(taxabilityWithFacts(place("MA"), "clothing.other", date, rules).pending[0].decision).toEqual({ kind: "facts", missing: ["unitPrice"] });
+    expect(taxabilityWithFacts(place("MA"), "clothing.other", date, rules, { facts: { unitPrice: 200 } }).answer.rate).toBeCloseTo(0.0075);
+    const base = { tax: "ZZ", from: "2020-01-01", fromIs: "effective" as const, summary: "Example", citations: [] };
+    const when = (sellerType: string, treatment: "taxable" | "exempt") =>
+      ({ when: `Sold by a ${sellerType}`, treatment, resolve: { kind: "facts" as const, match: [{ sellerType }] } });
+    const set = ruleSet([
+      { ...base, code: "food.prepared", treatment: "taxable", conditions: [] },
+      { ...base, code: "food.prepared.cold", treatment: "conditional", conditions: [when("restaurant", "taxable"), when("grocery", "exempt")] },
+    ] as Rule[]);
+    const lookup = (facts = {}) => taxabilityWithFacts(place("ZZ"), "food.prepared", date, set, { facts });
+    // Every kind taxable from a restaurant: settled without the narrower code.
+    expect(lookup({ sellerType: "restaurant" }).pending).toEqual([]);
+    expect(lookup({ sellerType: "restaurant" }).answer.treatment).toBe("taxable");
+    // The kinds differ from a grocery, a kind stays open without its fact,
+    // and no facts leave the answer as it was by code alone.
+    for (const facts of [{ sellerType: "grocery" }, { heated: true }, {}]) {
+      const result = lookup(facts);
+      expect(result.pending[0].decision.kind).toBe("product");
+      expect(result.answer.rate).toBeNull();
+      expect(JSON.stringify(result.answer)).not.toContain('"resolve"');
+    }
   });
 
   it("rejects missing metadata, overlapping predicates and unpriced caller choices", () => {
     const c = { when: "Example", treatment: "taxable" as const };
     const a = { ...c, resolve: { kind: "facts" as const, match: [{ businessBuyer: true }] } };
     expect(validDecisions({ treatment: "conditional", conditions: [c] })).toBe(false);
-    expect(validDecisions({ treatment: "conditional", conditions: [a, { ...a, resolve: { kind: "facts", match: [{ directBusinessUse: true }] } }] })).toBe(false);
+    // Two cases a sale can fall in at once: refused unless they give the same answer.
+    const overlapping = { ...a, resolve: { kind: "facts" as const, match: [{ directBusinessUse: true }] } };
+    expect(validDecisions({ treatment: "conditional", conditions: [a, { ...overlapping, treatment: a.treatment === "exempt" ? "taxable" : "exempt" }] })).toBe(false);
+    expect(validDecisions({ treatment: "conditional", conditions: [a, overlapping] })).toBe(true);
     expect(validDecisions({ treatment: "conditional", conditions: [{ ...a, treatment: "special_rate" }] })).toBe(false);
+    // A rate class prices the case from each part's own published rate.
+    expect(validDecisions({ treatment: "conditional", conditions: [{ ...a, treatment: "special_rate", rateClass: "restaurant" }] })).toBe(true);
+  });
+
+  it("ends a facts rule with the rest of its cases: asked as a choice, or held by its blocker, when the facts fit no branch", () => {
+    const base = { tax: "ZZ", code: "alcohol.on_premises" as TaxCode, from: "2020-01-01", fromIs: "effective" as const, treatment: "conditional" as const, summary: "Drinks served", citations: [] };
+    const spirits = { when: "Spirits served", treatment: "special_rate" as const, rate: 0.2, resolve: { kind: "facts" as const, match: [{ alcoholKind: "spirits" as const }] } };
+    const club = { when: "Beer or wine served by a private club", treatment: "special_rate" as const, rate: 0.16, resolve: { kind: "choice" as const, topic: "seller" as const } };
+    const other = { when: "Beer or wine served by any other seller", treatment: "taxable" as const, resolve: { kind: "choice" as const, topic: "seller" as const } };
+    const open = { when: "Beer or wine served: turns on the seller's permit", treatment: "taxable" as const, resolve: { kind: "research" as const, reason: "statutory_scope" as const } };
+    const chosen = { ...base, conditions: [spirits, club, other] };
+    const held = { ...base, conditions: [spirits, open] };
+    expect([chosen, held].map((r) => validDecisions(r))).toEqual([true, true]);
+    // Facts first; a lone choice, two blockers or a facts branch after the rest are refused.
+    expect(validDecisions({ ...base, conditions: [spirits, club] })).toBe(false);
+    expect(validDecisions({ ...base, conditions: [spirits, open, { ...open, resolve: { kind: "calculation", reason: "allocation" } }] })).toBe(false);
+    expect(validDecisions({ ...base, conditions: [open, spirits] })).toBe(false);
+    const lookup = (rule: Rule, input: { facts?: SaleFacts; choices?: Record<string, string> } = {}) => taxabilityWithFacts(place("ZZ"), rule.code, "2026-01-01", ruleSet([rule]), input);
+    expect(lookup(chosen, { facts: { alcoholKind: "spirits" } }).answer.rate).toBe(0.2);
+    // Without the fact the fact is asked; with facts no branch fits, the rest.
+    expect(lookup(chosen).pending[0].decision).toEqual({ kind: "facts", missing: ["alcoholKind"] });
+    expect(lookup(held, { facts: { alcoholKind: "beer" } }).pending[0].decision).toEqual({ kind: "research", reason: "statutory_scope" });
+    const q = lookup(chosen, { facts: { alcoholKind: "beer" } }).pending[0].decision;
+    if (q.kind !== "choice") throw new Error(q.kind);
+    expect(q.options.map((o) => o.label)).toEqual([club.when, other.when]);
+    expect(lookup(chosen, { facts: { alcoholKind: "beer" }, choices: { [q.id]: q.options[0].id } }).answer.rate).toBe(0.16);
   });
 
   it("matches any complete alternative without filling in an omitted field", () => {
@@ -873,7 +1220,7 @@ describe("sale facts and choices", () => {
     const lookup = (facts = {}) => taxabilityByCode(place("CT"), ["software.saas"], date, rules, facts)["software.saas"];
     const answer = lookup();
     expect(TaxabilitySchema.parse(answer)).toEqual(answer);
-    expect(answer.question).toBe("How is the software purchased and used?");
+    expect(answer.question).toBe("Will the purchase be used only for personal purposes, only for business, or both?");
     expect(answer.outcomes).toMatchObject([
       { id: expect.any(String), label: "Business purchase for business use", facts: { businessBuyer: true, use: "business" }, rate: 0.01 },
       { id: expect.any(String), label: "Personal use", facts: { use: "personal" }, rate: 0.06 },
@@ -922,7 +1269,7 @@ describe("sale facts and choices", () => {
   it("does not offer portions of a clothing price as a single selection", () => {
     const broad = taxabilityByCode(place("MA"), ["clothing"], date, rules).clothing;
     expect(broad.rate).toBeNull();
-    expect(broad.outcomes?.filter(o => o.code === "clothing.other").length).toBeGreaterThan(1);
+    expect(broad.outcomes?.filter(o => o.code === "clothing.other").length ?? 0).toBeLessThanOrEqual(1);
     expect(broad.question).toBeUndefined();
   });
 
@@ -953,30 +1300,260 @@ describe("sale facts and choices", () => {
     expect(mixed.independent).toBeUndefined();
   });
 
-  it("keeps Chicago restaurant eligibility separate from the MPEA district", () => {
-    const restaurant = "IL:additional:x:0160001:restaurant";
-    const mpea = "IL:additional:x:0160001:mpea";
-    const meal = "food.prepared.dine_in";
-    const site = {
-      ...place("IL"),
-      taxAreas: new Map([[restaurant, "inside"], [mpea, "inside"]] as const),
+  describe("Minnesota food districts", () => {
+    const downtown = "MN:additional:mpls-downtown";
+    const live = "MN:additional:01:43000:entertainment";
+    const ridge = "MN:additional:giants-ridge-food";
+    const sale = (inside: string[], facts: SaleFacts, unknown?: string) => {
+      const taxAreas = new Map([...rules.values()].map(([r]) => [
+        r.tax, r.tax === unknown ? "unknown" : inside.includes(r.tax) ? "inside" : "outside",
+      ] as const));
+      return taxabilityWithFacts({ ...place("MN"), taxAreas }, "food.prepared.dine_in", date, rules, { facts }).answer;
     };
-    const { pending } = taxabilityWithFacts(site, meal, date, rules);
-    const question = pending.find(p => p.decision.kind === "choice")?.decision;
-    if (question?.kind !== "choice") throw new Error("Missing restaurant question");
-    const selected = { choices: { [question.id]: question.options[0].id } };
-    const result = taxabilityWithFacts(site, meal, date, rules, selected);
-    expect(result.answer.taxes.find(t => t.tax === restaurant)?.rate).toBe(0.005);
-    expect(result.pending).toMatchObject([{ decision: { kind: "jurisdiction", reason: "local_rule" } }]);
-    expect(result.answer.rate).toBeNull();
-    const outside = { ...site, taxAreas: new Map([[restaurant, "outside"], [mpea, "outside"]] as const) };
-    expect(taxabilityWithFacts(outside, meal, date, rules).answer.taxes.map(t => t.tax)).toEqual(["IL"]);
-    expect(() => taxabilityWithFacts(outside, meal, date, rules, selected)).toThrow("Unknown taxability question");
+    const caterer = { sellerType: "caterer" as const, liveEntertainment: false };
+
+    it("charges the two Minneapolis increments independently", () => {
+      const both = [downtown, live];
+      expect(sale(both, caterer).rate).toBe(0.09);
+      expect(sale(both, { sellerType: "bar", liveEntertainment: true }).rate).toBe(0.12);
+      expect(sale(both, { sellerType: "grocery", liveEntertainment: false }).rate).toBe(0.06);
+      expect(sale([live], { liveEntertainment: false }).rate).toBe(0.06);
+      expect(sale(both, { liveEntertainment: false }).rate).toBeNull();
+      expect(sale([live], caterer, downtown).rate).toBeNull();
+    });
+
+    // The published taxing-area map includes its geographic exclusions.
+    it("settles a restaurant's downtown tax with verified area membership", () => {
+      const both = [downtown, live];
+      const answer = sale(both, { sellerType: "restaurant", liveEntertainment: false });
+      expect(answer.rate).toBe(0.09);
+      expect(answer.taxes.find(t => t.tax === downtown)).toMatchObject({ treatment: "special_rate", rate: 0.03 });
+      expect(answer.taxes.find(t => t.tax === live)?.rate).toBe(0);
+      expect(sale([live], { sellerType: "restaurant", liveEntertainment: true }).rate).toBe(0.09);
+      expect(sale([live], { sellerType: "restaurant", liveEntertainment: false }, downtown).rate).toBeNull();
+    });
+
+    it("requires both recreation area membership and a qualifying establishment", () => {
+      expect(sale([ridge], { sellerType: "restaurant" }).rate).toBe(0.07);
+      expect(sale([ridge], { sellerType: "bar" }).rate).toBe(0.07);
+      expect(sale([ridge], { sellerType: "grocery" }).rate).toBe(0.06);
+      expect(sale([ridge], { sellerType: "other" }).rate).toBeNull();
+      expect(sale([ridge], {}).rate).toBeNull();
+      expect(sale([], { sellerType: "restaurant" }).rate).toBe(0.06);
+    });
+  });
+
+  describe("Chicago seller eligibility", () => {
+    const restaurant = "IL:additional:x:0160001:restaurant";
+    const mpea = "IL:additional:mpea";
+    const parts: RatePart[] = [{ kind: "state", code: "45:17", rate: .0625 }, { kind: "district", code: "x:0160001", rate: .0425 }];
+    const seller = { sellerType: "restaurant" as const };
+    const meal = { ...seller, consumption: "on_premises" as const };
+    const site = (status: "inside" | "outside" | "unknown") => ({
+      // Outside every other Illinois city's mapped tax.
+      state: "IL", parts, taxAreas: new Map([...areasOf(restaurant), [mpea, status]]),
+    });
+
+    it("requires verified seller geography independently of the Chicago rate part", () => {
+      const lookup = (sale: Parameters<typeof taxabilityWithFacts>[0]) =>
+        taxabilityWithFacts(sale, "food.prepared.dine_in", date, rules, { facts: meal }).answer.rate;
+      expect(lookup(site("inside"))).toBe(0.12);
+      expect(lookup(site("outside"))).toBe(0.11);
+      expect(lookup(site("unknown"))).toBeNull();
+      expect(lookup({ state: "IL", parts })).toBeNull();
+      expect(lookup({ state: "IL", parts, taxAreas: new Map() })).toBeNull();
+    });
+
+    it("keeps the restaurant tax independent of the district tax", () => {
+      const lookup = (facts: SaleFacts) =>
+        taxabilityWithFacts(site("inside"), "food.prepared.dine_in", date, rules, { facts }).answer.rate;
+      expect(lookup({ ...meal, sellerType: "bar" })).toBe(0.12);
+      expect(lookup({ ...meal, sellerType: "grocery" })).toBe(0.115);
+      expect(lookup({ ...meal, sellerType: "caterer" })).toBeNull();
+      expect(lookup({ consumption: "on_premises" })).toBeNull();
+    });
+
+    it("tests the seller's prepared-food share strictly above half for off-site sales", () => {
+      const lookup = (facts: SaleFacts) =>
+        taxabilityWithFacts(site("inside"), "food.prepared.hot", date, rules, { facts: { ...seller, ...facts } }).answer.rate;
+      expect(lookup({ consumption: "off_premises", sellerPreparedFoodShare: 80 })).toBe(0.12);
+      expect(lookup({ consumption: "home", sellerPreparedFoodShare: 50.5 })).toBe(0.12);
+      expect(lookup({ consumption: "off_premises" })).toBeNull();
+      expect(lookup({ sellerPreparedFoodShare: 80 })).toBeNull();
+    });
+
+    // A boat leaving from and returning to the lakeshore is taxed whatever
+    // its receipts, and no general fact names it: only a store on land settles.
+    it("settles the exempt off-site case only for a store", () => {
+      const lookup = (facts: SaleFacts) =>
+        taxabilityWithFacts(site("inside"), "food.prepared.hot", date, rules, { facts }).answer;
+      const store = lookup({ sellerType: "grocery", consumption: "home", sellerPreparedFoodShare: 50 });
+      expect(store.rate).toBe(0.105);
+      expect(store.taxes.find(t => t.tax === mpea)).toMatchObject({ treatment: "exempt", rate: 0 });
+      expect(lookup({ sellerType: "grocery", consumption: "home", sellerPreparedFoodShare: 50.01 }).rate).toBe(0.115);
+      const open = lookup({ sellerType: "restaurant", consumption: "off_premises", sellerPreparedFoodShare: 50 });
+      expect(open.rate).toBeNull();
+      expect(open.taxes.find(t => t.tax === restaurant)?.rate).toBe(0.005);
+      expect(open.taxes.find(t => t.tax === mpea)?.rate).toBeNull();
+    });
+
+    it("prints a threshold as its range on the outcome and asks for the number", () => {
+      const answer = taxabilityWithFacts(site("inside"), "food.prepared.hot", date, rules, { facts: { ...seller, consumption: "off_premises" } }).answer;
+      // A restaurant can't be in the exempt case, which is a store's.
+      expect(answer.outcomes?.map(o => o.facts ?? o.anyOf)).toEqual([{ consumption: "off_premises", sellerPreparedFoodShare: { gt: 50 } }]);
+      addNeededFacts(answer, { ...seller, consumption: "off_premises" });
+      expect(answer.neededFacts).toEqual({
+        "sale.sellerPreparedFoodShare": { type: "number", unit: "percent", min: 0, max: 100, question: expect.any(String) },
+      });
+      expect(TaxabilitySchema.parse(answer).outcomes?.[0].facts).toEqual({ consumption: "off_premises", sellerPreparedFoodShare: { gt: 50 } });
+    });
+  });
+
+  describe("number facts and ranges", () => {
+    const base = { tax: "ZZ", code: "travel.lodging" as const, from: "2020-01-01", fromIs: "effective" as const, summary: "A test rule, nothing more.", citations: [] };
+    const when = (match: FactMatch[], rest: Omit<Rule["conditions"][number], "when" | "resolve">) =>
+      ({ when: JSON.stringify(match), ...rest, resolve: { kind: "facts" as const, match } });
+    const rooms: Rule = { ...base, treatment: "conditional", conditions: [
+      when([{ sellerRooms: { gte: 50 } }], { treatment: "special_rate", rate: 0.07 }),
+      when([{ sellerRooms: { gte: 10, lt: 50 } }], { treatment: "special_rate", rate: 0.03 }),
+      when([{ sellerRooms: { lt: 10 } }], { treatment: "exempt" }),
+    ] };
+    const lookup = (facts: SaleFacts, rule: Rule = rooms) => taxabilityWithFacts(place("ZZ"), rule.code, date, ruleSet([rule]), { facts });
+
+    it("settles a number against each bound, open or closed", () => {
+      expect(validDecisions(rooms)).toBe(true);
+      for (const [n, rate] of [[0, 0], [9, 0], [10, 0.03], [49, 0.03], [50, 0.07], [400, 0.07]])
+        expect(lookup({ sellerRooms: n }).answer.rate, String(n)).toBe(rate);
+      const open = lookup({ stayType: "transient" });
+      expect(open.answer.rate).toBeNull();
+      expect(open.pending[0].decision).toEqual({ kind: "facts", missing: ["sellerRooms"] });
+      expect(open.answer.outcomes?.map(o => o.facts)).toEqual([
+        { sellerRooms: { gte: 50 } }, { sellerRooms: { gte: 10, lt: 50 } }, { sellerRooms: { lt: 10 } },
+      ]);
+    });
+
+    it("uses the actual supplied amount before a seller-type fallback scoped to omission", () => {
+      const fallback: Rule = { ...base, treatment: "conditional", conditions: [
+        when([{ sellerPreparedFoodShare: { gt: 75 } }], { treatment: "special_rate", rate: 0.08 }),
+        when([{ sellerPreparedFoodShare: { lte: 75 } },
+          { sellerType: "grocery", sellerPreparedFoodShare: { absent: true } }], { treatment: "taxable" }),
+      ] };
+      expect(validDecisions(fallback)).toBe(true);
+      expect(lookup({ sellerType: "grocery" }, fallback).answer.rate).toBe(0.06);
+      expect(lookup({ sellerPreparedFoodShare: 80 }, fallback).answer.rate).toBe(0.08);
+      expect(lookup({ sellerType: "grocery", sellerPreparedFoodShare: 80 }, fallback).answer.rate).toBe(0.08);
+      expect(lookup({ sellerType: "restaurant", sellerPreparedFoodShare: 70 }, fallback).answer.rate).toBe(0.06);
+      const unanswered = lookup({}, fallback);
+      expect(unanswered.answer.rate).toBeNull();
+      expect(unanswered.answer.outcomes?.some(o => o.anyOf?.some(m =>
+        m.sellerType === "grocery" && typeof m.sellerPreparedFoodShare === "object" && "absent" in m.sellerPreparedFoodShare))).toBe(true);
+      expect(TaxabilitySchema.safeParse(unanswered.answer).success).toBe(true);
+      expect(saleFacts.safeParse({ sellerPreparedFoodShare: { absent: true } }).success).toBe(false);
+      expect(lookup({ sellerType: "restaurant" }, fallback).answer.rate).toBeNull();
+    });
+
+    it("pairs two taxes' cases only where their ranges share a number, and prints the shared range", () => {
+      const local: Rule = { ...base, tax: "ZZ:local", treatment: "conditional", conditions: [
+        { ...rooms.conditions[0], when: "A", resolve: { kind: "facts", match: [{ sellerRooms: { gt: 100 } }] } },
+        { ...rooms.conditions[2], when: "B", resolve: { kind: "facts", match: [{ sellerRooms: { lte: 100 } }] } },
+      ] };
+      const zz = { state: "ZZ", parts: [{ kind: "state" as const, code: "ZZ:state", rate: 0.06 }, { kind: "city" as const, code: "ZZ:local", rate: 0.02 }] };
+      const answer = taxabilityWithFacts(zz, base.code, date, ruleSet([{ ...rooms, tax: "ZZ:state" }, local])).answer;
+      expect(answer.independent).toBe(true);
+      expect(taxabilityWithFacts(zz, base.code, date, ruleSet([{ ...rooms, tax: "ZZ:state" }, local]), { facts: { sellerRooms: 100 } }).answer.rate).toBe(0.07);
+      expect(taxabilityWithFacts(zz, base.code, date, ruleSet([{ ...rooms, tax: "ZZ:state" }, local]), { facts: { sellerRooms: 101 } }).answer.rate).toBe(0.14);
+    });
+
+    it("rejects ranges that share a number, and accepts ranges that only touch", () => {
+      const pair = (a: FactMatch, b: FactMatch) => validDecisions({ treatment: "conditional", conditions: [
+        when([a], { treatment: "taxable" }), when([b], { treatment: "exempt" }),
+      ] });
+      expect(pair({ sellerPreparedFoodShare: { gt: 50 } }, { sellerPreparedFoodShare: { lte: 50 } })).toBe(true);
+      expect(pair({ sellerPreparedFoodShare: { gte: 50 } }, { sellerPreparedFoodShare: { lte: 50 } })).toBe(false);
+      expect(pair({ sellerPreparedFoodShare: { gt: 40 } }, { sellerPreparedFoodShare: { lt: 60 } })).toBe(false);
+      expect(pair({ unitPrice: { lt: 110 } }, { unitPrice: { gte: 110, lt: 1000 } })).toBe(true);
+      expect(pair({ unitPrice: { lt: 110 } }, { rentalDays: { gte: 30 } })).toBe(false);
+      expect(pair({ unitPrice: { lt: 110 }, heated: true }, { unitPrice: { lt: 200 }, heated: false })).toBe(true);
+    });
+
+    it("takes a range only on a number field, with a bound and a number in it", () => {
+      const ok = (match: unknown) => resolution.safeParse({ kind: "facts", match: [match] }).success;
+      expect(ok({ unitPrice: { lt: 110 } })).toBe(true);
+      expect(ok({ unitPrice: { gt: 0, lte: 110 } })).toBe(true);
+      expect(ok({ unitPrice: 110 })).toBe(false);
+      expect(ok({ unitPrice: {} })).toBe(false);
+      expect(ok({ unitPrice: { lt: 110, lte: 110 } })).toBe(false);
+      expect(ok({ unitPrice: { gt: 110, lt: 110 } })).toBe(false);
+      expect(ok({ unitPrice: { gte: 110, lte: 110 } })).toBe(true);
+      expect(ok({ unitPrice: { below: 110 } })).toBe(false);
+      expect(ok({ heated: { lt: 1 } })).toBe(false);
+      expect(ok({ sellerType: "restaurant" })).toBe(true);
+    });
+  });
+
+  describe("an exception on a settled rule", () => {
+    const base = { code: "clothing" as const, from: "2020-01-01", fromIs: "effective" as const, summary: "A test rule, nothing more.", citations: [] };
+    const priced: Rule = { ...base, tax: "ZZ", treatment: "exempt", conditions: [
+      { when: "An item priced at $110 or more", treatment: "taxable", resolve: { kind: "facts", match: [{ unitPrice: { gte: 110 } }] } },
+      { when: "Sold to a costume rental business", treatment: "taxable" },
+    ] };
+    const plain: Rule = { ...priced, conditions: priced.conditions.map(({ resolve, ...c }) => c) };
+    const local: Rule = { ...base, tax: "ZZ:local", treatment: "taxable", conditions: [
+      { when: "An item priced under $110", treatment: "special_rate", rate: 0.01, resolve: { kind: "facts", match: [{ unitPrice: { lt: 110 } }] } },
+    ] };
+    const zz = { state: "ZZ", parts: [{ kind: "state" as const, code: "ZZ:state", rate: 0.06 }, { kind: "city" as const, code: "ZZ:local", rate: 0.02 }] };
+    const lookup = (facts?: SaleFacts, set = [priced, local]) => taxabilityWithFacts(zz, "clothing", date, ruleSet(set), { facts });
+
+    it("answers exactly as before when no fact is sent, or none puts the sale in an exception", () => {
+      const before = taxabilityOf(zz, "clothing", date, ruleSet([plain, { ...local, conditions: local.conditions.map(({ resolve, ...c }) => c) }]));
+      expect(before.rate).toBe(0.02);
+      for (const facts of [undefined, {}, { heated: true }, { use: "business" as const }]) {
+        const { answer, pending } = lookup(facts);
+        expect(JSON.stringify(answer)).toBe(JSON.stringify(before));
+        expect(pending).toEqual([]);
+        addNeededFacts(answer, facts);
+        expect(answer.neededFacts).toBeUndefined();
+      }
+      expect(JSON.stringify(taxabilityOf(zz, "clothing", date, ruleSet([priced, local])))).toBe(JSON.stringify(before));
+    });
+
+    it("applies the exception whose facts are all sent and hold, tax by tax", () => {
+      const dear = lookup({ unitPrice: 110 }).answer;
+      expect(dear.taxes.map(t => [t.tax, t.treatment, t.rate])).toEqual([["ZZ", "taxable", 0.06], ["ZZ:local", "taxable", 0.02]]);
+      expect(dear).toMatchObject({ treatment: "taxable", rate: 0.08 });
+      const cheap = lookup({ unitPrice: 109.99 }).answer;
+      expect(cheap.taxes.map(t => [t.tax, t.treatment, t.rate])).toEqual([["ZZ", "exempt", 0], ["ZZ:local", "special_rate", 0.01]]);
+      expect(cheap).toMatchObject({ treatment: "partial", rate: 0.01 });
+      // The rule stays as cited, without the predicate.
+      expect(dear.taxes[0].rule).toMatchObject({ treatment: "exempt", conditions: plain.conditions });
+      expect(JSON.stringify(dear)).not.toContain('"resolve"');
+    });
+
+    it("checks a settled rule's exceptions as it checks cases", () => {
+      const c = priced.conditions[0];
+      expect(validDecisions(priced)).toBe(true);
+      const dearer = { ...c, resolve: { kind: "facts" as const, match: [{ unitPrice: { gte: 500 } }] } };
+      expect(validDecisions({ treatment: "exempt", conditions: [c, { ...dearer, treatment: "special_rate", rate: 0.03 }] })).toBe(false);
+      expect(validDecisions({ treatment: "exempt", conditions: [c, dearer] })).toBe(true);
+      expect(validDecisions({ treatment: "exempt", conditions: [{ ...c, treatment: "special_rate" }] })).toBe(false);
+      expect(validDecisions({ treatment: "exempt", conditions: [{ ...c, resolve: { kind: "choice", topic: "clothing" } }] })).toBe(false);
+    });
+
+    it("keeps a narrower code's exception out of the broader code's answer: facts that would set one kind apart ask which", () => {
+      const child: Rule = { ...priced, code: "clothing.accessories" };
+      const set = ruleSet([{ ...plain, conditions: [] }, child]);
+      const { answer: broad, pending } = taxabilityWithFacts(zz, "clothing", date, set, { facts: { unitPrice: 500 } });
+      expect(broad.taxes[0]).toMatchObject({ treatment: "conditional", rate: null });
+      expect(pending.map((p) => p.decision.kind)).toEqual(["product"]);
+      expect(taxabilityWithFacts(zz, "clothing", date, set, { facts: { unitPrice: 50 } }).answer.taxes[0]).toMatchObject({ treatment: "exempt", rate: 0 });
+      expect(JSON.stringify(broad)).not.toContain('"resolve"');
+      expect(taxabilityWithFacts(zz, "clothing.accessories", date, set, { facts: { unitPrice: 500 } }).answer.taxes[0]).toMatchObject({ treatment: "taxable", rate: 0.08 });
+    });
   });
 });
 
 describe("rules read from state publications", () => {
-  const rules = ruleSet(readRuleFiles().rules as Rule[]);
+  const rules = ruleSet(readRuleFiles().rules as Rule[], SEPARATE);
   const date = "2026-12-16";
 
   describe("Virginia Tax Bulletins 19-8 and 22-12", () => {
@@ -1005,24 +1582,39 @@ describe("rules read from state publications", () => {
   });
 
   describe("Illinois qualifying medicines and medical appliances", () => {
-    const sale = { state: "IL", parts: [
-      { kind: "state" as const, code: "45:17", rate: 0.0625 },
-      { kind: "district" as const, code: "x:example", rate: 0.04, classRates: { grocery: 0.0225 } },
-    ] };
+    // A NITA-county location: 1% on medicines, 1.5% on groceries, 4% general.
+    const district = { kind: "district" as const, code: "x:example", rate: 0.04, classRates: { grocery: 0.015, medicine: 0.01 } };
+    const sale = { state: "IL", parts: [{ kind: "state" as const, code: "45:17", rate: 0.0625 }, district] };
     it.each(["health.rx", "health.insulin", "health.insulin_rx", "sst.51140", "sst.54190", "sst.54200"] as const)(
       "reports the 1% state rate for %s without reusing the local grocery rate", (code) => {
+        // Only the transit taxes reach medicines: the local part charges the
+        // location's medicine class rate, never its grocery or general rate.
         const result = taxabilityOf(sale, code, date, rules);
-        expect(result.taxes.map((t) => t.rate)).toEqual([0.01, null]);
-        expect(result.treatment).toBe("not_researched");
-        expect(result.rate).toBeNull();
+        expect(result.taxes.map((t) => [t.tax, t.treatment, t.rate])).toEqual([["IL:state", "special_rate", 0.01], ["IL:local", "special_rate", 0.01]]);
+        expect(result.rate).toBe(0.02);
+        expect(result.outcomes).toBeUndefined();
+        // A location without a published medicine rate is left open, with
+        // its grocery rate never standing in for it.
+        const unknown = taxabilityOf({ ...sale, parts: [sale.parts[0], { ...district, classRates: { grocery: 0.015 } }] }, code, date, rules);
+        expect(unknown.taxes.map((t) => [t.tax, t.treatment, t.rate])).toEqual([["IL:state", "special_rate", 0.01], ["IL", "not_researched", null]]);
+        expect(unknown.treatment).toBe("not_researched");
+        expect(unknown.rate).toBeNull();
+        // Before the transit rates' verified day the local part isn't researched.
+        const earlier = taxabilityOf(sale, code, "2026-07-31", rules);
+        expect(earlier.taxes.map((t) => t.rate)).toEqual([0.01, null]);
+        expect(earlier.treatment).toBe("not_researched");
+        expect(earlier.rate).toBeNull();
       },
     );
 
-    it("asks whether the OTC product has a qualifying medicinal claim", () => {
+    // The code is a medicine with a medicinal claim by definition; a medicated
+    // grooming or hygiene product is another code (sst.51171), with no rule here.
+    it("settles the 1% state rate for an OTC medicine, not for medicated personal care", () => {
       const state = { ...sale, parts: sale.parts.slice(0, 1) };
       const result = taxabilityOf(state, "health.otc", date, rules);
-      expect(result.treatment).toBe("conditional");
-      expect(result.outcomes?.map((o) => o.rate)).toEqual([0.01, 0.0625]);
+      expect(result).toMatchObject({ treatment: "partial", rate: 0.01 });
+      expect(result.outcomes).toBeUndefined();
+      expect(taxabilityOf(state, "sst.51171", date, rules)).toMatchObject({ treatment: "not_researched", rate: null });
     });
   });
 
@@ -1104,7 +1696,8 @@ describe("rules read from state publications", () => {
     it("limits Juneau's essential food exemption by date, locality and seller", () => {
       expect(juneau("food.grocery").rate).toBe(0);
       expect(juneau("food.grocery", "2025-11-19").rate).toBeNull();
-      expect(juneau("food.grocery", "2025-11-20", "00:ttr680").rate).toBeNull();
+      // Sitka's independently researched grocery rule has a different base.
+      expect(juneau("food.grocery", "2025-11-20", "00:ttr680").rate).toBe(0.05);
       expect(juneau("food.prepared.dine_in").rate).toBe(0.05);
       expect(juneau("food.prepared.cold_restaurant").rate).toBe(0.05);
       expect(juneau("food.prepared.sandwich").rate).toBeNull();
@@ -1114,21 +1707,22 @@ describe("rules read from state publications", () => {
     it.each([
       ["01:ttr292", 0.0375, 0.0665],
       ["01:ttr93", 0.0435, 0.0725],
-      ["01:ttr241", 0.0346, null],
+      ["01:ttr241", 0.0346, 0.0636],
     ] as const)("checks the home-rule city separately for restaurant meals in %s", (code, rate, expected) => {
       const parts = [
         { kind: "state", code: "45:1", rate: 0.029, name: "Colorado", ids: {} },
         { kind: "city", code, rate, name: "City", ids: {} },
       ] as const;
       for (const meal of ["food.prepared.hot", "food.prepared.dine_in", "food.prepared.cold_restaurant"] as const) {
-        expect(taxabilityOf({ state: "CO", parts: [...parts] }, meal, "2026-12-16", rules).rate).toBe(expected);
+        // Outside the separately mapped restaurant taxes (Telluride's, Mountain Village's).
+        expect(taxabilityOf({ state: "CO", parts: [...parts], taxAreas: areasOf() }, meal, "2026-12-16", rules).rate).toBe(expected);
       }
     });
 
     it("scores only the municipality named in a local example", () => {
       const grocery = { id: "milk", place: "AK", date: "2026-12-16", code: "food.grocery", facts: "Milk for home", expected: { local: "not_taxed" } } as const;
       expect(scoreCase({ ...grocery, localCode: "00:ttr686" }, rules).outcome).toBe("right");
-      expect(scoreCase({ ...grocery, localCode: "00:ttr680" }, rules).outcome).toBe("not_researched");
+      expect(scoreCase({ ...grocery, localCode: "00:ttr680" }, rules).outcome).toBe("wrong");
       expect(scoreCase(grocery, rules).outcome).toBe("not_researched");
       expect(() => scoreCase({ ...grocery, localCode: "AK:state" }, rules)).toThrow("Invalid local code");
     });
@@ -1203,14 +1797,16 @@ describe("rules read from state publications", () => {
       ["00:047", 0.04875, 0], // Kings County, NYC
       ["00:001", 0.04, 0.04], // Albany County
       ["00:017", 0.04, 0], // Chenango County outside Norwich
-      ["01x:53979", 0.04, 0.04], // Norwich replaces Chenango County
+      ["01x:53979", 0.04, 0.015], // Norwich replaces Chenango County: the city taxes at 1½% what the county exempts
     ] as const)("applies New York Publication 718-C to %s from March 2025", (code, rate, below) => {
       const part: RatePart = { kind: code.startsWith("00:") ? "county" : "city", code, rate };
       const full = Math.round((rate + 0.04) * 1e6) / 1e6;
-      for (const kind of ["clothing.other", "clothing.equipment"] as const) {
+      // Everyday clothing and sport wear follow the $110 test; a costume (its own code) is taxed in full.
+      for (const kind of ["clothing.other", "clothing.equipment.sport_wear"] as const) {
         const t = sale("NY", 0.04, kind, part, "2025-03-01");
-        expect(t.outcomes?.map((o) => o.rate)).toEqual([below, full, full]);
+        expect(t.outcomes?.map((o) => o.rate)).toEqual([below, full]);
       }
+      expect(sale("NY", 0.04, "clothing.costume", part, "2025-03-01").rate).toBe(full);
       expect(sale("NY", 0.04, "clothing.accessories", part).rate).toBe(full);
       expect(new Set(sale("NY", 0.04, "clothing", part).outcomes?.map((o) => o.rate))).toEqual(new Set([below, full]));
     });
@@ -1231,7 +1827,7 @@ describe("rules read from state publications", () => {
 });
 
 describe("local taxes that turn on the buyer or the seller", () => {
-  const rules = ruleSet(readRuleFiles().rules as Rule[]);
+  const rules = ruleSet(readRuleFiles().rules as Rule[], SEPARATE);
   const date = "2026-12-17";
   /** The combined rate once the caller picks option `pick` of the one question asked. */
   const settled = (sale: { state: string; parts: RatePart[] }, code: TaxCode, pick: number, on = date) => {

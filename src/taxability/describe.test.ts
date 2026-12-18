@@ -20,8 +20,8 @@ import { answerKey } from "../cache.js";
 import { TaxabilitySchema } from "../api-schema.js";
 import type { RatePart } from "../rates/types.js";
 
-const { rules: rows } = readRuleFiles();
-const RULES = ruleSet(rows as Rule[]);
+const { rules: rows, separate } = readRuleFiles();
+const RULES = ruleSet(rows as Rule[], separate);
 const ct: RatePart[] = [{ kind: "state", name: "Connecticut", code: "CT", rate: 0.0635, ids: {} }];
 const DAY = "2026-11-02";
 

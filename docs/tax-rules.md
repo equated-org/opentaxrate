@@ -29,11 +29,11 @@ Use `--dir` for saved input files, or `OPENTAXRATE_DOWNLOAD_DIR` for the downloa
 
 | Table | Contents | Used to calculate the returned rate? |
 | --- | --- | --- |
-| `tax_rates` | Dated general rates; SST also provides interstate and food/drug rate columns | Yes; food/drug columns do **not** establish whether an item qualifies or is exempt |
-| `rate_boundaries` | Verified lookup geometry, including supplements; native tax areas have effective dates and an SST area reference where applicable | Yes |
-| `tax_source_snapshots` | Content hash, publisher URL, state, observation time and source metadata | Acquisition/reconciliation evidence |
-| `tax_source_features` | Downloaded polygons and original identifiers/attributes, linked to immutable snapshots | Ingestion evidence only; lookup reads verified ordinary-table data |
-| `product_tax_rules` | Dated, cited taxability rules from the reviewed files in `artifacts/taxability/rules` ([data maintenance](data.md#taxability/rules)) | Only for `code=`: whether that kind of sale is taxed; never the general rate |
+| `tax_rates` | Dated rates by class, including the SST food/drug schedule, separate taxes' own rates (class `additional`) and an interstate column | The food/drug schedule does **not** establish whether an item qualifies or is exempt |
+| `geo_areas` (`purpose = 'rate'`) | Verified lookup geometry, including supplements; native tax areas have effective dates and an SST area reference where applicable | Yes |
+| `source_snapshots` | Content hash, publisher URL, state, observation time and source metadata | Acquisition/reconciliation evidence |
+| `source_shapes` | Downloaded polygons and original identifiers/attributes, linked to immutable snapshots | Ingestion evidence only; lookup reads verified ordinary-table data |
+| `tax_rules` | Dated, cited taxability rules from the reviewed files in `artifacts/taxability/rules` ([data maintenance](data.md#taxability-rules)) | Only for `code=`: whether that kind of sale is taxed; never the general rate |
 
 Published SST matrices cover the **24 member states**, not all 50 states and DC. They are useful research sources, not a complete national rules engine. Blank answers, missing local coverage, and unsupported categories must never be interpreted as exempt. The removed experimental importer is not a supported command; `pnpm ingest --kind rules` and `--kind all` are rejected. A database constraint also rejects the experimental policy snapshots, including writes from an older running importer.
 
@@ -53,9 +53,9 @@ Repeated identical content reuses a snapshot; changed content preserves its pred
 | TN | Cities, counties, 2026 and 2027 CBIDs | Tax-effective annexations and conditional fee scope |
 | AR | Municipal boundaries and change instruments | Legal versus tax-effective annexation dates |
 | VA | Native county/city tax layer | Crosscheck against dated workbook, not stale GIS rates |
-| WV | Official community boundary layer | Filter incorporated taxing municipalities; not every community levies tax |
+| WV | Official community boundary layer | Filter incorporated taxing municipalities; not every community charges tax |
 | UT | Transit areas | Validation only where transit is already in the total |
-| AL | Montgomery police-jurisdiction layer | Local coverage; applicable levy, ordinance and dates |
+| AL | Montgomery police-jurisdiction layer | Local coverage; applicable tax, ordinance and dates |
 
 Existing state adapters still ingest their native sources, including TX, IL, AZ, NM and East Baton Rouge. MO/UT lookup supplements continue through their existing loaders. CA's historical service contains quarters from 2017; normal refresh acquires its **latest edition**, not a complete historical backfill. WA discovery follows actual published dated links, since the live map can lag a quarter. MN's source is explicitly pinned to 2026Q4 and needs a new registry entry when the publisher releases a new service.
 

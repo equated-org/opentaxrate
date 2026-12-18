@@ -34,7 +34,7 @@
  * with its outcomes. A case that turns on a money amount or a count of
  * units sold isn't settled by a number in the text (describeReadsAmounts,
  * describeReadsCounts), though its alternatives that don't count may be
- * (countFree). Which local taxes the address's place levies is never the
+ * (countFree). Which local taxes the address's place charges is never the
  * caller's to send (unresearched). Any picker failure answers as if no text
  * was sent, marked unavailable.
  */
@@ -81,7 +81,7 @@ export type Described = Taxability & {
   needs?: Need[];
   /** On a conditional answer: the facts it turns on that the address
    *  already settles but the rules haven't researched for this place
-   *  (locality: which local taxes the place the parts name levies). Nothing
+   *  (locality: which local taxes the place the parts name charges). Nothing
    *  for the caller to send. */
   unresearched?: Array<Extract<Need, "locality">>;
 };
@@ -469,7 +469,7 @@ export function caseQuestions(t: Taxability): Asked[] {
 function exceptionsOf(g: Taxability["taxes"][number]): Condition[] {
   if (!g.rule || !["taxable", "special_rate", "exempt", "zero_rated"].includes(g.treatment)) return [];
   const rule = g.rule;
-  return rule.conditions.filter((k) => k.treatment !== rule.treatment || k.rate !== rule.rate || k.rateClass !== rule.rateClass || k.base !== rule.base);
+  return rule.conditions.filter((k) => k.treatment !== rule.treatment || k.rate !== rule.rate || k.rateClass !== rule.rateClass || k.base !== rule.base || k.bands !== undefined);
 }
 
 const keepText = (code: TaxCode) => `${TAX_CODES[code].replace(/\.$/, "")}; and none of the other options' facts applies`;
@@ -821,7 +821,7 @@ function likelihoods(asked: Asked[], picks: Record<string, Picked | undefined>):
 /** The answer's needs: the facts its open taxes' cases turn on that the
  *  text may not settle, from the cases the text leaves likely (a case the
  *  picker put under describeNeedsFloor, a loaf's "six or more single
- *  servings", names nothing). Which local taxes a place levies is the
+ *  servings", names nothing). Which local taxes a place charges is the
  *  address's, never the caller's: where the tax names its place's parts it
  *  is unresearched, not needed. */
 function needsFor(t: Taxability, likely?: WeakMap<Condition, number>): { needs: Need[]; unresearched: boolean } {

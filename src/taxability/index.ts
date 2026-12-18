@@ -152,28 +152,68 @@ const NOT_A_SALE: ShownRule = {
  *  Null when conditional, or when a special rate has no rate, or a part
  *  lacks the class's rate: never the general rate instead. Added part by
  *  part, rounded at each step after the first. */
-function rateOf(k: Pick<Rule, "rate" | "rateClass" | "base"> & { treatment: string }, parts: RatePart[]): number | null {
+/** What one part adds under a rule or case `k` (see rateOf). `first` is
+ *  whether it is the first of the parts sharing `k`: a fixed special rate is
+ *  counted on that one alone. Null where a special rate has no rate, or the
+ *  part lacks the class's rate. */
+export function partShare(k: Priced, part: RatePart, first: boolean): number | null {
+  const base = shareOfCharge(k);
+  if (base === null) return null;
+  if (k.treatment === "taxable") return part.rate * base;
+  if (k.treatment !== "special_rate") return 0;
+  if (k.rateClass) {
+    const own = part.classRates?.[k.rateClass];
+    return own === undefined ? null : own * base;
+  }
+  return k.rate === undefined ? null : first ? k.rate * base : 0;
+}
+
+/** A rule or case as priced: its treatment, rate or class, and the share of the charge it taxes. */
+type Priced = Pick<Condition, "rate" | "rateClass" | "base" | "bands"> & { treatment: string };
+
+/** The share of the price inside `bands` (Condition.bands) at `price`, each
+ *  band counted once; null where a band has a limit and the price isn't known. */
+export function bandShare(bands: Band[], price?: number): number | null {
+  let share = 0;
+  for (const { above = 0, upTo } of bands) {
+    if (above === 0 && upTo === undefined) share += 1;
+    else if (price === undefined || !(price > 0)) return null;
+    else share += Math.max(0, Math.min(price, upTo ?? price) - above) / price;
+  }
+  return share;
+}
+
+/** The share of the charge `k` taxes: its bands', else its base, else all of it. */
+const shareOfCharge = (k: Priced) => (k.bands ? bandShare(k.bands) : k.base ?? 1);
+
+/** A case with bands as the sale's price settles them: its share of the
+ *  charge as a base. Left as it is without the price. */
+export function atPrice(k: Condition, price: number | undefined): Condition {
+  if (!k.bands) return k;
+  const share = bandShare(k.bands, price);
+  if (share === null) return k;
+  const { bands: _, ...rest } = k;
+  return { ...rest, base: share };
+}
+
+function rateOf(k: Priced, parts: RatePart[]): number | null {
   if (k.treatment === "conditional") return null;
-  const base = k.base ?? 1;
-  const shareOf = (part: RatePart, i: number): number | null => {
-    if (k.treatment === "taxable") return part.rate * base;
-    if (k.treatment === "special_rate" && k.rateClass) {
-      const own = part.classRates?.[k.rateClass];
-      return own === undefined ? null : own * base;
-    }
-    if (k.treatment === "special_rate") return k.rate === undefined ? null : i ? 0 : k.rate * base;
-    return 0;
-  };
   let sum: number | null = null;
   for (const [i, part] of parts.entries()) {
-    const add = shareOf(part, i);
+    const add = partShare(k, part, i === 0);
     if (add === null) return null;
     sum = i ? round(sum! + add) : add;
   }
-  return sum ?? (k.treatment === "special_rate" && k.rate !== undefined ? k.rate * base : 0);
+  const share = shareOfCharge(k);
+  return sum ?? (k.treatment === "special_rate" && k.rate !== undefined ? (share === null ? null : k.rate * share) : 0);
 }
 
 const round = (n: number) => Math.round(n * 1e6) / 1e6;
+
+/** A rule or case of a separate tax that charges its fixed amount. */
+const charges = (k: { treatment: string; amount?: FlatAmount }): k is { treatment: "taxable"; amount: FlatAmount } => k.treatment === "taxable" && k.amount !== undefined;
+/** The fixed amounts `picked` cases of `taxes` charge (one case per tax). */
+const amountsOf = (picked: Condition[], taxes: TaxGroup[]): ChargedAmount[] => picked.flatMap((k, i) => (charges(k) ? [{ tax: taxes[i].tax, ...k.amount }] : []));
 
 /** How `code` is taxed in `answer` on `date`. */
 type Sale = Pick<AddressRate, "state" | "parts"> & { taxAreas?: TaxAreas };
@@ -182,8 +222,9 @@ export function taxabilityOf(answer: Sale, code: TaxCode, date: string, rules: R
   return evaluate({ ...answer, taxAreas: areas }, code, date, rules);
 }
 
-/** Internal opt-in path. Group numbers refer to answer.taxes. Never apply
- * a child's predicates to the combined cases of a broader product. */
+/** Internal opt-in path. Group numbers refer to answer.taxes. A broad
+ * product's rule is settled only as kindsAgree allows: a kind's predicates
+ * are never applied to another kind's cases. */
 export function taxabilityWithFacts(
   answer: Sale, code: TaxCode, date: string, rules: RuleSet,
   input: { facts?: SaleFacts; choices?: Record<string, string> } = {},
@@ -193,14 +234,26 @@ export function taxabilityWithFacts(
   const used = new Set<string>();
   const picks = new Map<number, Condition>();
   const pending: { group: number; decision: Exclude<ReturnType<typeof decide>, { kind: "matched" }> }[] = [];
+  const price = parsed.facts.unitPrice;
   const original = evaluate(answer, code, date, rules, (group, rule, classCases) => {
+    // A settled rule: the facts sent can only move the sale into one of
+    // its exceptions. Missing or failing facts leave its usual treatment.
+    if (rule.treatment !== "conditional") {
+      const exception = exceptionFor(rule, parsed.facts);
+      if (exception !== undefined) picks.set(group, atPrice(shownCondition(rule.conditions[exception]), price));
+      return;
+    }
     sources.set(group, rule);
-    const decision = classCases ? { kind: "jurisdiction", reason: "rate_class" } as const
-      : rule.conditions.some(caseWordsOf) ? { kind: "product" } as const
-      : decide(rule, parsed);
+    if (!classCases && rule.conditions.some(caseWordsOf)) {
+      const agreed = kindsAgree(rule, parsed.facts);
+      if (agreed) picks.set(group, atPrice(agreed, price));
+      else pending.push({ group, decision: { kind: "product" } });
+      return;
+    }
+    const decision = classCases ? { kind: "jurisdiction", reason: "rate_class" } as const : decide(rule, parsed);
     if (decision.kind === "matched") {
       if (decision.id) used.add(decision.id);
-      picks.set(group, shownCondition(rule.conditions[decision.index]));
+      picks.set(group, atPrice(shownCondition(rule.conditions[decision.index]), price));
     } else pending.push({ group, decision });
   });
   if (Object.keys(parsed.choices).some(id => !used.has(id))) throw new Error("Unknown taxability question");
@@ -210,9 +263,49 @@ export function taxabilityWithFacts(
   return { answer: result, pending };
 }
 
+/** The case of a broad code's rule that the facts settle whichever kind of
+ *  the product it is: each kind's own rule is decided from the facts alone
+ *  (its matching case, or its settled treatment unless the facts place the
+ *  sale in one of its exceptions), and every kind comes out alike. Undefined
+ *  when no facts were sent and a kind's rule is conditional, when a kind
+ *  stays open, or when two kinds differ: then only the narrower code settles
+ *  it. With no facts, kinds settled alike that differ only in exceptions
+ *  the facts decide answer their usual treatment, as one settled rule does. */
+function kindsAgree(rule: Rule, facts: SaleFacts): Condition | undefined {
+  // Each kind's own rule, with the broad rule's cases made from it.
+  const kinds = new Map<Rule, Condition[]>();
+  for (const k of rule.conditions) {
+    const kind = caseWordsOf(k)?.rule;
+    if (!kind) return undefined;
+    kinds.set(kind, [...(kinds.get(kind) ?? []), k]);
+  }
+  if (!Object.keys(facts).length && [...kinds.keys()].some((k) => k.treatment === "conditional")) return undefined;
+  let agreed: Condition | undefined;
+  for (const [kind, cases] of kinds) {
+    // The broad rule's case made from one of the kind's filed cases; its settled treatment has none.
+    const madeFrom = (filed?: Condition) => cases.find((k) => caseWordsOf(k)!.inner === filed);
+    let pick: Condition | undefined;
+    if (kind.treatment === "conditional") {
+      if (kind.conditions[0]?.resolve?.kind !== "facts") return undefined;
+      const decision = decide(kind, { facts, choices: {} });
+      if (decision.kind !== "matched") return undefined;
+      pick = madeFrom(kind.conditions[decision.index]);
+    } else {
+      const exception = exceptionFor(kind, facts);
+      // An exception treated as the rule itself is its settled treatment.
+      pick = (exception === undefined ? undefined : madeFrom(kind.conditions[exception])) ?? madeFrom();
+    }
+    if (!pick || (agreed && differs(agreed, pick))) return undefined;
+    agreed ??= pick;
+  }
+  return agreed && shownCondition(agreed);
+}
+
 function evaluate(
   answer: Sale, code: TaxCode, date: string, rules: RuleSet,
-  onConditional?: (group: number, rule: Rule, classCases: boolean) => void,
+  /** Called for each rule the caller's facts can still change: a conditional
+   *  one, or a settled one with an exception that facts decide. */
+  onDecision?: (group: number, rule: Rule, classCases: boolean) => void,
 ): Taxability {
   // Not a sale: no rule is consulted, every part in one group.
   if (code === "nontaxable")
@@ -230,7 +323,7 @@ function evaluate(
     const rule = cases?.length ? onCases(found!, cases) : found && (found.treatment !== "special_rate" || rateOf(found, [part]) !== null) ? found : null;
     // Unresearched parts group by the broadest key they'd answer to: a
     // state's parts together, each Canadian tax on its own.
-    const broadest = keysFor(state, part).at(-1)!;
+    const broadest = keysFor(state, part, rules.scopes).at(-1) ?? `${state}:state`;
     // One rule decides each group; a rule made for this part (conditional
     // on a narrower code's local rule) shares its tax and day, not its answer.
     // A part conditional on its own class cases is a group of its own.
@@ -249,11 +342,11 @@ function evaluate(
     if (!rule) return { tax, parts: codes, treatment: "not_researched", rate: null, rule: null };
     const { tax: _tax, code: _code, notes: _notes, follows: _follows, treatment, ...rest } = rule;
     if (treatment === "follows") throw new Error(`Unresolved rule for ${tax}`);
-    if (treatment === "conditional") {
-      onConditional?.(index, rule, Boolean(classCases));
+    if (treatment === "conditional" || rule.conditions.some((c) => c.resolve)) {
+      onDecision?.(index, rule, Boolean(classCases));
       rest.conditions = rule.conditions.map(shownCondition);
     }
-    return { tax, parts: codes, treatment, rate: rateOf(rule, parts), rule: { ...rest, treatment } };
+    return { tax, parts: codes, treatment, rate: rateOf(rule, parts), rule: { ...rest, treatment }, ...(charges(rule) ? { amount: rule.amount } : {}) };
   });
   const result = answerOf(taxes, answer.parts);
   if (result.treatment === "not_researched") {
@@ -269,17 +362,18 @@ function answerOf(taxes: TaxGroup[], parts: RatePart[]): Taxability {
   const settled = taxes.every((t) => t.rate !== null);
   const rate = settled ? round(taxes.reduce((sum, t) => sum + t.rate!, 0)) : null;
   const general = round(parts.reduce((sum, p) => sum + p.rate, 0));
+  const amounts = taxes.flatMap((t) => (t.rate !== null && t.amount ? [{ tax: t.tax, ...t.amount }] : []));
   const treatment = taxes.some((t) => t.treatment === "not_researched")
     ? "not_researched"
     : !settled
       ? "conditional"
-      : rate === 0
+      : rate === 0 && !amounts.length
         ? "not_taxed"
         : rate === general
           ? "taxable"
           : "partial";
   const cases = treatment === "conditional" ? outcomesOf(taxes, parts) : undefined;
-  return { treatment, rate, taxes, ...(cases?.outcomes.length ? { outcomes: cases.outcomes, ...(cases.independent ? { independent: true as const } : {}) } : {}) };
+  return { treatment, rate, ...(amounts.length ? { amounts } : {}), taxes, ...(cases?.outcomes.length ? { outcomes: cases.outcomes, ...(cases.independent ? { independent: true as const } : {}) } : {}) };
 }
 
 /** A conditional answer's cases, each with the sale's combined rate: the
@@ -308,12 +402,18 @@ const shareOf = (t: TaxGroup, k: Condition, parts: RatePart[]) => rateOf(k, t.pa
 function outcomesOf(taxes: TaxGroup[], parts: RatePart[]): { outcomes: Outcome[]; independent?: true } {
   const none = { outcomes: [] };
   const fixed = taxes.reduce((sum, t) => sum + (t.rate ?? 0), 0);
+  const fixedAmounts = taxes.flatMap((t) => (t.rate !== null && t.amount ? [{ tax: t.tax, ...t.amount }] : []));
+  const withAmounts = (more: ChargedAmount[]) => (fixedAmounts.length + more.length ? { amounts: [...fixedAmounts, ...more] } : {});
   const share = (t: TaxGroup, k: Condition) => shareOf(t, k, parts) ?? NaN;
   const open = taxes.filter((t) => t.treatment === "conditional").map((t) => ({ tax: t, conditions: t.rule?.conditions ?? [] }));
   if (!open.length || open.some((o) => !o.conditions.length)) return none;
   const done = (outcomes: Outcome[], independent?: true) =>
     outcomes.length > MOST_OUTCOMES || outcomes.some((o) => Number.isNaN(o.rate)) ? none : { outcomes: outcomes.map((o) => ({ ...o, rate: round(o.rate) })), ...(independent ? { independent } : {}) };
-  const paired = pairedCases(open.map((o) => o.conditions));
+  // Past 3^(MOST_OUTCOMES/3) paired cases, the conditions number more
+  // than MOST_OUTCOMES (a product of list lengths is at most 3^(sum/3)),
+  // so neither a paired nor an independent answer lists any.
+  const paired = pairedCases(open.map((o) => o.conditions), 3 ** (MOST_OUTCOMES / 3));
+  if (paired === "too_many") return none;
   if (paired)
     return done(paired.map((picked) => {
       const codes = new Set(picked.map((k) => k.code));
@@ -321,12 +421,13 @@ function outcomesOf(taxes: TaxGroup[], parts: RatePart[]): { outcomes: Outcome[]
       return {
         when: whenOf(picked, open.map((o) => o.tax.tax)),
         rate: fixed + picked.reduce((sum, k, i) => sum + share(open[i].tax, k), 0),
+        ...withAmounts(amountsOf(picked, open.map((o) => o.tax))),
         ...(codes.size === 1 && only ? { code: only } : {}),
       };
     }));
   return done(
     open.flatMap(({ tax, conditions }) =>
-      conditions.map((k) => ({ when: `${tax.tax}: ${k.when}`, rate: fixed + share(tax, k), ...(k.code ? { code: k.code } : {}), tax: tax.tax })),
+      conditions.map((k) => ({ when: `${tax.tax}: ${k.when}`, rate: fixed + share(tax, k), ...withAmounts(amountsOf([k], [tax])), ...(k.code ? { code: k.code } : {}), tax: tax.tax })),
     ),
     true,
   );
@@ -335,7 +436,7 @@ function outcomesOf(taxes: TaxGroup[], parts: RatePart[]): { outcomes: Outcome[]
 const normal = (when: string) => when.toLowerCase().replace(/[^a-z0-9%]+/g, " ").trim();
 
 /** `narrow` is `broad` with a further fact after a semicolon: "A taxable
- *  meal ...; in a town that levies the 1% local option meals tax" is a
+ *  meal ...; in a town that charges the 1% local option meals tax" is a
  *  case of "A taxable meal ...". */
 const refines = (narrow: string, broad: string) => {
   const pieces = narrow.split(";");
@@ -351,9 +452,15 @@ const sameWords = (a: Condition, b: Condition) => normal(a.when) === normal(b.wh
  *  condition of that tax in the same words) the same narrower code. Null
  *  where some condition pairs with none, or some case with no condition of
  *  a tax: then the taxes are independent. */
-function pairedCases(lists: Condition[][]): Condition[][] | null {
+function pairedCases(lists: Condition[][]): Condition[][] | null;
+function pairedCases(lists: Condition[][], most: number): Condition[][] | null | "too_many";
+function pairedCases(lists: Condition[][], most = Infinity): Condition[][] | null | "too_many" {
   let cases: Condition[][] = lists[0].map((k) => [k]);
   for (const list of lists.slice(1)) {
+    // A case pairs with at least one condition of each further tax, so the
+    // count never falls: past `most`, stop before it multiplies further
+    // (one sale with a hundred local parts, each conditional).
+    if (cases.length > most) return "too_many";
     const next: Condition[][] = [];
     const used = new Set<Condition>();
     for (const c of cases) {
@@ -414,7 +521,11 @@ export function settleCases(t: Taxability, parts: RatePart[], picks: Map<number,
   const taxes = t.taxes.map((g, i) => {
     const k = picks.get(i);
     const rate = k && g.rule && g.treatment !== "not_a_sale" && g.treatment !== "not_researched" ? caseRate(g, k, parts) : null;
-    return k && rate !== null ? { ...g, treatment: k.treatment, rate } : g;
+    if (!k || rate === null) return g;
+    const { amount: _, ...rest } = g;
+    const settled = { ...rest, treatment: k.treatment, rate, ...(charges(k) ? { amount: k.amount } : {}) };
+    selectedCases.set(settled, k);
+    return settled;
   });
   return answerOf(taxes, parts);
 }
@@ -433,9 +544,11 @@ export function reopenCases(t: Taxability, parts: RatePart[], reopen: Set<number
       ...(rule.rate !== undefined ? { rate: rule.rate } : {}),
       ...(rule.rateClass ? { rateClass: rule.rateClass } : {}),
       ...(rule.base !== undefined ? { base: rule.base } : {}),
+      ...(rule.amount ? { amount: rule.amount } : {}),
     };
     const exceptions = rule.conditions.filter((k) => differs(k, rule as Rule));
-    return { ...g, treatment: "conditional" as const, rate: null, rule: { ...rule, treatment: "conditional" as const, conditions: [main, ...exceptions] } };
+    const { amount: _, ...rest } = g;
+    return { ...rest, treatment: "conditional" as const, rate: null, rule: { ...rule, treatment: "conditional" as const, conditions: [main, ...exceptions] } };
   });
   return answerOf(taxes, parts);
 }
@@ -473,7 +586,13 @@ export function uniformBaseTreatment(
     return r.treatment === "taxable" || r.treatment === "exempt" || r.treatment === "zero_rated" ? r.treatment : null;
   };
   const ordinary = treatment(state + ":" + layer);
-  if (!ordinary || layer === "state") return ordinary;
+  if (!ordinary) return null;
+  for (const key of rules.scopes?.keys() ?? []) {
+    if (!key.startsWith(state + ":")) continue;
+    const part = key.slice(3);
+    if (part.startsWith("45:") === (layer === "state") && treatment(part) !== ordinary) return null;
+  }
+  if (layer === "state") return ordinary;
   const prefix = state + ":local:";
   const exceptions = new Set(Object.keys(SELF_COLLECTED[state]?.parts ?? {}));
   for (const chain of compiled.chains) {

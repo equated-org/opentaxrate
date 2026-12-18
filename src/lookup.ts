@@ -44,7 +44,7 @@ export interface RateQuery {
 }
 
 /** How far around the point a traced outline is drawn: at least 3 km, and
- *  far enough to include the nearest edge of an outline that levies, so the
+ *  far enough to include the nearest edge of an outline that charges, so the
  *  line that settled the rate is on the map, up to 20 km. */
 const TRACE_CLIP_METRES = { min: 3_000, max: 20_000 };
 
@@ -94,7 +94,7 @@ export async function lookUpRate(q: RateQuery, options: LookupOptions = {}): Pro
       // A delivery address alone cannot establish seller membership.
       areas = new Map();
       const relevant = q.describe
-        ? [...rules.keys()].some(k => k.startsWith(state + ":additional:"))
+        ? [...(rules.separate?.keys() ?? [])].some(k => k.startsWith(state + ":additional:"))
         : q.codes?.some(code => compiledOf(rules).additionalFor(state, [], code, date, areas).length);
       if (q.site === "seller" && relevant) {
         const p = await placement();
