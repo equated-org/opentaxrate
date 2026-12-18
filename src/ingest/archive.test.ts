@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { archiveResponse, downloadedBytes, downloadedChunks } from "./archive.js";
+import { archiveResponse, downloadedBytes, downloadedChunks, savedResponse } from "./archive.js";
 import { fetchFile } from "./states/sources.js";
 import { sstFileLines } from "./downloads.js";
 
@@ -105,6 +105,17 @@ describe("local source download archive", () => {
 
 describe("reusing saved downloads", () => {
   const text = (bytes: Uint8Array) => new TextDecoder().decode(bytes);
+
+  it("reuses a fresh archived response only for its exact request", async () => {
+    await setup();
+    const request = { url: "https://state.example/lookup", method: "POST", body: "period=2026-10" };
+    await archiveResponse(request, "rate table", "period.html");
+    expect(text(savedResponse(request, "period.html")!)).toBe("rate table");
+    expect(savedResponse({ ...request, body: "period=2026-11" }, "period.html")).toBeNull();
+    expect(savedResponse({ url: request.url }, "period.html")).toBeNull();
+    vi.stubEnv("OPENTAXRATE_DOWNLOAD_MAX_AGE_HOURS", "0");
+    expect(savedResponse(request, "period.html")).toBeNull();
+  });
 
   it("reads a fresh saved file instead of downloading it again", async () => {
     await setup();

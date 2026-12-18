@@ -22,7 +22,10 @@ import { indexVerifiedPolygons } from "./ingest/verify-polygons.js";
  *   taxability compiled STATE CODE [PART_CODE]
  *                                 the compiled rule table for a place and code: each chain its parts ask, and its dated segments
  *   taxability fetch --out DIR    download every cited and watched page again; report what changed (sources.txt, sources.json)
- *   taxability file URL PATH      file a page downloaded by hand in the archive, under its URL
+ *   taxability file URL PATH [--via browser]
+ *                                 file a page downloaded by hand in the archive, under its URL;
+ *                                 --via browser: PATH is a transcription read in a browser, not the page's bytes
+ *   taxability mark-browser       mark the manifest's browser transcriptions (found by their first line) via browser
  *   taxability file-answer URL PATH [--method M] [--body-file F] [--from P]
  *                                 file a saved lookup answer (a POST or query) under its request, dated by the file's time
  *   taxability verify --since DIR [--dir D]
@@ -141,12 +144,25 @@ async function main() {
         // A page downloaded by hand (a site that blocks scripts), filed in
         // the archive under the URL it came from.
         const [, url, file] = positional;
-        if (!url || !file) throw new Error("taxability file URL PATH");
-        const { keepLocalCopy } = await import("./ingest/archive.js");
+        if (!url || !file) throw new Error("taxability file URL PATH [--via browser]");
+        const via = flag("--via");
+        if (via !== undefined && via !== "browser") throw new Error("--via takes browser: a transcription of the page read in a browser");
+        const { keepLocalCopy, isBrowserRead } = await import("./ingest/archive.js");
         const { fileNameFor } = await import("./taxability/fetch.js");
         const { readFileSync } = await import("node:fs");
-        if (!(await keepLocalCopy(url, file, fileNameFor(url, new Uint8Array(readFileSync(file)))))) throw new Error(`${file} wasn't filed.`);
-        console.log(`Filed ${file} as ${url}`);
+        const bytes = new Uint8Array(readFileSync(file));
+        if (via && !isBrowserRead(bytes)) throw new Error(`${file} doesn't start "Read in the <name> browser on YYYY-MM-DD from <URL>".`);
+        // A transcription is Markdown, kept beside (never over) the page's own copy.
+        const name = via ? `${fileNameFor(url, bytes).replace(/\.[A-Za-z0-9]{1,5}$/, "")}.md` : fileNameFor(url, bytes);
+        if (!(await keepLocalCopy(url, file, name, via))) throw new Error(`${file} wasn't filed.`);
+        console.log(`Filed ${file} as ${url}${via ? " (read in a browser)" : ""}`);
+        return;
+      }
+      if (positional[0] === "mark-browser") {
+        const { markBrowserReads } = await import("./ingest/archive.js");
+        const marked = markBrowserReads();
+        for (const m of marked) console.log(`  ${m.url}  (${m.file})`);
+        console.log(`Marked ${marked.length} browser transcription${marked.length === 1 ? "" : "s"} via browser.`);
         return;
       }
       if (positional[0] === "file-answer") {

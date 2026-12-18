@@ -14,14 +14,14 @@
  * Files read from a local folder (--dir) are copied in under the URL they
  * would have come from. A file is read back instead of downloaded again
  * (savedDownload); a live answer (map layer page, lookup page) is kept
- * gzipped and never reused.
+ * gzipped and can be read back by its exact request (savedResponse).
  */
 import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs";
 import { appendFile, copyFile, mkdir, open, rename, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { Readable } from "node:stream";
-import { gzipSync } from "node:zlib";
+import { gzipSync, gunzipSync } from "node:zlib";
 import { evidenceRawDir } from "../paths.js";
 
 /** What was fetched: a URL, and for a POST its body. */
@@ -111,7 +111,11 @@ const maxAgeHours = () => {
  *  an edition's file always, any other while it's fresh. A saved ".zip"
  *  that isn't one (an error page a site sent with a 200) is dropped. */
 export function savedDownload(url: string, name?: string): string | null {
-  const { destination } = sourcePath({ url }, name);
+  return savedFile({ url }, name);
+}
+
+function savedFile(request: Request, name?: string): string | null {
+  const { destination } = sourcePath(request, name);
   let found: fs.Stats;
   try {
     found = fs.statSync(destination);
@@ -142,6 +146,18 @@ export function savedDownload(url: string, name?: string): string | null {
 export function savedBytes(url: string, name?: string): Uint8Array | null {
   const saved = savedDownload(url, name);
   return saved ? new Uint8Array(fs.readFileSync(saved)) : null;
+}
+
+/** A fresh archived response to the same method, URL and body. The gzip
+ * format is the one archiveResponse writes; a corrupt copy cannot be used. */
+export function savedResponse(request: Request, name: string): Uint8Array | null {
+  const saved = savedFile(request, `${name}.gz`);
+  if (!saved) return null;
+  try {
+    return gunzipSync(fs.readFileSync(saved));
+  } catch {
+    return null;
+  }
 }
 
 async function sha256Of(file: string) {
@@ -190,7 +206,7 @@ async function locked<T>(destination: string, fn: () => Promise<T>): Promise<T> 
  * destination (`locked`): the check of what's there and the replacement are
  * one step, so no copy reported archived is ever overwritten.
  */
-async function commit(request: Request, place: ReturnType<typeof sourcePath>, temporary: string, sha256: string, from?: string, at?: string) {
+async function commit(request: Request, place: ReturnType<typeof sourcePath>, temporary: string, sha256: string, from?: string, at?: string, via?: Via) {
   const { directory, destination } = place;
   const method = requestMethod(request);
   await locked(destination, async () => {
@@ -225,6 +241,7 @@ async function commit(request: Request, place: ReturnType<typeof sourcePath>, te
             : { method }
           : { method, body: request.body.slice(0, 2000), bodySha256: createHash("sha256").update(request.body).digest("hex") }),
         ...(from ? { from } : {}),
+        ...(via ? { via } : {}),
         file: path.relative(root, destination),
         sha256,
         bytes,
@@ -269,15 +286,16 @@ export async function downloadedBytes(url: string, response: Response, name?: st
 }
 
 /** Copies a file read from a local folder (--dir) in under the URL it would
- *  have been downloaded from, so the sources hold every input either way. */
-export async function keepLocalCopy(url: string, file: string, name?: string): Promise<boolean> {
+ *  have been downloaded from, so the sources hold every input either way.
+ *  `via` says the copy isn't the page's bytes (a browser transcription). */
+export async function keepLocalCopy(url: string, file: string, name?: string, via?: Via): Promise<boolean> {
   try {
     const place = sourcePath({ url }, name ?? path.basename(file));
     if (path.resolve(file) === path.resolve(place.destination)) return true;
     await mkdir(place.directory, { recursive: true });
     const temporary = `${place.destination}.${randomUUID()}.partial`;
     await copyFile(file, temporary);
-    await commit({ url }, place, temporary, await sha256Of(temporary), path.resolve(file));
+    await commit({ url }, place, temporary, await sha256Of(temporary), path.resolve(file), undefined, via);
     return true;
   } catch (error) {
     console.warn(`Couldn't keep a copy of ${file}: ${(error as Error).message}`);
@@ -441,6 +459,69 @@ export interface ManifestEntry {
   bytes: number;
   file: string;
   previous?: string;
+  /** How a copy that isn't the page's bytes was obtained (Via). */
+  via?: Via;
+}
+
+/** How a copy was obtained when it isn't the bytes the URL sent: "browser",
+ *  a written account of the page as a browser showed it (its sections quoted
+ *  word for word), filed because the site refuses automated downloads. An
+ *  Internet Archive capture needs no mark: its URL says so (waybackCapture). */
+export type Via = "browser";
+
+/** The first line a browser transcription is filed with:
+ *  "Read in the Aside browser on 2026-12-18 from <URL>". */
+export const BROWSER_READ = /^Read in the [^\n]{1,40} browser on \d{4}-\d{2}-\d{2} from \S/;
+
+/** Whether a copy's first bytes are a browser transcription's (BROWSER_READ). */
+export const isBrowserRead = (head: Uint8Array) => BROWSER_READ.test(Buffer.from(head.subarray(0, 512)).toString("utf8"));
+
+/**
+ * Marks each manifest line whose copy is a browser transcription (its file
+ * starts with BROWSER_READ's line) with `"via": "browser"`, by its bytes, not
+ * where it was filed from; the copies themselves are never touched. Safe to
+ * run again, and beside writers appending: a line appended while the
+ * manifest is rewritten is carried over. Returns the lines marked.
+ */
+export function markBrowserReads(root = sourcesRoot()): Array<{ url: string; file: string }> {
+  const manifest = path.join(root, "manifest.jsonl");
+  const fd = fs.openSync(manifest, "r");
+  try {
+    const text = fs.readFileSync(fd, "utf8");
+    const read = Buffer.byteLength(text);
+    const hashes = sourceHashes(root);
+    const marked: Array<{ url: string; file: string }> = [];
+    const lines = text.split("\n").map((line) => {
+      if (!line.trim()) return line;
+      const entry = JSON.parse(line) as ManifestEntry;
+      if (entry.via) return line;
+      const held = holding(entry, hashes);
+      if (!held) return line;
+      const head = Buffer.alloc(512);
+      const file = fs.openSync(path.join(root, held), "r");
+      const n = fs.readSync(file, head, 0, 512, 0);
+      fs.closeSync(file);
+      if (!isBrowserRead(head.subarray(0, n))) return line;
+      marked.push({ url: entry.url, file: entry.file });
+      // The mark goes after `from` (where it was filed from), as commit writes it.
+      const { at, url, method, body, bodySha256, from, ...rest } = entry as ManifestEntry & { from?: string };
+      return JSON.stringify({ at, url, ...(method ? { method } : {}), ...(body !== undefined ? { body } : {}), ...(bodySha256 ? { bodySha256 } : {}), ...(from ? { from } : {}), via: "browser", ...rest });
+    });
+    if (!marked.length) return marked;
+    const temporary = `${manifest}.${randomUUID()}.partial`;
+    fs.writeFileSync(temporary, lines.join("\n"));
+    fs.renameSync(temporary, manifest);
+    // A line appended to the old manifest after it was read goes on the new one.
+    const size = fs.fstatSync(fd).size;
+    if (size > read) {
+      const tail = Buffer.alloc(size - read);
+      fs.readSync(fd, tail, 0, tail.length, read);
+      fs.appendFileSync(manifest, tail);
+    }
+    return marked;
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 /** The manifest's lines, in the order they were written. */
@@ -473,12 +554,12 @@ export function holding(entry: { file: string; sha256: string }, hashes: SourceH
  *  Archive capture, if any) kept once, at its earliest time: an answer filed
  *  later but downloaded earlier dates its run, and a page that changed and
  *  changed back (A, B, A) is three. */
-export function captureRuns<T extends { at: string; sha256: string; via?: string }>(observations: T[]): T[] {
+export function captureRuns<T extends { at: string; sha256: string; via?: string; wayback?: string }>(observations: T[]): T[] {
   const ordered = observations.map((o, i) => [o, i] as const).sort(([a, i], [b, j]) => a.at.localeCompare(b.at) || i - j);
   const runs: T[] = [];
   for (const [o] of ordered) {
     const last = runs.at(-1);
-    if (last && last.sha256 === o.sha256 && last.via === o.via) continue;
+    if (last && last.sha256 === o.sha256 && last.via === o.via && last.wayback === o.wayback) continue;
     runs.push(o);
   }
   return runs;
@@ -494,6 +575,8 @@ export interface Copy {
   /** The Internet Archive capture it came through, where the site itself
    *  blocked downloads or the edition is gone. */
   via?: string;
+  /** A browser transcription (the manifest's `via: "browser"`), not the page's bytes. */
+  browser?: true;
 }
 
 /** Every copy the archive holds of each URL, oldest first (captureRuns): its
@@ -515,7 +598,7 @@ export function copiesByUrl(): Map<string, Copy[]> {
   for (const entry of entries) {
     const file = holding(entry, hashes);
     if (!file) continue;
-    const copy: Copy = { file, sha256: entry.sha256, bytes: hashes.sizeOf.get(file)!, at: entry.at };
+    const copy: Copy = { file, sha256: entry.sha256, bytes: hashes.sizeOf.get(file)!, at: entry.at, ...(entry.via === "browser" ? { browser: true as const } : {}) };
     add(entry.url, copy);
     const capture = waybackCapture(entry.url);
     if (capture) add(capture.original, { ...copy, at: capture.at, via: entry.url });
@@ -527,12 +610,14 @@ export function copiesByUrl(): Map<string, Copy[]> {
 /** The newest copy each URL's own fetches hold (the last of copiesByUrl's
  *  runs, ordered by fetch time: a recovered older copy may be appended
  *  later), wherever its bytes are now; a fetch whose bytes are nowhere is
- *  left out. */
+ *  left out. A browser transcription is the URL's copy only where no
+ *  fetched copy exists. */
 export function archivedByUrl(): Map<string, { file: string; sha256: string; bytes: number; at: string }> {
   const found = new Map<string, { file: string; sha256: string; bytes: number; at: string }>();
   for (const [url, list] of copiesByUrl()) {
+    // A fetched copy over a browser transcription of the same page, however newer that is.
     const own = list.filter((c) => !c.via);
-    const newest = own.at(-1);
+    const newest = own.filter((c) => !c.browser).at(-1) ?? own.at(-1);
     if (newest) found.set(url, { file: newest.file, sha256: newest.sha256, bytes: newest.bytes, at: newest.at });
   }
   return found;
