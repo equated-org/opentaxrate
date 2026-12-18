@@ -226,8 +226,9 @@ async function commit(request: Request, place: ReturnType<typeof sourcePath>, te
         request.body === undefined ? (method === "GET" ? `${request.url}\n` : `${method} ${request.url}\n`) : `${method} ${request.url}\n${request.body}\n`,
       );
     const root = sourcesRoot();
-    await appendFile(
-      path.join(root, "manifest.jsonl"),
+    const manifest = path.join(root, "manifest.jsonl");
+    await locked(manifest, () => appendFile(
+      manifest,
       JSON.stringify({
         at: at ?? new Date().toISOString(),
         url: request.url,
@@ -249,7 +250,7 @@ async function commit(request: Request, place: ReturnType<typeof sourcePath>, te
         // A copy saved earlier: `at` is its download, filedAt when it came in.
         ...(at ? { filedAt: new Date().toISOString() } : {}),
       }) + "\n",
-    );
+    ));
   });
 }
 
@@ -479,17 +480,14 @@ export const isBrowserRead = (head: Uint8Array) => BROWSER_READ.test(Buffer.from
 /**
  * Marks each manifest line whose copy is a browser transcription (its file
  * starts with BROWSER_READ's line) with `"via": "browser"`, by its bytes, not
- * where it was filed from; the copies themselves are never touched. Safe to
- * run again, and beside writers appending: a line appended while the
- * manifest is rewritten is carried over. Returns the lines marked.
+ * where it was filed from. The manifest lock keeps appenders on the same
+ * file until the replacement is complete. The copies are never touched.
  */
-export function markBrowserReads(root = sourcesRoot()): Array<{ url: string; file: string }> {
+export async function markBrowserReads(root = sourcesRoot()) {
   const manifest = path.join(root, "manifest.jsonl");
-  const fd = fs.openSync(manifest, "r");
-  try {
-    const text = fs.readFileSync(fd, "utf8");
-    const read = Buffer.byteLength(text);
-    const hashes = sourceHashes(root);
+  const hashes = sourceHashes(root);
+  return locked(manifest, async () => {
+    const text = fs.readFileSync(manifest, "utf8");
     const marked: Array<{ url: string; file: string }> = [];
     const lines = text.split("\n").map((line) => {
       if (!line.trim()) return line;
@@ -511,17 +509,8 @@ export function markBrowserReads(root = sourcesRoot()): Array<{ url: string; fil
     const temporary = `${manifest}.${randomUUID()}.partial`;
     fs.writeFileSync(temporary, lines.join("\n"));
     fs.renameSync(temporary, manifest);
-    // A line appended to the old manifest after it was read goes on the new one.
-    const size = fs.fstatSync(fd).size;
-    if (size > read) {
-      const tail = Buffer.alloc(size - read);
-      fs.readSync(fd, tail, 0, tail.length, read);
-      fs.appendFileSync(manifest, tail);
-    }
     return marked;
-  } finally {
-    fs.closeSync(fd);
-  }
+  });
 }
 
 /** The manifest's lines, in the order they were written. */

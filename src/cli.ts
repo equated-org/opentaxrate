@@ -160,7 +160,7 @@ async function main() {
       }
       if (positional[0] === "mark-browser") {
         const { markBrowserReads } = await import("./ingest/archive.js");
-        const marked = markBrowserReads();
+        const marked = await markBrowserReads();
         for (const m of marked) console.log(`  ${m.url}  (${m.file})`);
         console.log(`Marked ${marked.length} browser transcription${marked.length === 1 ? "" : "s"} via browser.`);
         return;

@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { archiveResponse, downloadedBytes, downloadedChunks, savedResponse } from "./archive.js";
+import { archiveResponse, downloadedBytes, downloadedChunks, savedResponse, markBrowserReads, manifestEntries } from "./archive.js";
 import { fetchFile } from "./states/sources.js";
 import { sstFileLines } from "./downloads.js";
 
@@ -101,6 +101,20 @@ describe("local source download archive", () => {
     await expect(downloadedBytes("https://state.example/rates.csv", new Response("error", { status: 500 }))).rejects.toThrow("500");
     expect(await files(directory)).toEqual([]);
   });
+});
+
+it("serializes manifest rewrites with each other and with new captures", async () => {
+  await setup();
+  await downloadedBytes("https://state.example/old", new Response("Read in the Aside browser on 2026-12-18 from https://state.example/old"));
+  const [first, second] = await Promise.all([
+    markBrowserReads(), markBrowserReads(),
+    downloadedBytes("https://state.example/new", new Response("new")),
+  ]);
+  expect([...first, ...second]).toHaveLength(1);
+  expect(manifestEntries().map(e => [e.url, e.via])).toEqual([
+    ["https://state.example/old", "browser"],
+    ["https://state.example/new", undefined],
+  ]);
 });
 
 describe("reusing saved downloads", () => {
