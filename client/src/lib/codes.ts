@@ -23,6 +23,15 @@ const GROUPS = [
 			['clothing', 'Clothing and footwear'],
 			['clothing.accessories', 'Accessories (jewelry, bags)'],
 			['clothing.equipment', 'Protective and sport gear'],
+			['clothing.equipment.bicycle_helmet', 'Bicycle helmet'],
+			['clothing.equipment.sport_wear', 'Sport shoes, wetsuits, sport gloves'],
+			['clothing.equipment.other', 'Other protective and sport gear'],
+			['clothing.baby', 'Baby and toddler sizes'],
+			['clothing.children', "Children's sizes"],
+			['clothing.costume', 'Costume'],
+			['clothing.formal_wear', 'Formal wear'],
+			['clothing.fur', 'Fur clothing'],
+			['clothing.work_safety', 'Work safety clothing and gear'],
 			['clothing.other', 'Everyday clothing']
 		]
 	},
@@ -53,11 +62,22 @@ const GROUPS = [
 			['food.prepared.cold', 'Cold food from a store or deli'],
 			['food.prepared.cold_restaurant', 'Cold food from a restaurant'],
 			['food.prepared.bakery', 'Bakery items'],
+			['food.prepared.bakery.bread', 'Bread, rolls, bagels'],
+			['food.prepared.salad', 'Prepared salad to go'],
 			['food.prepared.platter', 'Platters and trays'],
-			['food.catering', 'Catering']
+			['food.catering', 'Catering'],
+			['food.catering.service', 'Catering staff, setup, cleanup'],
+			['food.catering.other', 'Catered food and drink']
 		]
 	},
-	{ group: 'Rental', codes: [['rental', 'Renting goods']] },
+	{
+		group: 'Rental',
+		codes: [
+			['rental', 'Renting goods'],
+			['rental.recreational', 'Recreational equipment'],
+			['rental.household', 'Household furniture, furnishings']
+		]
+	},
 	{
 		group: 'Software',
 		codes: [
@@ -73,7 +93,17 @@ const GROUPS = [
 		codes: [
 			['service.goods', 'Work on customer goods'],
 			['service.goods.repair', 'Repair, alteration'],
+			['service.goods.repair.footwear', 'Shoe repair'],
+			['service.goods.repair.clothing', 'Tailoring, alterations'],
+			['service.goods.repair.other', 'Other repair'],
 			['service.goods.cleaning', 'Cleaning, laundry'],
+			['service.goods.cleaning.laundry', 'Laundry, dry cleaning'],
+			['service.goods.cleaning.self_service_laundry', 'Self-service laundry machines'],
+			['service.goods.cleaning.car_wash', 'Car wash by staff'],
+			['service.goods.cleaning.self_service_car_wash', 'Self-service car wash'],
+			['service.goods.cleaning.automatic_car_wash', 'Automatic car wash'],
+			['service.goods.cleaning.rug', 'Rug, carpet, upholstery cleaning'],
+			['service.goods.cleaning.other', 'Other cleaning'],
 			['service.goods.other', 'Engraving, embroidery, other'],
 			['service.professional', 'Professional services'],
 			['service.professional.legal', 'Legal'],
@@ -82,9 +112,16 @@ const GROUPS = [
 			['service.professional.accounting.other', 'Other accounting'],
 			['service.professional.consulting', 'Management consulting'],
 			['service.professional.it', 'IT services'],
+			['service.professional.it.hardware', 'Computer hardware work'],
+			['service.professional.it.software', 'Prewritten software setup, upkeep'],
+			['service.professional.it.other', 'Other IT services'],
 			['service.professional.engineering', 'Engineering and architecture'],
 			['service.professional.design', 'Interior design'],
 			['service.professional.advertising', 'Advertising'],
+			['service.professional.advertising.placement', 'Media placement'],
+			['service.professional.advertising.printed', 'Printed advertising materials'],
+			['service.professional.advertising.digital', 'Digital advertising files'],
+			['service.professional.advertising.other', 'Other advertising services'],
 			['service.professional.lobbying', 'Lobbying'],
 			['service.professional.other', 'Other professional service']
 		]
@@ -95,8 +132,14 @@ const GROUPS = [
 			['construction.real_property', 'Construction for an owner'],
 			['construction.real_property.improvement', 'New work, improvement'],
 			['construction.real_property.improvement.flooring', 'Flooring installed'],
+			['construction.real_property.improvement.flooring.carpet', 'Carpet'],
+			['construction.real_property.improvement.flooring.resilient', 'Vinyl, linoleum'],
+			['construction.real_property.improvement.flooring.wood', 'Wood, laminate'],
+			['construction.real_property.improvement.flooring.tile', 'Tile, stone'],
 			['construction.real_property.improvement.other', 'Other new work'],
-			['construction.real_property.repair', 'Repair, maintenance']
+			['construction.real_property.repair', 'Repair, maintenance'],
+			['construction.real_property.landscaping', 'Landscaping, lawn care'],
+			['construction.real_property.cleaning', 'Building cleaning']
 		]
 	},
 	{
@@ -111,8 +154,28 @@ const GROUPS = [
 		]
 	},
 	...MATRIX_GROUPS,
-	{ group: 'Travel', codes: [['travel.lodging', 'Short-term hotel stay'], ['travel.vehicle', 'Car rental'], ['travel.parking', 'Commercial parking']] },
-	{ group: 'Other', codes: [['fee.card', 'Card fee on a taxable sale'], ['nontaxable', 'Confirmed non-sale (always zero)']] }
+	{ group: 'Menstrual products', codes: [['hygiene.menstrual.pad_tampon_cup', 'Pads, tampons, menstrual cups']] },
+	{
+		group: 'Travel',
+		codes: [
+			['travel.lodging', 'Short-term hotel stay'],
+			['travel.vehicle', 'Car rental'],
+			['travel.vehicle.replacement', 'Replacement car during repair'],
+			['travel.vehicle.car_sharing', 'Peer-to-peer car sharing'],
+			['travel.vehicle.other', 'Other car rental'],
+			['travel.parking', 'Parking'],
+			['travel.parking.residential', "Residents' parking"],
+			['travel.parking.other', 'Commercial parking']
+		]
+	},
+	{
+		group: 'Other',
+		codes: [
+			['fee.card', 'Card fee on a taxable sale'],
+			['fee.handling', 'Handling charge'],
+			['nontaxable', 'Confirmed non-sale (always zero)']
+		]
+	}
 ] satisfies Group[];
 
 type Named = (typeof GROUPS)[number]['codes'][number][0];

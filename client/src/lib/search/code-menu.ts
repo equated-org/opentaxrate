@@ -4,7 +4,7 @@ const TOPICS: Record<string, string[]> = {
 	'Food & drink': ['Food', 'Food and supplements', 'Alcohol'],
 	'Goods & clothing': ['Goods', 'Computers', 'Clothing', 'Apparel', 'Safety and storage'],
 	'Software & digital': ['Software', 'Digital downloads', 'Software contracts'],
-	'Health & personal care': ['Medicine and hygiene', 'Medical equipment', 'Breast pumps', 'Medical devices'],
+	'Health & personal care': ['Medicine and hygiene', 'Menstrual products', 'Medical equipment', 'Breast pumps', 'Medical devices'],
 	'Services & repairs': ['Services', 'Construction'],
 	'Travel & rentals': ['Travel', 'Rental'],
 	'Delivery & fees': ['Delivery', 'Other'],

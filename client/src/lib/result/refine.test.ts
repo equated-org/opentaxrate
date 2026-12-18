@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { factsParam, rateUrl, readFacts, type Taxability } from '$lib/api';
-import { broader, caseText, factName, pickedRate, stepFor, taxName } from './refine';
+import { broader, caseText, factName, pickedRate, stepFor, taxName, valueName } from './refine';
 
 type Group = Taxability['taxes'][number];
 const group = (tax: string, rate: number | null, treatment: Group['treatment'], conditions: NonNullable<Group['rule']>['conditions'] = []): Group => ({
@@ -98,6 +98,11 @@ it('sends the answers beside a code, and reads them back from a shared link', ()
 	expect(readFacts(factsParam(facts))).toEqual(facts);
 	expect(readFacts('not json')).toEqual({});
 	expect(readFacts('null')).toEqual({});
+	// A number is the amount itself, zero included; it is shown as typed.
+	const amounts = { 'sale.sellerPreparedFoodShare': 80, 'item.abv': 0, 'sale.sellerType': 'restaurant' };
+	expect(factsParam(amounts)).toBe('{"sale":{"sellerPreparedFoodShare":80,"sellerType":"restaurant"},"item":{"abv":0}}');
+	expect(readFacts(factsParam(amounts))).toEqual(amounts);
+	expect(valueName(80)).toBe('80');
 	const q = { state: 'MD', street: '1 A St', city: 'B', zip: '', site: 'seller' as const, facts };
 	const sent = new URL(rateUrl({ ...q, code: 'software.saas' }, true), 'http://x').searchParams;
 	expect(JSON.parse(sent.get('facts')!)).toEqual({ buyer: { use: 'business', businessBuyer: false }, item: { enterpriseSystem: true } });

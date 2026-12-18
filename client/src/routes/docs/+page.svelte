@@ -193,12 +193,39 @@ else sendElsewhere();                                   // not_researched: never
       "values": ["data_processing_or_information", "other"],
       "question": "Is the primary service data processing or information?"
     }
+  },
+  "mappings": {
+    "streamlined": [{ "fit": "none", "note": "The Library defines prewritten software (30040) but has no reference for software used remotely." }],
+    "stripe": [
+      { "code": "txcd_10103000", "name": "Software as a service (SaaS) - personal use", "fit": "narrower", "safe": true, "facts": { "buyer.use": "personal" } },
+      { "code": "txcd_10103001", "name": "Software as a service (SaaS) - business use", "fit": "narrower", "safe": true, "facts": { "buyer.use": "business" } }
+    ],
+    "taxjar": [{ "code": "30070", "name": "Software as a Service", "fit": "exact", "safe": true }, ...],
+    "avalara": [...]
   }
 }`;
 
+	const PRODUCTS_FROM = `GET /v1/products?from=taxjar:20010
+
+[
+  {
+    "code": "clothing",
+    "description": "...",
+    "sstReference": null,
+    "match": { "catalog": "taxjar", "code": "20010", "name": "Clothing", "fit": "narrower", "note": "General clothing, without accessories or gear." }
+  },
+  {
+    "code": "clothing.other",
+    "description": "...",
+    "sstReference": null,
+    "match": { "catalog": "taxjar", "code": "20010", "name": "Clothing", "fit": "broader", "note": "Any size; ours is adult sizes (baby and children's sizes have codes of their own)." }
+  }
+]`;
+
 	const PRODUCT_SST = `GET /v1/products/sst.53010
 
-{ "code": "sst.53010", "description": "Mobility aids, no prescription.", "sstReference": 53010, "subcodes": [], "facts": {} }`;
+{ "code": "sst.53010", "description": "Mobility aids, no prescription.", "sstReference": 53010, "subcodes": [], "facts": {},
+  "mappings": { "streamlined": [], "stripe": [], "taxjar": [], "avalara": [] } }`;
 
 	const PRODUCT_ERROR = `{ "code": "BAD_REQUEST", "error": "Unknown product code." }`;
 </script>
@@ -311,7 +338,9 @@ else sendElsewhere();                                   // not_researched: never
 				What you know about the sale, as a JSON object, for exactly one <code>code</code> and without <code>describe</code>:
 				<code>{'{"buyer":{"use":"business"},"item":{"enterpriseSystem":true}}'}</code>. Group fields under <code>item</code>,
 				<code>sale</code>, <code>buyer</code> or <code>order</code>, or send them flat (<code>{'{"use":"business"}'}</code>); leave out
-				what you don't know. A code's facts are listed by <a class="link" href="#product"><code>/v1/products/{'{code}'}</code></a>.
+				what you don't know. A field is a yes or no, one of a list of values, or a number: send the amount itself
+				(<code>{'{"sale":{"sellerType":"restaurant","sellerPreparedFoodShare":80}}'}</code> for a restaurant whose sales are 80%
+				prepared food), and each place's rule compares it with its own threshold. A code's facts are listed by <a class="link" href="#product"><code>/v1/products/{'{code}'}</code></a>.
 				An unknown field, a bad value, or facts beside several codes or <code>describe</code> is a 400. See
 				<a class="link" href="#facts">Sale facts</a>.
 			</td>
@@ -451,7 +480,7 @@ else sendElsewhere();                                   // not_researched: never
 			<td><code>rule.rateClass</code></td>
 			<td>
 				On a <code>special_rate</code> rule in place of <code>rate</code>: each part is taxed at its own rate for this class,
-				its <code>classRates</code> entry (<code>restaurant</code> or <code>grocery</code>). Dine-in food in Glendale, Arizona is taxed at
+				the matching key in <code>classRates</code> (for example, <code>restaurant</code> or <code>grocery</code>). Dine-in food in Glendale, Arizona is taxed at
 				the city's 3.9% restaurant rate, 10.2% in all, against 9.2% on a general sale. A part with no rate for the class is not researched.
 			</td>
 		</tr>
@@ -478,7 +507,9 @@ else sendElsewhere();                                   // not_researched: never
 			<td><code>outcomes[].facts</code>, <code>anyOf</code></td>
 			<td>
 				The facts that make a case: send them as <code>facts</code> to settle it. <code>anyOf</code> lists alternative sets; send
-				the one that fits the sale. <code>id</code> and <code>label</code> are for display.
+				the one that fits the sale. A number shows as the range it must fall in
+				(<code>{'{"sellerPreparedFoodShare":{"gt":50}}'}</code>, with <code>lt</code>, <code>lte</code>, <code>gt</code> or
+				<code>gte</code>): send the sale's own number, such as 80, not the range. For <code>{'{"absent":true}'}</code>, omit the field. <code>id</code> and <code>label</code> are for display.
 			</td>
 		</tr>
 		<tr><td><code>question</code></td><td>Where one choice among the outcomes settles the sale, the question to ask.</td></tr>
@@ -486,8 +517,9 @@ else sendElsewhere();                                   // not_researched: never
 			<td><code>neededFacts</code></td>
 			<td>
 				With <code>include=facts</code>, on a conditional entry: the facts the remaining outcomes turn on, keyed
-				<code>group.field</code>, each with its <code>question</code>, <code>type</code> (<code>boolean</code> or
-				<code>enum</code>) and <code>values</code>. One outcome may need only some of them. See <a class="link" href="#facts">Sale facts</a>.
+				<code>group.field</code>, each with its <code>question</code> and <code>type</code>: <code>boolean</code>,
+				<code>enum</code> with its <code>values</code>, or <code>number</code> with its <code>unit</code>, <code>min</code> and
+				<code>max</code>. One outcome may need only some of them. See <a class="link" href="#facts">Sale facts</a>.
 			</td>
 		</tr>
 		<tr>
@@ -565,22 +597,49 @@ else sendElsewhere();                                   // not_researched: never
 
 <h2 id="products">GET /v1/products</h2>
 <p>
-	The product codes you can send as <code>code</code>: the 80 named codes, each with its description and the Streamlined
+	The product codes you can send as <code>code</code>: the named codes, each with its description and the Streamlined
 	product reference it matches exactly (<code>sstReference</code>, <code>null</code> where none does). Streamlined
-	<code>sst.NNNNN</code> codes are accepted too wherever a code is, but aren't listed. No parameters; not charged, and not
-	counted against the lookup limits. See <a class="link" href="/docs/taxability">Taxability codes</a> for what each covers.
+	<code>sst.NNNNN</code> codes are accepted too wherever a code is, but aren't listed. Not charged, and not counted against the
+	lookup limits. See <a class="link" href="/docs/taxability">Taxability codes</a> for what each covers.
 </p>
 <TryIt path="/v1/products" />
 <pre><code>{PRODUCTS}</code></pre>
+<table>
+	<thead><tr><th>Name</th><th>Description</th></tr></thead>
+	<tbody>
+		<tr>
+			<td><code>from</code></td>
+			<td>
+				Optional. A code from another catalog, as <code>catalog:code</code>: <code>streamlined</code>, <code>stripe</code>,
+				<code>taxjar</code> or <code>avalara</code> (<code>stripe:txcd_10103001</code>; Stripe's <code>txcd_</code> prefix and
+				letter case are optional). Lists only the codes here it maps to, closest first, each with its <code>match</code>; an
+				empty list when it maps to none. The rate lookup takes only codes from this list, so translate first.
+				<a class="link" href="/docs/code-mapping">Code mapping</a> has every mapping.
+			</td>
+		</tr>
+	</tbody>
+</table>
+<pre><code>{PRODUCTS_FROM}</code></pre>
 <table>
 	<thead><tr><th>Field</th><th>Description</th></tr></thead>
 	<tbody>
 		<tr><td><code>code</code></td><td>The code, as <code>code</code> takes it.</td></tr>
 		<tr><td><code>description</code></td><td>What it covers.</td></tr>
 		<tr><td><code>sstReference</code></td><td>The Streamlined product reference that is exactly this code; <code>null</code> where none is.</td></tr>
+		<tr>
+			<td><code>match</code></td>
+			<td>
+				With <code>from</code> only: the catalog's <code>code</code> and <code>name</code>, its <code>fit</code>, and its
+				<code>facts</code>, <code>safe</code> and <code>note</code> where it has them, as in a product's
+				<a class="link" href="#product"><code>mappings</code></a>.
+			</td>
+		</tr>
 	</tbody>
 </table>
-<p>Errors: 401 <code>INVALID_API_KEY</code> when a key is sent and isn't one we issued.</p>
+<p>
+	Errors: 400 <code>BAD_REQUEST</code> when <code>from</code> isn't <code>catalog:code</code> with a known catalog; 401
+	<code>INVALID_API_KEY</code> when a key is sent and isn't one we issued.
+</p>
 
 <h2 id="product">GET /v1/products/{'{code}'}</h2>
 <p>
@@ -605,9 +664,26 @@ else sendElsewhere();                                   // not_researched: never
 			<td><code>facts</code></td>
 			<td>
 				Every fact the code's rules turn on somewhere, keyed <code>group.field</code> (<code>buyer.use</code>): its
-				<code>question</code>, its <code>type</code> (<code>boolean</code> or <code>enum</code>) and, for an enum, its
-				<code>values</code>. All optional; a given place and date uses some or none of them. <code>{'{}'}</code> when no rule
+				<code>question</code> and its <code>type</code>: <code>boolean</code>, <code>enum</code> with its <code>values</code>, or
+				<code>number</code> with its <code>unit</code> (<code>percent</code>, <code>dollars</code>, <code>count</code>,
+				<code>days</code> or <code>fluid_ounces</code>) and bounds (<code>{'{"type":"number","unit":"percent","min":0,"max":100}'}</code>: send 80 for 80%). All optional; a given place and date uses some or none of them. <code>{'{}'}</code> when no rule
 				does. Send them on <code>/v1/rate</code> as <code>facts={'{"buyer":{"use":"business"}}'}</code>.
+			</td>
+		</tr>
+		<tr>
+			<td><code>mappings</code></td>
+			<td>
+				The code in four other catalogs, keyed <code>streamlined</code>, <code>stripe</code>, <code>taxjar</code> and
+				<code>avalara</code>, each a list read from the vendor's published code list. Each entry has the catalog's
+				<code>code</code> and its own short <code>name</code> (both absent on <code>none</code>) and a <code>fit</code>:
+				<code>exact</code> the same thing; <code>broader</code> their code covers more than this one;
+				<code>narrower</code> their code is one kind of this one; <code>none</code> searched, nothing fits (the
+				<code>note</code> says why); <code>unverified</code> their list couldn't be read on the last check.
+				<code>facts</code>, keyed <code>group.field</code>, are what their code says that this one doesn't
+				(<code>{'{"buyer.use":"business"}'}</code>): send them with this code. A <code>null</code> fact is one their code fixes
+				without one value (a size, a price); send the value you know. <code>safe: true</code> marks an entry reviewed by hand
+				as safe to translate automatically: their code maps to this code alone and the facts say the rest. Without it, check
+				the fit and note before you translate. Empty lists for an <code>sst.NNNNN</code> code.
 			</td>
 		</tr>
 	</tbody>

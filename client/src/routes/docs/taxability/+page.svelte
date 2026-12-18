@@ -71,7 +71,9 @@
 	Send several codes, comma-separated, to look up an invoice's lines at once (<code>&amp;code=food.catering,delivery</code>). An
 	unknown code is a 400. Codes form a hierarchy: send the narrowest one that's true (<code>food.prepared.hot</code>, not
 	<code>food.prepared</code>), and fewer answers come back <code>conditional</code>. A code ending in <code>.other</code> means
-	none of the listed kinds.
+	none of the listed kinds. Where a place has no rule of its own for a narrower code, it answers by its parent's rule; a kind
+	cut out of its siblings (a salad to go, once cold prepared food; a costume, once everyday clothing) answers as those
+	siblings do, and its cases name the sibling code to send.
 </p>
 <p id="mapping">
 	Already use Streamlined numbers, or Stripe, TaxJar or Avalara tax codes? See
@@ -119,6 +121,12 @@
 	A <code>null</code> rate means there is no settled rate for this sale. Never charge the general rate in its place: settle the
 	sale (below), or send it to a person.
 </p>
+<p id="amounts">
+	Some taxes are a fixed amount, not a rate: Georgia's $5 a room-night hotel fee. They come in <code>amounts</code>, each with
+	its <code>tax</code>, the dollars and what they are charged <code>per</code> (<code>night</code>, <code>day</code>,
+	<code>rental</code> or <code>item</code>), and never in <code>rate</code>: multiply by the nights, days, rentals or items
+	yourself, and add them to the tax on the price.
+</p>
 
 <h3 id="reading">Conditional answers</h3>
 <p>
@@ -126,6 +134,11 @@
 	<code>outcomes</code>. Where an outcome names a narrower <code>code</code>, send that code instead. Where it carries
 	<code id="facts">facts</code>, send them as URL-encoded JSON in <code>facts=</code>
 	(<code>code=software.saas&amp;facts=&#123;"use":"business","businessBuyer":true&#125;</code>) and the answer comes back settled.
+	Facts describe the sale in general terms, never a place's law: the kind of seller, where the food is eaten, a price, a share
+	of sales. Where a rule turns on an amount, the outcome shows the range
+	(<code>&#123;"sellerPreparedFoodShare":&#123;"gt":50&#125;&#125;</code>) and you send the number
+	(<code>facts=&#123;"sale":&#123;"sellerType":"restaurant","sellerPreparedFoodShare":80&#125;&#125;</code>). A fact can also put a
+	sale in one of a settled rule's exceptions; without it the usual treatment stands.
 	A settled rule's <code>conditions</code> are its exceptions: charge its rate unless one fits your sale.
 </p>
 <p id="outcomes">

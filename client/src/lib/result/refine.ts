@@ -102,8 +102,8 @@ export function caseText(c: { when: string; code?: string }): string {
 }
 
 /** "on_premises" → "On premises". */
-export const valueName = (value: string | boolean) =>
-	typeof value === 'boolean' ? (value ? 'Yes' : 'No') : sentence(value.replaceAll('_', ' '));
+export const valueName = (value: string | boolean | number) =>
+	typeof value === 'boolean' ? (value ? 'Yes' : 'No') : typeof value === 'number' ? String(value) : sentence(value.replaceAll('_', ' '));
 
 /** "sale.sellerProvidesUtensils" → "Seller provides utensils". */
 export const factName = (key: string) =>

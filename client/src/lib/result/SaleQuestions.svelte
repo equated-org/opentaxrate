@@ -79,11 +79,36 @@
 			{#each step.facts as [key, definition] (key)}
 				<div role="group" aria-labelledby="{uid}-{key}">
 					<h3 class="font-semibold" id="{uid}-{key}">{definition.question}</h3>
-					<div class="mt-2 flex flex-wrap gap-2">
-						{#each definition.type === 'boolean' ? [true, false] : definition.values as value (value)}
-							<button type="button" class="chip" onclick={() => onask({ facts: { [key]: value } })}>{valueName(value)}</button>
-						{/each}
-					</div>
+					{#if definition.type === 'number'}
+						<form
+							class="mt-2 flex flex-wrap items-center gap-2"
+							onsubmit={(e) => {
+								e.preventDefault();
+								const value = new FormData(e.currentTarget).get('amount');
+								if (typeof value === 'string' && value.trim() !== '' && Number.isFinite(Number(value))) onask({ facts: { [key]: Number(value) } });
+							}}
+						>
+							<input
+								class="font-num w-32 rounded-lg border border-[var(--border-strong)] bg-transparent px-3 py-1.5"
+								type="number"
+								name="amount"
+								required
+								min={definition.min}
+								max={definition.max}
+								step={definition.integer ? 1 : 'any'}
+								inputmode={definition.integer ? 'numeric' : 'decimal'}
+								aria-labelledby="{uid}-{key}"
+							/>
+							{#if definition.unit === 'percent'}<span class="text-[var(--text-muted)]">%</span>{/if}
+							<button type="submit" class="chip">Set</button>
+						</form>
+					{:else}
+						<div class="mt-2 flex flex-wrap gap-2">
+							{#each definition.type === 'boolean' ? [true, false] : definition.values as value (value)}
+								<button type="button" class="chip" onclick={() => onask({ facts: { [key]: value } })}>{valueName(value)}</button>
+							{/each}
+						</div>
+					{/if}
 				</div>
 			{/each}
 		</div>

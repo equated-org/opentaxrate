@@ -216,7 +216,7 @@
 		}
 		if ('site' in change) site = change.site;
 		if (change.facts)
-			facts = Object.fromEntries(Object.entries({ ...facts, ...change.facts }).filter((f): f is [string, string | boolean] => f[1] !== undefined));
+			facts = Object.fromEntries(Object.entries({ ...facts, ...change.facts }).filter((f): f is [string, string | boolean | number] => f[1] !== undefined));
 		relook();
 	}
 

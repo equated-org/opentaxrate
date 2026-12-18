@@ -25,7 +25,7 @@ type Category = (typeof CATEGORIES)[number];
 /** A code's category, by its first segments. */
 export function categoryOf(code: string): Category {
 	const top = code.split('.')[0];
-	if (code.startsWith('food.prepared') || code === 'food.catering') return 'Prepared food';
+	if (code.startsWith('food.prepared') || code.startsWith('food.catering')) return 'Prepared food';
 	switch (top) {
 		case 'goods':
 			return 'Goods';
