@@ -63,7 +63,7 @@ async function run() {
         if (!cache.has(copy.sha256)) {
           const bytes = readFileSync(join(sourcesRoot(), copy.file));
           assert.equal(createHash("sha256").update(bytes).digest("hex"), copy.sha256);
-          cache.set(copy.sha256, pageText(bytes) ?? "");
+          cache.set(copy.sha256, pageText(bytes, { layout: true }) ?? "");
         }
         return c.quote && quoteOnPage(cache.get(copy.sha256)!, c.quote);
       });

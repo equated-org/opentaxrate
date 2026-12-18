@@ -309,7 +309,8 @@ package. It writes `checks.jsonl` and `summary.json` in
 
 - The US and Canadian cases use the separately authored development
   examples. Each cited passage must match a checksum-verified agency
-  document. A quote match establishes provenance. It cannot establish
+  document. For PDF tables the regional and geographic checks also read
+  the printed layout so a value stays beside its row label. A quote match establishes provenance. It cannot establish
   that the scenario was interpreted correctly. Some documents also
   support the rules. These are development examples, not a blind holdout.
 - Additional code-only cases use the supplied rate parts. Missing seller

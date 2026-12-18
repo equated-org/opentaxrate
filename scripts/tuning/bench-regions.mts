@@ -24,7 +24,7 @@ function evidence(url: string, quote: string) {
     if (!texts.has(copy.sha256)) {
       const bytes = readFileSync(join(sourcesRoot(), copy.file));
       assert.equal(sha(bytes), copy.sha256);
-      texts.set(copy.sha256, pageText(bytes) ?? "");
+      texts.set(copy.sha256, pageText(bytes, { layout: true }) ?? "");
     }
     if (quoteOnPage(texts.get(copy.sha256)!, quote)) return copy.sha256;
   }
