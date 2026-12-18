@@ -26,13 +26,46 @@ Refresh saves downloads and local inputs in [`artifacts/evidence/raw/`](#raw-sou
 Refresh always reuses files whose names identify an edition. Other downloads
 expire after 24 hours. Set `OPENTAXRATE_DOWNLOAD_MAX_AGE_HOURS=0` to fetch
 those files on every run.
+A complete saved Louisiana filing-period lookup can also be reused with the
+same age setting. If any parish page is absent or invalid, refresh starts a
+fresh lookup session and obtains the entire period.
 
 ### Optional reloads
 
 - `pnpm ingest` reloads supplemental polygons. Refresh checks each shape
   against dated codes and rates. If validation fails, the prior index stays in place.
-- `pnpm ingest --kind class-rates [STATE...]` reloads restaurant and grocery
-  rates from archived files. [Class rates](context/refresh.html#class-rates) never affect general rates.
+- `pnpm ingest --kind class-rates [STATE...]` reloads class rates from archived files. [Class rates](context/refresh.html#class-rates) never affect general rates.
+
+### Rebuilding an empty development database
+
+1. Back up the existing database, the raw evidence archive and the reviewed
+   policy package. Create a separate local database and apply the migrations
+   with `pnpm migrate`. Point every subsequent command at that database.
+2. Restore the raw evidence tree, including its manifest and historical
+   copies. To verify an archive-only rebuild, isolate the process from
+   external network access while allowing its local PostgreSQL connection.
+   Replay saved responses for APIs with dated requests and POST bodies
+   using the original request identities. Record any unavailable input.
+   The download cache's maximum age alone does not guarantee offline operation.
+3. Run `pnpm refresh` for the full state set. If refreshing selected states
+   in batches, include California's supplemental tax areas with
+   `pnpm ingest CA`. Refresh also loads product-class rates, street names,
+   rate outlines and supplemental polygons.
+4. Load the complete reference geography independently with
+   `pnpm ingest --kind boundaries --year 2026 --no-fetch`, or the reference
+   year in the restored policy package. Import each reviewed custom district
+   GeoJSON in the policy package with `pnpm ingest --kind boundaries
+   --geojson FILE`.
+5. Load the reviewed policy and separate taxes with
+   `pnpm ingest --kind taxability --no-fetch`. Check missing citations and
+   region bindings before benchmarking.
+6. Compare business keys and content hashes against the working database,
+   ignoring generated IDs and acquisition timestamps. Compare source
+   editions as well as rates; the latest archive may contain different
+   editions from the working database. Run both taxability benchmarks,
+   the dev and history address sets, the boundary set, and the dev city
+   benchmark with newly resolved addresses. Repeat a small state's refresh
+   and compare its hashes.
 
 <details>
 <summary>Boundary coverage and gaps</summary>
@@ -41,7 +74,7 @@ those files on every run.
   uses the May 2023 MSDIS snapshot before any optional `STATE_LOOKUPS=MO` fallback.
 - Minnesota and Washington use each quarter's published areas from `OPENTAXRATE_HISTORY_FROM`.
 - Verified combinations missing from boundary files get a new area.
-  Unverified features get a `held:` marker in `rate_boundaries`.
+  Unverified features get a `held:` marker among the rate outlines in `geo_areas`.
   Nearby lookups decline or, in California, ask CDTFA.
 
 See [supplemental sources](../src/ingest/supplemental-sources.ts) for known gaps.
@@ -54,31 +87,72 @@ For an address, the rate engine finds a set of jurisdictions and their rates.
 For an item, the product engine checks the rules for those taxes. An additional
 tax can depend on the seller’s location. Both lookups share one polygon table.
 
-| Table or view | Question it answers |
-|---|---|
-| `geo_boundaries` | Which dated outlines contain this point? |
-| `rate_boundaries` (view) | Which outlines can the general rate engine use? |
-| `tax_street_ranges`, `tax_zip_ranges` | Which jurisdiction set covers this address range? |
-| `tax_jurisdiction_sets` | Which county, place and districts occur together? |
-| `tax_jurisdictions` | What names and IDs did the publisher give them? |
-| `tax_rates`, `tax_class_rates` | What general and product-class rates apply on this date? |
-| `product_tax_rules` | How does a particular tax treat the item? |
-| `tax_boundary_links` | Which regions include or exclude this additional tax? |
+The tables are defined in `src/db/schema/`: `areas.ts`, `taxes.ts`,
+`ranges.ts`, `sources.ts` and `runtime.ts`.
 
-For example, this query shows the two Chicago restaurant outlines. A sale in
-either county can match the same rule. The conditions determine eligibility.
-Use the transaction date in place of the example date.
+| Table | Question it answers |
+|---|---|
+| `geo_areas` | Which dated outlines contain this point? Rate outlines (`purpose = 'rate'`) feed the general rate engine; reference outlines feed separate taxes. |
+| `address_ranges`, `zip_ranges` | Which tax set covers this address range? |
+| `tax_sets` | Which county, place and districts occur together? |
+| `tax_definitions` | Which tax or combined component does each key identify, and which rule scopes can it inherit? |
+| `tax_rates` | What general, product-class and separate-tax rates apply on this date? |
+| `tax_rules` | How does a particular tax treat the item? |
+| `tax_areas` | Which regions include or exclude this separate tax? |
+| `source_snapshots`, `source_shapes` | Which dated source evidence and features were imported? |
+
+The [tax definitions](context/refresh.html#tax-definitions) keep one row per
+key across dates. To trace a Glendale lookup, split the part code `01:GE`
+at the first colon. Use the state and both fields to find its rates.
+For a local part, try `AZ:local:01:GE` before the listed scopes.
 
 ```sql
-SELECT r.tax, r.code, b.name, b.region, r.conditions
-FROM product_tax_rules r
-JOIN tax_boundary_links l ON (l.tax, l.version) = (r.tax, r.area_version)
-JOIN geo_boundaries b USING (state, kind, region)
+SELECT d.state, d.type, d.code, d.name, d.kind, d.scopes,
+       r.class, r.rate, r.rate_interstate, r.applies_when, r.source
+FROM tax_definitions d
+JOIN tax_rates r USING (state, type, code)
+WHERE (d.state, d.type, d.code) = ('AZ', '01', 'GE')
+  AND DATE '2026-11-03' BETWEEN r.starts_on AND r.ends_on
+ORDER BY r.class, r.applies_when;
+```
+
+At a Glendale point in Maricopa County on that date, the map returns the
+state part `45:04`, county `00:MAR` and city `01:GE`. The same geography
+produces three different sale rates.
+
+| Product code | State | County | City | Total |
+|---|---:|---:|---:|---:|
+| `goods.general` | 5.60% | 0.70% | 2.90% | 9.20% |
+| `food.prepared.dine_in` | 5.60% | 0.70% | 3.90% | 10.20% |
+| `food.grocery` | 0% | 0% | 2.50% | 2.50% |
+
+For the meal, `AZ:local` selects each local part’s `restaurant` class.
+For groceries, `AZ` and `AZ:local:00:MAR` exempt the state and county
+parts. The exact city rule `AZ:local:01:GE` selects the `grocery` class.
+The city contributes one rate per sale. A missing required class rate
+leaves the product unresolved.
+
+Separate taxes use a different join. This query shows the two Chicago
+restaurant outlines and the tax's own rate on the day. A sale in either
+county can match the same rule. The conditions determine eligibility. Use
+the transaction date in place of the example date.
+
+```sql
+SELECT r.tax, r.code, a.name, a.region, t.rate, r.conditions
+FROM tax_rules r
+JOIN tax_areas l ON (l.tax, l.version) = (r.tax, r.area_version)
+JOIN geo_areas a USING (state, kind, region)
+LEFT JOIN tax_rates t ON (t.state, t.type, t.class) = ('IL', 'additional', 'additional')
+  AND t.code = substr(r.tax, 15)
+  AND DATE '2026-12-17' BETWEEN t.starts_on AND t.ends_on
 WHERE r.tax = 'IL:additional:x:0160001:restaurant'
   AND r.code = 'food.prepared.dine_in' AND NOT l.excluded
   AND DATE '2026-12-17' BETWEEN r.starts_on AND r.ends_on
-  AND DATE '2026-12-17' BETWEEN b.starts_on AND b.ends_on;
+  AND DATE '2026-12-17' BETWEEN a.starts_on AND a.ends_on;
 ```
+
+A tax that shares another key's rule (`scopes` on its additional
+`tax_definitions` row) is found the same way through that key's rules.
 
 ### Upgrade a local database
 
@@ -117,7 +191,7 @@ Each rule gives the tax, product code, dates, treatment, conditions and a
 quote from the official source. See the [restore guide](../evidence/taxability/README.md).
 
 ```bash
-pnpm ingest --kind taxability            # check the files, archive cited pages, replace product_tax_rules
+pnpm ingest --kind taxability            # check the files, archive cited pages, replace tax_rules and separate-tax rates
 pnpm ingest --kind taxability --no-fetch # the same, fetching nothing; lists pages the archive lacks
 pnpm bench taxability                    # score the loaded rules (docs/benchmarks.md)
 ```
@@ -127,11 +201,24 @@ beside the wording in the existing `conditions` JSON column. Reingest after
 changing a decision. An older snapshot without this metadata still supports
 ordinary lookup and leaves that decision open on the structured path.
 
-Ingest validates all rules, including references and date overlaps, before
-replacing `product_tax_rules` in one transaction. It fetches missing citations
-and reports unavailable pages without dropping rules.
+Separate taxes take their rates from `taxes.json` beside `areas.json`
+(see [taxability maintenance](maintenance/taxability.md#separate-tax-rates)).
+`scripts/taxability/convert-separate-rates.mts [RULES_DIR]` moves a fixed rate written
+on separate-tax rules into that file; it is safe to run again.
 
-Releases include the table. Restart the API to reload it.
+Ingest validates all rules, including references and date overlaps, before
+replacing `tax_rules`, the additional `tax_definitions` and their
+`tax_rates` rows in one transaction. It fetches missing citations
+and stops before replacement when a citation has no usable capture or a
+quoted passage has no matching highlight. The previously loaded data stays
+in place. With `--no-fetch` the same check uses only local copies.
+
+The response includes both the product rule and the separate rate in
+force on the requested date in `taxability[code].taxes[].rule.citations`.
+Each entry carries the publisher URL and an archived link. Restart the API
+after a local reload to clear its in-memory rule cache.
+
+Releases include the loaded citations.
 
 ## Artifact directories
 
@@ -164,7 +251,10 @@ dates, paths and hashes. Archive issues are listed in `KNOWN-BAD.md`,
 `UNINDEXED.md` and `GAPS.md`.
 
 File a download with `taxability file URL PATH` or a saved lookup with
-`taxability file-answer URL PATH --body-file F`.
+`taxability file-answer URL PATH --body-file F`. A page read in a browser
+because its site refuses automated fetches is filed with `--via browser`
+and shown in the archive as Markdown with a link to the original page
+([taxability maintenance](maintenance/taxability.md#1-fetch)).
 
 ### Backups
 
@@ -217,7 +307,10 @@ Deploy the Worker from `evidence/` with `wrangler deploy`.
 
 Ingest links each quote to the newest matching capture at
 `/sha256/<hash>?view=text#q-<id>`. The ID uses the first ten hex digits of
-the quote's SHA-256.
+the quote's SHA-256. Both `tax_rules.citations` and the dated source
+of each separate tax participate in the catalog and the local and public
+link checks. Run `pnpm taxability:audit` to compare the loaded links and
+hashes with the policy files and the local archive.
 
 - **Text** comes from the archived file. Extracts live in `artifacts/evidence/text/<sha256>.json`.
 - **Highlights** use the same matching rules as citation checks. Overlapping
@@ -239,9 +332,14 @@ The original PDF is the evidence. Each view links back to the same page.
 
 | View | Purpose |
 | --- | --- |
-| Text | Check quotes against `pdftotext` output in reading order. Retry without hyphens for line breaks. |
+| Text | Check reading order first, then the PDF’s printed layout for table rows. Each highlight records which extraction contains its offsets. |
 | Layout | Inspect printed columns with `pdftotext -layout`. |
 | Formatted | Read machine-generated tables. Verify them against the PDF. |
+
+**Spreadsheets.** An `.xlsx` copy is read as one CSV line per row (cells
+joined by commas, sheet after sheet), so a row quote is checked against
+that line. A spreadsheet fetched from a URL with no extension is filed as
+`.xlsx`, not `.html`.
 
 **Scans require human review.** If only scans exist, read the quote on the
 scan and record `url`, `quote`, `by` and `on` in
@@ -304,6 +402,38 @@ failures. Use `--self-test` to test the checker offline.
 **Live lookups** name the state service in `source`. The archive keeps
 bulk refresh inputs, not individual lookup responses. Benchmark answers
 stay private under the `bench` tag.
+
+## Upgrading to tax definitions and one rate table
+
+[Migration 0025](../migrations/0025_taxes_and_rates.sql) takes a 0024
+database (the 2026-12-17 releases) to the current shape in one transaction:
+
+- renames the tables in place: `geo_boundaries` → `geo_areas` (the
+  `rate_boundaries` view is dropped; code filters `purpose = 'rate'`),
+  `tax_jurisdictions` → `tax_definitions` (with a `kind` column),
+  `tax_boundary_links` → `tax_areas`, `product_tax_rules` → `tax_rules`,
+  `tax_street_ranges` → `address_ranges`, `tax_zip_ranges` → `zip_ranges`,
+  `tax_jurisdiction_sets` → `tax_sets`, `tax_source_snapshots` →
+  `source_snapshots` and `tax_source_features` → `source_shapes`;
+- keeps general rates in place, moves every product class into `tax_rates`
+  and expands the Streamlined food and drug values into `sst_food_drug` rows
+  (this schedule supplies `byType` only; leave missing values null);
+- fills `tax_definitions` from the installed rates and rules, and adds the
+  checks on separate-tax scopes and rates.
+
+Separate-tax rate rows come from the next taxability ingest, not the
+migration: until then a separate tax whose rule says `taxable` answers
+not researched.
+
+To bring a release forward, run `pnpm rates restore TAG --db D` with a new
+local database. Set `DATABASE_URL` to D and run `pnpm migrate`. The
+SQL-only 0024 upgrade above stops too early. Ingest taxability
+(`pnpm ingest --kind taxability --no-fetch`), check `pnpm taxability:audit`
+and the benchmarks, then publish the migrated database as a new release.
+Deploy the matching code first: its migration runs on production's 0024
+database in place. Then pull the new release. `pnpm rates pull` of an
+older release into the new schema stops with the migration-count message
+before touching the database, as there is no compatibility view.
 
 ## Snapshots and releases
 

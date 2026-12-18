@@ -114,8 +114,8 @@ Follow [taxability.md](taxability.md) after `maintain prepare` and `update`
 taxability`), look for changed or new guidance, and update the rules.
 Run `pnpm rates maintain taxability-check` against the saved policy package before release. Keep drafts in artifacts and restore the prior package if a gate fails.
 
-Before deciding there is nothing to publish, inspect the [local levy
-register](sources.md#local-levy-register) and successor documents. Check
+Before deciding there is nothing to publish, inspect the [local tax
+register](sources.md#local-tax-register) and successor documents. Check
 `pnpm taxability:audit` with the run database after ingestion. Compare
 `pnpm bench regions` with the previous run, keeping source dates and
 declines visible. Investigate new wrong answers before proceeding.
@@ -144,7 +144,11 @@ Files go to `artifacts/maintenance/<run>/`.
   ending before it starts, two editions of an outline in force at once, an
   invalid outline, an implausible rate). Fix the cause; don't publish around
   it.
-- Read the diff: `check.txt` by state, every rate in `check.tsv`. Every changed rate in force today should
+- Read the diff: `check.txt` by state, every rate in `check.tsv`. The comparison
+  includes general and product-class rates, separate charges, their case or
+  unit, interstate rates, and future announcements and withdrawals. A run
+  prepared before these columns were captured reports its general-only limit.
+  Every changed rate in force today should
   trace to a new publication you found in step 1. A change you can't explain
   (a whole state's rates moving, many outlines vanishing, a source file
   going backwards) is a stop.

@@ -43,9 +43,9 @@ cd "$(dirname "$0")/.."
 
 # Every table must be in one list; snapshot stops at one that isn't, so
 # nothing new reaches a public dump by default.
-TAX_TABLES="tax_jurisdiction_sets tax_class_rates sales_tax_data_releases tax_rates
-  tax_jurisdictions tax_street_ranges tax_zip_ranges zip_areas zip_street_names
-  tax_source_snapshots tax_source_features geo_boundaries tax_boundary_links product_tax_rules"
+TAX_TABLES="tax_sets sales_tax_data_releases tax_rates
+  tax_definitions address_ranges zip_ranges zip_areas zip_street_names
+  source_snapshots source_shapes geo_areas tax_areas tax_rules"
 EMPTY_TABLES="geocode_results geocoder_usage user session account verification
   apikey api_requests credit_grants"
 
@@ -86,10 +86,10 @@ psql_server() { $COMPOSE exec -T db psql -U opentaxrate -d postgres -At -v ON_ER
 
 # A database's sizes by state, kept at a maintenance run's start.
 SIZES="select state, 'rates' as what, count(*) as n from tax_rates group by 1
-  union all select state, 'outline editions', count(*) from rate_boundaries group by 1
-  union all select state, 'held markers', count(*) from rate_boundaries where fips like 'held:%' group by 1
-  union all select state, 'street ranges', count(*) from tax_street_ranges group by 1
-  union all select state, 'zip ranges', count(*) from tax_zip_ranges group by 1"
+  union all select state, 'outline editions', count(*) from geo_areas where purpose = 'rate' group by 1
+  union all select state, 'held markers', count(*) from geo_areas where purpose = 'rate' and region like 'held:%' group by 1
+  union all select state, 'street ranges', count(*) from address_ranges group by 1
+  union all select state, 'zip ranges', count(*) from zip_ranges group by 1"
 
 # A maintenance run's checks, on the day (psql -v day): each line is
 # "kind<TAB>...". fail: an invariant broken. rate: a rate in force that was
@@ -100,48 +100,28 @@ CHECKS=$(cat <<'SQL'
 -- A state with rates but no state rate on the day.
 select 'fail', r.state, 'no state rate on the day' from sales_tax_data_releases r
 where r.kind = 'rates' and not exists (select 1 from tax_rates j
-  where j.state = r.state and j.type = '45' and :'day'::date between j.starts_on and j.ends_on);
+  where j.state = r.state and j.class = 'general' and j.type = '45' and :'day'::date between j.starts_on and j.ends_on);
 select 'fail', state, 'rate row ends before it starts: ' || type || ':' || code from tax_rates where ends_on < starts_on;
-select 'fail', state, 'outline ends before it starts: ' || kind || ':' || fips from rate_boundaries where ends_on < starts_on;
+select 'fail', state, 'outline ends before it starts: ' || kind || ':' || region from geo_areas where ends_on < starts_on;
 -- Two editions of one outline in force on the same day.
-select 'fail', a.state, 'overlapping outline editions: ' || a.kind || ':' || a.fips from rate_boundaries a
-join rate_boundaries b on a.state = b.state and a.kind = b.kind and a.fips = b.fips and a.starts_on < b.starts_on
+select 'fail', a.state, 'overlapping outline editions: ' || a.kind || ':' || a.region from geo_areas a
+join geo_areas b on a.purpose = b.purpose and a.state = b.state and a.kind = b.kind and a.region = b.region and a.starts_on < b.starts_on
 where a.ends_on >= b.starts_on;
-select 'fail', state, 'invalid outline: ' || kind || ':' || fips from rate_boundaries where not st_isvalid(geom) or st_isempty(geom);
+select 'fail', state, 'invalid outline: ' || kind || ':' || region from geo_areas where purpose = 'rate' and (not st_isvalid(geom) or st_isempty(geom));
 -- Over 20%, or a plain additive rate below 0. A 0c, pj or maybe row is a
 -- difference and an Illinois x area stands in for the state's rate: those
 -- may be below 0.
 select 'fail', state, 'implausible rate ' || rate::text || ' for ' || type || ':' || code from tax_rates
-where rate > 0.2 or (rate < 0 and type in ('45', '00', '01', '01x', '99'));
+where class = 'general' and (rate > 0.2 or (rate < 0 and type in ('45', '00', '01', '01x', '99')));
 
--- A code may have several rows in force at once (Alabama's police
--- jurisdictions), so each code's sorted rates are compared.
-create temp view now_rates as select state, type, code, string_agg(rate::text, ' ' order by rate) as rate
-  from tax_rates where :'day'::date between starts_on and ends_on group by 1, 2, 3;
-create temp view was_rates as select state, type, code, string_agg(rate::text, ' ' order by rate) as rate
-  from baseline.rates where :'day'::date between starts_on and ends_on group by 1, 2, 3;
-create temp view moved as
-  select coalesce(n.state, w.state) as state, coalesce(n.type, w.type) || ':' || coalesce(n.code, w.code) as code,
-         w.rate as was, n.rate as now,
-         case when w.rate is null then 'added' when n.rate is null then 'removed' else 'changed' end as how
-  from now_rates n full join was_rates w using (state, type, code)
-  where n.rate is distinct from w.rate
-  union all
-  select r.state, r.type || ':' || r.code, null, r.rate::text, 'announced from ' || r.starts_on
-  from tax_rates r
-  where r.starts_on > :'day'::date and not exists (select 1 from baseline.rates b
-    where (b.state, b.type, b.code, b.starts_on, b.rate) = (r.state, r.type, r.code, r.starts_on, r.rate));
-select 'rate', state, code, coalesce(was::text, ''), coalesce(now::text, ''), how from moved order by 2, 3;
-select 'summary', state, count(*) filter (where how = 'added'), count(*) filter (where how = 'removed'),
-  count(*) filter (where how = 'changed'), count(*) filter (where how like 'announced%') from moved group by 2 order by 2;
 select 'release', coalesce(n.state, w.state), coalesce(n.kind, w.kind), coalesce(w.file, '(none)'), coalesce(n.file, '(none)')
 from sales_tax_data_releases n full join baseline.releases w using (state, kind) where n.file is distinct from w.file order by 2, 3;
 create temp table sizes_now as select * from (
   select state, 'rates' as what, count(*) as n from tax_rates group by 1
-  union all select state, 'outline editions', count(*) from rate_boundaries group by 1
-  union all select state, 'held markers', count(*) from rate_boundaries where fips like 'held:%' group by 1
-  union all select state, 'street ranges', count(*) from tax_street_ranges group by 1
-  union all select state, 'zip ranges', count(*) from tax_zip_ranges group by 1) s;
+  union all select state, 'outline editions', count(*) from geo_areas where purpose = 'rate' group by 1
+  union all select state, 'held markers', count(*) from geo_areas where purpose = 'rate' and region like 'held:%' group by 1
+  union all select state, 'street ranges', count(*) from address_ranges group by 1
+  union all select state, 'zip ranges', count(*) from zip_ranges group by 1) s;
 select 'size', state, what, coalesce(w.n, 0), coalesce(n.n, 0)
 from sizes_now n full join baseline.sizes w using (state, what) where n.n is distinct from w.n order by 2, 3;
 SQL
@@ -162,7 +142,7 @@ maintainer() {
 snapshot() {
   # Transaction policies are research only: never publish their metadata
   # through the shared snapshot table, even if an older importer ran.
-  research=$(psql -c "select exists(select 1 from tax_source_snapshots where source like 'sst-%' or metadata->>'status' in ('evidence-only', 'needs-normalization'))") || die "Cannot inspect snapshot metadata in $db."
+  research=$(psql -c "select exists(select 1 from source_snapshots where source like 'sst-%' or metadata->>'status' in ('evidence-only', 'needs-normalization'))") || die "Cannot inspect snapshot metadata in $db."
   if [ "$research" = t ]; then
     die "Research-only tax policy snapshots must be moved out of the export database before publishing."
   fi
@@ -182,7 +162,6 @@ snapshot() {
   for t in $TAX_TABLES $EMPTY_TABLES; do
     echo "$tables" | grep -Fxq "$t" || die "Missing $t in $db. Run migrations before snapshot."
   done
-  psql -c 'select 1 from rate_boundaries limit 0' >/dev/null || die "Missing rate_boundaries view."
   if [ "${1:-}" = --check ]; then
     echo "Export checks passed: known tables only; transaction policy rows excluded." >&2
     return
@@ -196,7 +175,7 @@ snapshot() {
   trap 'rm -f "$tmp"' EXIT HUP INT TERM
   $COMPOSE exec -T db pg_dump -U opentaxrate -Fc -Z 6 \
     --no-owner --no-privileges --no-comments --strict-names \
-    --extension=postgis --extension=btree_gist --table=public.rate_boundaries --table=drizzle.__drizzle_migrations "$@" "$db" > "$tmp"
+    --extension=postgis --extension=btree_gist --table=drizzle.__drizzle_migrations "$@" "$db" > "$tmp"
   $COMPOSE exec -T db pg_restore --list < "$tmp" > /dev/null
   mv "$tmp" "$out"
   trap - EXIT HUP INT TERM
@@ -327,7 +306,7 @@ load() {
     die "The dump's migrations ($(echo "$theirs" | grep -c .)) aren't this database's ($(echo "$ours" | grep -c .)): deploy the revision the dump was made with, or publish one from this revision."
   fi
   # A database older than migration 0015 still has tax_rule_rows, which
-  # refers to tax_source_snapshots, so it is emptied with it; since 0015
+  # refers to source_snapshots, so it is emptied with it; since 0015
   # the table is gone.
   legacy=""
   if [ "$(psql -c "select to_regclass('public.tax_rule_rows') is not null")" = t ]; then
@@ -490,7 +469,7 @@ maintain() {
       DATABASE_URL=$url pnpm -s migrate > /dev/null 2>&1 || die "Migrating $db failed."
       # What the run started from, kept beside the data for check's diff.
       psql -q -c "create schema baseline" \
-        -c "create table baseline.rates as select state, type, code, rate, starts_on, ends_on from tax_rates" \
+        -c "create table baseline.rates as select state, type, code, class, rate, rate_interstate, applies_when, starts_on, ends_on from tax_rates" \
         -c "create table baseline.releases as select state, kind, file, rows, first_listed from sales_tax_data_releases" \
         -c "create table baseline.sizes as $SIZES"
       echo "$tag" > "$dir/release.txt"
@@ -562,10 +541,12 @@ maintain() {
       need
       psql -F '	' -v day="$day" -f - > "$dir/check.tsv" <<EOF
 $CHECKS
+$(cat scripts/rate-diff.sql)
 EOF
       fails=$(grep -c '^fail' "$dir/check.tsv" || true)
       awk -F'\t' '
         $1 == "fail" { print "FAIL " $2 ": " $3; next }
+        $1 == "note" { print $3; next }
         $1 == "release" { print "file    " $2 " " $3 ": " $4 " -> " $5; next }
         $1 == "summary" { print "rates   " $2 ": " $3 " added, " $4 " removed, " $5 " changed, " $6 " announced"; next }
         $1 == "size" { print "size    " $2 " " $3 ": " $4 " -> " $5 }' "$dir/check.tsv" | tee "$dir/check.txt"
