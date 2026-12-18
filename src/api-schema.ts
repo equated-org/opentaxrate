@@ -192,7 +192,7 @@ export const TaxabilityRuleSchema = z
           page: z.number().int().optional().openapi({ description: "For a PDF, the page the quote is on: open the original or the archived PDF at #page=N.", example: 3 }),
         }),
       )
-      .openapi({ description: "The official pages the rule was read from." }),
+      .optional().openapi({ description: "The official pages the rule was read from. Omitted with detail=rules." }),
   })
   .openapi("TaxabilityRule");
 
@@ -415,6 +415,28 @@ export const AddressRateSchema = z
   })
   .openapi("AddressRate");
 
+const summaryItem = z.object({
+  treatment: TaxabilitySchema.shape.treatment,
+  rate: TaxabilitySchema.shape.rate,
+  taxes: z.array(z.object({
+    tax: z.string(),
+    rate: z.number().nullable(),
+    amount: FlatAmountSchema.optional(),
+  })),
+  amounts: TaxabilitySchema.shape.amounts,
+  neededFacts: TaxabilitySchema.shape.neededFacts,
+});
+
+export const RateSummarySchema = z.object({
+  state: AddressRateSchema.shape.state,
+  rate: AddressRateSchema.shape.rate,
+  stateRate: AddressRateSchema.shape.stateRate,
+  localRate: AddressRateSchema.shape.localRate,
+  taxability: z.record(z.string(), summaryItem).optional(),
+  regions: AddressRateSchema.shape.regions,
+  trace: AddressRateSchema.shape.trace,
+}).openapi("RateSummary");
+
 export const ERROR_CODES = [...RATE_ERROR_CODES, "BAD_REQUEST", "INTERNAL"] as const;
 
 export const ErrorSchema = z
@@ -457,6 +479,9 @@ export const RateQuerySchema = z.object({
     description:
       "What was sold, in plain words: one item, up to 200 characters. Needs an API key (without one, a 403 KEY_REQUIRED). A model (TypeSafe's Jev) only picks among offered options: the code whose definition the words establish, and which of the rules' listed cases they establish; the rules decide the tax. A fact the words don't state stays open, and the answer stays conditional. Alone, it adds taxability keyed by the text as sent; beside one code, the code answers and the text settles its cases and is checked against it. Beside two or more codes it is a 400. Prices in the words never settle a case that turns on an amount.",
     example: "a hot rotisserie chicken from the deli warmer",
+  }),
+  detail: z.enum(["summary", "rules", "full"]).optional().openapi({
+    description: "summary returns general rates, product treatments, rates and fixed charges by tax. rules keeps the full response except rule citations. full (default) includes citations. Explicit include options apply at every level.",
   }),
   include: z.string().max(100).optional().openapi({ description: "Comma-separated: trace, regions, facts. Others are ignored.", example: "regions" }),
 });

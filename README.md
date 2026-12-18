@@ -62,6 +62,11 @@ Use each item's `rate` directly. Here, the tax on $100 is **$0 for groceries** a
 
 If the rules need more details or the item hasn’t been researched, its `rate` is `null`.
 
+Add `&detail=summary` for general rates and a compact breakdown by product and tax.
+Use `&detail=rules` to keep rule summaries and conditions without citations.
+Omit `detail` or use `detail=full` for the complete response with evidence.
+In every mode, read the sale rate from `taxability[code].rate` and check `amounts` for separate fixed charges.
+
 ## Quick start
 
 ```bash

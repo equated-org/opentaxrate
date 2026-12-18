@@ -41,9 +41,9 @@ import { z } from "zod";
 import { sql } from "drizzle-orm";
 import { db } from "./db/client.js";
 import { salesTaxDataReleases } from "./db/schema.js";
-import { ADDRESS_RATE_STATES, addressRates, emptyTrace, type AddressRate, type Trace } from "./rates/index.js";
+import { ADDRESS_RATE_STATES, addressRates, emptyTrace, type Trace } from "./rates/index.js";
 import { RateError } from "./errors.js";
-import { lookUpRate } from "./lookup.js";
+import { lookUpRate, type LookupResult } from "./lookup.js";
 import { limitFromEnv } from "./limits.js";
 import { answerKey, cacheFromEnv } from "./cache.js";
 import { geocoderCoverage } from "./geocoding/registry.js";
@@ -57,11 +57,11 @@ import { user } from "./db/auth-schema.js";
 import { eq } from "drizzle-orm";
 import { regionSourcesFor } from "./regions.js";
 import { PARSE_HINT, parseAddress } from "./address-text.js";
-import { AddressRateSchema, CoverageSchema, ErrorSchema, ProductDetailSchema, ProductMatchSchema, RateQuerySchema } from "./api-schema.js";
+import { AddressRateSchema, CoverageSchema, ErrorSchema, ProductDetailSchema, ProductMatchSchema, RateQuerySchema, RateSummarySchema } from "./api-schema.js";
 import { definitionsFor, parseFacts, productFacts, type FactField, type SaleFacts } from "./taxability/facts.js";
 import { sstReference } from "./taxability/matrix.js";
 import { CATALOG_KEYS, fromCatalog, MAPPING, normalizeCatalogCode, type Catalog, type Entry, type MappedFacts } from "./taxability/code-mapping.js";
-import { isPublicCode, isTaxCode, loadRules, parseCodes, publicDescription, PUBLIC_CODES, researchedCodes, subcodesOf, type Taxability, type TaxCode } from "./taxability/index.js";
+import { isPublicCode, isTaxCode, loadRules, parseCodes, publicDescription, PUBLIC_CODES, researchedCodes, subcodesOf, type TaxCode } from "./taxability/index.js";
 import { isProvince, provinceParts } from "./rates/canada.js";
 
 const query = RateQuerySchema;
@@ -94,15 +94,29 @@ if (suggest) {
   app.get("/v1/suggest", suggest);
 }
 
-const answers = cacheFromEnv<AddressRate & { taxability?: Record<string, Taxability>; trace?: Trace }>();
+const responseSchema = z.union([AddressRateSchema, RateSummarySchema]);
+type RateResponse = z.input<typeof responseSchema>;
+const answers = cacheFromEnv<RateResponse>();
+
+function formatRate(rate: LookupResult, detail: Query["detail"]): RateResponse {
+  // The summary schema selects only the compact fields, including requested expansions.
+  if (detail === "summary") return RateSummarySchema.parse(rate);
+  if (detail !== "rules" || !rate.taxability) return rate;
+  const taxability = Object.fromEntries(Object.entries(rate.taxability).map(([code, item]) => {
+    const taxes = item.taxes.map(group => {
+      if (!group.rule) return group;
+      const { citations, ...rule } = group.rule;
+      return { ...group, rule };
+    });
+    return [code, { ...item, taxes }];
+  }));
+  return { ...rate, taxability };
+}
 
 app.get("/health", async (c) => {
   await db.execute(sql`select 1`);
   return c.json({ ok: true });
 });
-
-/** An answer, checked at compile time against the spec's 200. */
-const fits = (answer: z.input<typeof AddressRateSchema>) => answer;
 
 const json = <T extends z.ZodType>(schema: T, description: string) => ({ content: { "application/json": { schema } }, description });
 const refusal = (description: string) => json(ErrorSchema, description);
@@ -115,7 +129,7 @@ const rateRoute = createRoute({
   description: "Give the address as one line (address) or as fields (state, street, city, zip). Rates are decimals: 0.1055 is 10.55%.",
   request: { query },
   responses: {
-    200: json(AddressRateSchema, "The rate, split into the taxes that make it up."),
+    200: json(responseSchema, "The rate, split into the taxes that make it up."),
     400: refusal("A parameter failed validation, or address couldn't be read; the message says what's missing (BAD_REQUEST)."),
     401: refusal("The key isn't one we issued (INVALID_API_KEY)."),
     402: refusal("The key's credit doesn't cover the lookup (NO_CREDITS)."),
@@ -128,12 +142,12 @@ const rateRoute = createRoute({
 });
 
 // Registered for the spec; the handler validates with the same schema, and
-// fits() checks its answer against the 200's.
+// formatRate selects the requested response shape.
 app.openAPIRegistry.registerPath(rateRoute);
 app.get(rateRoute.path, async (c) => {
   const badRequest = (error: string) => c.json({ error, code: "BAD_REQUEST" }, 400);
   const parsed = query.safeParse(c.req.query());
-  if (!parsed.success) return badRequest(usage);
+  if (!parsed.success) return badRequest(parsed.error.issues.some(i => i.path[0] === "detail") ? "detail must be summary, rules or full." : usage);
   const { include: includeParam, address, code, describe, facts: rawFacts, ...fields } = parsed.data;
   const codes = code ? parseCodes(code) : { codes: [] };
   if ("unknown" in codes) return badRequest(`code "${codes.unknown}" isn't one of: ${PUBLIC_CODES.join(", ")} (or a Streamlined sst.NNNNN code).`);
@@ -177,9 +191,10 @@ app.get(rateRoute.path, async (c) => {
   if (cached) return c.json(cached);
   try {
     const rate = await lookUpRate({ ...q, date }, { trace, regions: include.includes("regions"), includeFacts: include.includes("facts"), policy: policyFor(c.var.access) });
-    const answer = trace ? { ...rate, trace } : rate;
+    const formatted = formatRate(rate, q.detail);
+    const answer = trace ? { ...formatted, trace } : formatted;
     if (key) answers!.set(key, answer);
-    return c.json(fits(answer));
+    return c.json(answer);
   } catch (error) {
     if (!(error instanceof RateError)) throw error;
     if (trace && error.status === 422) return c.json({ error: error.message, code: error.code, trace }, 422);
@@ -234,13 +249,14 @@ async function keyedLookup(
     logRequest(caller, { ...logged, status, response, cached: false, providers: budget.paid, chargedMicros: charged, geoCostMicros: budget.spentMicros, ms: Date.now() - started });
   try {
     const rate = await lookUpRate(q, { trace, regions: include.includes("regions"), includeFacts: include.includes("facts"), policy: policyFor(a), budget });
-    const answer = trace ? { ...rate, trace } : rate;
+    const formatted = formatRate(rate, q.detail);
+    const answer = trace ? { ...formatted, trace } : formatted;
     // An answer the model couldn't read the text for is logged, but never
     // replayed from history: the next ask tries the model again.
     const degraded = Object.values(rate.taxability ?? {}).some((t) => "interpreted" in t && t.interpreted?.unavailable);
     if (degraded) logged.answerKey = `${key}|unavailable`;
-    await done(200, rate, price);
-    return c.json(fits(answer));
+    await done(200, formatted, price);
+    return c.json(answer);
   } catch (error) {
     if (a.userId) await refund(a.userId, price);
     if (!(error instanceof RateError)) {

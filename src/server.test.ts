@@ -33,7 +33,7 @@ describe("regional API expansion", () => {
     const log = vi.fn();
     vi.doMock("./requests.js", async original => ({
       ...(await original<typeof import("./requests.js")>()),
-      cachedAnswer: async () => undefined,
+      cachedAnswer: async (_: unknown, key: string) => log.mock.calls.find(([, entry]) => entry.answerKey === key)?.[1].response,
       logRequest: log,
     }));
     try {
@@ -46,10 +46,72 @@ describe("regional API expansion", () => {
       expect(log).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({
         response: expect.objectContaining({ regions: { matches: [], coverage: [] } }),
       }));
+      lookup.mockResolvedValue({ ...base, stateRate: base.rate, localRate: 0, regions: { matches: [], coverage: [] } });
+      for (const cache of ["miss", "hit"]) {
+        const compact = await keyed.request("/v1/rate?state=CT&include=regions&detail=summary", { headers: { "x-api-key": key } });
+        expect(compact.headers.get("X-OpenTaxRate-Cache")).toBe(cache);
+        const body = await compact.json();
+        expect(body).not.toHaveProperty("parts");
+        expect(body.regions).toEqual({ matches: [], coverage: [] });
+        expect(log.mock.lastCall?.[1].response).toEqual(body);
+      }
     } finally {
       vi.doUnmock("./requests.js");
       vi.unstubAllEnvs();
       vi.resetModules();
     }
+  });
+});
+
+describe("rate response detail", () => {
+  const path = "/v1/rate?state=CT&code=goods.general";
+  const rule = { summary: "Only if eligible", conditions: [{ when: "Eligible" }], citations: [{ title: "Source" }] };
+  const amount = { amount: 5, per: "night" };
+  const neededFacts = { eligible: { type: "boolean", question: "Eligible?" } };
+  const item = {
+    treatment: "conditional", rate: null, neededFacts,
+    taxes: [
+      { tax: "CT", rate: null, rule },
+      { tax: "fee", rate: 0, amount, rule: null },
+    ],
+    amounts: [{ tax: "fee", ...amount }],
+  };
+  const rate = { ...base, stateRate: base.rate, localRate: 0, taxability: { "goods.general": item } };
+
+  it("preserves unresolved rates, fixed charges and requested facts without leaking rules", async () => {
+    lookup.mockResolvedValue(rate);
+    const response = await app.request(path + "&detail=summary&include=facts,trace");
+    expect(await response.json()).toEqual({
+      state: "CT", stateRate: base.rate, localRate: 0, rate: base.rate, trace: expect.any(Object),
+      taxability: { "goods.general": {
+        treatment: "conditional", rate: null, neededFacts, amounts: item.amounts,
+        taxes: [{ tax: "CT", rate: null }, { tax: "fee", rate: 0, amount }],
+      } },
+    });
+  });
+
+  it("removes only citations in rules mode and leaves default and full answers intact", async () => {
+    lookup.mockResolvedValue(rate);
+    const rules = await (await app.request(path + "&detail=rules")).json();
+    expect(rules.taxability["goods.general"].taxes.map((t: { rule: unknown }) => t.rule)).toEqual([
+      { summary: rule.summary, conditions: rule.conditions }, null,
+    ]);
+    for (const suffix of ["", "&detail=full"]) {
+      const full = await (await app.request(path + suffix)).json();
+      expect(full).toEqual(rate);
+      expect(full.taxability["goods.general"].taxes[0].rule.citations).toHaveLength(1);
+    }
+  });
+
+  it("rejects unknown detail levels before lookup", async () => {
+    expect((await app.request(path + "&detail=short")).status).toBe(400);
+    expect(lookup).not.toHaveBeenCalled();
+  });
+
+  it("isolates compact answers while retaining the default cache key", () => {
+    const q = { state: "CT", date: "2026-12-18" };
+    const keys = (["summary", "rules", "full"] as const).map(detail => answerKey({ ...q, detail }, []));
+    expect(new Set(keys).size).toBe(3);
+    expect(answerKey(q, [])).toBe(keys[2]);
   });
 });

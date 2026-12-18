@@ -246,6 +246,10 @@
 <td>optional, keyed callers only (without a key, a 403 <code>KEY_REQUIRED</code>: each text costs a model call), 1 to 200 characters; what was sold in plain words, one item, alone or beside one <code>code</code> (beside two or more, a 400); see <a href="#describe">describe=</a></td>
 </tr>
 <tr>
+<td><code>detail</code></td>
+<td><code>summary</code> keeps general rates and each product’s treatment, rate, tax breakdown and fixed charges. <code>rules</code> keeps the full response except <code>rule.citations</code>. <code>full</code> (default) includes citations. All levels honor <code>include</code>. Unknown levels return 400. Public and keyed caches separate the two shorter forms from the default.</td>
+</tr>
+<tr>
 <td><code>include</code></td>
 <td>Comma-separated options include <code>trace</code>, <code>regions</code> and <code>facts</code>. Other values are ignored.</td>
 </tr>
