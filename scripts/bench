@@ -10,6 +10,7 @@
 #   scripts/bench boundary [NAME] [PARAMS]     points near lines, no geocoding (MARGIN=15)
 #   scripts/bench all [NAME] [PARAMS]          dev, history and boundary, one line each
 #   scripts/bench regions                     offline regional rule and boundary checks for the US and Canada
+#   scripts/bench cities CASES OUT [--sample N] [--states AL,CO] [--rates FILE]   address and product cases built from what states and cities publish
 #   scripts/bench taxability [--files] [--cases DIR] [--list | --gate]          the taxability rules against the agencies' own examples (artifacts/taxability/research/evals)
 #   scripts/bench taxability --describe        the same with each case's facts as describe=, with and without its code
 #   scripts/bench compare NAME BASE [SET]      what changed between two runs (SET: dev, eval, history, boundary, or a split)
@@ -75,6 +76,7 @@ case "$command" in
   boundary)
     boundary "$(name_or_default "${1:-}")" "${2:-}" ;;
   regions) pnpm exec tsx scripts/tuning/bench-regions.mts ;;
+  cities) pnpm exec tsx scripts/bench-cities.mts "$@" ;;
   taxability)
     # --describe asks Jev for cases its cache (artifacts/taxability/research/describe-picks.json) lacks.
     TYPESAFE_API_KEY=${TYPESAFE_API_KEY:-$(grep -s '^TYPESAFE_API_KEY=' .env | cut -d= -f2-)}
