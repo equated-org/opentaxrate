@@ -18,6 +18,13 @@
  *   /sha256/<hash>?view=       a PDF's other views: layout (as printed) and
  *                              formatted (machine-made Markdown of table pages)
  *   /sha256/<hash>/raw         the bytes exactly as fetched (HTML sandboxed)
+ *
+ * A capture with via "browser" isn't the page's bytes: the site refused
+ * automated downloads, so a browser agent read the page and wrote down the
+ * sections that matter, quoted word for word (Markdown, src/ingest/archive.ts
+ * Via). It is shown as Markdown under the link to the original (its first
+ * line says how it was read), and its
+ * text view marks the cited quotes as any page's does.
  *   /url?u=<url>               every capture of one URL
  *   /<YYYYMMDD>/<url>          the capture of <url> in force on that day
  *
@@ -215,6 +222,11 @@ function ruleOf(c) {
  *  page. Empty for a good capture. */
 const badNote = (capture) => (capture.bad ? `${capture.bad[0].toUpperCase()}${capture.bad.slice(1)} — not the page` : '');
 
+/** A browser transcription (src/ingest/archive.ts, Via), not the page's bytes. */
+const isBrowserRead = (capture) => capture.via === 'browser';
+/** An Internet Archive capture's address, for a copy that came through one. */
+const wayback = (capture) => capture.wayback ?? (capture.via && !isBrowserRead(capture) ? capture.via : null);
+
 /** The capture to show for a day: the last good one on or before it; else
  *  the earliest good one (saying no copy of the page is from that day or
  *  before); else, when every capture is bad, the last on or before it, or
@@ -270,7 +282,7 @@ function card(hash, places, shown, asked, marks = []) {
 		.join('');
 	const row = (label, value) => `<dt>${label}</dt><dd>${value}</dd>`;
 	const facts = [
-		row('Captured', `${escape(capture.at.replace('T', ' ').slice(0, 16))} UTC${capture.via ? ` · via the <a href="${escape(capture.via)}" rel="noopener">Internet Archive</a>` : ''}`),
+		row('Captured', `${escape(capture.at.replace('T', ' ').slice(0, 16))} UTC${wayback(capture) ? ` · via the <a href="${escape(wayback(capture))}" rel="noopener">Internet Archive</a>` : ''}`),
 		row('File', `${escape(capture.type.split(';')[0])}, ${size(capture.bytes)} · <a href="/sha256/${hash}/raw">raw bytes</a>`),
 		row('SHA-256', `<span class="mono">${hash}</span>`),
 		others.length ? row('Other captures', others.map((c) => `<a href="/sha256/${c.sha256}">${day(c.at)}</a>${c.bad ? ` <span class="bad-capture">(${escape(badNote(c))})</span>` : ''}`).join(', ')) : '',
@@ -360,7 +372,7 @@ async function capturePage(env, hash, places, asked, view, full) {
 	if (type === 'application/pdf' || type === 'application/msword') return pdfPage(env, hash, url, (marks) => card(hash, places, shown, asked, marks), view);
 	// A web page's text (a text file's, or an API's JSON answer's, where a
 	// rule quotes it), with its marks: the text view, and the header's links.
-	const textObject = /^(text\/|application\/(json|xml))/.test(type) ? await env.EVIDENCE.get(`text/${hash}.json`) : null;
+	const textObject = /^(text\/|application\/(json|xml|vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet))/.test(type) ? await env.EVIDENCE.get(`text/${hash}.json`) : null;
 	const text = textObject ? await textObject.json() : null;
 	const hasText = Array.isArray(text?.pages);
 	const head = card(hash, places, shown, asked, text?.marks ?? []);
@@ -375,6 +387,9 @@ async function capturePage(env, hash, places, asked, view, full) {
 	if (type.startsWith('text/') || type === 'application/json') {
 		const body = await object.text();
 		const cut = capture.bytes > TEXT_SHOWN;
+		// A browser transcription is Markdown: shown as such.
+		if (type === 'text/markdown')
+			return page(url, `<div class="capture"><article class="doc">${toggle}<div class="formatted">${markdown(body)}</div>${cut ? `<p class="quiet">… the first ${size(TEXT_SHOWN)} of ${size(capture.bytes)}; <a href="/sha256/${hash}/raw">the whole file</a></p>` : ''}</article>${head}</div>`);
 		return page(url, `<div class="capture"><article class="doc">${toggle}<pre>${escape(body)}${cut ? `\n\n… the first ${size(TEXT_SHOWN)} of ${size(capture.bytes)}; <a href="/sha256/${hash}/raw">the whole file</a>` : ''}</pre></article>${head}</div>`);
 	}
 	return page(url, `${head}<p>This file isn't shown here (${escape(type)}); <a href="/sha256/${hash}/raw">download it</a>.</p>`);
@@ -383,11 +398,13 @@ async function capturePage(env, hash, places, asked, view, full) {
 /** A model's short name: "gemini-3.1-flash-lite" for "google/gemini-3.1-flash-lite". */
 const modelName = (id) => String(id).split('/').pop();
 
-/** A tiny Markdown renderer for machine-formatted pages: headings, tables,
- *  lists, paragraphs and **bold**, nothing else. Every character is escaped
- *  first, so no HTML in the Markdown reaches the page as HTML. */
+/** A tiny Markdown renderer for machine-formatted pages and browser
+ *  transcriptions: headings, tables, lists, block quotes, paragraphs and
+ *  **bold**, nothing else. Every character is escaped first, so no HTML in
+ *  the Markdown reaches the page as HTML. */
 function markdown(md) {
 	const inline = (s) => escape(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+	const quoted = /^\s{0,3}>\s?/;
 	const cells = (line) => {
 		let t = line.trim();
 		if (t.startsWith('|')) t = t.slice(1);
@@ -418,6 +435,12 @@ function markdown(md) {
 			out.push(`<table>${headed ? `<thead>${row(body[0], 'th')}</thead>` : ''}<tbody>${(headed ? body.slice(1) : body).map((r) => row(r, 'td')).join('')}</tbody></table>`);
 			continue;
 		}
+		if (quoted.test(line)) {
+			const inner = [];
+			while (i < lines.length && quoted.test(lines[i])) inner.push(lines[i++].replace(quoted, ''));
+			out.push(`<blockquote>${markdown(inner.join('\n'))}</blockquote>`);
+			continue;
+		}
 		const item = /^\s*([-*+]|\d+[.)])\s+/;
 		if (item.test(line)) {
 			const ordered = /^\s*\d/.test(line);
@@ -427,7 +450,7 @@ function markdown(md) {
 			continue;
 		}
 		const para = [];
-		while (i < lines.length && lines[i].trim() && !/^\s*(\||#{1,6}\s)/.test(lines[i]) && !item.test(lines[i])) para.push(lines[i++]);
+		while (i < lines.length && lines[i].trim() && !/^\s*(\||#{1,6}\s)/.test(lines[i]) && !item.test(lines[i]) && !quoted.test(lines[i])) para.push(lines[i++]);
 		out.push(`<p>${para.map(inline).join('<br>')}</p>`);
 	}
 	return out.join('\n');
@@ -633,7 +656,9 @@ async function pdfPage(env, hash, url, headOf, wanted) {
 	// are joined with spaces; blank lines stay breaks. Each cited quote is
 	// marked where the upload found it (a mark that runs over a break keeps
 	// it inside). The layout view keeps the lines as printed.
-	const plain = (p, i) => textHtml(p, i === undefined ? [] : marksOnPage(text.marks, text.pages, i), 'paras');
+	const reading = text.marks?.filter((m) => !m.layout);
+	const printed = text.marks?.filter((m) => m.layout);
+	const plain = (p, i) => textHtml(p, i === undefined ? [] : marksOnPage(reading, text.pages, i), 'paras');
 	// An image-only page of a PDF with text of its own: its machine
 	// transcription, labelled, where one was made.
 	const scannedPage = (p, i) => {
@@ -651,7 +676,12 @@ async function pdfPage(env, hash, url, headOf, wanted) {
 			if (md === undefined) return `<p class="quiet">No formatted view of this page; its text:</p>${plain(p)}`;
 			return `<p class="machine-label">Machine-formatted; check against the PDF.</p><div class="formatted">${markdown(md)}</div>`;
 		}
-		return plain(p, i);
+		// Reading order splits some tables into columns. Show the printed
+		// rows too when an evidence link points into that extraction.
+		const rows = hasLayout ? marksOnPage(printed, text.layout, i) : [];
+		if (!rows.length) return plain(p, i);
+		const table = textHtml(text.layout[i], rows, 'lines');
+		return (marksOnPage(reading, text.pages, i).length ? plain(p, i) : '') + table;
 	};
 	const openPdf = `<p class="pdf-note"><a href="${pdf}">Open the PDF</a></p>`;
 	const pages = text.pages.map((p, i) => `<section class="pdf-page" id="page-${i + 1}">${pageLink(i)}${body(p, i)}</section>`).join('');
@@ -661,7 +691,8 @@ async function pdfPage(env, hash, url, headOf, wanted) {
 async function raw(env, hash, capture) {
 	const object = await env.EVIDENCE.get(`sha256/${hash}`);
 	if (!object) return new Response('Not found', { status: 404 });
-	const type = capture?.type ?? object.httpMetadata?.contentType ?? 'application/octet-stream';
+	// Markdown as plain text, which every browser shows rather than downloads.
+	const type = (capture?.type ?? object.httpMetadata?.contentType ?? 'application/octet-stream').replace(/^text\/markdown/, 'text/plain');
 	return new Response(object.body, {
 		headers: {
 			'content-type': type,
@@ -740,7 +771,7 @@ export default {
 			const record = data.urls[target];
 			response = record
 				? page(target, `<div class="list url"><h1>${original(target)}</h1><p class="quiet">${record.captures.length} capture${record.captures.length > 1 ? 's' : ''}, oldest first${offline(target) ? `; the original is no longer online (checked ${escape(offlineList.checked)})` : ''}</p><ul>${record.captures
-						.map((c) => `<li><a href="/sha256/${c.sha256}">${escape(c.at.replace('T', ' ').slice(0, 16))} UTC</a><span class="mono quiet">${c.sha256.slice(0, 12)}</span>${c.via ? ' <span class="quiet">· through the Internet Archive</span>' : ''}${c.bad ? ` <span class="bad-capture">· ${escape(badNote(c))}; see other captures</span>` : ''}</li>`)
+						.map((c) => `<li><a href="/sha256/${c.sha256}">${escape(c.at.replace('T', ' ').slice(0, 16))} UTC</a><span class="mono quiet">${c.sha256.slice(0, 12)}</span> ${wayback(c) ? ' <span class="quiet">· through the Internet Archive</span>' : ''}${c.bad ? ` <span class="bad-capture">· ${escape(badNote(c))}; see other captures</span>` : ''}</li>`)
 						.join('')}</ul></div>`)
 				: notArchived(data, target);
 		} else if (/^\/\d{8}\//.test(url.pathname)) {

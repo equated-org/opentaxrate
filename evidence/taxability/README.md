@@ -17,6 +17,9 @@ mkdir -p artifacts/taxability
 test -d "$package" && test ! -e artifacts/taxability/rules && cp -R "$package" artifacts/taxability/rules
 pnpm migrate
 pnpm ingest --kind boundaries --year 2026
+pnpm ingest --kind boundaries --geojson artifacts/taxability/rules/il-mpea-2026-12-17.geojson
+pnpm ingest --kind boundaries --geojson artifacts/taxability/rules/mn-districts-2026-12-17.geojson
+pnpm ingest --kind boundaries --geojson artifacts/taxability/rules/al-county-lodging-2026.geojson
 pnpm ingest --kind taxability
 pnpm taxability:geo
 pnpm bench taxability
@@ -38,10 +41,37 @@ For example, an illustrative citywide mapping in `areas.json` would be
 [{"state":"IL","area":"chicago","kind":"place","ids":["census:place:1714000"],"taxes":["IL:additional:example"]}]
 ```
 
+Its own dated rates go in `taxes.json`, with the page stating each, and
+its rules say `taxable` where it applies
+([separate-tax rates](../../docs/maintenance/taxability.md#separate-tax-rates)):
+
+```json
+[{"tax":"IL:additional:example","rates":[{"rate":0.005,"from":"2026-01-01","source":{"url":"https://example.gov/notice"}}]}]
+```
+
 Census references use `census:<kind>:<full GEOID>`. Plain identifiers
 select existing rate shapes by state and kind. The Chicago mapping uses two
-Illinois outlines for the Cook and DuPage pieces. A match makes the levy
-a candidate. It cannot establish eligibility for a smaller MPEA area.
+Illinois outlines for the Cook and DuPage pieces for restaurant and soft
+drink taxes. The separate `IL:additional:mpea` key uses the three polygons
+from the [IDOR layer](https://aglomaps.revenue.illinois.gov/arcgis/rest/services/MPEA/MapServer/0).
+The December 17 capture covers November 3 through December 31, 2026 in
+this package. These are review limits. The service labels mention Q1 and
+Q2 and do not establish legal effective dates. Compare the current
+[IDOR descriptions](https://tax.illinois.gov/research/taxinformation/sales/mpea.html)
+and seller checks before extending coverage. Keep previous editions.
+
+The Minnesota file includes the existing Minneapolis downtown district,
+two exclusions and Giants Ridge clipped to Biwabik. See the saved inputs
+and manifest in `districts/mn-2026-12-17/` under the policy directory.
+The mapped dates run from each rule’s first reviewed November date through
+December 2026. Recheck the map before extending them. The optional
+`uncertaintyMetres` allowance is 60 m for the generalized downtown perimeter
+and 20 m for each exclusion and Giants Ridge. These are conservative
+implementation choices. Add the geocoder margin before testing each edge.
+
+The Alabama county lodging file intersects the archived 2026 Census county and municipal outlines where the Department of Revenue defines a county lodging rate by a municipality’s corporate limits. The inputs, digests and derivation are recorded in `districts/al-county-lodging-2026/manifest.json`. The Baldwin County district has known municipal inclusions and a further inclusion whose boundary remains unresolved. Locations outside the known inclusions can therefore require more geographic research.
+
+The Elmore County lodging file uses eight county and municipal intersections from the same dated Census inputs. The manifest in `districts/al-elmore-lodging-2026/` records the inputs and digests. The published municipal police jurisdiction and cooperative district boundaries still require evidence. Their possible inclusion and exclusion links preserve the unresolved areas.
 
 For a custom district keep the dated GeoJSON inside the policy package and run
 `pnpm ingest --kind boundaries --geojson artifacts/taxability/rules/district.geojson`.
@@ -76,9 +106,9 @@ expands each tax and region combination into a link. Each dated product
 record from `us-IN.json` retains its conditions and citations in JSONB.
 The linked records share a mapping version. Neither rule contains coordinates.
 
-The seller point must be inside each applicable outline. Each levy applies
+The seller point must be inside each applicable outline. Each separate tax applies
 once. Only a confirmed seller location settles these on-site amounts.
-A location inside a link marked `"excluded": true` is outside that levy.
+A location inside a link marked `"excluded": true` is outside that tax.
 Fairfax County uses this for Clifton, Herndon and Vienna.
 
 Run `pnpm taxability:audit` against the imported database to compare every

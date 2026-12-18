@@ -45,12 +45,11 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { copiesByUrl, holding, manifestEntries, sourceHashes, sourcesRoot } from "../../src/ingest/archive.js";
 import { buildCatalog, catalogKey, requestBody, sidecarBody } from "../../src/evidence.js";
-import { markedText, pinnedCopy, quoteId, updateEvidenceTexts } from "../../src/evidence-text.js";
+import { markedText, pinCitation, quoteId, updateEvidenceTexts } from "../../src/evidence-text.js";
 import { EVIDENCE, pageText, quoteOnPage } from "../../src/taxability/fetch.js";
-import { RULES_DIR, readRuleFiles } from "../../src/taxability/rules/index.js";
+import { RULES_DIR, evidenceRows, readRuleFiles } from "../../src/taxability/rules/index.js";
 import { pageOf, pdfText, textDir } from "../../src/pdf-text.js";
 
-const repo = path.resolve(import.meta.dirname, "../..");
 const root = sourcesRoot();
 // The benchmark cases sit beside the sources, under the same artifacts
 // folder (OPENTAXRATE_DOWNLOAD_DIR, else artifacts/).
@@ -91,20 +90,13 @@ const isScan = (sha256: string) => {
   }
 };
 const texts = new Map<string, string | null>();
-// Each copy's text as the quote checks and citation links read it
-// (pageText), for picking the copy a citation is pinned to.
-const plainTexts = new Map<string, string | null>();
-const plainTextOf = (file: string) => {
-  if (!plainTexts.has(file)) plainTexts.set(file, pageText(new Uint8Array(readFileSync(path.join(root, file)))));
-  return plainTexts.get(file)!;
-};
 // A PDF's text as both pdftotext readings: reading order, and its -layout
 // pages (a two-column page interleaves in the first, not the second).
 // Both are the PDF's own text layer; a quote found in either is on the page.
 const textOf = (file: string) => {
   if (!texts.has(file)) {
     const bytes = readFileSync(path.join(root, file));
-    let text = plainTextOf(file);
+    let text = pageText(bytes);
     if (text !== null && bytes.subarray(0, 1024).toString("latin1").includes("%PDF-")) {
       const layout = pdfText(createHash("sha256").update(bytes).digest("hex"), path.join(root, file))?.layout;
       if (layout?.length) text = `${text}\n${layout.join("\n")}`;
@@ -115,7 +107,19 @@ const textOf = (file: string) => {
 };
 
 // 1, 2, 5: the rules' citations.
-const { rules } = readRuleFiles();
+const policy = readRuleFiles();
+// Table rows are often cited by hundreds of rules. Check each distinct
+// URL and quote once, keeping a reference to the first use for diagnostics.
+const distinct = new Set<string>();
+const rules = evidenceRows(policy).map(r => ({
+  ...r,
+  citations: r.citations.filter(c => {
+    const key = JSON.stringify([c.url, c.quote]);
+    if (distinct.has(key)) return false;
+    distinct.add(key);
+    return true;
+  }),
+})).filter(r => r.citations.length);
 const hasCopy = check("1. every taxability citation has an archived copy");
 const quoted = check("2. every citation's quote is on one of its copies");
 const notOnlyBad = check("5. no cited page's only copies are known-bad captures");
@@ -221,7 +225,7 @@ for (const e of manifest) {
   keyed.checked++;
   if (body.kind === "cut") keyed.failures.push(`${e.url} (${e.file}): body cut short and ${body.why}`);
   else if (e.body.length < 2000) keyed.failures.push(`${e.url} (${e.file}): bodySha256 isn't its body's`);
-  else if (body.from === "line") {
+  else if (body.kind === "whole" && body.from === "line") {
     // A line with its own hash: a url.txt beside it must be the same body.
     const full = sidecarBody(e, root);
     if (full === undefined) keyed.failures.push(`${e.url} (${e.file}): url.txt names another request`);
@@ -251,7 +255,7 @@ for (const r of rules)
     const pdfCopies = (copies.get(c.url) ?? []).filter((k) => pdfTextOf.has(k.sha256));
     if (!pdfCopies.length) continue;
     onPage.checked++;
-    if (!pdfCopies.some((k) => pageOf(pdfTextOf.get(k.sha256)?.pages ?? [], c.quote!, quoteOnPage) > 0) && !(readOffScans.has(`${c.url}\n${c.quote}`) && pdfCopies.some((k) => pdfTextOf.get(k.sha256)?.scanned)))
+    if (!pdfCopies.some((k) => { const doc = pdfTextOf.get(k.sha256); return doc && [doc.pages, doc.layout].some(pages => pageOf(pages, c.quote!, quoteOnPage) > 0); }) && !(readOffScans.has(`${c.url}\n${c.quote}`) && pdfCopies.some((k) => pdfTextOf.get(k.sha256)?.scanned)))
       onPage.failures.push(`${r.file} ${r.tax} ${r.code} ${r.from}: "${c.quote.slice(0, 50)}" on ${c.url}`);
   }
 
@@ -273,7 +277,7 @@ const publicCitations = publicCheck || process.argv.includes("--public-citations
 const anchors = new Map<string, Set<string>>();
 const marked = check("14. every citation's quote has a mark on its pinned copy (the copy its link opens), and the marked text has the quote");
 {
-  const { catalog, files } = await buildCatalog();
+  const { catalog, files } = await buildCatalog(policy);
   const { texts: records } = updateEvidenceTexts(catalog, files);
   for (const r of rules)
     for (const c of r.citations) {
@@ -281,10 +285,10 @@ const marked = check("14. every citation's quote has a mark on its pinned copy (
       if (!c.quote || !held.length) continue;
       marked.checked++;
       const where = `${r.file} ${r.tax} ${r.code} ${r.from}: "${c.quote.slice(0, 50)}" on ${c.url}`;
-      const copy = pinnedCopy(held, c.quote, plainTextOf);
-      if (!copy) {
+      const copy = pinCitation(c, catalog, records);
+      if (!copy.sha256) {
         // Check 2 or 11 says why when no copy has it at all.
-        const why = held.some((k) => { const t = textOf(k.file); return t !== null && quoteOnPage(t, c.quote!); }) ? "only in a PDF's layout view" : readOffScans.has(`${c.url}\n${c.quote}`) ? "read off a scan" : "on no copy";
+        const why = held.some((k) => { const t = textOf(k.file); return t !== null && quoteOnPage(t, c.quote!); }) ? "no usable text mark" : readOffScans.has(`${c.url}\n${c.quote}`) ? "read off a scan" : "on no copy";
         marked.failures.push(`${where}: no copy to pin (${why})`);
         continue;
       }
@@ -297,7 +301,7 @@ const marked = check("14. every citation's quote has a mark on its pinned copy (
       const mark = record?.marks?.find((m) => m.id === quoteId(c.quote!));
       if (!record) marked.failures.push(`${where}: its copy ${copy.sha256.slice(0, 12)} has no text view`);
       else if (!mark) marked.failures.push(`${where}: no mark on its copy ${copy.sha256.slice(0, 12)}`);
-      else if (mark.quote !== c.quote || !quoteOnPage(markedText(record.pages, mark), c.quote)) marked.failures.push(`${where}: the marked text on ${copy.sha256.slice(0, 12)} isn't the quote`);
+      else if (mark.quote !== c.quote || !quoteOnPage(markedText(mark.layout ? record.layout : record.pages, mark), c.quote)) marked.failures.push(`${where}: the marked text on ${copy.sha256.slice(0, 12)} isn't the quote`);
     }
 }
 

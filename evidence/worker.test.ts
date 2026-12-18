@@ -140,6 +140,19 @@ describe("the evidence Worker's marks", () => {
     expect(html).toContain(`href="/sha256/${pdf}#:~:text=`);
   });
 
+  it("shows the highlight from the printed table even when the page also has reading-order marks", async () => {
+    const row = { id: "q-printed", quote: "Title", layout: true, page: 1, start: 0, end: 5 };
+    pdfMarks.push(row);
+    try {
+      const html = await go(`/sha256/${pdf}?view=text`);
+      expect(html).toContain('<mark class="q" id="q-printed">Title</mark>');
+      expect(html).toContain('id="q-heated"');
+      expect(html.match(/id="q-printed"/g)).toHaveLength(1);
+    } finally {
+      pdfMarks.pop();
+    }
+  });
+
   it("draws the header's quotes with CSS, so no text search finds them there", async () => {
     const html = await go(`/sha256/${web}?view=text`);
     expect(html).toContain(`aria-label="“${quotes.statute}”"><span data-q="“${quotes.statute}”"></span>`);
@@ -175,5 +188,73 @@ describe("the evidence Worker's marks", () => {
       expect(two).toContain(`/sha256/${partly}/raw#page=2`);
       expect(html.slice(html.indexOf('id="page-1"'), html.indexOf('id="page-2"'))).not.toContain("machine-transcribed");
     }
+  });
+});
+
+describe("the evidence Worker and browser transcriptions", () => {
+  const read = "e".repeat(64), fetched = "f".repeat(64), both = "d".repeat(64);
+  const url = "https://library.example/codes/code_of_ordinances?nodeId=CH3.24";
+  const quote = "There is imposed a fifteen (15) percent tax on any fees for parking.";
+  const account = `Read in the Aside browser on 2026-12-18 from ${url}\n\n### § 3.24.010: Tax imposed.\n\n> ${quote}\n>\n> B. <b>Residents</b> are exempt.\n\n**Effective date:** not stated.`;
+  const catalog = {
+    generatedAt: "2026-12-18T00:00:00Z",
+    urls: {
+      [url]: {
+        captures: [{ at: "2026-12-18T06:37:23.034Z", sha256: read, bytes: account.length, type: "text/markdown; charset=utf-8", via: "browser" }],
+        citedBy: [{ rule: "NJ parking from 2008-01-01", tax: "NJ", code: "parking", from: "2008-01-01", quote }],
+      },
+      "https://law.example.gov/TAX/1211": {
+        captures: [{ at: "2025-10-10T00:13:29Z", sha256: both, bytes: account.length, type: "text/markdown; charset=utf-8", via: "browser", wayback: "https://web.archive.org/web/20251010001329/https://law.example.gov/TAX/1211" }],
+        citedBy: [],
+      },
+      "https://law.example.gov/TAX/1210.json": {
+        captures: [{ at: "2025-10-10T00:13:29Z", sha256: fetched, bytes: 10, type: "application/json", via: "https://web.archive.org/web/20251010001329id_/https://law.example.gov/TAX/1210" }],
+        citedBy: [],
+      },
+    },
+  };
+  const env = {
+    EVIDENCE: {
+      get: async (key: string) => {
+        if (key === "catalog.json") return object(JSON.stringify(catalog));
+        if (key === `text/${read}.json`) return object(JSON.stringify({ sha256: read, kind: "text", pages: [account], layout: [], scanned: false, extractedWith: "x", marks: [{ id: "q-parking", quote, page: 1, start: account.indexOf(quote), end: account.indexOf(quote) + quote.length }] }));
+        if (key === `sha256/${read}` || key === `sha256/${both}`) return object(account);
+        if (key.startsWith("sha256/")) return object("{}");
+        return null;
+      },
+    },
+  };
+  async function go(path: string) {
+    vi.stubGlobal("caches", { default: { match: async () => null, put: async () => {} } });
+    const worker = (await import("./worker.js")).default as { fetch: (r: Request, e: unknown, c: unknown) => Promise<Response> };
+    return worker.fetch(new Request(`https://evidence.test${path}`), env, { waitUntil() {} });
+  }
+
+  it("shows a browser-read copy like any other, linked to the original, with its Markdown", async () => {
+    const html = await (await go(`/sha256/${read}`)).text();
+    expect(html).toContain(`href="${url}"`);
+    expect(html).toContain("<dt>Captured</dt><dd>2026-12-18 06:37 UTC</dd>");
+    expect(html).not.toContain("Internet Archive");
+    expect(html).toContain(`<a href="/sha256/${read}/raw">raw bytes</a>`);
+    // Markdown, escaped: a heading, a block quote, bold; the transcript's HTML stays text.
+    expect(html).toContain("<h5>§ 3.24.010: Tax imposed.</h5>");
+    expect(html).toContain(`<blockquote><p>${quote}</p>\n<p>B. &lt;b&gt;Residents&lt;/b&gt; are exempt.</p></blockquote>`);
+    expect(html).toContain("<strong>Effective date:</strong>");
+    // The cited quote links to its mark in the text view, which marks it.
+    expect(html).toContain(`href="/sha256/${read}?view=text#q-parking"`);
+    expect(await (await go(`/sha256/${read}?view=text`)).text()).toContain(`<mark class="q" id="q-parking">${quote}</mark>`);
+  });
+
+  it("serves the copy as plain text, apart from an Internet Archive copy", async () => {
+    const raw = await go(`/sha256/${read}/raw`);
+    expect(raw.headers.get("content-type")).toBe("text/plain; charset=utf-8");
+    const ia = await (await go(`/sha256/${fetched}`)).text();
+    expect(ia).toContain('via the <a href="https://web.archive.org/web/20251010001329id_/https://law.example.gov/TAX/1210" rel="noopener">Internet Archive</a>');
+  });
+
+  it("shows a browser read of an Internet Archive capture as both: Markdown, through the Archive", async () => {
+    const html = await (await go(`/sha256/${both}`)).text();
+    expect(html).toContain("<h5>§ 3.24.010: Tax imposed.</h5>");
+    expect(html).toContain('via the <a href="https://web.archive.org/web/20251010001329/https://law.example.gov/TAX/1211" rel="noopener">Internet Archive</a>');
   });
 });

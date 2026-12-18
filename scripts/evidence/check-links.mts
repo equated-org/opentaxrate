@@ -5,7 +5,7 @@
 // Collects links from the built site (client/build: run `pnpm --dir client
 // build` first), docs/**/*.{html,md}, README.md, the citations in
 // artifacts/taxability/rules/{us,ca}-*.json (and, with --db, the `archived` links
-// the API returns, from product_tax_rules.citations), and the evidence
+// the API returns, from tax_rules.citations), and the evidence
 // archive's index and capture pages. Internal links are resolved on disk;
 // the rest are fetched: HEAD, then GET when HEAD fails, with a browser
 // User-Agent and redirects followed, one request a second to a host.
@@ -253,7 +253,7 @@ for (const f of readdirSync(rulesDir).filter((f) => /^(us|ca)-.*\.json$/.test(f)
 // The API's citations (archived links included), from a release database.
 const pinnedHashes = new Set<string>();
 if (DB) {
-  const rows = execFileSync("psql", [DB, "-Atc", "select c::text from product_tax_rules, jsonb_array_elements(citations) c"], { encoding: "utf8", maxBuffer: 1 << 28 }).trim().split("\n");
+  const rows = execFileSync("psql", [DB, "-Atc", "select c::text from tax_rules, jsonb_array_elements(citations) c"], { encoding: "utf8", maxBuffer: 1 << 28 }).trim().split("\n");
   const today = new Date().toISOString().slice(0, 10).replaceAll("-", "");
   for (const row of rows.filter(Boolean)) {
     const c = JSON.parse(row) as { url: string; archived?: string };

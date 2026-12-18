@@ -11,4 +11,6 @@ For private backups and restores, use the [directory map and commands](../../doc
 
 For an evidence-only task, keep the scope to the archive. Run `pnpm exec tsx scripts/evidence/check-evidence.mts` for local integrity. When publication is authorized, use `pnpm exec tsx src/cli.ts evidence` with the configured archive credentials. This synchronizes the whole archive. Fortnightly publication already does this during backup.
 
+Include dated separate rates in `taxes.json` alongside product rules. Verify the loaded archive links and hashes with `pnpm taxability:audit` against the run database. If a quote fails, check the captured edition, table layout and exact row before editing the citation. Preserve the original capture.
+
 After every upload, follow [Verify public citations](../../docs/maintenance/cron.md#verify-public-citations). For a read-only audit run the same public check without uploading. Report missing copies separately from missing highlights.
