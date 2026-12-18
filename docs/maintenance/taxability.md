@@ -1,6 +1,6 @@
 # Taxability rule maintenance
 
-[← Maintenance](cron.md) · Rules: `artifacts/taxability/rules/` · Watch list: `artifacts/taxability/rules/watch.json` · [Data maintenance](../data.md#taxability/rules)
+[← Maintenance](cron.md) · Rules: `artifacts/taxability/rules/` · Watch list: `artifacts/taxability/rules/watch.json` · [Data maintenance](../data.md#taxability-rules)
 
 This is the taxability part of the 14-day maintenance run ([cron.md](cron.md),
 step 1b). It keeps the rules behind the API's `code=` current: it downloads
@@ -9,14 +9,14 @@ changed, looks for new guidance, and updates the rules. Run the checks below bef
 Keep edited rules and watch lists in the private policy backup. If a
 gate fails, retain the draft separately and restore the accepted package.
 
-On each run, review the [local levy register](sources.md#local-levy-register).
+On each run, review the [local tax register](sources.md#local-tax-register).
 Check all changed pages, missing quotes, blocked downloads and replacement
 editions. Record a blocked fetch as unresolved. Archive a readable copy
 from the agency before applying a change. Recheck county and city overlap,
 town exclusions and known sunset dates. Refresh the public catalog with
 `pnpm taxability:index` after a verified change.
 
-Read first: `CLAUDE.md`, [data maintenance](../data.md#taxability/rules),
+Read first: `CLAUDE.md`, [data maintenance](../data.md#taxability-rules),
 `src/taxability/codes.ts` (what each code covers), `artifacts/taxability/rules/*.json`
 (the rules) and `artifacts/taxability/rules/watch.json` (the pages watched for news).
 
@@ -54,6 +54,10 @@ It verifies the product references and reproduces the marks in
 `src/taxability/matrix-2026.ts`. Reference 32000 is state-specific free text.
 Eight related categories already have codes whose definitions may differ.
 The other references have their own entries in `matrix-products.ts`.
+Each form's `from` is the later of its Published Date and Effective Date,
+which the script checks against the archived form. A rule read only from a
+state's matrix starts on that day, and `matrix.ts` offers the form's marks as
+evidence from that day to the end of its year.
 When updating the snapshot, retain historical evidence and review the
 applicable dates in `matrix.ts`. Add cited examples under `artifacts/taxability/research/examples-2026-12`
 and score them with `pnpm bench taxability --files --cases artifacts/taxability/research/examples-2026-12`.
@@ -74,6 +78,124 @@ buyer, delivery method, and whether maintenance includes support, updates or
 both. Some forms report percentages instead of checkboxes. Preserve those
 fields verbatim and cite an independent rule before settling the amount.
 
+A public lookup can publish a dated product decision separately for each
+jurisdiction. Save the actual response and request body with
+`taxability file-answer URL PATH --method POST --body-file BODY`.
+For each rule, check the category against the public product code, identify
+the jurisdiction and the published effective date, and quote its exact
+response record. The catalog keeps each request's captures separate and pins
+a citation to the response containing its quote. The verifier and evidence
+text view read gzip-compressed archives and preserve JSON records as text,
+including any HTML embedded in the response. Review
+mixed decisions and qualifying explanatory text against the local rules.
+For the next review, submit the current dated query again; the ordinary
+page-fetch check uses GET and cannot repeat a dated POST lookup.
+
+## Separate-tax rates
+
+A separate tax's rate is data, not a rule: `artifacts/taxability/rules/taxes.json`
+lists each tax's dated rates, with the page that states each, and the
+shared rule keys it follows. Ingest loads them as `tax_rates` rows of type
+and class `additional` and the tax's `tax_definitions` row. A tax with a
+rule but no rate on a date is not researched there, never 0 and never the
+general rate. Two rates in force on one day, a rate for a tax `areas.json`
+doesn't map, or a shared key that is itself a tax or another state's stop
+the ingest.
+
+Use the publisher’s URL for the specific capture and copy the relevant
+row into `source.quote`. For XLSX files use the archive’s comma-separated
+cells, including empty cells. For a PDF table use the complete printed row
+if reading order separates columns. Keep headings and reviewer notes outside
+the quote. For a browser transcript, keep any fragment distinguishing its
+capture. Ingest generates the archive link from the matching bytes.
+
+Many taxes with one treatment share one rule key. For instance, if 500
+California cities each charge a transient occupancy tax that applies to the
+same lodging codes, write the rules once under `CA:additional:lodging`
+(which is not itself mapped) and list it as each city's shared key:
+
+```json
+[
+  { "tax": "CA:additional:01:66000:lodging", "shared": ["CA:additional:lodging"],
+    "rates": [
+      { "rate": 0.105, "from": "2010-01-01", "to": "2024-12-31",
+        "source": { "url": "https://example.gov/city-a/tot", "quote": "The tax is 10.5% of the rent." } },
+      { "rate": 0.11, "from": "2025-01-01", "source": { "url": "https://example.gov/city-a/tot-2025" } }
+    ] },
+  { "tax": "CA:additional:01:44000:lodging", "shared": ["CA:additional:lodging"],
+    "rates": [{ "rate": 0.14, "from": "2008-01-01", "source": { "url": "https://example.gov/city-b/tot" } }] }
+]
+```
+
+Each of the 500 entries names its own tax, mapped in `areas.json`, and its
+own dated rates; the product rules exist once. A tax charged as a fixed amount, not a rate
+(Georgia's $5 a room-night hotel fee), has rows of `amount` (dollars) and
+`per` (`night`, `day`, `rental` or `item`) in place of `rate`, one or the
+other on a day, never both: where its rule makes it taxable the answer
+lists the amount in `amounts`, beside the rate and never in it. An amount
+that holds only in some case no sale fact settles (a fee by property size)
+isn't loaded: the tax stays mapped with no amount. A city whose treatment
+differs for some codes writes its own rule for those codes under its own
+key: a tax's own rule comes first, then its shared keys in order, for each
+code, among the rules in force on the sale's day (an own rule that has
+ended leaves the shared one; before the own key's earliest verified day
+the tax is not researched). A tax reached through several keys is charged
+once. A narrower code the tax's broader rule would reach but the source
+exempts (Chicago's residential parking under its parking tax) gets its own
+`exempt` rule on that code: the narrower rule wins for it, and the broader
+code becomes conditional on the kind. A prose exception on the broader
+rule doesn't do that. A package that maps separate taxes in `areas.json`
+must have `taxes.json` (an empty list at least), and ingest refuses a
+package that drops every rate of a tax still mapped. The keys, figures and
+addresses above illustrate the shape only.
+
+`npx tsx scripts/taxability/convert-separate-rates.mts [RULES_DIR] [--check]` moves a
+fixed rate written on separate-tax rules into `taxes.json` and makes those
+rules `taxable`. It leaves alone a tax whose rate differs by product on
+one day, rules with a base or a rate class, and every other rule, byte for
+byte; running it again changes nothing. Its source quote is the first
+citation with a percent sign, which can be a statute's limit rather than
+the place's rate: check that each `source.quote` states that rate for that
+place.
+
+`npx tsx scripts/taxability/load-separate-taxes.mts FINDINGS.json [RULES_DIR] [--dry]`
+loads reviewed separate taxes from a findings file (the research shape,
+`{state, taxes, rules?}`). Each row of `taxes` is one tax at one place:
+`place`, `geoid` (`place:4801000`, `county:48027`, `cousub:…`), `tag`,
+`rate`, `from`, `to`, `url`, `quote`, and optionally `key` (reuse an
+existing tax), `shared` (its shared rule keys) and `hold` (skipped). Rows
+naming one key are one tax: its dated rates and its areas. A row with
+`rate: null` maps a tax known to reach the place with no researched rate
+(a county levy whose reach inside cities its source doesn't state, a list
+row printed 0 or blank): the place stays not researched, and its `note`
+(written to the taxes.json entry, which the service doesn't load) says why.
+A row with `excluded: true` names a place inside the tax's area that the
+tax doesn't reach (a city inside a county whose tax is on its
+unincorporated area); the loader writes the exclusions as one
+`excluded` row of areas.json per tax and kind. `rules` are
+written as given, each replacing the row of its tax, code and `from` (the
+shared keys' rules, a general rule whose open condition the new rates
+settle). A row may give `amount` and `per` in place of `rate`. A tax's
+areas and exclusions are the file's: an exclusion the file no longer lists
+is removed (and printed). Everything else merges with what taxes.json has: a
+new rate replaces the row with the same `from`, earlier and later rows
+stay, an open-ended row ends the day before a later one starts, rows that
+would still overlap stop the load, and shared keys or a note the file
+leaves out stay. The merge is `src/taxability/separate-load.ts`. The loader
+keeps taxes.json and areas.json in step, touches only what the file names,
+checks the result with the rule reader on a copy before writing, and
+changes nothing when run again.
+
+The same loader reads the rates review's fixed amounts
+(`flat-amounts.json`, a list of `{tax, place, geoid, amount, per, from,
+to?, when?, applies_to, source{url, quote}, note?}`): `tax` is a key or a
+name (one tax where every place has the same amounts, else one per place),
+a row with `when` (the amount holds only in that case) or a whole-state
+`geoid` is held, and each code in `applies_to` that none of the tax's keys
+has a rule for gets a `taxable` rule under the tax's own key, citing the
+row's source. Review files live
+in `artifacts/taxability/research/<round>/rates/`.
+
 ## One jurisdiction's own rules
 
 How a part picks its rule (the keys, most specific first) and how a class
@@ -84,12 +206,15 @@ Here, what to do:
 - **A separate tax on a product** uses
   `XX:additional:<tag>` or a legacy `XX:additional:<part code>:<tag>`. For example,
   `IL:additional:x:0160001:restaurant` identifies Chicago's restaurant
-  tax. Use a stable tag and a dated row for each exact product. A fixed
-  `special_rate` gives the increment alone. A conditional rule lists
-  increments as `special_rate` and non-applicable cases as `exempt`.
-  Use separate tags for taxes that can stack. Map the tax in
-  [areas.json](../../evidence/taxability/README.md) to the reviewed outlines.
-  A levy may span multiple rate parts. If a smaller area qualifies, encode
+  tax. Use a stable tag and a dated row for each exact product. Map the
+  tax in [areas.json](../../evidence/taxability/README.md) to the reviewed
+  outlines: every mapped tax is a separate tax. Its rule says `taxable`
+  where the tax applies at its own rate, which comes from `taxes.json`
+  (below), and `exempt` where it doesn't. A rule may still state a rate
+  (`special_rate`, or a case's own rate) where the tax charges a product a
+  rate apart from its own. Never a rate class: a separate tax is not a
+  rate part. Use separate tags for taxes that can stack. A tax may span
+  multiple rate parts. If a smaller area qualifies, encode
   that condition explicitly until a verified polygon is available.
   Never infer membership from the postal city. Before the earliest
   verified date, or on a broader product with only a narrower rule,
@@ -98,6 +223,8 @@ Here, what to do:
 - **One city's or county's own rule**: key it `"XX:local:<part code>"`,
   the part's `code` in a rate answer (`pnpm rate CO "200 E Colfax Ave"
   Denver 80203` shows Denver's city part as `01:ttr17`), never its name.
+  Keep composite identifiers exactly as returned, including the adapter's
+  `@` and `>` separators or internal spaces in combined identifiers.
   Say in the summary which place it is, and in the notes that the other
   parts keep the broader rules; ingest warns on a part code the
   database's rates don't have. Date it from the day the source verifies:
@@ -176,20 +303,47 @@ population):
   class (214) differs from it (Benson, Colorado City, Casa Grande, St.
   Johns): the monthly CSV gives no county rental rows, so a rental class
   would leave every county part unresearched (the PDF's Table 1 has them).
+  In the Maricopa county regions with the stadium car rental surcharge
+  (A.R.S. 5-839), a rental of less than a year at $76.93 or more carries
+  the 3.25%; a cheaper one, a temporary replacement car (a flat $2.50) and
+  peer-to-peer car sharing (not read) stay open. Cold food a restaurant
+  sells to go is settled by the state rule's facts (eating facilities, a
+  drink in a cup) for the local parts too, at their restaurants and bars
+  rates; a seller with no eating facilities stays open for the local
+  parts, because county parts have no food-for-home-consumption rate in
+  ADOR's table (their exemption isn't a row).
 - **Alabama**: Elmore County's rate inside its cities has no food rate (its
   GROC codes don't follow its county rule), so groceries there are not
-  researched.
+  researched; likewise vending food. A part with a general rate but no
+  AMUSE row (Marion County, Prattville, Cullman) leaves parking at a place
+  of amusement open. Car rentals stay open where a locality has a rental
+  tax but no AUTO row, charges the TRANV passenger-vehicle rental tax
+  (Mobile, Montgomery, Pike Road, Jefferson County), or files its rental
+  tax under a county code the county rules don't place (Calhoun, Chambers,
+  Russell). Local lodgings taxes are not loaded: county lodgings codes
+  split counties by city limits and districts (Baldwin County's lodgings
+  district) that the sales tax county rules don't describe, and RMFEE is a
+  fee per room night, not a rate.
 - **Illinois**: a business district's address has no grocery rate in
   IDOR's files (they list locations), so groceries there are not
   researched. In the Metro East district, a rule whose case is "the
   location's grocery rate" (cold deli food, premade sandwiches) lists no
   outcomes, as that rate is itself two cases. Chicago now has conditional
-  restaurant and MPEA rules for dine-in, cold restaurant takeout and soft
-  drinks. Soft drinks also have a packaging condition. Check the seller's
-  location for MPEA. Other prepared food codes still need review.
+  restaurant and MPEA rules for dine-in, cold restaurant takeout, hot
+  prepared food, soft drinks and on-premises alcohol. Soft drinks also
+  have a packaging condition. Verify the [three seller districts](../../evidence/taxability/README.md)
+  separately from city membership. Check the receipts threshold and watercraft
+  rule against IDOR guidance at each refresh. No sale fact names the
+  watercraft, so the exempt off-site case settles only for a store.
 - **Minnesota** has separate dine-in and cold restaurant takeout rules
   for Detroit Lakes, Mankato, Marshall, North Mankato and Proctor.
-  Minneapolis has conditional downtown and live entertainment taxes.
+  Minneapolis downtown, citywide live entertainment and Giants Ridge
+  food rules cover dine-in, cold restaurant takeout, hot prepared food and
+  soft drinks. Seller type and live entertainment are general sale facts.
+  The published taxing-area map marks the Oak Grove and east-bank property
+  exclusions. A restaurant within the verified dated area is subject to the
+  downtown tax. Review the [Minnesota sources](sources.md)
+  before extending district dates. Liquor requires separate review.
   St. Cloud lacks a city part. Check DOR fact sheet 164S for remaining
   cities and products. Duluth's existing city rule handles the seller's
   annual threshold. Hot food and catering remain open there.
@@ -222,6 +376,16 @@ population):
   industry (a `seller` choice), for goods.general only. Minocqua has no
   rule yet (a town, with no rate part), nor do the other products a listed
   seller sells.
+- **Texas hotel taxes** are separate taxes: the 6% state hotel occupancy
+  tax (`TX:additional:state-hotel`, every county) and each city's hotel and
+  venue hotel tax (shared rule `TX:additional:lodging`) from the
+  Comptroller's Local Hotel Occupancy Tax Reporting 2025 dataset, dated
+  from the fiscal year's start (2024-09-01). Replace them with the next
+  year's report when it appears. County levies are mapped with no rate
+  (the report doesn't say whether they reach inside cities), as are cities
+  printed 0, blank or misspelled, Laredo's 0.3% venue row and Reno (two
+  places of that name). A stay of 30 days or more stays open: the permanent
+  resident rule is read only on an undated page.
 
 ## 1. Fetch
 
@@ -250,6 +414,23 @@ HOST:443 -servername HOST | openssl x509 -noout -ext authorityInfoAccess`),
 check it chains to a trusted root (`openssl verify`), and add it to
 `src/taxability/rules/intermediates.pem` with a line saying which site needs it.
 Never turn certificate checks off.
+
+A page whose site refuses every automated fetch (403, a challenge page) may
+be read in a browser instead, never through a third-party copy and never
+past a CAPTCHA. Save the browser's account verbatim as Markdown, first line
+`Read in the Aside browser on YYYY-MM-DD from <URL>`, with the sections that
+state the tax quoted word for word, and file it with `npx tsx src/cli.ts
+taxability file URL PATH --via browser`. The manifest line gets
+`"via": "browser"` and the copy is kept as `<name>.md` beside any fetched
+copy. The archive shows it as Markdown under a link to the original page (the
+file's first line says how it was read); its quotes are marked and
+linked as any page's, and citations name the original URL as usual. Copies
+filed before the flag (under the page's `.html` name) are typed and labelled
+by their first line anyway; `npx tsx src/cli.ts taxability mark-browser`
+adds the manifest mark to them without touching the files, and can be run
+again at any time. Fetch the page itself whenever the site allows it: a
+fetched copy stays the page's archived copy (what citations pin) even when
+a browser transcription is filed after it.
 
 A cited page that is gone for good (404, no DNS) keeps its archived copy as
 the evidence. Run the link check ([data maintenance](../data.md#links)) with
@@ -303,11 +484,22 @@ uses its treatment, rate or class and taxable share. Its listed exceptions
 remain exceptions. A `follows` rule points to its dated target. For a
 `conditional` rule, keep the full `when`, outcome and source quotations,
 and add a `resolve` object to **every** condition. Read every branch of the
-rule together, including exclusions. Use one method for the whole rule.
+rule together, including exclusions. Use one method for the whole rule,
+with one exception: a `facts` rule may end with cases of one other method
+(one `research`, `calculation` or `jurisdiction` blocker, or a `choice`
+among two or more), which stand for the rest of the sale when the facts
+sent fit none of the facts branches. Write the facts branches first.
+Arizona's stadium car rental surcharge (3.25% or $2.50, whichever is more)
+is a facts branch on `item.unitPrice` of $76.93 or more and a `research`
+case for the rest; Arkansas's drink rule settles spirits, and beer or wine
+where the seller kind settles it, and leaves the rest to a `choice` on the
+seller, rather than declining with nothing to ask. A `choice` rest lists
+every case, the facts branches' included, so that a caller whose facts
+are missing can still pick the whole alternative that fits.
 
 | Method | What belongs in the file | What to check |
 | --- | --- | --- |
-| `facts` | A nonempty `match` array of typed sale facts | Each object requires all its fields. Any object can satisfy that branch. Branches must be mutually exclusive. |
+| `facts` | A nonempty `match` array of typed sale facts | Each object requires all its fields. Any object can satisfy that branch. Branches with different answers must be mutually exclusive; branches with the same answer may overlap. |
 | `choice` | A shared `topic` and distinct `when` labels | A person who knows the sale can identify the entire applicable alternative. Retain all qualifiers. Never ask the caller to decide the law. |
 | `jurisdiction` | `reason` of `local_rule` or `rate_class` | Identify the missing local evidence or rate table entry. |
 | `calculation` | `reason` of `allocation` or `basket` | Document which amounts, shares or totals a calculation will require. |
@@ -325,6 +517,35 @@ For example, these predicates belong on the respective Connecticut
 
 Business use alone leaves the buyer question open. Mixed use matches
 neither branch. Never infer a negative answer from an omitted field.
+
+Facts are general: a field describes the sale, never a named city, state,
+tax or law (`src/taxability/facts.ts`). A threshold in one place's law is a
+number field and a range in that place's rule. A boolean or enum field
+matches by its value; an enum field also takes `{"in": [...]}` (any of two
+or more values) or `{"not": [...]}` (any value but these: "any other
+seller", which stays right when the field gains a value). A number field matches by a range object with `lt`,
+`lte`, `gt` or `gte`, or one lower and one upper bound:
+
+```json
+{ "kind": "facts", "match": [{ "consumption": "off_premises", "sellerPreparedFoodShare": { "gt": 50 } }] }
+```
+
+An authored fallback can test `{ "absent": true }` on an existing field.
+It applies only when the caller omits that field. A supplied value decides
+the applicable value-based cases. Use this to preserve an independently
+researched fallback while giving a supplied measurement precedence. The
+caller omits the field and the fact catalog remains unchanged.
+
+Two branches may share a number field only when no number is in both
+ranges. Where a law's test has no general fact, leave it out, say so in
+`notes`, and make sure no case that the test could change settles: a seller
+type that matches no case keeps the tax open.
+
+An exception on a settled rule may carry `resolve` with `kind` `facts`. When
+a caller's facts satisfy every field of one alternative, that tax takes the
+exception's treatment and rate. With a field missing or failing, the rule's
+usual treatment stands, and nothing is asked. Exceptions that facts decide
+must be mutually exclusive, and a `special_rate` one needs its rate.
 For a compound choice, repeat e.g. `{"kind":"choice","topic":"construction"}`
 on each alternative. The engine returns opaque question and option IDs.
 A selection asserts the whole description. Leave it unanswered if none
@@ -358,6 +579,52 @@ checks all compiled conditional segments. Report the counts by method and
 any change in blockers. Full classification includes unresolved cases.
 It measures representation coverage separately from rates answered and
 accuracy on agency examples.
+
+### Check local coverage
+
+Reconcile each publisher’s schedule with the active tax and product keys,
+including independently administered taxes, exceptions and effective dates.
+For each new or changed district, save publisher evidence for seller points
+on both sides of each component and exclusion. Include an uncertain edge,
+qualifying and nonqualifying sellers, missing facts and an exact total where
+supported. Run `pnpm taxability:geo` and inspect
+`artifacts/taxability/research/geography/district-coverage.json` for gaps.
+Refresh district files at the top level of the policy folder so the local
+maintenance ingest picks them up. Keep raw publisher responses in a subfolder.
+
+To find gaps by tax, run `pnpm exec tsx --env-file-if-exists=.env scripts/taxability/tax-gaps.mts [OUT.json] [--date YYYY-MM-DD]`.
+It checks the loaded database for missing rates, areas and rules, grouped by state and tax kind.
+
+For the public codes as a whole, `DATABASE_URL=… npx tsx
+scripts/taxability/check-code-coverage.mts [RULES_DIR] [--report]` says, for every public
+code and every covered place, what a plain request gets at the state level and
+for a generic local part, with the place's real parts and class rates:
+settled or conditional from a rule filed for the code, inherited from a
+broader code (including an `.other` residual) or a split sibling, or not
+researched. A broader product can count its kinds' research when every
+kind is covered. Separate taxes are counted apart, including explicit
+rates in conditional rules. The separate-tax report counts a mapped tax
+whose applicable rules all establish exemption under `noCharge`. Such
+an area needs no positive rate schedule. Each tax with a missing required
+rate is checked to refuse. The report also checks each inclusion and exclusion against the dated outlines used by the seller-area lookup. A tax with an unavailable mapped outline has incomplete geographic coverage for each applicable code, even if its rate and product treatment are known. It also lists the jurisdictions that may set their own base
+(self-collected, locally administered or unreached local parts) and the dev
+city cases on each pair. The publication gate requires coverage at every
+local part, code-specific research for each identified own-base jurisdiction,
+and researched applicable separate taxes. Unresolved research or jurisdiction
+conditions, missing archived citations, and "No special treatment found"
+entries without the three documented search sources leave coverage incomplete.
+When a statute determines a product's base for every local part, or a complete
+official opt-in register establishes all departures, record the product codes,
+verified dates, legal basis and quoted archived citations in
+`local-base-research.json`. A mandate limited to particular publisher part
+types can specify `partTypes`; only those parts receive credit. The coverage check verifies the quotes and credits
+each part only when its directly researched rule is complete and cites the
+attested evidence. The own-base report counts these pairs separately from
+research of individual ordinances. Revisit expiring register reviews before
+crediting a later period.
+It writes the gap lists, including local profiles and separate taxes, to
+`artifacts/taxability/research/coverage/`. Without `--report` it exits 1 while
+any public code has incomplete research or evidence.
 
 ## 4. Check, then apply or propose
 
@@ -402,16 +669,33 @@ place at once, outside the scheduled run:
 - Define it in `src/taxability/codes.ts` with what it includes and excludes,
   name it in `client/src/lib/codes.ts`, and point any broader definition
   that excluded it (goods.general, food.grocery) at it.
+- A subcode inherits its parent's rule wherever no rule names it. A kind cut
+  out of sibling codes that covered it before (a salad from cold prepared
+  food, a costume from everyday clothing) goes in `SPLIT_FROM` with those
+  siblings, so it answers as they do and the broad code's answer doesn't
+  change; a kind added to the parent's scope that no code covered goes there
+  with an empty list. Diff the compiled table for the existing codes before
+  and after (every chain and code): nothing but the new codes should change.
+- Inheriting is right only where the parent's rule is right for the kind. A
+  settled parent rule whose prose exception is the new kind (Minnesota's
+  "clothing exempt, except fur") gives the kind the parent's main treatment
+  until the rule is split onto the kind's own code: split those first.
 - Research drafts may come from parallel agents, a few places each; each
   draft names its pages, downloaded. Nothing in a draft is trusted: every
   page read (cited or not, but not a block page) is filed with `npx tsx
-  src/cli.ts taxability file URL PATH`, every quote is checked against its
+  src/cli.ts taxability file URL PATH` (`--via browser` for a page read in a
+  browser, see [Fetch](#1-fetch)), every quote is checked against its
   copy (`taxability verify --since DIR`), and every treatment is read
   against its quote before the rule is appended.
 - A price limit is a condition naming the amount. Where only the part of
   the price above it is taxed (Massachusetts's $175, Rhode Island's $250),
-  the cases say so ("the first $175 ... exempt", "the part above $175 ...
-  taxable"), for the caller to split the line.
+  write one `facts` case on `item.unitPrice` with `"bands": [{ "above": 175 }]`:
+  the engine taxes that slice of the price and the answer's rate is on the
+  whole charge. A band has `above` (exclusive) and `upTo` (inclusive), and a
+  band with neither is the whole price, so `[{}, {}]` charges a part's rate
+  twice (a local tax equal to the local sales tax). Bands go on a taxable
+  or special_rate case, never beside `base`, and a band with a limit needs
+  `unitPrice` in every alternative of the case.
 - Model a separate charge with a reviewed additional key and area binding when the evidence establishes both. A tax charged instead of the
   sales tax is the rule's treatment: exempt, with the other tax named,
   except where the place's existing rules already model it as the rate
@@ -425,3 +709,49 @@ place at once, outside the scheduled run:
   rest unread) isn't a rule: the code stays not researched there.
 - Where no official text settles a place, write no rule and list the gap in
   the commit message.
+
+## Code mapping
+
+`src/taxability/code-mapping.json` relates every public code to the
+Streamlined reference numbers and to Stripe Tax, TaxJar and Avalara codes,
+for callers switching from one of them. It is the one source for the
+`/docs/code-mapping` page, for `mappings` on `GET /v1/products/{code}`
+and `?from=catalog:code` on `GET /v1/products`, and for `fromCatalog` in
+`code-mapping.ts` (any catalog code to ours, with facts). `/v1/rate` never
+takes a vendor's code.
+Each entry names the catalog's code and short name and a `fit`: `exact`,
+`broader` (theirs covers more), `narrower` (theirs is one kind of ours),
+`none` (searched, nothing fits; the note says why) or `unverified` (the
+catalog's page couldn't be read; the note says why, and a code it keeps is
+carried over, not re-read). Where their code says more than ours, `facts`
+names the [sale facts](../../src/taxability/facts.ts) that say the rest
+(`{"use": "business"}`; `null` for an amount the caller sends). Each
+catalog's page and read date are in `catalogs`; an entry may give its own.
+
+`narrower` means every item their code covers is inside our code's
+definition. If any part of theirs falls outside ours (store-baked bread under
+a grocery code, vegetable juice under a fruit-juice code), the entry is
+`broader` with a note saying what spills over, even when most of it fits.
+
+`"safe": true` is written by hand after review: their code reads as our code
+alone, with only the facts recorded. Only an `exact` or `narrower` entry can
+carry it, only when that vendor code appears under no other code of ours in
+the catalog, and never with a `null` fact. Nothing infers it from `fit`;
+leave it off when in doubt (an Avalara hot platter is both
+`food.prepared.hot` and `food.prepared.platter`, so it isn't safe). When an
+edit maps a vendor code to a second code of ours, remove `safe` from the
+first; the test fails until you do.
+
+- When a code is added, split or renamed, update its entries in the same
+  change: every catalog, an explicit `none` where nothing fits.
+  `src/taxability/code-mapping.test.ts` fails on a public code without an
+  entry in each catalog, on an entry for a code that no longer exists, on a
+  fact the API doesn't take, on a `safe` entry that breaks the rule above,
+  and when the client's code list disagrees.
+- On the fortnightly run, read the vendors' lists again (the
+  [watch list](sources.md#watch-list)): a code withdrawn, renamed or newly
+  closer to one of ours changes its entry and the catalog's `read` date. A
+  list that can't be read leaves its entries as they were and marks the
+  catalog's note; never fill an entry from memory or another vendor's list.
+- Copy a code and its short name from the vendor's own list; not its
+  description.

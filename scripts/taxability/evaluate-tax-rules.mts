@@ -5,8 +5,8 @@ import { settleCases, taxabilityOf, type Rule } from "../../src/taxability/index
 import { parseTaxKey, readRuleFiles, ruleOn, ruleSet } from "../../src/taxability/rules/index.js";
 import type { RatePart } from "../../src/rates/types.js";
 
-const rows = readRuleFiles().rules;
-const rules = ruleSet(rows);
+const { rules: rows, separate } = readRuleFiles();
+const rules = ruleSet(rows, separate);
 const day = (date: string, offset: number) => new Date(Date.parse(date) + offset * 86400000).toISOString().slice(0, 10);
 
 function fixture(tax: string): { state: string; parts: RatePart[] } {

@@ -9,15 +9,15 @@ import { lookUpRate } from "../../src/lookup.js";
 import { sql } from "drizzle-orm";
 import { db, client } from "../../src/db/client.js";
 import { copiesByUrl, sourcesRoot } from "../../src/ingest/archive.js";
-import { bindings, matchSellerAreas, type Site } from "../../src/taxability/geography.js";
+import { matchSellerAreas, type Site } from "../../src/taxability/geography.js";
 import { loadRules, isTaxCode, taxabilityOf, type TaxCode, type Rule } from "../../src/taxability/index.js";
-import { RULES_DIR, readRuleFiles } from "../../src/taxability/rules/index.js";
+import { loadCases, scoreCases } from "../../src/taxability/evaluate.js";
+import { readRuleFiles, readTaxFiles } from "../../src/taxability/rules/index.js";
 import { pageText, quoteOnPage } from "../../src/taxability/fetch.js";
 import type { RatePart } from "../../src/rates/types.js";
 
 const date = "2026-12-17";
 const dir = path.join(researchDir(), "geography");
-const evidence = RULES_DIR;
 const categories: TaxCode[] = [
   "food.prepared.dine_in",
   "food.prepared.cold_restaurant",
@@ -39,18 +39,19 @@ const census = (path: string) => {
   assert(copy, "Missing archived " + url);
   return readFileSync(join(sourcesRoot(), copy.file));
 };
-const load = (file: string) => JSON.parse(readFileSync(join(evidence, file), "utf8"));
 const save = (file: string, rows: unknown) => writeFileSync(join(dir, file), JSON.stringify(rows, null, 2) + "\n");
 
 async function run() {
   mkdirSync(dir, { recursive: true });
-  const areas = bindings.parse(load("areas.json"));
-  const selected = new Set(areas.flatMap((a) => a.taxes));
-  const all = readRuleFiles().rules as Rule[];
-  const mapped = all.filter((r) => selected.has(r.tax));
-  for (const tax of selected)
+  const { rules: all, separate } = readRuleFiles();
+  const areas = readTaxFiles().areas;
+  // A mapped tax's rules: under its own key or a shared key it lists.
+  const keysOf = (tax: string) => [tax, ...(separate.get(tax)?.scopes ?? [])];
+  const selected = new Set([...separate.keys()].flatMap(keysOf));
+  const mapped: Rule[] = all.filter((r) => selected.has(r.tax));
+  for (const tax of separate.keys())
     assert(
-      mapped.some((r) => r.tax === tax),
+      mapped.some((r) => keysOf(tax).includes(r.tax)),
       "Unresolved rule " + tax,
     );
   // Require the actual source bytes and quoted passage for each mapped rule.
@@ -75,9 +76,9 @@ async function run() {
   assert.equal(rules.areaVersion, version, "Ingest the selected policy package before testing");
   const links = await db.execute(sql`
     with shapes as (
-      select state,kind,region,source from geo_boundaries where ${date}::date between starts_on and ends_on and region not like 'held:%'
+      select state,kind,region,source from geo_areas where ${date}::date between starts_on and ends_on and region not like 'held:%'
     )
-    select l.tax,l.area,l.kind,l.excluded,l.region,s.source from tax_boundary_links l
+    select l.tax,l.area,l.kind,l.excluded,l.region,s.source from tax_areas l
     left join shapes s on (s.state,s.kind,s.region)=(l.state,l.kind,l.region)
     where l.version=${version} order by l.tax,l.kind,l.region`);
   save("links.json",links);
@@ -138,6 +139,27 @@ async function run() {
       (test.increment !== null || group?.treatment === "conditional");
     return { ...test, pass, sourceHash: pins.get(test.source), actual: increment, rate: t.rate };
   });
+  const districts = await scoreCases(loadCases().filter(c => c.seller), rules);
+  save("districts.json", districts);
+  const active = mapped.filter(r => r.from <= date && (!r.to || r.to >= date));
+  const coverage = active.map(rule => {
+    const cases = districts.filter(({ case: c }) => c.code === rule.code && c.expected.district?.tax === rule.tax &&
+      c.date >= rule.from && (!rule.to || c.date <= rule.to));
+    const count = (status: string) => cases.filter(({ case: c }) => c.expected.district?.membership === status).length;
+    const bindings = areas.filter(a => a.taxes.includes(rule.tax));
+    return {
+      tax: rule.tax, code: rule.code, from: rule.from,
+      regions: bindings.flatMap(a => a.ids.map(id => (a.excluded ? "-" : "") + id)),
+      decisions: [...new Set(rule.conditions.map(c => c.resolve?.kind))],
+      inside: count("inside"), outside: count("outside"), unknown: count("unknown"),
+      totals: cases.filter(({ case: c }) => c.expected.rate !== undefined).length,
+      failures: cases.filter(c => c.outcome !== "right").map(c => c.case.id),
+      sources: [...new Set(rule.citations.map(c => c.url))],
+    };
+  });
+  save("district-coverage.json", coverage);
+  for (const result of districts) assert.equal(result.outcome, "right", result.case.id + ": " + result.got);
+  for (const r of active) if (!categories.includes(r.code)) categories.push(r.code);
   save("examples.json", results);
   // An inventory of candidate taxes, never an assertion that an unmapped city has no tax.
   const inventory = ["state\tgeoid\tname\tstatus\tlat\tlon\tcode\tinside\tunknown"];
@@ -173,10 +195,15 @@ async function run() {
     controls,
     mappedRules: mapped.length,
     links: links.length,
-    levies: selected.size,
+    taxes: separate.size,
     areas: areas.filter(a=>!a.excluded).length,
     sources: pins.size,
     examples: results.length,
+    sellerCases: districts.length,
+    activeRules: coverage.length,
+    withBothSides: coverage.filter(r => r.inside && r.outside).length,
+    withEdge: coverage.filter(r => r.unknown).length,
+    withTotal: coverage.filter(r => r.totals).length,
     failed: failed.map((t) => t.id),
   };
   save("summary.json", summary);
