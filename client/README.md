@@ -48,6 +48,9 @@ ask the API again and stay in the shared URL (`&code=`, `&site=`, `&facts=`).
 The last are already priced in the answer, so picking one changes the headline
 on the page only and resets when the answer changes. The rules and their
 sources stay closed under the questions. A comparison lists the cases instead.
+By jurisdiction, the result shows the treatment, rate, summary and rule dates.
+Expand the source count for archived titles and original links, then select
+“Excerpt” to read the quoted evidence.
 
 ## Develop
 

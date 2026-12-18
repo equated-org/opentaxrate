@@ -129,7 +129,7 @@ export function nearestEdge(trace: Trace | null): Outline | undefined {
 	return [...trace.outlines].sort((a, b) => a.edgeMetres - b.edgeMetres)[0];
 }
 
-const titleCase = (s: string) => s.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
+export const titleCase = (s: string) => s.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
 
 /** "How it was placed": one or two sentences per match type. */
 export function howPlaced(rate: AddressRate, trace: Trace | null): string[] {

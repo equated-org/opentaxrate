@@ -7,10 +7,11 @@
 	 *  With describe=, what the words were read as: the code, the cases they
 	 *  settled, or the codes they could be; a model only picked among offered
 	 *  options, and the rules decided. */
-	import type { Taxability } from '$lib/api';
+	import { STATE_NAMES } from '$lib/states';
+	import type { RatePart, Taxability } from '$lib/api';
 	import { codeName, isCode } from '$lib/codes';
 	import { archivedOn, offline, offlineChecked } from '$lib/evidence';
-	import { pct } from './format';
+	import { pct, titleCase } from './format';
 	import { caseText, taxName } from './refine';
 
 	interface Props {
@@ -18,7 +19,7 @@
 		/** The day the answer is for (YYYY-MM-DD). */
 		date: string;
 		/** The answer's parts, for naming the taxes a rule decides. */
-		parts: Array<{ code: string; name?: string | null }>;
+		parts: RatePart[];
 		preview?: boolean;
 		/** Ask again with a narrower code (an outcome's), where the page can. */
 		onpick?: (code: string) => void;
@@ -40,13 +41,29 @@
 	};
 	const TREATMENT: Record<string, string> = {
 		taxable: 'taxable',
-		special_rate: 'its own rate',
+		special_rate: 'special rate',
 		exempt: 'exempt',
 		zero_rated: 'zero-rated',
 		conditional: 'depends',
 		not_a_sale: 'not a sale',
 		not_researched: 'not researched'
 	};
+
+	const namedParts = $derived(parts.map((part) => {
+		const { kind, name } = part;
+		return (kind === 'city' || kind === 'county') && name && name === name.toUpperCase()
+			? { ...part, name: titleCase(name) }
+			: part;
+	}));
+	function level(g: Taxability['taxes'][number]) {
+		if (!g.parts.length) return '';
+		const kinds = g.parts.map((code) => parts.find((part) => part.code === code)?.kind);
+		if (kinds.every((kind) => kind && kind !== 'state')) return 'Local · ';
+		return g.tax in STATE_NAMES && kinds.every((kind) => kind === 'state') ? 'State · ' : '';
+	}
+
+	const calendar = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+	const day = (value: string) => calendar.format(new Date(value));
 
 	/** The archived copy in force on the answer's day, scrolled to the quote. */
 	const archived = (url: string, quote?: string) => archivedOn(url, date, quote);
@@ -72,10 +89,15 @@
 		{@const read = t.interpreted}
 		{@const shownCode = isCode(code) ? code : (read?.code ?? null)}
 		<div class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4">
-			{#if !asking}<p class="text-sm text-[var(--text-muted)]">
-				{#if !isCode(code)}<span class="text-[var(--text-2)]">“{code}”</span>{#if headline && shownCode}<span> · {codeName(shownCode)}</span>{/if}{:else}{headline ? codeName(code) : 'Why'}{/if}
-				{#if shownCode}<a class="font-num ml-1 text-[12px] underline-offset-2 hover:underline" href={docsHref(shownCode)} title="What this code covers">{shownCode}</a>{/if}
-			</p>{/if}
+			{#if !asking}
+				{#if !headline}<h3 class="font-semibold text-[var(--text)]">Why this rate?</h3>{/if}
+				<p class="text-sm text-[var(--text-muted)]">
+					{#if !isCode(code)}“{code}”{#if shownCode} · {/if}{/if}
+					{#if shownCode}
+						<a class="underline-offset-2 hover:underline" href={docsHref(shownCode)} title={shownCode}>{codeName(shownCode)}</a>
+					{/if}
+				</p>
+			{/if}
 			{#if headline}
 				<p class="mt-1 flex items-baseline gap-3">
 					<span class="text-[22px] font-semibold tracking-[-0.02em] text-[var(--text)]">{HEADLINE[t.treatment]}</span>
@@ -151,15 +173,18 @@
 			{/if}
 
 			{#snippet rules()}
-			<ul class="mt-3 flex flex-col gap-3">
+			<ul class="mt-4 flex flex-col gap-4">
 				{#each t.taxes as g, i (i)}
-					<li class="border-t border-[var(--border)] pt-3 text-sm">
-						<p class="text-[var(--text-muted)]">
-							{taxName(g, parts)}
-							<span class="ml-1">· {TREATMENT[g.treatment] ?? g.treatment}{g.rate !== null && g.treatment !== 'exempt' ? ` ${pct(g.rate)}` : ''}</span>
-						</p>
+					<li class="border-t border-[var(--border)] pt-4 text-sm">
+						<div class="flex items-baseline justify-between gap-3 text-base font-semibold text-[var(--text)]">
+							<h4>{taxName(g, namedParts)}</h4>
+							{#if g.rate !== null && g.treatment !== 'exempt'}
+								<span class="font-num shrink-0 tabular-nums">{pct(g.rate)}</span>
+							{/if}
+						</div>
+						<p class="text-[13px] text-[var(--text-muted)] first-letter:uppercase">{level(g)}{TREATMENT[g.treatment] ?? g.treatment}</p>
 						{#if g.rule}
-							<p class="mt-1 leading-relaxed text-[var(--text)]">{g.rule.conditions.some((c) => c.code) ? 'Depends on which kind it is.' : g.rule.summary}</p>
+							<p class="mt-2 leading-relaxed text-[var(--text-2)]">{g.rule.conditions.some((c) => c.code) ? 'Depends on which kind it is.' : g.rule.summary}</p>
 							{#if g.rule.conditions.length && (asking || !(t.outcomes?.length && g.treatment === 'conditional'))}
 								<ul class="mt-2 flex flex-col gap-1 text-[13px] text-[var(--text-2)]">
 									{#each g.rule.conditions as c, j (j)}
@@ -170,35 +195,42 @@
 									{/each}
 								</ul>
 							{/if}
-							<p class="mt-2 text-[12.5px] text-[var(--text-muted)]">
-								In force from {g.rule.from}{g.rule.to ? ` to ${g.rule.to}` : ''}{g.rule.fromIs === 'earliest_verified' ? ' (earliest verified)' : ''}
-							</p>
-							{#if !preview}
-								{#snippet cite(c: (typeof g.rule.citations)[number])}
-									<li>
-										<a class="link" href={c.archived ?? archived(c.url, c.quote)} target="_blank" rel="noopener" title="OpenTaxRate's archived copy, opening at the quoted sentence">{c.title}</a>
-										<span class="text-[var(--text-muted)]">
-											{#if offline(c.url)}
-												· <span title="{c.url} was gone when checked on {offlineChecked}; the archived copy is the evidence">original (no longer online)</span>
-											{:else}
-												{#if c.page}<span> · p. {c.page}</span>{/if}
-												· <a class="link" href={c.page ? `${c.url}#page=${c.page}` : c.url} target="_blank" rel="noopener" title="The page as published today; it may have changed">original ↗</a>
-											{/if}
-										</span>
-										{#if c.quote}<span class="mt-0.5 block text-[12.5px] text-[var(--text-muted)]">“{c.quote}”</span>{/if}
-									</li>
-								{/snippet}
-								<ul class="mt-2 flex flex-col gap-1.5 text-[13px]">
-									{#each g.rule.citations.slice(0, 2) as c, k (k)}{@render cite(c)}{/each}
-								</ul>
-								{#if g.rule.citations.length > 2}
-									<details class="mt-1.5 text-[13px]">
-										<summary class="cursor-pointer text-[var(--text-muted)]">{g.rule.citations.length - 2} more source{g.rule.citations.length > 3 ? 's' : ''}</summary>
-										<ul class="mt-1.5 flex flex-col gap-1.5">
-											{#each g.rule.citations.slice(2) as c, k (k)}{@render cite(c)}{/each}
-										</ul>
-									</details>
-								{/if}
+							{@const { citations: sources, fromIs, from, to } = g.rule}
+							{#snippet dates()}
+								<span class="text-[12px] text-[var(--text-muted)]">
+									{fromIs === 'earliest_verified' ? 'Earliest verified' : 'Effective'}
+									{day(from)}{to ? ` through ${day(to)}` : ''}
+								</span>
+							{/snippet}
+							{#if !preview && sources.length}
+								<details class="mt-2 text-[13px]">
+									<summary class="flex cursor-pointer flex-wrap items-baseline justify-between gap-x-3 py-1">
+										<span class="sources font-medium text-[var(--accent)]">{sources.length} source{sources.length === 1 ? '' : 's'}</span>
+										{@render dates()}
+									</summary>
+									<ul class="mt-2 flex flex-col gap-3 rounded-lg bg-[var(--bg)] p-3">
+										{#each sources as c, k (k)}
+											<li>
+												<div class="flex items-baseline justify-between gap-2">
+													<a class="link" href={c.archived ?? archived(c.url, c.quote)} target="_blank" rel="noopener" title="Open archived copy at the quoted sentence">{c.title}{c.page ? ` · p. ${c.page}` : ''}</a>
+													{#if offline(c.url)}
+														<span class="text-[var(--text-muted)]" title="{c.url} was gone when checked on {offlineChecked}">Original offline</span>
+													{:else}
+														<a class="shrink-0 px-1 text-base text-[var(--accent)]" href={c.page ? `${c.url}#page=${c.page}` : c.url} target="_blank" rel="noopener" aria-label="Open original of {c.title}" title="Open original (may have changed)">↗</a>
+													{/if}
+												</div>
+												{#if c.quote}
+													<details>
+														<summary class="cursor-pointer py-1 text-[var(--text-muted)]">Excerpt</summary>
+														<blockquote class="mt-1 border-l-2 border-[var(--border)] pl-3 leading-relaxed text-[var(--text-2)]">“{c.quote}”</blockquote>
+													</details>
+												{/if}
+											</li>
+										{/each}
+									</ul>
+								</details>
+							{:else}
+								<p class="mt-2">{@render dates()}</p>
 							{/if}
 						{/if}
 					</li>
@@ -216,3 +248,19 @@
 		</div>
 	{/each}
 </section>
+
+<style>
+	.sources::before {
+		content: '';
+		display: inline-block;
+		width: 0.45em;
+		height: 0.45em;
+		border: solid currentColor;
+		border-width: 0 1.5px 1.5px 0;
+		transform: translateY(-0.14em) rotate(-45deg);
+		margin-right: 0.65em;
+	}
+	details[open] > summary > .sources::before {
+		transform: translateY(-0.25em) rotate(45deg);
+	}
+</style>
