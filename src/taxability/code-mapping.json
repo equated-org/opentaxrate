@@ -1,0 +1,2137 @@
+{
+ "catalogs": {
+  "streamlined": {"name": "Streamlined Library of Definitions", "url": "https://sst.streamlinedsalestax.org/api/files/TM/download/14978", "read": "2026-12-16", "note": "Reference numbers and names as printed in every state's taxability matrix (read from Kansas's v2026.2 form, archived 2026-12-16); each state's own form is linked from the rule evidence."},
+  "stripe": {"name": "Stripe Tax product tax codes", "url": "https://docs.stripe.com/tax/tax-codes", "read": "2026-12-18"},
+  "taxjar": {"name": "TaxJar product tax codes", "url": "https://developers.taxjar.com/api/reference/#categories", "read": "2026-12-18", "note": "The categories listed in TaxJar's API reference (the categories endpoint's example and its product tax code tables)."},
+  "avalara": {"name": "Avalara AvaTax tax codes", "url": "https://taxcode.avatax.avalara.com/", "read": "2026-12-18", "note": "Avalara's public tax code search; codes in effect on the read date."}
+ },
+ "codes": {
+  "hygiene.child_diaper": {
+   "streamlined": [
+    {"code": "20011", "name": "Diapers - Childrens", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_31031202", "name": "Infant Diapers", "fit": "narrower", "safe": true, "facts": {"diaper": "disposable"}},
+    {"code": "txcd_31031205", "name": "Cloth Diapers", "fit": "narrower", "safe": true, "facts": {"diaper": "reusable_cloth"}}
+   ],
+   "taxjar": [
+    {"code": "53102305A0000", "name": "Clothing - Infant diapers", "fit": "narrower", "safe": true, "facts": {"diaper": "disposable"}},
+    {"code": "53102305A0001", "name": "Clothing - Cloth Diapers", "fit": "narrower", "safe": true, "facts": {"diaper": "reusable_cloth"}}
+   ],
+   "avalara": [
+    {"code": "PH402850", "name": "Diapers - childrens", "fit": "exact", "safe": true},
+    {"code": "PI041082", "name": "Cloth diapers", "fit": "narrower", "safe": true, "facts": {"diaper": "reusable_cloth"}}
+   ]
+  },
+  "hygiene.adult_diaper": {
+   "streamlined": [
+    {"code": "20012", "name": "Diapers - Adults", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_32050001", "name": "Adult Disposable Diapers", "fit": "narrower", "safe": true, "facts": {"diaper": "disposable"}}
+   ],
+   "taxjar": [
+    {"code": "53102306A0000", "name": "Clothing - Adult diapers", "fit": "exact", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PH402874", "name": "Diapers - adult - sold at retail", "fit": "exact", "safe": true}
+   ]
+  },
+  "goods.computer": {
+   "streamlined": [
+    {"code": "30100", "name": "Computer", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_37010000", "name": "Personal Computers", "fit": "broader", "note": "Sold to any buyer; ours is a computer for personal use."}
+   ],
+   "taxjar": [
+    {"code": "43211500A0001", "name": "Personal Computers", "fit": "broader", "note": "Sold to any buyer; ours is a computer for personal use."}
+   ],
+   "avalara": [
+    {"code": "PC080000", "name": "Computer hardware (business-to-customer)", "fit": "broader", "note": "Avalara's consumer computer hardware includes peripherals."},
+    {"code": "PC080110", "name": "Laptop computers, notebook computers, tablet computers, netbook computers, notepads, mini…", "fit": "broader", "note": "Laptops and tablets, to any buyer; ours is a computer for personal use."}
+   ]
+  },
+  "digital.video": {
+   "streamlined": [
+    {"code": "31040", "name": "Digital audio visual works sold to an end user with rights for permanent use", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_10402100", "name": "Digital Audio Visual Works - downloaded - non subscription - with permanent rights", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "31000", "name": "Digital Goods", "fit": "broader"},
+    {"code": "55111500A1210", "name": "Electronic publications and music - Delivered electronically with permanent rights of…", "fit": "broader", "note": "Publications and music too."}
+   ],
+   "avalara": [
+    {"code": "DV021007", "name": "Digital audio visual works sold to an end user with rights for permanent use", "fit": "exact", "safe": true}
+   ]
+  },
+  "digital.audio": {
+   "streamlined": [
+    {"code": "31070", "name": "Digital audio works sold to an end user with rights for permanent use", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_10401100", "name": "Digital Audio Works - downloaded - non subscription - with permanent rights", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "31000", "name": "Digital Goods", "fit": "broader"},
+    {"code": "55111500A1210", "name": "Electronic publications and music - Delivered electronically with permanent rights of…", "fit": "broader", "note": "Publications too."}
+   ],
+   "avalara": [
+    {"code": "DA051011", "name": "Digital audio works sold to an end user with rights for permanent use", "fit": "exact", "safe": true}
+   ]
+  },
+  "digital.book": {
+   "streamlined": [
+    {"code": "31100", "name": "Digital books sold to an end user with rights for permanent use", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_10302000", "name": "Digital Books - downloaded - non subscription - with permanent rights", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "31000", "name": "Digital Goods", "fit": "broader"},
+    {"code": "55111500A1210", "name": "Electronic publications and music - Delivered electronically with permanent rights of…", "fit": "broader", "note": "Music too."}
+   ],
+   "avalara": [
+    {"code": "DB031013", "name": "Digital books sold to an end user with rights for permanent use", "fit": "exact", "safe": true}
+   ]
+  },
+  "food.dried_fruit": {
+   "streamlined": [
+    {"code": "40015", "name": "Dried or partially dried fruit that contains one or more sweeteners and may also contain…", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe lists only unsweetened dried fruit (txcd_40400005), which is food.grocery."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for sweetened dried fruit."}
+   ],
+   "avalara": [
+    {"code": "PF051378", "name": "Food / dried fruit / sweetened", "fit": "exact", "safe": true}
+   ]
+  },
+  "food.supplement": {
+   "streamlined": [
+    {"code": "40020", "name": "Dietary Supplements", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_40090001", "name": "Dietary Supplements", "fit": "exact", "safe": true},
+    {"code": "txcd_41051001", "name": "Energy Beverages - Carbonated - with Supplement Facts Label", "fit": "narrower", "safe": true},
+    {"code": "txcd_41051002", "name": "Energy Beverages - Non-Carbonated - with Supplement Facts Label", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "40020", "name": "Supplements", "fit": "exact", "safe": true},
+    {"code": "50501500A0000", "name": "Food and Beverage - Vitamins and Supplements", "fit": "exact", "safe": true},
+    {"code": "50202309A0001", "name": "Energy Beverages - Carbonated - with Supplement Facts Label", "fit": "narrower", "safe": true},
+    {"code": "50202309A0000", "name": "Energy Beverages - Non-Carbonated - with Supplement Facts Label", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PF050700", "name": "Food and food ingredients-dietary supplements (supplement facts on label)", "fit": "exact", "safe": true}
+   ]
+  },
+  "food.vending": {
+   "streamlined": [
+    {"code": "40040", "name": "Food sold through vending machines", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for vending-machine sales."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for vending-machine sales."}
+   ],
+   "avalara": [
+    {"code": "PF101000", "name": "Food sold through vending machines", "fit": "exact", "safe": true},
+    {"code": "PF090123", "name": "Food - vending machine located at other locations-food, candy and beverages -food (cold)", "fit": "narrower", "safe": true}
+   ]
+  },
+  "food.water": {
+   "streamlined": [
+    {"code": "40060", "name": "Bottled Water", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_41030001", "name": "Bottled Water", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "txcd_41030002", "name": "Bottled Water - Carbonated Artificially", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "txcd_41030003", "name": "Bottled Water - Carbonated Naturally", "fit": "narrower", "safe": true, "facts": {"carbonated": true}}
+   ],
+   "taxjar": [
+    {"code": "40060", "name": "Bottled Water", "fit": "exact", "safe": true},
+    {"code": "50202301A0000", "name": "Bottled Water", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "50202301A0003", "name": "Bottled Water - Carbonated Naturally", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "50202301A0002", "name": "Bottled Water - Carbonated Artificially", "fit": "narrower", "safe": true, "facts": {"carbonated": true}}
+   ],
+   "avalara": [
+    {"code": "PF050224", "name": "Food and food ingredients-beverages (non-carbonated beverages)-water (plain bottled)", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "PF050115", "name": "Food and food ingredients-beverages (carbonated beverages)-water (plain bottled)", "fit": "narrower", "safe": true, "facts": {"carbonated": true}}
+   ]
+  },
+  "health.rx": {
+   "streamlined": [
+    {"code": "51020", "name": "Drugs, other than over-the-counter drugs, for human use with a prescription", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_32020001", "name": "Prescription Drugs", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "51020", "name": "Prescription", "fit": "exact", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PH050102", "name": "Health care products-drugs for human use with a prescription", "fit": "exact", "safe": true}
+   ]
+  },
+  "health.insulin": {
+   "streamlined": [
+    {"code": "51050", "name": "Insulin for human use without a prescription", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_32020005", "name": "Insulin", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for insulin."}
+   ],
+   "avalara": [
+    {"code": "PH050105", "name": "Health care products-insulin for human use without a prescription", "fit": "exact", "safe": true}
+   ]
+  },
+  "health.insulin_rx": {
+   "streamlined": [
+    {"code": "51060", "name": "Insulin for human use with a prescription", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_32020004", "name": "Insulin with Prescription", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for insulin."}
+   ],
+   "avalara": [
+    {"code": "PH050106", "name": "Health care products-insulin for human use with a prescription", "fit": "exact", "safe": true}
+   ]
+  },
+  "health.otc": {
+   "streamlined": [
+    {"code": "51130", "name": "Over-the-counter drugs for human use without a prescription other than oral healthcare…", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_32020002", "name": "Drugs - Over the Counter", "fit": "broader", "note": "Also oral-care drugs, which Streamlined lists apart (51320); ours excludes them."}
+   ],
+   "taxjar": [
+    {"code": "51010", "name": "Non-Prescription", "fit": "broader", "note": "Also oral-care drugs, which Streamlined lists apart (51320); ours excludes them."}
+   ],
+   "avalara": [
+    {"code": "PH050113", "name": "Health care products-over-the-counter drugs for human use without a prescription", "fit": "broader", "note": "Whether it excludes oral-care drugs (51320), as ours does, isn't stated."}
+   ]
+  },
+  "hygiene.personal": {
+   "streamlined": [
+    {"code": "51170", "name": "Grooming and hygiene products for human use that don't meet the definition of \"drug\"…", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_32050006", "name": "Grooming and Hygiene Products", "fit": "broader", "note": "Includes oral care and medicated products, which are apart here."},
+    {"code": "txcd_32050036", "name": "Shampoo", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "53131628A0000", "name": "Shampoo", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PH050117", "name": "Health care products-grooming and hygiene products for human use", "fit": "broader", "note": "Grooming and hygiene products for human use; whether it excludes medicated and oral products isn't stated."}
+   ]
+  },
+  "hygiene.menstrual": {
+   "streamlined": [
+    {"code": "51175", "name": "Menstrual discharge collection devices, also known as feminine hygiene products, except…", "fit": "exact"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe's menstrual code is pads, liners and tampons: see hygiene.menstrual.pad_tampon_cup."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar's menstrual category is pads, liners, tampons and cups: see hygiene.menstrual.pad_tampon_cup."}
+   ],
+   "avalara": [
+    {"code": "PH401020", "name": "Feminine hygiene products", "fit": "exact", "safe": true},
+    {"code": "PH401027", "name": "Feminine hygiene products / other", "fit": "narrower", "safe": true, "note": "Menstrual products other than pads, tampons and cups."}
+   ]
+  },
+  "hygiene.oral": {
+   "streamlined": [
+    {"code": "51300", "name": "Oral healthcare products for human use sold to individuals for personal use without a…", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_32050019", "name": "Toothpaste", "fit": "broader", "note": "Sold to anyone, with or without a prescription; ours is for personal use without one."},
+    {"code": "txcd_32050018", "name": "Toothbrush", "fit": "broader", "note": "Sold to anyone, with or without a prescription; ours is for personal use without one."},
+    {"code": "txcd_32050026", "name": "Dental Floss/Picks", "fit": "broader", "note": "Sold to anyone, with or without a prescription; ours is for personal use without one."},
+    {"code": "txcd_32050034", "name": "Mouthwash - Cosmetic", "fit": "broader", "note": "Sold to anyone, with or without a prescription; ours is for personal use without one."}
+   ],
+   "taxjar": [
+    {"code": "53131502A0000", "name": "Toothpaste", "fit": "broader", "note": "Sold to anyone, with or without a prescription; ours is for personal use without one."},
+    {"code": "53131503A0000", "name": "Toothbrushes", "fit": "broader", "note": "Sold to anyone, with or without a prescription; ours is for personal use without one."},
+    {"code": "53131504A0000", "name": "Dental Floss/picks", "fit": "broader", "note": "Sold to anyone, with or without a prescription; ours is for personal use without one."}
+   ],
+   "avalara": [
+    {"code": "PH050508", "name": "Health care products-grooming /other-dental hygiene products (toothpaste, toothbrushes…", "fit": "broader", "note": "Sold to anyone, with or without a prescription; ours is for personal use without one."},
+    {"code": "PH050534", "name": "Toothpaste not bearing a drug facts panel", "fit": "broader", "note": "Sold to anyone, with or without a prescription; ours is for personal use without one."},
+    {"code": "PH000802", "name": "Toothbrushes & floss", "fit": "broader", "note": "Sold to anyone, with or without a prescription; ours is for personal use without one."},
+    {"code": "PH400788", "name": "Dental hygiene products: non-medicated mouth rinse", "fit": "broader", "note": "Sold to anyone, with or without a prescription; ours is for personal use without one."}
+   ]
+  },
+  "food.snack": {
+   "streamlined": [
+    {"code": "40030", "name": "Food and food ingredients except for items A-D which may be excluded from and taxed…", "fit": "broader"}
+   ],
+   "stripe": [
+    {"code": "txcd_40070005", "name": "Snack Foods", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "50192100A0000", "name": "Food and Beverage - Snack Foods", "fit": "exact", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PF050105", "name": "Food & food ingredients - snacks (non-candy, no eating utensils), labeled as single…", "fit": "narrower", "safe": true, "note": "Single-serving size."},
+    {"code": "PF050104", "name": "Food & food ingredients - snacks (non-candy, no eating utensils), 2.5 oz - 5 oz, and not…", "fit": "narrower", "safe": true, "note": "2.5 to 5 ounces."},
+    {"code": "PF051579", "name": "Food / snack foods: chips, popcorn, nuts, crackers / less than 2.5 oz or labeled as…", "fit": "narrower", "safe": true, "note": "Under 2.5 ounces or single serving."}
+   ]
+  },
+  "food.ice_cream": {
+   "streamlined": [
+    {"code": "40030", "name": "Food and food ingredients except for items A-D which may be excluded from and taxed…", "fit": "broader"}
+   ],
+   "stripe": [
+    {"code": "txcd_40100003", "name": "Ice Cream, Packaged - One Pint or Greater", "fit": "narrower", "facts": {"containerOunces": null}},
+    {"code": "txcd_40100004", "name": "Ice Cream, Packaged - Less Than One Pint Container", "fit": "narrower", "facts": {"containerOunces": null}}
+   ],
+   "taxjar": [
+    {"code": "50192303A0000", "name": "Food and Beverage - Ice Cream, packaged", "fit": "exact", "safe": true},
+    {"code": "50192304A0000", "name": "Food and Beverage - Ice Cream, sold in container less than one pint", "fit": "narrower", "facts": {"containerOunces": null}}
+   ],
+   "avalara": [
+    {"code": "PF050111", "name": "Food and food ingredients - ice cream over 16 oz (1 pint)", "fit": "narrower", "facts": {"containerOunces": null}},
+    {"code": "PF050901", "name": "Food and food ingredients-snacks (non-candy, no eating utensils) ice cream < than a pint", "fit": "narrower", "facts": {"containerOunces": null}},
+    {"code": "PF050902", "name": "Food and food ingredients-snacks (non-candy, no eating utensils) ice cream =/> than a pint", "fit": "narrower", "facts": {"containerOunces": null}},
+    {"code": "PF050904", "name": "Food and food ingredients-snacks (non-candy, no eating utensils) ice cream =/< half a pint", "fit": "narrower", "facts": {"containerOunces": null}}
+   ]
+  },
+  "food.tea": {
+   "streamlined": [
+    {"code": "40030", "name": "Food and food ingredients except for items A-D which may be excluded from and taxed…", "fit": "broader", "note": "Tea is excluded from soft drinks, so it falls in food and food ingredients."}
+   ],
+   "stripe": [
+    {"code": "txcd_41050005", "name": "Bottled Tea - Non-Carbonated - Unsweetened", "fit": "narrower", "safe": true, "facts": {"sweetened": false, "carbonated": false}},
+    {"code": "txcd_41040003", "name": "Bottled Tea - Non-Carbonated - Sweetened", "fit": "narrower", "safe": true, "facts": {"sweetened": true, "carbonated": false}},
+    {"code": "txcd_41050004", "name": "Bottled Tea - Carbonated - Unsweetened", "fit": "narrower", "safe": true, "facts": {"sweetened": false, "carbonated": true}},
+    {"code": "txcd_41050007", "name": "Bottled Tea - Carbonated - Sweetened", "fit": "narrower", "safe": true, "facts": {"sweetened": true, "carbonated": true}},
+    {"code": "txcd_41050008", "name": "Tea Leaves or Tea Bags", "fit": "narrower", "safe": true, "note": "Tea leaves and bags."}
+   ],
+   "taxjar": [
+    {"code": "50201712A0000", "name": "Bottled tea - non-carbonated - unsweetened", "fit": "narrower", "safe": true, "facts": {"sweetened": false, "carbonated": false}},
+    {"code": "50201712A0003", "name": "Bottled tea - non-carbonated - sweetened", "fit": "narrower", "safe": true, "facts": {"sweetened": true, "carbonated": false}},
+    {"code": "50201712A0001", "name": "Bottled tea - carbonated - unsweetened", "fit": "narrower", "safe": true, "facts": {"sweetened": false, "carbonated": true}},
+    {"code": "50201712A0002", "name": "Bottled tea - carbonated - sweetened", "fit": "narrower", "safe": true, "facts": {"sweetened": true, "carbonated": true}}
+   ],
+   "avalara": [
+    {"code": "PF050220", "name": "Food and food ingredients-beverages (non-carbonated beverages)-tea (liquid, unsweetened)", "fit": "narrower", "safe": true, "facts": {"sweetened": false, "carbonated": false}},
+    {"code": "PF051971", "name": "Beverage / nutrition label / carbonated / tea / unsweetened / ready to drink (rtd)", "fit": "narrower", "safe": true, "facts": {"sweetened": false, "carbonated": true}}
+   ]
+  },
+  "food.juice": {
+   "streamlined": [
+    {"code": "40030", "name": "Food and food ingredients except for items A-D which may be excluded from and taxed…", "fit": "broader"}
+   ],
+   "stripe": [
+    {"code": "txcd_41040016", "name": "Soft Drinks - Carbonated - 51-69% Fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "txcd_41040018", "name": "Soft Drinks - Carbonated - 70-99% Fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "txcd_41040013", "name": "Soft Drinks - Carbonated - 100% Fruit or Vegetable juice", "fit": "broader", "facts": {"carbonated": true}, "note": "Also 100% vegetable juice, which is not food.juice (over 50% fruit juice)."},
+    {"code": "txcd_41040027", "name": "Soft Drinks - Non-Carbonated - 51-69% Fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "txcd_41040029", "name": "Soft Drinks - Non-Carbonated - 70-99% Fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "txcd_41040024", "name": "Soft Drinks - Non-Carbonated - 100% Fruit or Vegetable juice", "fit": "broader", "facts": {"carbonated": false}, "note": "Also 100% vegetable juice, which is not food.juice (over 50% fruit juice)."}
+   ],
+   "taxjar": [
+    {"code": "50202306A0007", "name": "Soft Drinks - Carbonated - 51-69% fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "50202306A0009", "name": "Soft Drinks - Carbonated - 70-99% fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "50202306A0011", "name": "Soft Drinks - Carbonated - 100% fruit or vegetable juice", "fit": "broader", "facts": {"carbonated": true}, "note": "Also 100% vegetable juice, which is not food.juice (over 50% fruit juice)."},
+    {"code": "50202304A0008", "name": "Soft Drinks - Non-Carbonated - 51-69% fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "50202304A0010", "name": "Soft Drinks - Non-Carbonated - 70-99% fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "50202304A0000", "name": "Soft Drinks - Non-Carbonated - 100% fruit or vegetable juice", "fit": "broader", "facts": {"carbonated": false}, "note": "Also 100% vegetable juice, which is not food.juice (over 50% fruit juice)."}
+   ],
+   "avalara": [
+    {"code": "PF052106", "name": "Beverage / nutrition label / carbonated / fruit juice = 50.01% to 99.99% / ready to drink…", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "PF052050", "name": "Beverage / nutrition label / carbonated / fruit juice = 100% / ready to drink (rtd)", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "PF052098", "name": "Beverage / nutrition label / non carbonated / fruit juice = 50.01% to 69.99% / ready to…", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "PF052114", "name": "Beverage / nutrition label / non carbonated / fruit juice = 70% to 99.99% / ready to…", "fit": "narrower", "safe": true, "facts": {"carbonated": false}}
+   ]
+  },
+  "food.refrigerated_confection": {
+   "streamlined": [
+    {"code": "40030", "name": "Food and food ingredients except for items A-D which may be excluded from and taxed…", "fit": "broader", "note": "Candy excludes items that need refrigeration."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for confectionery that needs refrigeration."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for confectionery that needs refrigeration."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara code for confectionery that needs refrigeration."}
+   ]
+  },
+  "fee.card": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library has no reference for a card surcharge."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe's txcd_20060051 is a processor's service to merchants, not a surcharge to a customer."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for a card surcharge."}
+   ],
+   "avalara": [
+    {"code": "OF060001", "name": "Credit card processing fees / charged by seller", "fit": "broader", "note": "A card processing fee the seller charges; whether it covers a fee for paying by card isn't stated."}
+   ]
+  },
+  "travel.lodging": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe lists no lodging code for US sales."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for lodging."}
+   ],
+   "avalara": [
+    {"code": "SL090200", "name": "Lodging accommodations", "fit": "broader", "note": "All lodging accommodations, not only hotels and motels."}
+   ]
+  },
+  "travel.vehicle": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for vehicle rental."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for vehicle rental."}
+   ],
+   "avalara": [
+    {"code": "PR100300", "name": "Rental and leasing / passenger car rental", "fit": "exact"}
+   ]
+  },
+  "travel.vehicle.replacement": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for vehicle rental."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for vehicle rental."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara code for a replacement rental car; PR010430 is a dealer loaner under a long-term lease."}
+   ]
+  },
+  "travel.vehicle.car_sharing": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for vehicle rental."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for vehicle rental."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara code for peer-to-peer car sharing."}
+   ]
+  },
+  "travel.vehicle.other": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for vehicle rental."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for vehicle rental."}
+   ],
+   "avalara": [
+    {"code": "PR100300", "name": "Rental and leasing / passenger car rental", "fit": "broader", "note": "Any passenger car rental, replacement cars included."}
+   ]
+  },
+  "travel.parking": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe's parking codes exclude residents' parking; see travel.parking.other."}
+   ],
+   "taxjar": [
+    {"code": "19002", "name": "Parking Services", "fit": "exact"}
+   ],
+   "avalara": [
+    {"code": "SP010000", "name": "Parking", "fit": "exact"}
+   ]
+  },
+  "travel.parking.residential": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "txcd_20031105 is for named cities' resident exemptions, not parking provided with a lease."}
+   ],
+   "taxjar": [
+    {"code": "19002", "name": "Parking Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SP010000", "name": "Parking", "fit": "broader"}
+   ]
+  },
+  "travel.parking.other": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20030004", "name": "Parking Services (Hourly or Daily basis)", "fit": "narrower", "safe": true, "note": "Billed by the hour or day."},
+    {"code": "txcd_20031004", "name": "Parking Services (Weekly basis)", "fit": "narrower", "safe": true, "note": "Billed by the week."},
+    {"code": "txcd_20031104", "name": "Parking Services (Monthly basis)", "fit": "narrower", "safe": true, "note": "Billed by the month."}
+   ],
+   "taxjar": [
+    {"code": "19002", "name": "Parking Services", "fit": "broader", "note": "Residents' parking too."}
+   ],
+   "avalara": [
+    {"code": "SP010000", "name": "Parking", "fit": "broader", "note": "Residents' parking too."},
+    {"code": "SP010001", "name": "Valet parking fee", "fit": "broader", "note": "Residents' valet parking too, if any."}
+   ]
+  },
+  "fee.handling": {
+   "streamlined": [
+    {"code": "11000", "name": "Handling, crating, packing, preparation for mailing or delivery, and similar charges", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_92010004", "name": "Handling Charge", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar takes shipping and handling as one order amount, not a category."}
+   ],
+   "avalara": [
+    {"code": "OH010000", "name": "Handling only charges (separately identified from shipping)", "fit": "exact", "safe": true}
+   ]
+  },
+  "hygiene.menstrual.pad_tampon_cup": {
+   "streamlined": [
+    {"code": "51175", "name": "Menstrual discharge collection devices, also known as feminine hygiene products, except…", "fit": "broader"}
+   ],
+   "stripe": [
+    {"code": "txcd_32040005", "name": "Tampons/Pads/Sanitary Napkins/Liners", "fit": "narrower", "safe": true, "note": "Pads, liners and tampons; cups aren't named."}
+   ],
+   "taxjar": [
+    {"code": "53131615A0000", "name": "Tampons, menstrual cups, pads, liners", "fit": "exact", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PH401024", "name": "Feminine hygiene products / sanitary towels, pads, and napkins", "fit": "narrower", "safe": true},
+    {"code": "PH401025", "name": "Feminine hygiene products / tampons", "fit": "narrower", "safe": true},
+    {"code": "PH401026", "name": "Feminine hygiene products / menstrual cups", "fit": "narrower", "safe": true}
+   ]
+  },
+  "goods.general": {
+   "streamlined": [
+    {"fit": "none", "note": "Tangible personal property is a Library definition with no product reference number."}
+   ],
+   "stripe": [
+    {"code": "txcd_99999999", "name": "General - Tangible Goods", "fit": "broader", "note": "All tangible goods; its narrower Stripe codes map to narrower codes here."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar has no general-goods category: a line without a product_tax_code is taxed as general goods."}
+   ],
+   "avalara": [
+    {"code": "P0000000", "name": "Tangible personal property (tpp)", "fit": "broader", "note": "All tangible personal property; its narrower Avalara codes map to narrower codes here."}
+   ]
+  },
+  "clothing": {
+   "streamlined": [
+    {"code": "20010", "name": "Clothing, except A through D", "fit": "narrower", "note": "Clothing alone, without accessories, gear, diapers, fur or the low-price class."},
+    {"code": "20015", "name": "Essential clothing priced below a state specific threshold. If exempt, list in the…", "fit": "narrower", "facts": {"unitPrice": null}, "note": "Clothing below a state's price limit: send the item price."}
+   ],
+   "stripe": [
+    {"code": "txcd_30011000", "name": "Clothing & Footwear", "fit": "narrower", "note": "Apparel and footwear for general use, without accessories or gear."},
+    {"code": "txcd_30021200", "name": "Swimsuits", "fit": "narrower", "safe": true},
+    {"code": "txcd_30011034", "name": "Scarves", "fit": "narrower", "safe": true},
+    {"code": "txcd_30011045", "name": "Neckties", "fit": "narrower", "safe": true},
+    {"code": "txcd_30011003", "name": "Belts or Suspenders", "fit": "narrower", "safe": true},
+    {"code": "txcd_30060006", "name": "Hats", "fit": "narrower", "safe": true},
+    {"code": "txcd_30051302", "name": "Gloves (general use)", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070014", "name": "Martial Arts Attire", "fit": "narrower", "safe": true, "note": "Martial arts uniforms; athletic uniforms are clothing here."}
+   ],
+   "taxjar": [
+    {"code": "20010", "name": "Clothing", "fit": "narrower", "note": "General clothing, without accessories or gear."},
+    {"code": "20041", "name": "Clothing - Swimwear", "fit": "narrower", "safe": true},
+    {"code": "53102000A0000", "name": "Clothing - Dresses or skirts or saris or kimonos", "fit": "narrower", "safe": true},
+    {"code": "53102717A0001", "name": "Clothing - Martial Arts Attire", "fit": "narrower", "safe": true, "note": "Martial arts uniforms; athletic uniforms are clothing here."}
+   ],
+   "avalara": [
+    {"code": "PC040100", "name": "Clothing and related products (business-to-customer)-general", "fit": "narrower", "note": "General clothing; Avalara lists accessories, protective and sport gear apart."},
+    {"code": "PC040111", "name": "Clothing and related products (business-to-customer)-coats and jackets", "fit": "narrower", "safe": true},
+    {"code": "PC040144", "name": "Clothing and related products (business-to-customer)-shoes and shoe laces", "fit": "narrower", "safe": true},
+    {"code": "PC040152", "name": "Clothing and related products (business-to-customer)-underwear", "fit": "narrower", "safe": true},
+    {"code": "PC040129", "name": "Clothing and related products (business-to-customer)-hats and caps", "fit": "narrower", "safe": true},
+    {"code": "PC040148", "name": "Clothing and related products (business-to-customer)-socks and stockings", "fit": "narrower", "safe": true},
+    {"code": "PC040106", "name": "Clothing and related products (business-to-customer)-bathing suits and caps", "fit": "narrower", "safe": true}
+   ]
+  },
+  "clothing.accessories": {
+   "streamlined": [
+    {"code": "20020", "name": "Clothing accessories or equipment", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_30060007", "name": "Jewelry", "fit": "narrower", "safe": true},
+    {"code": "txcd_30060001", "name": "Purses and Handbags", "fit": "narrower", "safe": true},
+    {"code": "txcd_30060016", "name": "Watches", "fit": "narrower", "safe": true},
+    {"code": "txcd_30060018", "name": "Watches - Smart", "fit": "narrower", "safe": true},
+    {"code": "txcd_30060017", "name": "Sunglasses - Non-prescription", "fit": "narrower", "safe": true},
+    {"code": "txcd_30060101", "name": "Wallets", "fit": "narrower", "safe": true},
+    {"code": "txcd_30060019", "name": "Briefcases", "fit": "narrower", "safe": true},
+    {"code": "txcd_30060013", "name": "Umbrellas", "fit": "narrower", "safe": true},
+    {"code": "txcd_30060005", "name": "Hair Accessories", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "54100000A0000", "name": "Jewelry", "fit": "narrower", "safe": true},
+    {"code": "54111500A0000", "name": "Watches", "fit": "narrower", "safe": true},
+    {"code": "54111500A0001", "name": "Watches - Smart", "fit": "narrower", "safe": true},
+    {"code": "53121600A0000", "name": "Handbags, Purses", "fit": "narrower", "safe": true},
+    {"code": "53121701A0000", "name": "Briefcases", "fit": "narrower", "safe": true},
+    {"code": "42142905A0001", "name": "Sunglasses - Non-Rx", "fit": "narrower", "safe": true},
+    {"code": "53102505A0000", "name": "Clothing - Umbrellas", "fit": "narrower", "safe": true},
+    {"code": "53102500A0001", "name": "Clothing - Hair Accessories", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PC040200", "name": "Clothing and related products (business-to-customer)-accessories or equipment", "fit": "exact", "safe": true},
+    {"code": "PC040206", "name": "Clothing and related products (business-to-customer)-jewelry", "fit": "narrower", "safe": true},
+    {"code": "PC040204", "name": "Clothing and related products (business-to-customer)-handbags", "fit": "narrower", "safe": true},
+    {"code": "PC040210", "name": "Clothing and related products (business-to-customer)-watches", "fit": "narrower", "safe": true},
+    {"code": "PC040207", "name": "Clothing and related products (business-to-customer)-sunglasses, non-prescription", "fit": "narrower", "safe": true},
+    {"code": "PC040209", "name": "Clothing and related products (business-to-customer)-wallets", "fit": "narrower", "safe": true},
+    {"code": "PC040201", "name": "Clothing and related products (business-to-customer)-briefcases", "fit": "narrower", "safe": true},
+    {"code": "PC040208", "name": "Clothing and related products (business-to-customer)-umbrellas", "fit": "narrower", "safe": true}
+   ]
+  },
+  "clothing.equipment": {
+   "streamlined": [
+    {"code": "20030", "name": "Protective equipment", "fit": "broader", "note": "Also protective gear for work, which is clothing.work_safety here."},
+    {"code": "20040", "name": "Sport or recreational equipment", "fit": "narrower"}
+   ],
+   "stripe": [
+    {"code": "txcd_30071000", "name": "Sports Activities Equipment", "fit": "narrower", "safe": true, "note": "Sport protective gear only."},
+    {"code": "txcd_30031408", "name": "Protective/Safety Equipment", "fit": "broader", "note": "Also protective gear for work, which is clothing.work_safety here."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for protective or sport gear as a whole; see the subcodes."}
+   ],
+   "avalara": [
+    {"code": "PC040300", "name": "Clothing and related products (business-to-customer)-protective equipment", "fit": "broader", "note": "Also protective gear for work, which is clothing.work_safety here."},
+    {"code": "PC040400", "name": "Clothing and related products (business-to-customer)-sports/recreational equipment", "fit": "narrower", "safe": true}
+   ]
+  },
+  "clothing.equipment.bicycle_helmet": {
+   "streamlined": [
+    {"code": "20030", "name": "Protective equipment", "fit": "broader", "note": "A helmet is protective equipment in the Library."}
+   ],
+   "stripe": [
+    {"code": "txcd_30070001", "name": "Bicycle Helmets - Adult", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070002", "name": "Bicycle Helmets - Youth", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "46181704A0003", "name": "Bicycle Helmets - Adult", "fit": "narrower", "safe": true},
+    {"code": "46181704A0002", "name": "Bicycle Helmets - Youth", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PC040307", "name": "Clothing and related products (business-to-customer)-helmets (bicycle)", "fit": "exact", "safe": true},
+    {"code": "PC020598", "name": "Clothing and related products - youth bicycle helmets", "fit": "narrower", "safe": true},
+    {"code": "PC020599", "name": "Clothing and related products - childrens bicycle helmet, described/labeled/marketed for…", "fit": "narrower", "safe": true}
+   ]
+  },
+  "clothing.equipment.sport_wear": {
+   "streamlined": [
+    {"code": "20040", "name": "Sport or recreational equipment", "fit": "broader"}
+   ],
+   "stripe": [
+    {"code": "txcd_30021000", "name": "Athletic Activity Clothing", "fit": "broader", "note": "Also covers sport accessories."},
+    {"code": "txcd_30070008", "name": "Cleated or Spiked Shoes", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070011", "name": "Golf Shoes", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070006", "name": "Bowling Shoes", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070021", "name": "Ski Boots", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070025", "name": "Wetsuit", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070010", "name": "Golf Gloves", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070005", "name": "Bowling Gloves", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070004", "name": "Baseball Batting Gloves", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070009", "name": "Football Receiver Gloves", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070007", "name": "Boxing Gloves", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070003", "name": "Ballet or Tap Shoes", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "53111900A0005", "name": "Clothing - Ski boots", "fit": "narrower", "safe": true},
+    {"code": "49141506A0000", "name": "Clothing - Wetsuit", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PC040402", "name": "Clothing and related products (business-to-customer)-cleated or spiked athletic shoes", "fit": "narrower", "safe": true},
+    {"code": "PC041042", "name": "Bowling shoes / business-to-consumer", "fit": "narrower", "safe": true},
+    {"code": "PC040413", "name": "Clothing and related products (business-to-customer)-ski boots", "fit": "narrower", "safe": true},
+    {"code": "PC040415", "name": "Clothing and related products (business-to-customer)-waders", "fit": "narrower", "safe": true},
+    {"code": "PC040605", "name": "Clothing and related products (business-to-customer)-wetsuits", "fit": "narrower", "safe": true},
+    {"code": "PC040403", "name": "Clothing and related products (business-to-customer)-gloves including baseball, bowling…", "fit": "narrower", "safe": true},
+    {"code": "PC040401", "name": "Clothing and related products (business-to-customer)-ballet and tap shoes", "fit": "narrower", "safe": true}
+   ]
+  },
+  "clothing.equipment.other": {
+   "streamlined": [
+    {"code": "20030", "name": "Protective equipment", "fit": "broader"},
+    {"code": "20040", "name": "Sport or recreational equipment", "fit": "broader"}
+   ],
+   "stripe": [
+    {"code": "txcd_30070015", "name": "Motorcycle Helmets", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070012", "name": "Ice Skates", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070018", "name": "Roller Skates or Roller Blades", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070013", "name": "Life Vests", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070017", "name": "Mouth Guards", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070019", "name": "Shin Guards", "fit": "narrower", "safe": true},
+    {"code": "txcd_30070020", "name": "Shoulder Pads for Sports", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "46181705A0001", "name": "Clothing - Motorcycle helmets", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PC040306", "name": "Clothing and related products (business-to-customer)-helmets (athletic)", "fit": "narrower", "safe": true},
+    {"code": "PC040308", "name": "Clothing and related products (business-to-customer)-helmets (motorcycle)", "fit": "narrower", "safe": true},
+    {"code": "PC040309", "name": "Clothing and related products (business-to-customer)-helmets (other)", "fit": "narrower", "safe": true},
+    {"code": "PC040310", "name": "Clothing and related products (business-to-customer)-helmets (snowmobile)", "fit": "narrower", "safe": true},
+    {"code": "PC040406", "name": "Clothing and related products (business-to-customer)-hand and elbow guards", "fit": "narrower", "safe": true},
+    {"code": "PC040408", "name": "Clothing and related products (business-to-customer)-life preservers and vest", "fit": "narrower", "safe": true},
+    {"code": "PC040409", "name": "Clothing and related products (business-to-customer)-mouth guards", "fit": "narrower", "safe": true},
+    {"code": "PC040410", "name": "Clothing and related products (business-to-customer)-roller and ice skates", "fit": "narrower", "safe": true},
+    {"code": "PC040411", "name": "Clothing and related products (business-to-customer)-shin guards", "fit": "narrower", "safe": true},
+    {"code": "PC040412", "name": "Clothing and related products (business-to-customer)-shoulder pads", "fit": "narrower", "safe": true}
+   ]
+  },
+  "clothing.baby": {
+   "streamlined": [
+    {"code": "20010", "name": "Clothing, except A through D", "fit": "broader", "note": "The Library does not split clothing by size."}
+   ],
+   "stripe": [
+    {"code": "txcd_30011200", "name": "Children's clothing and footwear", "fit": "broader", "note": "Children's sizes, babies included."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for baby or toddler clothing."}
+   ],
+   "avalara": [
+    {"code": "PC040610", "name": "Clothing and related products (business to consumer) / infant and toddler clothing and…", "fit": "exact", "safe": true}
+   ]
+  },
+  "clothing.children": {
+   "streamlined": [
+    {"code": "20010", "name": "Clothing, except A through D", "fit": "broader", "note": "The Library does not split clothing by size."}
+   ],
+   "stripe": [
+    {"code": "txcd_30011200", "name": "Children's clothing and footwear", "fit": "broader", "note": "Children's sizes, babies included."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for children's clothing."}
+   ],
+   "avalara": [
+    {"code": "PC040500", "name": "Clothing and related products (business-to-customer)-childrens only", "fit": "broader", "note": "Children's clothing; whether it includes baby sizes isn't stated."}
+   ]
+  },
+  "clothing.costume": {
+   "streamlined": [
+    {"code": "20010", "name": "Clothing, except A through D", "fit": "broader"}
+   ],
+   "stripe": [
+    {"code": "txcd_30040006", "name": "Costumes", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "60141401A0000", "name": "Clothing - Costume", "fit": "exact", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PC041147", "name": "Costumes / business-to-customer / includes capes and robes / dress up / toy cowboy hats…", "fit": "exact", "safe": true},
+    {"code": "PC041146", "name": "Costumes (includes capes and robes / dress up / toy cowboy hats / santa and witches hats…", "fit": "exact", "safe": true}
+   ]
+  },
+  "clothing.formal_wear": {
+   "streamlined": [
+    {"code": "20010", "name": "Clothing, except A through D", "fit": "broader"}
+   ],
+   "stripe": [
+    {"code": "txcd_30011100", "name": "Formal or Special Occasion Wear", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "53101801A0001", "name": "Clothing - Tuxedo or Formalwear", "fit": "exact", "safe": true},
+    {"code": "53101801A0002", "name": "Clothing - Formal Dress", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PC040118", "name": "Clothing and related products (business-to-customer)-formal wear", "fit": "exact", "safe": true},
+    {"code": "PC040151", "name": "Clothing and related products (business-to-customer)-tuxedos (not rentals)", "fit": "narrower", "safe": true},
+    {"code": "PC040139", "name": "Clothing and related products (business-to-customer)-prom dresses (not rented)", "fit": "narrower", "safe": true},
+    {"code": "PC040155", "name": "Clothing and related products (business-to-customer)-wedding apparel (not rented)", "fit": "narrower", "safe": true}
+   ]
+  },
+  "clothing.fur": {
+   "streamlined": [
+    {"code": "20050", "name": "Fur clothing", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_30011201", "name": "Fur Clothing", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "53101800A0001", "name": "Clothing - Fur Coat or Jacket", "fit": "narrower", "safe": true},
+    {"code": "53103100A0001", "name": "Clothing - Fur Vest", "fit": "narrower", "safe": true},
+    {"code": "53102503A0001", "name": "Clothing - Fur Gloves", "fit": "narrower", "safe": true},
+    {"code": "53102504A0001", "name": "Clothing - Fur Hat", "fit": "narrower", "safe": true},
+    {"code": "53101806A0001", "name": "Clothing - Fur Poncho or Cape", "fit": "narrower", "safe": true},
+    {"code": "53102502A0001", "name": "Clothing - Fur Ear muffs or scarves", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PC040601", "name": "Clothing and related products (business-to-customer)-fur", "fit": "exact", "safe": true},
+    {"code": "PC040126", "name": "Clothing and related products (business-to-customer)-gloves for general use - fur", "fit": "narrower", "safe": true}
+   ]
+  },
+  "clothing.work_safety": {
+   "streamlined": [
+    {"code": "20030", "name": "Protective equipment", "fit": "broader", "note": "Protective equipment also covers sport protection; steel-toed boots and high-visibility vests may be clothing (20010) instead."}
+   ],
+   "stripe": [
+    {"code": "txcd_30031405", "name": "Protective/Safety Clothing - Occupational Use", "fit": "narrower", "safe": true},
+    {"code": "txcd_30031407", "name": "Protective/Safety Footwear - Occupational Use", "fit": "narrower", "safe": true},
+    {"code": "txcd_30031409", "name": "Protective/Safety Equipment - Occupational Use", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "46181604A0000", "name": "Clothing - Safety boots", "fit": "narrower", "safe": true},
+    {"code": "46181605A0000", "name": "Clothing - Safety shoes", "fit": "narrower", "safe": true},
+    {"code": "46181802A0001", "name": "Clothing - Safety glasses", "fit": "narrower", "safe": true},
+    {"code": "46181704A0001", "name": "Clothing - Safety helmets", "fit": "narrower", "safe": true},
+    {"code": "46181507A0001", "name": "Clothing - Safety vests", "fit": "narrower", "safe": true},
+    {"code": "46181522A0001", "name": "Clothing - Safety hoods", "fit": "narrower", "safe": true},
+    {"code": "46181516A0001", "name": "Clothing - Safety sleeves", "fit": "narrower", "safe": true},
+    {"code": "46181711A0001", "name": "Clothing - Welders helmet", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PC040157", "name": "Clothing & related products (b2c) - safety apparel not suitable for everyday wear", "fit": "narrower", "safe": true},
+    {"code": "PC040158", "name": "Clothing & related products (b2c) - protective footwear", "fit": "narrower", "safe": true},
+    {"code": "PC040159", "name": "Clothing & related products (business-to-consumer) - high visibility safety vests", "fit": "narrower", "safe": true},
+    {"code": "PC040305", "name": "Clothing and related products (business-to-customer)-hard hats", "fit": "narrower", "safe": true},
+    {"code": "PC040313", "name": "Clothing and related products (business-to-customer)-safety glasses and goggles", "fit": "narrower", "safe": true},
+    {"code": "PC040312", "name": "Clothing & related products (b2c) - protective gloves not suitable for everyday wear", "fit": "narrower", "safe": true},
+    {"code": "PC040316", "name": "Clothing and related products (business-to-customer)-welders gloves and masks", "fit": "narrower", "safe": true}
+   ]
+  },
+  "clothing.other": {
+   "streamlined": [
+    {"code": "20010", "name": "Clothing, except A through D", "fit": "broader", "note": "Any size; ours is adult sizes (baby and children's sizes have codes of their own)."}
+   ],
+   "stripe": [
+    {"code": "txcd_30011000", "name": "Clothing & Footwear", "fit": "broader", "note": "Any size; ours is adult sizes (baby and children's sizes have codes of their own)."}
+   ],
+   "taxjar": [
+    {"code": "20010", "name": "Clothing", "fit": "broader", "note": "Any size; ours is adult sizes (baby and children's sizes have codes of their own)."}
+   ],
+   "avalara": [
+    {"code": "PC040100", "name": "Clothing and related products (business-to-customer)-general", "fit": "broader", "note": "Any size; ours is adult sizes (baby and children's sizes have codes of their own)."}
+   ]
+  },
+  "alcohol": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library has no reference for alcoholic beverages."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe's alcohol codes are for packaged drinks; see alcohol.off_premises."}
+   ],
+   "taxjar": [
+    {"code": "50202201A0000", "name": "Food and Beverage - Alcoholic beverages - Beer/Malt Beverages", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "beer"}},
+    {"code": "50202203A0000", "name": "Food and Beverage - Wine", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "wine"}},
+    {"code": "50202206A0000", "name": "Food and Beverage - Alcoholic beverages - Spirits", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "spirits"}}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "Avalara splits every alcohol code by where it is drunk; see alcohol.off_premises and alcohol.on_premises."}
+   ]
+  },
+  "alcohol.off_premises": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library has no reference for alcoholic beverages."}
+   ],
+   "stripe": [
+    {"code": "txcd_41020001", "name": "Alcoholic Beverages - Beer/Malt Beverage", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "beer"}},
+    {"code": "txcd_41020003", "name": "Alcoholic Beverages - Wine", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "wine"}},
+    {"code": "txcd_41020002", "name": "Alcoholic Beverages - Spirits", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "spirits"}}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar's alcohol categories don't say where it is drunk; they map to alcohol with alcoholKind."}
+   ],
+   "avalara": [
+    {"code": "PA2020200", "name": "Packaged alcohol - beer", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "beer"}},
+    {"code": "PA2020201", "name": "Packaged alcohol - cereal malt beverage", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "beer"}},
+    {"code": "PA2020300", "name": "Packaged alcohol - wine", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "wine"}},
+    {"code": "PA2020301", "name": "Packaged alcohol - sparkling wine", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "wine"}},
+    {"code": "PA2020302", "name": "Packaged alcohol - fortified wine", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "wine"}},
+    {"code": "PA2020100", "name": "Packaged alcohol - spirits", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "spirits"}},
+    {"code": "PA2020500", "name": "Packaged alcohol - mixed alcoholic beverages", "fit": "narrower", "safe": true},
+    {"code": "PA2020400", "name": "Packaged alcohol - hard cider and other flavored beverages", "fit": "narrower", "safe": true}
+   ]
+  },
+  "alcohol.on_premises": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library has no reference for alcoholic beverages."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for alcohol served on the premises; Stripe's codes are for packaged drinks."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar's alcohol categories don't say where it is drunk; they map to alcohol with alcoholKind."}
+   ],
+   "avalara": [
+    {"code": "PA2010200", "name": "By the drink - beer", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "beer"}},
+    {"code": "PA2010201", "name": "By the drink - cereal malt beverage", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "beer"}},
+    {"code": "PA2010300", "name": "By the drink - wine", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "wine"}},
+    {"code": "PA2010100", "name": "By the drink - spirits", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "spirits"}},
+    {"code": "PA2010500", "name": "By the drink - mixed alcoholic beverage", "fit": "narrower", "safe": true, "facts": {"alcoholKind": "spirits"}},
+    {"code": "PA2010400", "name": "By the drink - hard cider and other flavored beverages", "fit": "narrower", "safe": true}
+   ]
+  },
+  "food.grocery": {
+   "streamlined": [
+    {"code": "40030", "name": "Food and food ingredients except for items A-D which may be excluded from and taxed…", "fit": "broader", "note": "Food and food ingredients also include snacks, ice cream, tea and juice, which have codes of their own here."}
+   ],
+   "stripe": [
+    {"code": "txcd_40040000", "name": "Food for Non-Immediate Consumption", "fit": "broader", "note": "Food sold for eating off the premises; Stripe's snack, candy, ice cream and drink codes map apart."},
+    {"code": "txcd_40010000", "name": "Cereal Grains", "fit": "narrower", "safe": true},
+    {"code": "txcd_40010001", "name": "Pasta", "fit": "narrower", "safe": true},
+    {"code": "txcd_40010002", "name": "Rice", "fit": "narrower", "safe": true},
+    {"code": "txcd_40020002", "name": "Edible Oils", "fit": "narrower", "safe": true},
+    {"code": "txcd_40020004", "name": "Sugar and Sugar Substitutes", "fit": "narrower", "safe": true},
+    {"code": "txcd_40020005", "name": "Flour", "fit": "narrower", "safe": true},
+    {"code": "txcd_40020006", "name": "Herbs", "fit": "narrower", "safe": true},
+    {"code": "txcd_40020007", "name": "Seasonings", "fit": "narrower", "safe": true},
+    {"code": "txcd_40040004", "name": "Baby Food", "fit": "narrower", "safe": true},
+    {"code": "txcd_40040013", "name": "Meat and Meat Products", "fit": "narrower", "safe": true},
+    {"code": "txcd_40040016", "name": "Nuts and Seeds", "fit": "narrower", "safe": true},
+    {"code": "txcd_40040019", "name": "Vegetables", "fit": "narrower", "safe": true},
+    {"code": "txcd_40040021", "name": "Plain Breads", "fit": "broader", "note": "Store-baked bread too, which is food.prepared.bakery.bread."},
+    {"code": "txcd_40040022", "name": "Speciality Breads", "fit": "broader", "note": "Store-baked bread too, which is food.prepared.bakery.bread."},
+    {"code": "txcd_40090005", "name": "Infant Formula", "fit": "narrower", "safe": true},
+    {"code": "txcd_41050006", "name": "Coffee Beans or Ground Coffee", "fit": "narrower", "safe": true},
+    {"code": "txcd_41060003", "name": "Milk Substitutes", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "40030", "name": "Food & Groceries", "fit": "broader", "note": "Food and groceries also include snacks, ice cream, tea and juice, which have codes of their own here."},
+    {"code": "50131700A0000", "name": "Food and Beverage - Milk and milk products", "fit": "narrower", "safe": true},
+    {"code": "50180000A0000", "name": "Food and Beverage - Bread and Flour Products", "fit": "broader", "note": "Store-baked bread too, which is food.prepared.bakery.bread."},
+    {"code": "50151515A9000", "name": "Food and Beverage - Milk Substitutes", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PF050002", "name": "Food and food ingredients - food for home consumption or basic groceries", "fit": "broader", "note": "Groceries as a whole, snacks, tea and juice included."},
+    {"code": "PF050001", "name": "Food and food ingredients (per ssuta)", "fit": "broader", "note": "Food and food ingredients as Streamlined defines them (40030)."},
+    {"code": "PF050080", "name": "Food & food ingredients - honey", "fit": "narrower", "safe": true},
+    {"code": "PF050091", "name": "Food & food ingredients - jam/jelly", "fit": "narrower", "safe": true}
+   ]
+  },
+  "food.uncooked": {
+   "streamlined": [
+    {"code": "41040", "name": "Prepared food sold without eating utensils provided by the seller that ordinarily…", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for food the buyer cooks."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for food the buyer cooks."}
+   ],
+   "avalara": [
+    {"code": "PF160059", "name": "Prepared food / take and bake pizza / seller prepared / sold cold / uncooked / packaged", "fit": "narrower", "safe": true}
+   ]
+  },
+  "food.candy": {
+   "streamlined": [
+    {"code": "40010", "name": "Candy, except for A.1. Dried or partially dried fruit, which may be excluded from Candy…", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_40100001", "name": "Candy", "fit": "exact", "safe": true},
+    {"code": "txcd_40100010", "name": "Chewing Gum", "fit": "narrower", "safe": true},
+    {"code": "txcd_40100011", "name": "Breath Mints", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "40010", "name": "Candy", "fit": "exact", "safe": true},
+    {"code": "50161800A0000", "name": "Food and Beverage - Candy", "fit": "exact", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PF050300", "name": "Food and food ingredients-candy", "fit": "exact", "safe": true},
+    {"code": "PF050314", "name": "Food and food ingredients-candy-gum, chewing (non-medicated)", "fit": "narrower", "safe": true}
+   ]
+  },
+  "food.soft_drink": {
+   "streamlined": [
+    {"code": "40050", "name": "Soft Drinks", "fit": "exact", "safe": true}
+   ],
+   "stripe": [
+    {"code": "txcd_41040002", "name": "Carbonated Soft Drinks - 0% Fruit or Vegetable juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "txcd_41040008", "name": "Non-Carbonated Soft Drinks - 0% Fruit or Vegetable juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "txcd_41040010", "name": "Soft Drinks - Carbonated - 1-9% Fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "txcd_41040011", "name": "Soft Drinks - Carbonated - 10-24% Fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "txcd_41040014", "name": "Soft Drinks - Carbonated - 25-50% Fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "txcd_41040009", "name": "Soft Drinks - Carbonated - 1 -9% Vegetable juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "txcd_41040012", "name": "Soft Drinks - Carbonated - 10-24% Vegetable juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "txcd_41040015", "name": "Soft Drinks - Carbonated - 25-50% Vegetable juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "txcd_41040021", "name": "Soft Drinks - Non-Carbonated - 1-9% Fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "txcd_41040022", "name": "Soft Drinks - Non-Carbonated - 10-24% Fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "txcd_41040025", "name": "Soft Drinks - Non-Carbonated - 25-50% Fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "txcd_41040020", "name": "Soft Drinks - Non-Carbonated - 1 -9% Vegetable juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "txcd_41040023", "name": "Soft Drinks - Non-Carbonated - 10-24% Vegetable juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "txcd_41040026", "name": "Soft Drinks - Non-Carbonated - 25-50% Vegetable juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "txcd_41040004", "name": "Bottled water - Sweetened", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "txcd_41040005", "name": "Bottled water - Carbonated - Sweetened", "fit": "narrower", "safe": true, "facts": {"carbonated": true}}
+   ],
+   "taxjar": [
+    {"code": "40050", "name": "Soft Drinks", "fit": "exact", "safe": true},
+    {"code": "50202306A0000", "name": "Soft Drinks - Carbonated - No fruit or vegetable juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "50202306A0001", "name": "Soft Drinks - Carbonated - 1-9% fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "50202306A0003", "name": "Soft Drinks - Carbonated - 10-24% fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "50202306A0005", "name": "Soft Drinks - Carbonated - 25-50% fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": true}},
+    {"code": "50202304A0001", "name": "Soft Drinks - Non-Carbonated - No fruit or vegetable juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "50202304A0002", "name": "Soft Drinks - Non-Carbonated - 1-9% fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "50202304A0004", "name": "Soft Drinks - Non-Carbonated - 10-24% fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "50202304A0006", "name": "Soft Drinks - Non-Carbonated - 25-50% fruit juice", "fit": "narrower", "safe": true, "facts": {"carbonated": false}}
+   ],
+   "avalara": [
+    {"code": "PF050218", "name": "Food and food ingredients-beverages (non-carbonated beverages)-soft drinks", "fit": "narrower", "safe": true, "facts": {"carbonated": false}},
+    {"code": "PF051986", "name": "Beverage / nutrition label / carbonated / 0 - 50% juice / soda", "fit": "narrower", "safe": true, "facts": {"carbonated": true}}
+   ]
+  },
+  "food.prepared": {
+   "streamlined": [
+    {"code": "41000", "name": "Prepared Food", "fit": "exact"}
+   ],
+   "stripe": [
+    {"code": "txcd_40060003", "name": "Food for Immediate Consumption", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "41000", "name": "Prepared Foods", "fit": "exact", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PA0010000", "name": "Prepared food / intended for immediate consumption", "fit": "exact", "safe": true},
+    {"code": "PF160022", "name": "Prepared food / entrees / seller prepared / requires heating / packaged", "fit": "narrower", "safe": true, "note": "Packaged entrees the buyer heats."}
+   ]
+  },
+  "food.prepared.hot": {
+   "streamlined": [
+    {"code": "41000", "name": "Prepared Food", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe has one prepared-food code (txcd_40060003, food.prepared) and no narrower one."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar has one prepared-food category (41000, food.prepared) and no narrower one."}
+   ],
+   "avalara": [
+    {"code": "PF160047", "name": "Prepared beverage / seller prepared / hot or iced coffees, teas, or cocoas / intended for…", "fit": "broader", "note": "Iced coffee, tea or cocoa too; ours is hot food only."},
+    {"code": "PF160065", "name": "Prepared food / party trays and platters / seller prepared / sold hot / ingredients…", "fit": "narrower", "facts": {"heated": true}, "note": "A platter sold hot, which is also food.prepared.platter."}
+   ]
+  },
+  "food.prepared.dine_in": {
+   "streamlined": [
+    {"code": "41000", "name": "Prepared Food", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe has one prepared-food code (txcd_40060003, food.prepared) and no narrower one."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar has one prepared-food category (41000, food.prepared) and no narrower one."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "Avalara's prepared-food codes don't separate food eaten on the premises; see PA0010000 (food.prepared)."}
+   ]
+  },
+  "food.prepared.sandwich": {
+   "streamlined": [
+    {"code": "41000", "name": "Prepared Food", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe has one prepared-food code (txcd_40060003, food.prepared) and no narrower one."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar has one prepared-food category (41000, food.prepared) and no narrower one."}
+   ],
+   "avalara": [
+    {"code": "PF160021", "name": "Prepared food / sandwiches / individual / seller prepared / sold cold / packaged", "fit": "exact", "safe": true}
+   ]
+  },
+  "food.prepared.cold": {
+   "streamlined": [
+    {"code": "41000", "name": "Prepared Food", "fit": "broader"},
+    {"code": "41020", "name": "Prepared food sold without eating utensils provided by the seller in an unheated state by…", "fit": "broader", "facts": {"soldBy": "weight_or_volume"}, "note": "A restaurant's cold food too, which is food.prepared.cold_restaurant."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe has one prepared-food code (txcd_40060003, food.prepared) and no narrower one."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar has one prepared-food category (41000, food.prepared) and no narrower one."}
+   ],
+   "avalara": [
+    {"code": "PF160058", "name": "Prepared food / meals or combination plates / seller prepared / sold cold / packaged", "fit": "broader", "note": "A restaurant's cold food too, which is food.prepared.cold_restaurant."},
+    {"code": "PF160055", "name": "Prepared food / appetizers or sides / seller prepared / sold cold / packaged", "fit": "broader", "note": "A restaurant's cold food too, which is food.prepared.cold_restaurant."},
+    {"code": "PF160020", "name": "Prepared food / cooked meats / seller prepared / sold cold / packaged", "fit": "broader", "note": "A restaurant's cold food too, which is food.prepared.cold_restaurant."}
+   ]
+  },
+  "food.prepared.cold_restaurant": {
+   "streamlined": [
+    {"code": "41000", "name": "Prepared Food", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe has one prepared-food code (txcd_40060003, food.prepared) and no narrower one."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar has one prepared-food category (41000, food.prepared) and no narrower one."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "Avalara's prepared-food codes don't separate a restaurant's cold food to go."}
+   ]
+  },
+  "food.prepared.bakery": {
+   "streamlined": [
+    {"code": "41030", "name": "Bakery items that meet the definition of prepared food sold without eating utensils…", "fit": "exact"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe has one prepared-food code (txcd_40060003, food.prepared) and no narrower one."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar has one prepared-food category (41000, food.prepared) and no narrower one."}
+   ],
+   "avalara": [
+    {"code": "PF160042", "name": "Prepared food / bakery / seller prepared / single serving / packaged", "fit": "narrower", "facts": {"servings": null}},
+    {"code": "PF160041", "name": "Prepared food / bakery / seller prepared / sold cold / serving size 2-3 / packaged", "fit": "narrower", "facts": {"servings": null}},
+    {"code": "PF160063", "name": "Prepared food / bakery / seller prepared / sold cold / serving size 4-5 / packaged", "fit": "narrower", "facts": {"servings": null}},
+    {"code": "PF160023", "name": "Prepared food / bakery / seller prepared / sold cold / serving size 6 or more / packaged", "fit": "narrower", "facts": {"servings": null}}
+   ]
+  },
+  "food.prepared.bakery.bread": {
+   "streamlined": [
+    {"code": "41030", "name": "Bakery items that meet the definition of prepared food sold without eating utensils…", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe has one prepared-food code (txcd_40060003, food.prepared) and no narrower one."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar has one prepared-food category (41000, food.prepared) and no narrower one."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara code for bread a seller baked, apart from other bakery items."}
+   ]
+  },
+  "food.prepared.salad": {
+   "streamlined": [
+    {"code": "41000", "name": "Prepared Food", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe has one prepared-food code (txcd_40060003, food.prepared) and no narrower one."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar has one prepared-food category (41000, food.prepared) and no narrower one."}
+   ],
+   "avalara": [
+    {"code": "PF160053", "name": "Prepared food / salads / individual or large-sized / seller prepared / packaged", "fit": "exact", "safe": true},
+    {"code": "PF160067", "name": "Prepared food / salads / multiple-serving / seller prepared / packaged", "fit": "narrower", "safe": true},
+    {"code": "PF160014", "name": "Prepared food / deli salads / seller prepared / hand dipped or scooped / sold by weight…", "fit": "narrower", "safe": true, "facts": {"soldBy": "weight_or_volume"}},
+    {"code": "PF160015", "name": "Prepared food / salad bars / intended for immediate consumption", "fit": "broader", "facts": {"packaging": "self_serve"}, "note": "Any food from a salad bar, not only salads."},
+    {"code": "PF160051", "name": "Prepared food / fresh fruit salad / fruit only / seller prepared / sold by weight or…", "fit": "narrower", "safe": true}
+   ]
+  },
+  "food.prepared.platter": {
+   "streamlined": [
+    {"code": "41000", "name": "Prepared Food", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe has one prepared-food code (txcd_40060003, food.prepared) and no narrower one."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar has one prepared-food category (41000, food.prepared) and no narrower one."}
+   ],
+   "avalara": [
+    {"code": "PF160016", "name": "Prepared food / party trays and platters / seller prepared / sold cold / ingredients…", "fit": "narrower", "safe": true},
+    {"code": "PF160066", "name": "Prepared food / sandwiches / party trays and platters / seller prepared / sold cold…", "fit": "narrower", "safe": true},
+    {"code": "PF160061", "name": "Prepared food / party trays and platters / seller prepared / only cut and packaged", "fit": "narrower", "safe": true}
+   ]
+  },
+  "food.catering": {
+   "streamlined": [
+    {"code": "41000", "name": "Prepared Food", "fit": "broader", "note": "The Library has no catering definition; catered food is prepared food, and catering also bills service."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for catering; txcd_40060003 covers the food only."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for catering."}
+   ],
+   "avalara": [
+    {"code": "SF096370", "name": "Catering services", "fit": "exact"}
+   ]
+  },
+  "food.catering.service": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for a caterer's service charge."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for this service."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara code for a caterer's staff or setup charge; equipment and room rental (PR062482, PR062498) are rentals."}
+   ]
+  },
+  "food.catering.other": {
+   "streamlined": [
+    {"code": "41000", "name": "Prepared Food", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for catering."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for catering."}
+   ],
+   "avalara": [
+    {"code": "SF096370", "name": "Catering services", "fit": "broader", "note": "Also covers separately stated service charges."}
+   ]
+  },
+  "software.saas": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library defines prewritten software (30040) but has no reference for software used remotely."}
+   ],
+   "stripe": [
+    {"code": "txcd_10103000", "name": "Software as a service (SaaS) - personal use", "fit": "narrower", "safe": true, "facts": {"use": "personal"}},
+    {"code": "txcd_10103001", "name": "Software as a service (SaaS) - business use", "fit": "narrower", "safe": true, "facts": {"use": "business"}}
+   ],
+   "taxjar": [
+    {"code": "30070", "name": "Software as a Service", "fit": "exact", "safe": true},
+    {"code": "81162000A0000", "name": "Cloud-based software as a service (SaaS)", "fit": "exact", "safe": true},
+    {"code": "81162000A9000", "name": "Cloud-based software as a service (SaaS) - Business Use", "fit": "narrower", "safe": true, "facts": {"use": "business"}}
+   ],
+   "avalara": [
+    {"code": "SW054000", "name": "Cloud services / software as a service (saas) / service agreement / individual use", "fit": "narrower", "safe": true, "facts": {"use": "personal"}},
+    {"code": "SW054003", "name": "Cloud services / software as a service (saas) / service agreement / business use", "fit": "narrower", "safe": true, "facts": {"use": "business"}},
+    {"code": "SW053000", "name": "Cloud services / software as a service (saas) / license agreement / individual use", "fit": "narrower", "safe": true, "facts": {"use": "personal"}},
+    {"code": "SW053003", "name": "Cloud services / software as a service (saas) / license agreement / business use", "fit": "narrower", "safe": true, "facts": {"use": "business"}}
+   ]
+  },
+  "software.prewritten": {
+   "streamlined": [
+    {"code": "30040", "name": "Prewritten computer software", "fit": "exact", "safe": true},
+    {"code": "30050", "name": "Prewritten computer software delivered electronically", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only"}},
+    {"code": "30060", "name": "Prewritten computer software delivered via load and leave", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "load_and_leave"}}
+   ],
+   "stripe": [
+    {"code": "txcd_10202000", "name": "Downloadable Software - personal use", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only", "use": "personal"}},
+    {"code": "txcd_10202003", "name": "Downloadable Software - business use", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only", "use": "business"}},
+    {"code": "txcd_37070001", "name": "Canned Software - Tangible Medium", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "physical"}}
+   ],
+   "taxjar": [
+    {"code": "43230000A1200", "name": "Software - Prewritten, electronic delivery", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only"}},
+    {"code": "43230000A1100", "name": "Software - Prewritten & delivered on tangible media", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "physical"}},
+    {"code": "43230000A1300", "name": "Software - Prewritten, load and leave delivery", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "load_and_leave"}},
+    {"code": "43230000A9200", "name": "Software - Prewritten, electronic delivery - Business Use", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only", "use": "business"}}
+   ],
+   "avalara": [
+    {"code": "DC020500", "name": "Computer software - (prewritten/canned) electronically downloaded (business-to-customer)", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only", "businessBuyer": false}},
+    {"code": "DC010500", "name": "Computer software (prewritten/canned) electronically downloaded (business-to-business)", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only", "businessBuyer": true}},
+    {"code": "DC020400", "name": "Computer software - (prewritten/canned) physical media (business-to-customer)", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "physical", "businessBuyer": false}},
+    {"code": "DC010400", "name": "Computer software (prewritten/canned) physical media (business-to-business)", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "physical", "businessBuyer": true}},
+    {"code": "DC020600", "name": "Computer software - (prewritten/canned) delivered via \"load and leave\"…", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "load_and_leave", "businessBuyer": false}},
+    {"code": "DC010600", "name": "Computer software (prewritten/canned) delivered via \"load and leave\"…", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "load_and_leave", "businessBuyer": true}}
+   ]
+  },
+  "software.custom": {
+   "streamlined": [
+    {"code": "30015", "name": "Non-prewritten (custom) computer software", "fit": "exact"},
+    {"code": "30025", "name": "Non-prewritten (custom) computer software delivered electronically", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only"}},
+    {"code": "30035", "name": "Non-prewritten (custom) computer software delivered via load and leave", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "load_and_leave"}}
+   ],
+   "stripe": [
+    {"code": "txcd_10203000", "name": "Downloadable Software - custom - personal use", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only", "use": "personal"}},
+    {"code": "txcd_10203001", "name": "Downloadable Software - custom - business use", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only", "use": "business"}}
+   ],
+   "taxjar": [
+    {"code": "43230000A2200", "name": "Software - Custom, electronic delivery", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only"}},
+    {"code": "43230000A2100", "name": "Software - Custom, tangible media", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "physical"}},
+    {"code": "43230000A2300", "name": "Software - Custom, load and leave delivery", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "load_and_leave"}},
+    {"code": "43230000A9201", "name": "Software - Custom, electronic delivery - Business Use", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only", "use": "business"}}
+   ],
+   "avalara": [
+    {"code": "DC020200", "name": "Custom computer software - electronically downloaded (business-to-customer)", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only", "businessBuyer": false}},
+    {"code": "DC010200", "name": "Custom computer software - electronically downloaded (business-to-business)", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "download_only", "businessBuyer": true}},
+    {"code": "DC020100", "name": "Custom computer software - physical media (business-to-customer)", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "physical", "businessBuyer": false}},
+    {"code": "DC010100", "name": "Custom computer software - physical media (business-to-business)", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "physical", "businessBuyer": true}},
+    {"code": "DC020300", "name": "Custom computer software - \"load and leave\" (business-to-customer)", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "load_and_leave", "businessBuyer": false}},
+    {"code": "DC010300", "name": "Custom computer software - \"load and leave\" (business-to-business)", "fit": "narrower", "safe": true, "facts": {"softwareDelivery": "load_and_leave", "businessBuyer": true}}
+   ]
+  },
+  "software.custom.development": {
+   "streamlined": [
+    {"code": "30015", "name": "Non-prewritten (custom) computer software", "fit": "broader", "note": "Custom software in the Library includes changes made to prewritten software."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe's custom software codes cover the software, not the development service; see software.custom."}
+   ],
+   "taxjar": [
+    {"code": "81111810A0000", "name": "Software coding service", "fit": "broader", "note": "Also changes to prewritten software, which is software.custom.modification."},
+    {"code": "81111502A0000", "name": "Personal computer PC application design", "fit": "narrower", "safe": true},
+    {"code": "81111501A0000", "name": "Mainframe software applications design", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "SC117314", "name": "Software programming services / individual use", "fit": "broader", "facts": {"use": "personal"}, "note": "Also changes to prewritten software, which is software.custom.modification."},
+    {"code": "SC117315", "name": "Software programming services / business use", "fit": "broader", "facts": {"use": "business"}, "note": "Also changes to prewritten software, which is software.custom.modification."}
+   ]
+  },
+  "software.custom.modification": {
+   "streamlined": [
+    {"code": "30015", "name": "Non-prewritten (custom) computer software", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for customizing prewritten software."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for customizing prewritten software."}
+   ],
+   "avalara": [
+    {"code": "SC117274", "name": "Customization of canned software", "fit": "exact", "safe": true}
+   ]
+  },
+  "rental": {
+   "streamlined": [
+    {"fit": "none", "note": "Lease or rental is a Library definition with no product reference number."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for renting goods."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for renting goods."}
+   ],
+   "avalara": [
+    {"code": "PR091000", "name": "Rental or lease / operating lease / tangible personal property", "fit": "broader", "note": "Vehicle leases too, which are travel.vehicle."},
+    {"code": "PR082626", "name": "Rental or lease / capital lease (financing lease) / tangible personal property", "fit": "broader", "note": "A capital (financing) lease, which may be a sale."}
+   ]
+  },
+  "rental.recreational": {
+   "streamlined": [
+    {"fit": "none", "note": "Lease or rental is a Library definition with no product reference number."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for renting goods."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for renting goods."}
+   ],
+   "avalara": [
+    {"code": "PR061200", "name": "Golf cart rental", "fit": "narrower", "safe": true}
+   ]
+  },
+  "rental.household": {
+   "streamlined": [
+    {"fit": "none", "note": "Lease or rental is a Library definition with no product reference number."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for renting goods."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for renting goods."}
+   ],
+   "avalara": [
+    {"code": "PR060240", "name": "Rental or lease / rental-purchase agreement (rent-to-own) / furniture / non-business use", "fit": "narrower", "safe": true, "note": "Rent-to-own furniture for non-business use."}
+   ]
+  },
+  "service.goods": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for work on goods as a whole; see the subcodes."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for work on goods as a whole; see the subcodes."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara code for work on goods as a whole; see the subcodes."}
+   ]
+  },
+  "service.goods.repair": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20080005", "name": "Repair of Tangible Personal Property", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "19007", "name": "Repair Services", "fit": "exact"}
+   ],
+   "avalara": [
+    {"code": "SR060200", "name": "Repair (other)-performed on tpp (labor only)", "fit": "narrower", "safe": true, "note": "Labor only."},
+    {"code": "SR060100", "name": "Repair (other)-performed on tpp (equipment/parts and labor) - separately stated", "fit": "broader", "facts": {"laborSeparatelyStated": true}, "note": "The parts are sold too."},
+    {"code": "SR066978", "name": "Repair of tangible personal property / includes materials of insignificant value / lump…", "fit": "narrower", "safe": true, "facts": {"laborSeparatelyStated": false}}
+   ]
+  },
+  "service.goods.repair.footwear": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20080004", "name": "Shoe Repair", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "19007", "name": "Repair Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SC060010", "name": "Footwear alteration or repair / not with the sale of footwear / labor only", "fit": "exact", "safe": true}
+   ]
+  },
+  "service.goods.repair.clothing": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20090002", "name": "Garment Alterations - separate from purchase of garment", "fit": "exact", "safe": true},
+    {"code": "txcd_20090001", "name": "Garment Alterations - in conjunction with purchase of garment", "fit": "narrower", "safe": true, "note": "With the purchase of the garment."}
+   ],
+   "taxjar": [
+    {"code": "19007", "name": "Repair Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SC060000", "name": "Clothing alteration or repair / not with the sale of clothing", "fit": "exact", "safe": true},
+    {"code": "SA186314", "name": "Alteration services", "fit": "exact", "safe": true}
+   ]
+  },
+  "service.goods.repair.other": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20080003", "name": "Motor Vehicle Repair", "fit": "narrower", "safe": true},
+    {"code": "txcd_20080009", "name": "Appliance Repair", "fit": "narrower", "safe": true},
+    {"code": "txcd_20080010", "name": "Computer Repair", "fit": "narrower"},
+    {"code": "txcd_20080012", "name": "Jewelry Repair", "fit": "narrower", "safe": true},
+    {"code": "txcd_20080013", "name": "Machine Repair", "fit": "narrower", "safe": true},
+    {"code": "txcd_20080008", "name": "Aircraft Repair", "fit": "narrower", "safe": true},
+    {"code": "txcd_20080011", "name": "Furniture Reupholstering", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "19007", "name": "Repair Services", "fit": "broader", "note": "Footwear and clothing repair too."}
+   ],
+   "avalara": [
+    {"code": "SA090700", "name": "Automotive / repair", "fit": "narrower", "safe": true},
+    {"code": "SC060020", "name": "Labor to repair or alter watches or jewelry / no transfer of tpp / labor only", "fit": "narrower", "safe": true},
+    {"code": "SM060700", "name": "Motorcycle / atv-repair", "fit": "narrower", "safe": true},
+    {"code": "SB070700", "name": "Boat / repair", "fit": "narrower", "safe": true},
+    {"code": "SW040700", "name": "Watercraft / repair", "fit": "narrower", "safe": true}
+   ]
+  },
+  "service.goods.cleaning": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for cleaning goods as a whole; see the subcodes."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar's dry cleaning category maps to service.goods.cleaning.laundry."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara code for cleaning goods as a whole; see the subcodes."}
+   ]
+  },
+  "service.goods.cleaning.laundry": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20090004", "name": "Dry Cleaning", "fit": "narrower", "safe": true},
+    {"code": "txcd_20090024", "name": "Dry Cleaning - other than clothing", "fit": "broader", "note": "Any goods but clothing, rugs and upholstery included."},
+    {"code": "txcd_20090012", "name": "Linen Services - Laundry only", "fit": "narrower", "safe": true, "facts": {"businessBuyer": true}},
+    {"code": "txcd_20090026", "name": "Linen Services - Laundry only - other than clothing", "fit": "narrower", "safe": true, "facts": {"businessBuyer": true}}
+   ],
+   "taxjar": [
+    {"code": "19006", "name": "Dry Cleaning Services", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "SD140000", "name": "Dry cleaning, pressing, drying or laundering", "fit": "exact", "safe": true}
+   ]
+  },
+  "service.goods.cleaning.self_service_laundry": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe's dry cleaning code excludes self-service machines; no code for them."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for this service."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara code for self-service laundry machines."}
+   ]
+  },
+  "service.goods.cleaning.car_wash": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20010001", "name": "Car Washing", "fit": "broader", "note": "Any car wash but self-service, automatic ones too."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for this service."}
+   ],
+   "avalara": [
+    {"code": "SA090102", "name": "Car washing services", "fit": "broader"},
+    {"code": "SA090101", "name": "Car detailing services", "fit": "narrower", "safe": true},
+    {"code": "SA090103", "name": "Car waxing services", "fit": "narrower", "safe": true}
+   ]
+  },
+  "service.goods.cleaning.self_service_car_wash": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe's car washing code excludes self-service stations."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for this service."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara code for a self-service car wash."}
+   ]
+  },
+  "service.goods.cleaning.automatic_car_wash": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20010001", "name": "Car Washing", "fit": "broader", "note": "Staffed car washes too."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for this service."}
+   ],
+   "avalara": [
+    {"code": "SA090102", "name": "Car washing services", "fit": "broader", "note": "Any car wash."}
+   ]
+  },
+  "service.goods.cleaning.rug": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20010003", "name": "Cleaning of Tangible Personal Property", "fit": "broader", "note": "Any goods but vehicles and clothing."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for this service."}
+   ],
+   "avalara": [
+    {"code": "SC020010", "name": "Carpet cleaning services / residential / no deodorant or protector added", "fit": "narrower", "safe": true, "facts": {"propertyType": "residential"}},
+    {"code": "SC020011", "name": "Carpet cleaning services / residential / deodorant or protector added", "fit": "narrower", "safe": true, "facts": {"propertyType": "residential"}},
+    {"code": "SC020020", "name": "Carpet cleaning services / commercial / no deodorant or protector added", "fit": "narrower", "safe": true, "facts": {"propertyType": "commercial"}},
+    {"code": "SC020021", "name": "Carpet cleaning services / commercial / deodorant or protector added", "fit": "narrower", "safe": true, "facts": {"propertyType": "commercial"}},
+    {"code": "SU010100", "name": "Upholstery cleaning services / no deodorant or protector added", "fit": "narrower", "safe": true},
+    {"code": "SU010110", "name": "Upholstery cleaning services / deodorant or protector added", "fit": "narrower", "safe": true}
+   ]
+  },
+  "service.goods.cleaning.other": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20010003", "name": "Cleaning of Tangible Personal Property", "fit": "broader", "note": "Rugs and upholstery too."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for this service."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara code for cleaning other goods."}
+   ]
+  },
+  "service.goods.other": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20090031", "name": "Engraving Services - separate from purchase of article", "fit": "narrower", "safe": true},
+    {"code": "txcd_20090029", "name": "Printing - customer supplied articles", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for this service."}
+   ],
+   "avalara": [
+    {"code": "SE066490", "name": "Engraving services / labor only", "fit": "narrower", "safe": true},
+    {"code": "SE109350", "name": "Embroidery services - not associated with the sale of clothing or other tpp", "fit": "narrower", "safe": true},
+    {"code": "SP102800", "name": "Screen printing / performed on articles of clothing", "fit": "broader", "note": "Screen printing on clothing the customer may not supply."}
+   ]
+  },
+  "service.professional": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060000", "name": "Professional Services", "fit": "exact"}
+   ],
+   "taxjar": [
+    {"code": "19005", "name": "Professional Services", "fit": "exact"}
+   ],
+   "avalara": [
+    {"code": "SP140000", "name": "Professional services", "fit": "exact"}
+   ]
+  },
+  "service.professional.legal": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060054", "name": "Legal Services", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "19005", "name": "Professional Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SL060100", "name": "Legal services - in-person services", "fit": "narrower", "safe": true},
+    {"code": "SL060200", "name": "Legal services - online services", "fit": "narrower", "safe": true},
+    {"code": "SL060300", "name": "Notary public services", "fit": "narrower", "safe": true},
+    {"code": "SL060320", "name": "Paralegal services", "fit": "narrower", "safe": true}
+   ]
+  },
+  "service.professional.accounting": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060001", "name": "Accounting Services", "fit": "exact"}
+   ],
+   "taxjar": [
+    {"code": "19005", "name": "Professional Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SA010000", "name": "Accounting", "fit": "exact", "safe": true},
+    {"code": "SA011060", "name": "Accounting services performed by cpa", "fit": "narrower", "safe": true}
+   ]
+  },
+  "service.professional.accounting.tax_return": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060001", "name": "Accounting Services", "fit": "broader"}
+   ],
+   "taxjar": [
+    {"code": "19005", "name": "Professional Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SA010400", "name": "Accounting-tax", "fit": "broader", "note": "Any tax accounting, not only a person's own return."}
+   ]
+  },
+  "service.professional.accounting.other": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060001", "name": "Accounting Services", "fit": "broader", "note": "Tax returns too."}
+   ],
+   "taxjar": [
+    {"code": "19005", "name": "Professional Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SA010100", "name": "Accounting-auditing", "fit": "narrower", "safe": true},
+    {"code": "SA010200", "name": "Accounting-general", "fit": "broader", "note": "Any accounting, tax returns included."},
+    {"code": "SA010300", "name": "Accounting-other", "fit": "broader", "note": "Any accounting, tax returns included."}
+   ]
+  },
+  "service.professional.consulting": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060048", "name": "Consulting Services", "fit": "broader", "note": "Any advice, IT included."}
+   ],
+   "taxjar": [
+    {"code": "19005", "name": "Professional Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SC160000", "name": "Consulting", "fit": "broader", "note": "Any consulting, IT included."},
+    {"code": "SC160500", "name": "Consulting-management", "fit": "narrower", "safe": true}
+   ]
+  },
+  "service.professional.it": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060017", "name": "Technical Support Services", "fit": "broader", "note": "Also modifying programs, which is writing software."}
+   ],
+   "taxjar": [
+    {"code": "19005", "name": "Professional Services", "fit": "broader"},
+    {"code": "81111801A0000", "name": "Computer or network or internet security", "fit": "narrower", "safe": true},
+    {"code": "81111803A0000", "name": "Local area network LAN maintenance or support", "fit": "narrower", "safe": true},
+    {"code": "81111804A0000", "name": "Wide area network WAN maintenance or support", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "SI086690", "name": "It services", "fit": "exact", "safe": true},
+    {"code": "SI080000", "name": "It monitoring services / individual use", "fit": "narrower", "safe": true},
+    {"code": "SI080001", "name": "It monitoring services / business use", "fit": "narrower", "safe": true}
+   ]
+  },
+  "service.professional.it.hardware": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060017", "name": "Technical Support Services", "fit": "broader", "note": "Software work too."},
+    {"code": "txcd_20080010", "name": "Computer Repair", "fit": "narrower"}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for this service."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara code for computer hardware service apart from repair of goods (SR060200)."}
+   ]
+  },
+  "service.professional.it.software": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060017", "name": "Technical Support Services", "fit": "broader", "note": "Hardware work too."}
+   ],
+   "taxjar": [
+    {"code": "81111809A0000", "name": "System installation service", "fit": "broader", "note": "Installing hardware too."}
+   ],
+   "avalara": [
+    {"code": "SC070104", "name": "Installation of canned software (optional)", "fit": "narrower", "safe": true},
+    {"code": "SC080101", "name": "Computer software implementation - not associated with the sale of software-prewritten…", "fit": "narrower", "safe": true},
+    {"code": "SC080102", "name": "Computer software implementation - not associated with the sale of software-prewritten…", "fit": "narrower", "safe": true},
+    {"code": "SC080103", "name": "Computer software implementation - not associated with the sale of software-prewritten…", "fit": "narrower", "safe": true}
+   ]
+  },
+  "service.professional.it.other": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for IT consulting or training with no hands-on work."}
+   ],
+   "taxjar": [
+    {"code": "81111702A0000", "name": "Local area network communications design", "fit": "narrower", "safe": true},
+    {"code": "81111701A0000", "name": "Wide area network communications design", "fit": "narrower", "safe": true},
+    {"code": "81111706A0000", "name": "Network planning services", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "SC161100", "name": "Consulting services related to software selection design etc.", "fit": "narrower", "safe": true},
+    {"code": "SC160900", "name": "Consulting / systems / business use", "fit": "narrower", "safe": true}
+   ]
+  },
+  "service.professional.engineering": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060013", "name": "Engineering Services", "fit": "narrower", "safe": true},
+    {"code": "txcd_20060047", "name": "Architectural Services", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "19005", "name": "Professional Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SE050000", "name": "Engineering services", "fit": "exact", "safe": true},
+    {"code": "SA070000", "name": "Architectural", "fit": "narrower", "safe": true},
+    {"code": "SA070200", "name": "Architectural service / includes designs and plans", "fit": "narrower", "safe": true}
+   ]
+  },
+  "service.professional.design": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060022", "name": "Interior Decorating", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "19005", "name": "Professional Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SI046674", "name": "Interior design services", "fit": "exact", "safe": true}
+   ]
+  },
+  "service.professional.advertising": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060002", "name": "Advertising Services", "fit": "narrower", "note": "Only when no goods change hands."}
+   ],
+   "taxjar": [
+    {"code": "19001", "name": "Advertising Services", "fit": "exact"}
+   ],
+   "avalara": [
+    {"code": "SA038000", "name": "Advertising agency services", "fit": "exact", "safe": true}
+   ]
+  },
+  "service.professional.advertising.placement": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060002", "name": "Advertising Services", "fit": "broader"}
+   ],
+   "taxjar": [
+    {"code": "19001", "name": "Advertising Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SA030400", "name": "Advertising-media placement", "fit": "exact", "safe": true}
+   ]
+  },
+  "service.professional.advertising.printed": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060002", "name": "Advertising Services", "fit": "broader"}
+   ],
+   "taxjar": [
+    {"code": "19001", "name": "Advertising Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara advertising code for printed materials delivered to the client."}
+   ]
+  },
+  "service.professional.advertising.digital": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060002", "name": "Advertising Services", "fit": "broader"}
+   ],
+   "taxjar": [
+    {"code": "19001", "name": "Advertising Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara advertising code for finished files delivered to the client."}
+   ]
+  },
+  "service.professional.advertising.other": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060002", "name": "Advertising Services", "fit": "broader"},
+    {"code": "txcd_20060056", "name": "Public Relations", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "19001", "name": "Advertising Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SA030000", "name": "Advertising services - no transfer of tpp", "fit": "broader", "note": "Any advertising with no goods delivered, placement included."},
+    {"code": "SA030200", "name": "Advertising-public relations", "fit": "narrower", "safe": true}
+   ]
+  },
+  "service.professional.lobbying": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060026", "name": "Lobbying Services", "fit": "exact", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "19005", "name": "Professional Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"code": "SL066754", "name": "Lobbying services", "fit": "exact", "safe": true}
+   ]
+  },
+  "service.professional.other": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060000", "name": "Professional Services", "fit": "broader", "note": "Every professional service."}
+   ],
+   "taxjar": [
+    {"code": "19005", "name": "Professional Services", "fit": "broader", "note": "Every professional service."}
+   ],
+   "avalara": [
+    {"code": "SP140000", "name": "Professional services", "fit": "broader", "note": "Every professional service."}
+   ]
+  },
+  "construction.real_property": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for construction as a whole; see the subcodes."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for construction or real property services."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "No Avalara code for all real property work; see the subcodes."}
+   ]
+  },
+  "construction.real_property.improvement": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for new construction or improvements."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for construction or real property services."}
+   ],
+   "avalara": [
+    {"code": "SC150100", "name": "Construction services relating to real property (original construction)", "fit": "narrower", "facts": {"workType": "new_construction"}},
+    {"code": "SC150600", "name": "Construction services relating to real property (existing construction, residential…", "fit": "narrower", "facts": {"propertyType": "residential", "workType": "improvement"}},
+    {"code": "SC150205", "name": "Construction services relating to real property (existing construction, commercial)-major…", "fit": "narrower", "facts": {"propertyType": "commercial", "workType": "improvement"}}
+   ]
+  },
+  "construction.real_property.improvement.flooring": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for installing flooring."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for construction or real property services."}
+   ],
+   "avalara": [
+    {"code": "SC155893", "name": "Flooring - installation only (residential property)", "fit": "narrower", "facts": {"propertyType": "residential"}},
+    {"code": "SC155892", "name": "Flooring - installation only (commercial property)", "fit": "narrower", "facts": {"propertyType": "commercial"}}
+   ]
+  },
+  "construction.real_property.improvement.flooring.carpet": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for installing flooring."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for construction or real property services."}
+   ],
+   "avalara": [
+    {"code": "SC155891", "name": "Carpeting - installation only (residential property)", "fit": "narrower", "safe": true, "facts": {"propertyType": "residential"}},
+    {"code": "SC155890", "name": "Carpeting - installation only (commercial property)", "fit": "narrower", "safe": true, "facts": {"propertyType": "commercial"}}
+   ]
+  },
+  "construction.real_property.improvement.flooring.resilient": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for installing flooring."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for construction or real property services."}
+   ],
+   "avalara": [
+    {"code": "SC155893", "name": "Flooring - installation only (residential property)", "fit": "broader", "facts": {"propertyType": "residential"}, "note": "Any flooring."},
+    {"code": "SC155892", "name": "Flooring - installation only (commercial property)", "fit": "broader", "facts": {"propertyType": "commercial"}, "note": "Any flooring."}
+   ]
+  },
+  "construction.real_property.improvement.flooring.wood": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for installing flooring."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for construction or real property services."}
+   ],
+   "avalara": [
+    {"code": "SC155893", "name": "Flooring - installation only (residential property)", "fit": "broader", "facts": {"propertyType": "residential"}, "note": "Any flooring."},
+    {"code": "SC155892", "name": "Flooring - installation only (commercial property)", "fit": "broader", "facts": {"propertyType": "commercial"}, "note": "Any flooring."}
+   ]
+  },
+  "construction.real_property.improvement.flooring.tile": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for installing flooring."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for construction or real property services."}
+   ],
+   "avalara": [
+    {"code": "SC155893", "name": "Flooring - installation only (residential property)", "fit": "broader", "facts": {"propertyType": "residential"}, "note": "Any flooring."},
+    {"code": "SC155892", "name": "Flooring - installation only (commercial property)", "fit": "broader", "facts": {"propertyType": "commercial"}, "note": "Any flooring."}
+   ]
+  },
+  "construction.real_property.improvement.other": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for new construction or improvements."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for construction or real property services."}
+   ],
+   "avalara": [
+    {"code": "SC150100", "name": "Construction services relating to real property (original construction)", "fit": "broader", "note": "Flooring too."},
+    {"code": "SC150600", "name": "Construction services relating to real property (existing construction, residential…", "fit": "broader", "facts": {"propertyType": "residential"}, "note": "Flooring too."},
+    {"code": "SC150205", "name": "Construction services relating to real property (existing construction, commercial)-major…", "fit": "broader", "facts": {"propertyType": "commercial"}, "note": "Flooring too."}
+   ]
+  },
+  "construction.real_property.repair": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20080007", "name": "Repairs to Real Property", "fit": "exact", "safe": true},
+    {"code": "txcd_20070010", "name": "Painting & Wallpapering Services", "fit": "broader", "note": "Painting new work too."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for construction or real property services."}
+   ],
+   "avalara": [
+    {"code": "SC150603", "name": "Repairs to real property (residential, no capital improvement)", "fit": "narrower", "safe": true, "facts": {"propertyType": "residential", "workType": "repair"}},
+    {"code": "SC150159", "name": "Repairs to real property (commercial, no capital improvements)", "fit": "narrower", "safe": true, "facts": {"propertyType": "commercial", "workType": "repair"}},
+    {"code": "SC150157", "name": "Building/facility maintenance on real property", "fit": "narrower", "safe": true}
+   ]
+  },
+  "construction.real_property.landscaping": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20070007", "name": "Landscaping", "fit": "exact", "safe": true},
+    {"code": "txcd_20070008", "name": "Lawn Maintenance Services", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for construction or real property services."}
+   ],
+   "avalara": [
+    {"code": "SL020159", "name": "Landscaping services", "fit": "exact", "safe": true},
+    {"code": "SL026730", "name": "Landscaping / lawn care services / may include fertilizer or weed control application", "fit": "narrower", "safe": true},
+    {"code": "SL027170", "name": "Tree trimming services", "fit": "narrower", "safe": true}
+   ]
+  },
+  "construction.real_property.cleaning": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20010004", "name": "Commercial Cleaning Services", "fit": "narrower", "safe": true, "facts": {"propertyType": "commercial"}},
+    {"code": "txcd_20010006", "name": "Residential Cleaning Services", "fit": "narrower", "safe": true, "facts": {"propertyType": "residential"}},
+    {"code": "txcd_20010007", "name": "Gutter Cleaning Services", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for construction or real property services."}
+   ],
+   "avalara": [
+    {"code": "SJ010000", "name": "Janitorial", "fit": "exact", "safe": true},
+    {"code": "SJ010100", "name": "Janitorial-non residential", "fit": "narrower", "safe": true, "facts": {"propertyType": "commercial"}},
+    {"code": "SJ010300", "name": "Janitorial-residential", "fit": "narrower", "safe": true, "facts": {"propertyType": "residential"}},
+    {"code": "SW077250", "name": "Window cleaning services / residential", "fit": "narrower", "safe": true, "facts": {"propertyType": "residential"}},
+    {"code": "SW077260", "name": "Window cleaning services - commercial", "fit": "narrower", "safe": true, "facts": {"propertyType": "commercial"}}
+   ]
+  },
+  "delivery": {
+   "streamlined": [
+    {"code": "11010", "name": "Transportation, shipping, postage, and similar charges", "fit": "exact"}
+   ],
+   "stripe": [
+    {"code": "txcd_92010001", "name": "Shipping", "fit": "narrower", "safe": true, "facts": {"deliveryOptional": true}},
+    {"code": "txcd_92010000", "name": "Shipping and Handling Combined Charge", "fit": "narrower", "safe": true, "facts": {"deliveryOptional": true, "deliveryCharge": "includes_handling_or_packing"}}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar takes shipping as an order amount (shipping), not a product category."}
+   ],
+   "avalara": [
+    {"code": "FR030000", "name": "Shipping / shipping and handling combined", "fit": "narrower", "safe": true, "facts": {"deliveryCharge": "includes_handling_or_packing"}},
+    {"code": "FR020000", "name": "Shipping only (not paid directly to common carrier)", "fit": "narrower", "safe": true},
+    {"code": "FR020200", "name": "Shipping / common carrier / fob origin", "fit": "narrower", "safe": true, "facts": {"deliveryMethod": "common_carrier", "deliveryChargeBeforeTitle": false}},
+    {"code": "FR023000", "name": "Shipping / common carrier / fob origin / customer may arrange their own shipping", "fit": "narrower", "safe": true, "facts": {"deliveryMethod": "common_carrier", "deliveryChargeBeforeTitle": false, "deliveryOptional": true}},
+    {"code": "FR010000", "name": "Delivery by company vehicle", "fit": "narrower", "safe": true, "facts": {"deliveryMethod": "seller_vehicle"}},
+    {"code": "FR020100", "name": "Shipping / common carrier / fob destination", "fit": "narrower", "safe": true, "facts": {"deliveryMethod": "common_carrier", "deliveryChargeBeforeTitle": true}},
+    {"code": "FR020400", "name": "Shipping / non-common carrier / fob destination", "fit": "narrower", "safe": true, "facts": {"deliveryChargeBeforeTitle": true}},
+    {"code": "FR020800", "name": "Shipping / charges that exceed actual cost of delivery", "fit": "narrower", "safe": true, "facts": {"deliveryChargeBasis": "flat_or_marked_up"}},
+    {"code": "FR010300", "name": "Delivery by personal vehicle / third-party mobile platform", "fit": "narrower", "safe": true, "facts": {"deliveryMethod": "third_party_platform"}}
+   ]
+  },
+  "delivery.taxable_goods": {
+   "streamlined": [
+    {"code": "11010", "name": "Transportation, shipping, postage, and similar charges", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe's shipping codes don't say whether the goods are taxable; see delivery."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar takes shipping as an order amount (shipping), not a product category."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "Avalara's shipping codes don't say whether the goods are taxable; see the narrower delivery codes."}
+   ]
+  },
+  "delivery.taxable_goods.mail": {
+   "streamlined": [
+    {"code": "11010", "name": "Transportation, shipping, postage, and similar charges", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for postage apart from shipping."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar takes shipping as an order amount (shipping), not a product category."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "Avalara's postage codes are for direct mail and stamps."}
+   ]
+  },
+  "delivery.taxable_goods.carrier": {
+   "streamlined": [
+    {"code": "11010", "name": "Transportation, shipping, postage, and similar charges", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe's shipping codes don't say who carries the goods."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar takes shipping as an order amount (shipping), not a product category."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "Avalara's shipping codes don't say whether the goods are taxable; see delivery."}
+   ]
+  },
+  "delivery.taxable_goods.other": {
+   "streamlined": [
+    {"code": "11010", "name": "Transportation, shipping, postage, and similar charges", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe's shipping codes don't say who carries the goods."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar takes shipping as an order amount (shipping), not a product category."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "Avalara's shipping codes don't say whether the goods are taxable; see delivery."}
+   ]
+  },
+  "delivery.exempt_goods": {
+   "streamlined": [
+    {"code": "11010", "name": "Transportation, shipping, postage, and similar charges", "fit": "broader"}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe's shipping codes don't say whether the goods are exempt."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar takes shipping as an order amount (shipping), not a product category."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "Avalara's shipping codes don't say whether the goods are exempt."}
+   ]
+  },
+  "nontaxable": {
+   "streamlined": [
+    {"fit": "none", "note": "No reference: a non-sale isn't a product."}
+   ],
+   "stripe": [
+    {"code": "txcd_00000000", "name": "Nontaxable", "fit": "broader", "note": "Stripe uses it for any good or service to be left untaxed; here it means only a confirmed non-sale."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for a non-sale; TaxJar has exempt categories by product."}
+   ],
+   "avalara": [
+    {"code": "ON030000", "name": "Non-taxable transaction", "fit": "broader", "note": "Avalara's non-taxable transaction; here only a confirmed non-sale."}
+   ]
+  }
+ }
+}

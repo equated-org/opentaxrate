@@ -6,7 +6,7 @@
  *       &describe=hot rotisserie chicken          ...or the sale in plain words (taxability/describe.ts)
  *       &include=trace                            ...and how it was placed
  *   GET /v1/coverage                              each state's method and files
- *   GET /v1/products and /v1/products/{code}      product codes, SST references and typed sale facts
+ *   GET /v1/products and /v1/products/{code}      product codes, SST references, typed sale facts and catalog mappings
  *   GET /v1/openapi.json                          lookup and discovery as OpenAPI 3.1 (api-schema.ts)
  *   GET /v1/suggest?q=                            address suggestions (suggest.ts)
  *   GET /health                                   database reachable
@@ -57,9 +57,10 @@ import { user } from "./db/auth-schema.js";
 import { eq } from "drizzle-orm";
 import { regionSourcesFor } from "./regions.js";
 import { PARSE_HINT, parseAddress } from "./address-text.js";
-import { AddressRateSchema, CoverageSchema, ErrorSchema, ProductDetailSchema, ProductSchema, RateQuerySchema } from "./api-schema.js";
-import { parseFacts, productFacts, type SaleFacts } from "./taxability/facts.js";
+import { AddressRateSchema, CoverageSchema, ErrorSchema, ProductDetailSchema, ProductMatchSchema, RateQuerySchema } from "./api-schema.js";
+import { definitionsFor, parseFacts, productFacts, type FactField, type SaleFacts } from "./taxability/facts.js";
 import { sstReference } from "./taxability/matrix.js";
+import { CATALOG_KEYS, fromCatalog, MAPPING, normalizeCatalogCode, type Catalog, type Entry, type MappedFacts } from "./taxability/code-mapping.js";
 import { isPublicCode, isTaxCode, loadRules, parseCodes, publicDescription, PUBLIC_CODES, researchedCodes, subcodesOf, type Taxability, type TaxCode } from "./taxability/index.js";
 import { isProvince, provinceParts } from "./rates/canada.js";
 
@@ -317,16 +318,48 @@ setTimeout(prune, 60_000).unref();
 setInterval(prune, 86_400_000).unref();
 
 const product = (code: TaxCode) => ({ code, description: publicDescription(code), sstReference: sstReference(code) });
+// The fields present, so an absent safe or facts stays absent in the JSON.
+const pick = <T extends object, K extends keyof T>(o: T, keys: K[]) =>
+  Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]])) as Pick<T, K>;
+// A mapping's facts under the group.field names the API uses ("buyer.use").
+const grouped = <T extends { facts?: MappedFacts }>(e: T): T =>
+  e.facts ? { ...e, facts: Object.fromEntries(Object.entries(e.facts).map(([k, v]) => [Object.keys(definitionsFor(new Set([k as FactField])))[0], v])) } : e;
+const mappingsOf = (code: TaxCode) =>
+  Object.fromEntries(CATALOG_KEYS.map((c) => [c, (MAPPING[code]?.[c] ?? []).map((e) => grouped(pick(e, ["code", "name", "fit", "safe", "facts", "note"])))])) as Record<Catalog, Entry[]>;
 // Named codes only; /v1/products/{code} still answers for an sst.NNNNN code.
 const products = PUBLIC_CODES.map(product);
+
+const FROM = /^(streamlined|stripe|taxjar|avalara):(\S{1,40})$/i;
 
 app.openapi(createRoute({
   method: "get",
   path: "/v1/products",
   operationId: "listProducts",
   summary: "Supported product codes and their exact SST references",
-  responses: { 200: json(z.array(ProductSchema), "Every named code. Streamlined sst.NNNNN codes are accepted too but not listed."), 401: refusal("Invalid key.") },
-}), c => c.json(products, 200));
+  request: {
+    query: z.object({
+      from: z.string().optional().openapi({
+        description: `A catalog's code as catalog:code (${CATALOG_KEYS.join(", ")}), e.g. stripe:txcd_10103001: lists only our codes it maps to, closest first, each with its match.`,
+        example: "stripe:txcd_10103001",
+      }),
+    }),
+  },
+  responses: {
+    200: json(z.array(ProductMatchSchema), "Every named code; with from=, the ones the catalog's code maps to (none: an empty list). Streamlined sst.NNNNN codes are accepted too but not listed."),
+    400: refusal("from= isn't catalog:code with a known catalog."),
+    401: refusal("Invalid key."),
+  },
+}), c => {
+  const from = c.req.query("from");
+  if (from === undefined) return c.json(products, 200);
+  const [, name, typed] = FROM.exec(from.trim()) ?? [];
+  if (!name) return c.json({ code: "BAD_REQUEST" as const, error: `from takes catalog:code, the catalog one of ${CATALOG_KEYS.join(", ")}.` }, 400);
+  const catalog = name.toLowerCase() as Catalog;
+  return c.json(fromCatalog(catalog, typed).map((t) => ({
+    ...product(t.code),
+    match: { catalog, code: normalizeCatalogCode(catalog, typed), ...grouped(pick(t, ["name", "fit", "safe", "facts", "note"])) },
+  })), 200);
+});
 
 app.openapi(createRoute({
   method: "get",
@@ -342,7 +375,7 @@ app.openapi(createRoute({
 }), async c => {
   const { code } = c.req.valid("param");
   if (!isTaxCode(code)) return c.json({ code: "BAD_REQUEST" as const, error: "Unknown product code." }, 400);
-  return c.json({ ...product(code), subcodes: subcodesOf(code), facts: productFacts(code, await loadRules()) }, 200);
+  return c.json({ ...product(code), subcodes: subcodesOf(code), facts: productFacts(code, await loadRules()), mappings: mappingsOf(code) }, 200);
 });
 
 const coverageRoute = createRoute({

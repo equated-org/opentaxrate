@@ -212,10 +212,44 @@ export const ProductSchema = z.object({
   sstReference: z.number().int().nullable().openapi({ description: "Exact Streamlined product reference, if mapped." }),
 }).openapi("Product");
 
+const MappedFactsSchema = z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])).openapi({
+  description: "Sale facts, keyed group.field as in facts=, that sent with our code say what the catalog's code says. null: the catalog's code fixes the fact but not one value of it (a size or a price); send the value you know.",
+});
+const FitSchema = z.enum(["exact", "broader", "narrower", "none", "unverified"]).openapi({
+  description: "exact: the same thing. broader: the catalog's code covers more than ours. narrower: it is one kind of ours. none: searched, nothing fits. unverified: the catalog's list couldn't be read on the last check.",
+});
+const SafeSchema = z.literal(true).optional().openapi({
+  description: "Reviewed by hand: the catalog's code reads as this code alone, with only the facts given. Absent otherwise; never inferred from fit.",
+});
+
+export const CatalogEntrySchema = z.object({
+  code: z.string().optional().openapi({ description: "The catalog's code (Stripe's with its txcd_ prefix). Absent on none." }),
+  name: z.string().optional().openapi({ description: "The catalog's own short name for it." }),
+  fit: FitSchema,
+  safe: SafeSchema,
+  facts: MappedFactsSchema.optional(),
+  note: z.string().optional(),
+}).openapi("CatalogEntry");
+
 export const ProductDetailSchema = ProductSchema.extend({
   subcodes: z.array(z.string()).openapi({ description: "More specific product codes. Each can have its own facts." }),
   facts: FactDefinitionsSchema,
+  mappings: z.object(Object.fromEntries(CATALOG_KEYS.map((c) => [c, z.array(CatalogEntrySchema)])) as Record<Catalog, z.ZodArray<typeof CatalogEntrySchema>>).openapi({
+    description: "The code in Streamlined reference numbers and Stripe Tax, TaxJar and Avalara codes, read from each vendor's published list. Empty for an sst.NNNNN code.",
+  }),
 }).openapi("ProductDetail");
+
+export const ProductMatchSchema = ProductSchema.extend({
+  match: z.object({
+    catalog: z.enum(CATALOG_KEYS),
+    code: z.string(),
+    name: z.string().optional(),
+    fit: FitSchema,
+    safe: SafeSchema,
+    facts: MappedFactsSchema.optional(),
+    note: z.string().optional(),
+  }).optional().openapi({ description: "With from= only: how the catalog's code relates to this one." }),
+}).openapi("ProductMatch");
 
 export const TaxabilitySchema = z
   .object({

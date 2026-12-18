@@ -4,9 +4,14 @@
  * equal to its parse has no field the spec leaves out. No database: a
  * statewide state answers without one.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { DOCS_NAV, type DocsLink } from "../client/src/lib/docs/nav.js";
-import { AddressRateSchema, ErrorSchema } from "./api-schema.js";
+import { RATE_CLASSES, isRateClass } from "./rates/types.js";
+import { z } from "@hono/zod-openapi";
+import { AddressRateSchema, ErrorSchema, ProductDetailSchema, ProductMatchSchema, RatePartSchema } from "./api-schema.js";
+
+// No database: the products route reads no rules here, so its facts are empty.
+vi.mock("./taxability/rules/index.js", async (original) => ({ ...(await original<object>()), loadRules: async () => new Map() }));
 
 const { app } = await import("./server.js");
 const DC = "/v1/rate?state=DC&street=1350+Pennsylvania+Ave+NW&city=Washington&date=2026-10-21";
@@ -76,4 +81,54 @@ it("rejects invalid or ambiguous facts before lookup", async () => {
     const response = await app.request(`${DC}&code=${code}&facts=${encodeURIComponent(facts)}`);
     expect(response.status).toBe(400);
   }
+});
+
+it("preserves every catalog class in both fixed and conditional rate responses", () => {
+  for (const key of RATE_CLASSES) {
+    expect(key).toMatch(/^[a-z][a-z0-9_]*$/);
+    expect(isRateClass(key)).toBe(true);
+    const part = { kind: "city", code: "01:7", rate: 0.04, ids: {} };
+    for (const fields of [
+      { classRates: { [key]: 0 } },
+      { classCases: { [key]: [{ when: "Eligible", rate: 0.01 }] } },
+    ]) {
+      const answer = { ...part, ...fields };
+      expect(RatePartSchema.parse(answer)).toEqual(answer);
+    }
+  }
+  expect(isRateClass("constructor")).toBe(false);
+  expect(isRateClass("unregistered_class")).toBe(false);
+});
+
+describe("products and catalog mappings", () => {
+  it("lists a product's codes in each catalog, as the spec says", async () => {
+    const response = await app.request("/v1/products/software.saas");
+    expect(response.status).toBe(200);
+    const body = await response.json();
+    expect(ProductDetailSchema.parse(body)).toEqual(body);
+    expect(Object.keys(body.mappings)).toEqual(["streamlined", "stripe", "taxjar", "avalara"]);
+    expect(body.mappings.stripe).toContainEqual(expect.objectContaining({ code: "txcd_10103001", fit: "narrower", safe: true, facts: { "buyer.use": "business" } }));
+  });
+
+  it("answers a catalog's code with the codes it maps to, closest first", async () => {
+    const body = await (await app.request("/v1/products?from=stripe:10103001")).json();
+    expect(z.array(ProductMatchSchema).parse(body)).toEqual(body);
+    expect(body).toEqual([expect.objectContaining({ code: "software.saas", match: expect.objectContaining({ catalog: "stripe", code: "txcd_10103001", fit: "narrower", safe: true, facts: { "buyer.use": "business" } }) })]);
+    const both = await (await app.request("/v1/products?from=taxjar:20010")).json();
+    expect(both.map((p: { match: { fit: string } }) => p.match.fit)).toEqual(["narrower", "broader"]);
+    expect(both.some((p: { match: { safe?: true } }) => p.match.safe)).toBe(false);
+    expect(await (await app.request("/v1/products?from=avalara:ZZ999999")).json()).toEqual([]);
+    const all = await (await app.request("/v1/products")).json();
+    expect(all.length).toBeGreaterThan(100);
+    expect(all[0].match).toBeUndefined();
+  });
+
+  it("refuses from= without a known catalog", async () => {
+    for (const from of ["txcd_10103001", "vertex:123", "stripe:"]) {
+      const response = await app.request(`/v1/products?from=${encodeURIComponent(from)}`);
+      expect(response.status, from).toBe(400);
+      const body = await response.json();
+      expect(ErrorSchema.parse(body)).toEqual(body);
+    }
+  });
 });
