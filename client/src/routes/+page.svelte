@@ -8,6 +8,7 @@
 	import { page } from '$app/state';
 	import { goto, pushState } from '$app/navigation';
 	import { onMount, untrack } from 'svelte';
+	import { releaseDate } from '$lib/release-date';
 	import { ACCOUNTS, seemsSignedIn } from '$lib/accounts';
 	import { factsParam, lookUp, readFacts, type Facts, type LookupResult, type SaleChange } from '$lib/api';
 	import { EXAMPLES, GITHUB, SAME_ZIP } from '$lib/examples';
@@ -382,7 +383,7 @@
 				</div>
 				<section class="mx-auto mt-16 max-w-[1120px] border-t border-[var(--border)] pt-8" aria-labelledby="changelog">
 					<h2 id="changelog" class="text-xl font-semibold">Changelog</h2>
-					<time class="mt-2 block text-sm text-[var(--text-muted)]" datetime={data.latestRelease.published}>{data.latestRelease.published}</time>
+					<time class="mt-2 block text-sm text-[var(--text-muted)]" datetime={data.latestRelease.published}>{releaseDate(data.latestRelease.published)}</time>
 					<p class="mt-2 max-w-3xl leading-relaxed">{data.latestRelease.summary}</p>
 					<a class="link mt-3 inline-block" href={`/docs/releases#${data.latestRelease.tag}`}>See all release notes →</a>
 				</section>

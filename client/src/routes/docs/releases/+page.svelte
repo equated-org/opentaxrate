@@ -1,7 +1,8 @@
 <script lang="ts">
 	import releases from '$lib/data-releases.json';
+	import { releaseDate } from '$lib/release-date';
 
-	const size = (bytes: number) => `${Math.round(bytes / 1e6)} MB`;
+	const size = (bytes: number) => `${Math.round(bytes / 1e6).toLocaleString('en-US')} MB`;
 </script>
 
 <svelte:head>
@@ -10,22 +11,24 @@
 </svelte:head>
 
 <h1>Data releases</h1>
-<p class="lead">Every published snapshot of the tax data, newest first, and what changed in it.</p>
-<p>
-	A release is a database dump of every state's rates, address ranges and outlines, built from the states' own files and checked
-	against their own answers before it's published. A scheduled run refreshes the data every month and publishes a release only
-	if it passes those checks. The API serves one release at a time. Each download comes with its SHA-256.
-</p>
+<p class="lead">Each release includes tax rates, product rules, address ranges and tax boundaries.</p>
+<details class="mt-3 text-[var(--text-2)]">
+	<summary class="cursor-pointer font-medium">How we maintain the data</summary>
+	<ul class="mt-3 list-disc space-y-2 pl-5 leading-relaxed">
+		<li>Every two weeks, we check tax agencies’ files for changes.</li>
+		<li>We publish a snapshot only after it passes checks against official answers.</li>
+		<li>The API uses one snapshot at a time. Each GitHub release includes a SHA-256 checksum to verify the download.</li>
+	</ul>
+</details>
 
 {#each releases as release (release.tag)}
-	<h2 id={release.tag}>{release.tag}</h2>
-	<p>
-		Published {release.published} ·
-		<a class="link" href={release.url}>Release page</a> ·
-		<a class="link" href={`${release.url.replace('/tag/', '/download/')}/${release.dump.name}`}>{release.dump.name}</a>
-		({size(release.dump.bytes)})
-	</p>
-	<ul>
+	<h2 class="wrap-anywhere" id={release.tag}>{release.tag}</h2>
+	<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-[var(--text-2)]">
+		<time class="basis-full sm:basis-auto" datetime={release.published}>Published {releaseDate(release.published)}</time>
+		<a class="link" href={release.url}>GitHub release</a>
+		<a class="link" href={`${release.url.replace('/tag/', '/download/')}/${release.dump.name}`}>Download dump ({size(release.dump.bytes)})</a>
+	</div>
+	<ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed">
 		{#each release.changes as change, i (i)}
 			<li>{change}</li>
 		{/each}

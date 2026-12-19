@@ -1,4 +1,5 @@
 <script lang="ts">
+	import TaxabilityBeta from '$lib/TaxabilityBeta.svelte';
 	import { depth } from '$lib/codes';
 	import { followHash } from '$lib/docs/anchors';
 	import DocsFilter from '$lib/docs/DocsFilter.svelte';
@@ -41,8 +42,8 @@
       "treatment": "not_taxed",
       "rate": 0,
       "taxes": [
-        { "tax": "CT", "parts": ["CT"], "treatment": "exempt", "rate": 0,
-          "rule": { "summary": "Food products for human consumption (groceries) are exempt ...", "citations": [ ... ] } }
+        { "tax": "CT", "name": "Connecticut", "level": "state", "kind": "general", "parts": ["CT"], "treatment": "exempt", "rate": 0,
+          "rule": { "summary": "Food products for human consumption (groceries) are exempt from Connecticut sales tax.", "citations": [ ... ], ... } }
       ]
     }
   }
@@ -54,7 +55,8 @@
 	<meta name="description" content="The codes OpenTaxRate's code= parameter takes, what each covers, and how to read the answer." />
 </svelte:head>
 
-<h1>Taxability codes</h1>
+<h1>Taxability codes <TaxabilityBeta /></h1>
+<p>Product taxability is in beta. Coverage varies by location and product. Check the cited rules and sale details before collecting tax.</p>
 <p class="lead">
 	Name what was sold with <code>code</code>, and the answer says whether that sale is taxed at the address, at what rate, and
 	which government page says so.
@@ -72,8 +74,19 @@
 	unknown code is a 400. Codes form a hierarchy: send the narrowest one that's true (<code>food.prepared.hot</code>, not
 	<code>food.prepared</code>), and fewer answers come back <code>conditional</code>. A code ending in <code>.other</code> means
 	none of the listed kinds. Where a place has no rule of its own for a narrower code, it answers by its parent's rule; a kind
-	cut out of its siblings (a salad to go, once cold prepared food; a costume, once everyday clothing) answers as those
-	siblings do, and its cases name the sibling code to send.
+	cut out of its siblings (a salad to go, once cold prepared food; a costume, once everyday clothing; a physician's services,
+	once other professional services) answers as those siblings do until a place has a rule for it, and its cases name the
+	sibling code to send. The sibling keeps its meaning, so <code>service.professional.other</code> still covers a physician's
+	services for callers that don't send the narrower code.
+</p>
+<p id="precedence">
+	Where two sibling codes both seem to fit, the one naming the narrower circumstance wins. Food served to be eaten at the
+	seller's tables or on its tableware is <code>food.prepared.dine_in</code>, hot or cold; a bakery item the seller baked and
+	sells without utensils is <code>food.prepared.bakery</code>, even warmed; a tray of food to go is
+	<code>food.prepared.platter</code>, even heated. <code>food.prepared.hot</code> is the rest of heated prepared food. A
+	drink of more than half fruit juice is <code>food.juice</code>; a drink of more than half vegetable juice (tomato or
+	vegetable juice) is neither <code>food.juice</code> nor <code>food.soft_drink</code>, so send <code>food.grocery</code>,
+	whose "juice drinks" are the drinks of <code>food.juice</code>.
 </p>
 <p id="mapping">
 	Already use Streamlined numbers, or Stripe, TaxJar or Avalara tax codes? See
@@ -111,15 +124,18 @@
 	<thead><tr><th>Treatment</th><th>Meaning</th><th><code>rate</code></th></tr></thead>
 	<tbody>
 		<tr><td><code>taxable</code></td><td>Every part taxes it.</td><td>The combined rate</td></tr>
-		<tr><td><code>partial</code></td><td>Some parts, a reduced rate, or a share of the charge.</td><td>The sum of the taxing parts</td></tr>
+		<tr><td><code>partial</code></td><td>Some parts, a reduced rate, or a share of the charge (then each tax has <code>share</code> and <code>fullRate</code>).</td><td>The sum of the taxing parts</td></tr>
 		<tr><td><code>not_taxed</code></td><td>No part taxes it.</td><td><code>0</code></td></tr>
 		<tr><td><code>conditional</code></td><td>It turns on facts the code doesn't fix.</td><td><code>null</code></td></tr>
 		<tr><td><code>not_researched</code></td><td>No researched rule for this code here on this date.</td><td><code>null</code></td></tr>
 	</tbody>
 </table>
 <p>
-	A <code>null</code> rate means there is no settled rate for this sale. Never charge the general rate in its place: settle the
-	sale (below), or send it to a person.
+	A <code>null</code> rate means there is no settled rate for this sale. Never charge the general rate in its place: settle a
+	conditional sale (below); a <code>not_researched</code> one has no researched rule to settle, so send it to a person.
+	Each entry in <code>taxes</code> is one tax with its <code>name</code>, <code>level</code> (state, county, city or district)
+	and <code>kind</code>: <code>general</code> for parts of the address's sales tax, <code>additional</code> for a separate
+	local tax such as a meals excise. See <a class="link" href="/docs#taxability">Taxability</a> for every field.
 </p>
 <p id="amounts">
 	Some taxes are a fixed amount, not a rate: Georgia's $5 a room-night hotel fee. They come in <code>amounts</code>, each with
@@ -133,7 +149,9 @@
 	A conditional answer lists its cases in the rule's <code>conditions</code> and, with each case's combined rate, in
 	<code>outcomes</code>. Where an outcome names a narrower <code>code</code>, send that code instead. Where it carries
 	<code id="facts">facts</code>, send them as URL-encoded JSON in <code>facts=</code>
-	(<code>code=software.saas&amp;facts=&#123;"use":"business","businessBuyer":true&#125;</code>) and the answer comes back settled.
+	(<code>code=software.saas&amp;facts=&#123;"buyer":&#123;"use":"business"&#125;,"item":&#123;"enterpriseSystem":true&#125;&#125;</code>)
+	and the answer comes back settled. A price is a fact too: <code>facts=&#123;"item":&#123;"unitPrice":200&#125;&#125;</code>
+	settles Massachusetts clothing (see <a class="link" href="/docs#price">the example</a>).
 	Facts describe the sale in general terms, never a place's law: the kind of seller, where the food is eaten, a price, a share
 	of sales. Where a rule turns on an amount, the outcome shows the range
 	(<code>&#123;"sellerPreparedFoodShare":&#123;"gt":50&#125;&#125;</code>) and you send the number
@@ -143,8 +161,9 @@
 </p>
 <p id="outcomes">
 	How outcomes combine when several taxes are undecided (<code>independent</code>), a rule that taxes a share of the charge
-	(<span id="base"><code>base</code></span>), and every field are in the API reference:
-	<a class="link" href="/docs#taxability">Taxability</a> and <a class="link" href="/docs#facts">Sale facts</a>.
+	(<span id="base"><code>base</code></span>), separate local taxes and <code>site=seller</code>, and every field are in the API
+	reference: <a class="link" href="/docs#taxability">Taxability</a>, <a class="link" href="/docs#settle">Settling a conditional
+	answer</a>, <a class="link" href="/docs#facts">Sale facts</a> and <a class="link" href="/docs#separate">Separate local taxes</a>.
 	<span id="coverage"><code>GET /v1/coverage</code> lists the codes researched in each place.</span>
 </p>
 

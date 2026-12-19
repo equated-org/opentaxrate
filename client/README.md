@@ -29,9 +29,14 @@ the archived copy.
 
 The home page shows the date and first bullet of the newest entry in
 `src/lib/data-releases.json` and links to that release on `/docs/releases`.
-Write the first bullet so it makes sense on its own.
+Keep each bullet to one change and make the first one stand alone. Use full
+month names in the notes (December 17, 2026). Keep `published` in ISO format
+for the shared UTC date formatter and preserve the release tag as the heading.
 
 ## What’s sold
+
+Product taxability is in beta. The product picker, sale results, sources and API
+docs share `TaxabilityBeta.svelte`. Keep the general rate heading unmarked.
 
 The home page reads the distinct rule codes during prerendering. The picker
 groups items into eight topics and groups specialist matrix entries by product family.

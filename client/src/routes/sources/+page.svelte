@@ -21,7 +21,7 @@
 		<article>
 			<h1 class="text-[36px] leading-tight font-semibold tracking-tight sm:text-[48px]">Where the rates come from</h1>
 			<p class="mt-5 text-xl leading-relaxed text-[var(--text-2)]">
-				Published tax rates, address ranges and geographic boundaries — with sources you can check.
+				Published tax rates, boundaries, and product rules from state and local agencies, with sources you can check.
 			</p>
 
 			<SourceLayers />
@@ -29,54 +29,50 @@
 			<section>
 				<h2>What we use</h2>
 				<p>
-					Tax agencies publish rate tables, address lists and maps showing where local taxes apply.
-					We bring those sources together so you can look up an address in one place.
+					State and local tax agencies publish rate tables, address lists, maps, and product rules.
+					We bring those sources together so you can look up an address and item in one place.
 				</p>
 				<ul>
-					<li><strong>Published rates.</strong> State tax tables, local tax notices and city ordinances tell us the rates.</li>
-					<li><strong>Tax boundaries and address ranges.</strong> Published tax areas and street ranges identify where local taxes apply.</li>
-					<li><strong>Reference geography.</strong> Census maps supply county, city and town outlines, rather than tax rates.</li>
-					<li><strong>Official lookups.</strong> California uses indexed CDTFA tax areas, with the state’s live lookup as a fallback. Other state lookups can be enabled.</li>
+					<li><strong>Published rates.</strong> State tax tables, local notices, and city ordinances give the general rate for each jurisdiction.</li>
+					<li><strong>Boundaries and address lists.</strong> Official street ranges and tax maps show which county, city, and special districts cover an address.</li>
+					<li><strong>Product rules and local levies.</strong> Agency guides and city ordinances determine when an item is exempt, taxed at a reduced rate, or carries an extra local tax.</li>
+					<li><strong>Official lookups.</strong> California uses indexed CDTFA tax areas, with the state’s live lookup as a fallback.</li>
 				</ul>
 			</section>
 
 			<section>
-				<h2>How your address gets a rate</h2>
+				<h2>How address and product work together</h2>
 				<p>
-					Where a state publishes street address lists, we match your address to those lists.
-					Elsewhere, we locate your address on a map to find its county, city and any special tax districts.
-					A district is an area with an extra local tax, such as one that funds public transit.
+					First, we match your street address to its jurisdictions (state, county, city, and any special districts like transit)
+					and combine their general sales tax rates.
 				</p>
 				<p>
-					We then use that state’s rules to work out the total. In states with one rate everywhere,
-					we use the statewide rate.
+					If you also tell us what was sold, we apply the state and local product rules for those exact jurisdictions:
 				</p>
+				<ul>
+					<li><strong>Diapers.</strong> Exempt from sales tax in many states, even when general items at the same address are taxed.</li>
+					<li><strong>Hot food and prepared meals.</strong> Usually taxed at the full rate, and many cities and counties add an extra local meals tax on top.</li>
+					<li><strong>Groceries and software.</strong> Taxed differently from state to state, and sometimes taxed by a city even when the state exempts them.</li>
+				</ul>
 			</section>
 
 			<section>
 				<h2>How current is the data?</h2>
 				<p>
-					Most searches use data we have already collected. New publications need to be loaded,
-					and some rate changes need to be entered by hand. Updates are not instant.
-					California’s live fallback returns today’s rate.
-				</p>
-				<p>
-					Rates and boundaries can change at different times. An older rate may still be matched
-					using today’s city or district boundaries.
+					Most lookups run against collected agency data that we refresh on a regular schedule, with California’s live lookup as a fallback.
+					Every rate and product rule carries an effective date and links back to the official source.
 				</p>
 			</section>
 
 			<section>
 				<h2>What a result covers</h2>
 				<p>
-					The result is the general sales tax rate for the address. Name what was sold (a code, such as
-					groceries or SaaS) and it also says whether that sale is taxed there, from dated rules that cite the
-					agency's own page. Who bought it and where the sale is sourced are still yours to decide.
+					Every lookup returns the combined rate, the jurisdiction breakdown, and the official sources behind it.
+					Include a product category and the rate adjusts for state and local exemptions or special levies, citing the exact agency rule.
 				</p>
 				<p>
-					We have lookup methods for all 50 states and DC, but some addresses and local tax districts
-					cannot be resolved. If the available information conflicts or is too uncertain,
-					we may be unable to give you a rate.
+					We cover all 50 states and DC. If the published boundaries or rules for an address are ambiguous,
+					we decline the lookup rather than guessing.
 				</p>
 			</section>
 

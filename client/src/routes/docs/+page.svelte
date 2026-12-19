@@ -1,4 +1,5 @@
 <script lang="ts">
+	import TaxabilityBeta from '$lib/TaxabilityBeta.svelte';
 	import { GITHUB } from '$lib/examples';
 	import RateTryIt from '$lib/docs/RateTryIt.svelte';
 	import ProductTryIt from '$lib/docs/ProductTryIt.svelte';
@@ -16,20 +17,21 @@
     "foodDrugInterstate": 0.1055
   },
   "parts": [
-    { "kind": "state", "name": "Washington", "code": "45:53", "rate": 0.065, "ids": {} },
-    { "kind": "city", "name": "Seattle", "code": "01:63000", "rate": 0.0405, "ids": {} }
+    { "kind": "state", "name": "Washington", "code": "45:53", "rate": 0.065, "byType": { "general": 0.065, ... }, "ids": {} },
+    { "kind": "city", "name": "Seattle", "code": "01:63000", "rate": 0.0405, "byType": { "general": 0.0405, ... }, "ids": {} }
   ],
   "match": "street",
   "locationCode": "53-000-63000",
+  "source": "Streamlined Sales Tax files WAB2027Q1DEC1 + WAR2027Q1DEC1, street match on 2026-12-18",
   "jurisdictions": "settled",
   "alternatives": [],
   "locationIds": { "Composite SER Code": "01726", "Location Code": "1726" },
-  "zip4": "98109-4607",
-  "source": "Streamlined Sales Tax files WAB2026Q4AUG27 + WAR2026Q4AUG27, street match on 2026-10-22",
+  "zip4": "98122-4087",
   "reporting": {
-    "agency": { "name": "Washington Department of Revenue", "url": "https://dor.wa.gov/..." },
+    "agency": { "name": "Washington Department of Revenue", "url": "https://dor.wa.gov/taxes-rates/sales-use-tax-rates" },
     "form": "Combined Excise Tax Return",
-    "notes": []
+    "notes": [],
+    "locationKey": "Location Code"
   }
 }`;
 
@@ -53,6 +55,8 @@
       "taxes": [
         {
           "tax": "NY",
+          "name": "New York, Kings",
+          "kind": "general",
           "parts": ["45:36", "00:047"],
           "treatment": "taxable",
           "rate": 0.08875,
@@ -63,10 +67,13 @@
             "treatment": "taxable",
             "conditions": [],
             "citations": [
+              { "title": "NY Tax Law §1105(d)", "url": "https://www.nysenate.gov/legislation/laws/TAX/1105", ... },
               {
                 "title": "TB-ST-110 (issued April 8, 2019)",
-                "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/caterers_and_catering_services.htm"
-              }
+                "url": "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/caterers_and_catering_services.htm",
+                ...
+              },
+              ...
             ]
           }
         }
@@ -78,6 +85,8 @@
       "taxes": [
         {
           "tax": "NY",
+          "name": "New York, Kings",
+          "kind": "general",
           "parts": ["45:36", "00:047"],
           "treatment": "exempt",
           "rate": 0,
@@ -95,7 +104,7 @@ else sendElsewhere();                                   // not_researched: never
 
 	const ERROR = `{ "error": "This address is within 12 m of a city line ...", "code": "ADDRESS_NEEDS_CONFIRMATION" }`;
 
-	// Sale facts, end to end: real answers from api.opentaxrate.com (2026-12-17), trimmed.
+	// Sale facts, end to end: real answers (2026-12-18), trimmed.
 	const FACTS_PRODUCT = `GET /v1/products/software.saas`;
 
 	const FACTS_ASK = `curl -G "https://api.opentaxrate.com/v1/rate" \\
@@ -108,9 +117,9 @@ else sendElsewhere();                                   // not_researched: never
     "treatment": "conditional",
     "rate": null,
     "taxes": [
-      { "tax": "MD", "parts": ["MD"], "treatment": "conditional", "rate": null, "rule": { ... } }
+      { "tax": "MD", "name": "Maryland", "level": "state", "kind": "general", "parts": ["MD"], "treatment": "conditional", "rate": null, "rule": { ... } }
     ],
-    "question": "How is the software used and is it part of an enterprise system?",
+    "question": "How is the software used, and is it part of an integrated business-wide software system?",
     "outcomes": [
       {
         "when": "Bought for individual or other use outside an enterprise computer system",
@@ -129,9 +138,12 @@ else sendElsewhere();                                   // not_researched: never
       "buyer.use": {
         "type": "enum",
         "values": ["personal", "business", "mixed"],
-        "question": "How is the software purchased and used?"
+        "question": "Will the purchase be used only for personal purposes, only for business, or both?"
       },
-      "item.enterpriseSystem": { "type": "boolean", "question": "Is this part of an enterprise system?" }
+      "item.enterpriseSystem": {
+        "type": "boolean",
+        "question": "Is the software part of an integrated business-wide software system?"
+      }
     }
   }
 }`;
@@ -148,6 +160,9 @@ else sendElsewhere();                                   // not_researched: never
     "taxes": [
       {
         "tax": "MD",
+        "name": "Maryland",
+        "level": "state",
+        "kind": "general",
         "parts": ["MD"],
         "treatment": "special_rate",
         "rate": 0.03,
@@ -155,6 +170,160 @@ else sendElsewhere();                                   // not_researched: never
       }
     ]
   }
+}`;
+
+	// Local answers, 2026-12-18, trimmed.
+	const NOT_RESEARCHED_LINE = `GET /v1/rate?address=210+Capitol+Ave,+Hartford,+CT+06106&code=food.uncooked`;
+
+	const NOT_RESEARCHED = `"taxability": {
+  "food.uncooked": {
+    "treatment": "not_researched",
+    "rate": null,
+    "taxes": [
+      { "tax": "CT", "name": "Connecticut", "level": "state", "kind": "general", "parts": ["CT"], "treatment": "not_researched", "rate": null, "rule": null }
+    ]
+  }
+}`;
+
+	const NARROW_ASK = `GET /v1/rate?address=488+14th+St,+Brooklyn,+NY+11215&code=clothing`;
+
+	const NARROW_OPEN = `"clothing": {
+  "treatment": "conditional",
+  "rate": null,
+  "taxes": [
+    { "tax": "NY", "name": "New York", "level": "state", "kind": "general", "parts": ["45:36"], "treatment": "conditional", "rate": null, "rule": { ... } },
+    { "tax": "NY:local:00:047", "name": "Kings", "level": "county", "kind": "general", "parts": ["00:047"], "treatment": "conditional", "rate": null, "rule": { ... } }
+  ],
+  "outcomes": [
+    { "when": "clothing.accessories: Things worn or carried with clothing ...", "rate": 0.08875, "code": "clothing.accessories", ... },
+    ...
+    { "when": "clothing.costume: A costume, for any age or size. Not a costume mask sold alone", "rate": 0.08875, "code": "clothing.costume", ... },
+    { "when": "clothing.other: Everyday clothing ...: An item of clothing or footwear sold for less than $110 per item or pair", "rate": 0, "code": "clothing.other", ... },
+    { "when": "clothing.other: Everyday clothing ...: An item of clothing or footwear sold for $110 or more per item or pair", "rate": 0.08875, "code": "clothing.other", ... }
+  ]
+}`;
+
+	const NARROW_SEND = `GET /v1/rate?address=488+14th+St,+Brooklyn,+NY+11215&code=clothing.costume`;
+
+	const NARROW_SETTLED = `"clothing.costume": {
+  "treatment": "taxable",
+  "rate": 0.08875,
+  "taxes": [
+    {
+      "tax": "NY",
+      "name": "New York",
+      "level": "state",
+      "kind": "general",
+      "parts": ["45:36"],
+      "treatment": "taxable",
+      "rate": 0.04,
+      "rule": { "summary": "Costumes are taxable in New York at any price: they are not exempt clothing.", ... }
+    },
+    {
+      "tax": "NY:local:00:047",
+      "name": "Kings",
+      "level": "county",
+      "kind": "general",
+      "parts": ["00:047"],
+      "treatment": "taxable",
+      "rate": 0.04875,
+      "rule": { "summary": "Costumes are taxable here at any price: the local clothing exemption covers only eligible clothing and footwear.", ... }
+    }
+  ]
+}`;
+
+	const PRICE_OPEN = `GET /v1/rate?address=1+City+Hall+Sq,+Boston,+MA+02201&code=clothing.other
+
+"clothing.other": {
+  "treatment": "conditional",
+  "rate": null,
+  "taxes": [
+    {
+      "tax": "MA",
+      "name": "Massachusetts",
+      "level": "state",
+      "kind": "general",
+      "parts": ["MA"],
+      "treatment": "conditional",
+      "rate": null,
+      "rule": {
+        "summary": "Massachusetts exempts the first $175 of the price of each item of clothing or footwear; only the part of an item's price above $175 is taxed. ...",
+        "conditions": [
+          { "when": "An item of clothing or footwear: the first $175 of its price is exempt and the part above $175 taxed (an item at $175 or less is wholly exempt)", "treatment": "taxable", "bands": [{ "above": 175 }], ... },
+          ...
+        ],
+        ...
+      }
+    }
+  ]
+}`;
+
+	const PRICE_SEND = `curl -G "https://api.opentaxrate.com/v1/rate" \\
+  --data-urlencode "address=1 City Hall Sq, Boston, MA 02201" \\
+  --data-urlencode "code=clothing.other" \\
+  --data-urlencode 'facts={"item":{"unitPrice":200}}'`;
+
+	const PRICE_SETTLED = `"clothing.other": {
+  "treatment": "partial",
+  "rate": 0.007813,
+  "taxes": [
+    {
+      "tax": "MA",
+      "name": "Massachusetts",
+      "level": "state",
+      "kind": "general",
+      "parts": ["MA"],
+      "treatment": "taxable",
+      "rate": 0.007813,
+      "share": 0.125,
+      "fullRate": 0.0625,
+      "rule": { ... }
+    }
+  ]
+}`;
+
+	const SELLER_SEND = `curl -G "https://api.opentaxrate.com/v1/rate" \\
+  --data-urlencode "address=1 City Hall Sq, Boston, MA 02201" \\
+  --data-urlencode "code=food.catering.other" \\
+  --data-urlencode "site=seller"`;
+
+	const SELLER_ASK = `"food.catering.other": {
+  "treatment": "conditional",
+  "rate": null,
+  "taxes": [
+    { "tax": "MA", "name": "Massachusetts", "level": "state", "kind": "general", "parts": ["MA"], "treatment": "taxable", "rate": 0.0625, "rule": { ... } },
+    { "tax": "MA:additional:meals-2009-10-01", "name": "Boston local option meals excise", "kind": "additional", "parts": [], "treatment": "conditional", "rate": null, "rule": { ... } }
+  ],
+  "outcomes": [
+    { "when": "The sale is made at a seller location inside Boston", "rate": 0.07, ... },
+    { "when": "The sale is not made at a seller location inside Boston", "rate": 0.0625, ... }
+  ]
+}`;
+
+	const SELLER_SETTLED = `"food.catering.other": {
+  "treatment": "partial",
+  "rate": 0.07,
+  "taxes": [
+    {
+      "tax": "MA",
+      "name": "Massachusetts",
+      "level": "state",
+      "kind": "general",
+      "parts": ["MA"],
+      "treatment": "taxable",
+      "rate": 0.0625,
+      "rule": { "summary": "Catering is a taxable sale of meals in Massachusetts (a caterer is a restaurant).", ... }
+    },
+    {
+      "tax": "MA:additional:meals-2009-10-01",
+      "name": "Boston local option meals excise",
+      "kind": "additional",
+      "parts": [],
+      "treatment": "special_rate",
+      "rate": 0.0075,
+      "rule": { "summary": "The 0.75% local option meals excise in the cities and towns whose excise took effect 2009-10-01 ...", "rate": 0.0075, ... }
+    }
+  ]
 }`;
 
 	const PRODUCTS = `[
@@ -184,14 +353,24 @@ else sendElsewhere();                                   // not_researched: never
     "buyer.use": {
       "type": "enum",
       "values": ["personal", "business", "mixed"],
-      "question": "How is the software purchased and used?"
+      "question": "Will the purchase be used only for personal purposes, only for business, or both?"
     },
     "buyer.businessBuyer": { "type": "boolean", "question": "Is the purchaser a business?" },
-    "item.enterpriseSystem": { "type": "boolean", "question": "Is this part of an enterprise system?" },
+    "item.enterpriseSystem": {
+      "type": "boolean",
+      "question": "Is the software part of an integrated business-wide software system?"
+    },
     "item.primaryService": {
       "type": "enum",
       "values": ["data_processing_or_information", "other"],
-      "question": "Is the primary service data processing or information?"
+      "question": "Is the main service processing data or providing information to the customer, or something else?"
+    },
+    "order.goodsShare": {
+      "type": "number",
+      "unit": "percent",
+      "min": 0,
+      "max": 100,
+      "question": "What percent of the total charge is for goods, parts, software or digital products handed over to the buyer (0 if none)?"
     }
   },
   "mappings": {
@@ -200,8 +379,28 @@ else sendElsewhere();                                   // not_researched: never
       { "code": "txcd_10103000", "name": "Software as a service (SaaS) - personal use", "fit": "narrower", "safe": true, "facts": { "buyer.use": "personal" } },
       { "code": "txcd_10103001", "name": "Software as a service (SaaS) - business use", "fit": "narrower", "safe": true, "facts": { "buyer.use": "business" } }
     ],
-    "taxjar": [{ "code": "30070", "name": "Software as a Service", "fit": "exact", "safe": true }, ...],
-    "avalara": [...]
+    "taxjar": [
+      { "code": "30070", "name": "Software as a Service", "fit": "exact", "safe": true },
+      { "code": "81162000A0000", "name": "Cloud-based software as a service (SaaS)", "fit": "exact", "safe": true },
+      ...
+    ],
+    "avalara": [
+      {
+        "code": "SW054000",
+        "name": "Cloud services / software as a service (saas) / service agreement / individual use",
+        "fit": "narrower",
+        "safe": true,
+        "facts": { "buyer.use": "personal" }
+      },
+      {
+        "code": "SW054003",
+        "name": "Cloud services / software as a service (saas) / service agreement / business use",
+        "fit": "narrower",
+        "safe": true,
+        "facts": { "buyer.use": "business" }
+      },
+      ...
+    ]
   }
 }`;
 
@@ -219,6 +418,24 @@ else sendElsewhere();                                   // not_researched: never
     "description": "...",
     "sstReference": null,
     "match": { "catalog": "taxjar", "code": "20010", "name": "Clothing", "fit": "broader", "note": "Any size; ours is adult sizes (baby and children's sizes have codes of their own)." }
+  }
+]
+
+GET /v1/products?from=stripe:txcd_10103001
+
+[
+  {
+    "code": "software.saas",
+    "description": "Prewritten software the customer uses remotely, by subscription or access, without receiving a copy.",
+    "sstReference": null,
+    "match": {
+      "catalog": "stripe",
+      "code": "txcd_10103001",
+      "name": "Software as a service (SaaS) - business use",
+      "fit": "narrower",
+      "safe": true,
+      "facts": { "buyer.use": "business" }
+    }
   }
 ]`;
 
@@ -341,7 +558,8 @@ else sendElsewhere();                                   // not_researched: never
 				what you don't know. A field is a yes or no, one of a list of values, or a number: send the amount itself
 				(<code>{'{"sale":{"sellerType":"restaurant","sellerPreparedFoodShare":80}}'}</code> for a restaurant whose sales are 80%
 				prepared food), and each place's rule compares it with its own threshold. A code's facts are listed by <a class="link" href="#product"><code>/v1/products/{'{code}'}</code></a>.
-				An unknown field, a bad value, or facts beside several codes or <code>describe</code> is a 400. See
+				An unknown field, a bad value, or facts beside several codes or <code>describe</code> is a 400. Facts are read only
+				from <code>facts</code>: a separate parameter such as <code>unitPrice=200</code> is ignored. See
 				<a class="link" href="#facts">Sale facts</a>.
 			</td>
 		</tr>
@@ -349,8 +567,19 @@ else sendElsewhere();                                   // not_researched: never
 			<td><code>site</code></td>
 			<td>
 				<code>seller</code>: the address is the seller's premises, as for a sale over the counter. Some taxes apply by where the
-				seller is rather than the buyer (Chicago's additional restaurant tax), and are checked only then; without it, a code such a
-				tax could apply to stays unresolved for that tax.
+				seller is rather than the buyer (Chicago's additional restaurant tax, Massachusetts' local meals excise), and are settled
+				only then; without it, the address is where the buyer receives the sale, and such a tax becomes a question about where the
+				sale is made. See <a class="link" href="#separate">Separate local taxes</a>.
+			</td>
+		</tr>
+		<tr>
+			<td><code>detail</code></td>
+			<td>
+				<code>full</code> (the default): the whole answer, with rule citations. <code>rules</code>: the same without
+				<code>rule.citations</code>. <code>summary</code>: only <code>state</code>, <code>rate</code>, <code>stateRate</code>,
+				<code>localRate</code> and, per code, <code>treatment</code>, <code>rate</code>, <code>amounts</code>,
+				<code>neededFacts</code> and each tax's <code>tax</code>, <code>rate</code> and <code>amount</code>. What
+				<code>include</code> asks for is added at every level.
 			</td>
 		</tr>
 		<tr>
@@ -423,7 +652,8 @@ else sendElsewhere();                                   // not_researched: never
 	state published it, not when OpenTaxRate last checked for a newer one.
 </p>
 
-<h3 id="taxability">Taxability</h3>
+<h3 id="taxability">Taxability <TaxabilityBeta /></h3>
+<p>Product taxability is in beta. Verify product rates and exemptions against the cited sources before collecting tax.</p>
 <p>
 	Name what was sold with <code>code</code> and the answer says whether that sale is taxed at the address on the date, at what
 	rate, and the government page that says so. The general <code>rate</code> and <code>parts</code> don't change. Rules are
@@ -435,6 +665,13 @@ else sendElsewhere();                                   // not_researched: never
 <pre><code>{TAX_RESPONSE}</code></pre>
 <p>Read each entry in three lines. When <code>rate</code> is <code>null</code>, never charge the general rate instead.</p>
 <pre><code>{READ}</code></pre>
+<p id="not-researched">
+	<code>not_researched</code> means no rule for this code at this place and date has been researched. It says nothing about
+	whether the sale is taxed: don't substitute the general <code>rate</code>, the state's rate or 0. Connecticut has no
+	researched rule for uncooked assembled food:
+</p>
+<pre><code>{NOT_RESEARCHED_LINE}</code></pre>
+<pre><code>{NOT_RESEARCHED}</code></pre>
 <table>
 	<thead><tr><th>Field</th><th>Description</th></tr></thead>
 	<tbody>
@@ -448,16 +685,38 @@ else sendElsewhere();                                   // not_researched: never
 		</tr>
 		<tr><td><code>rate</code></td><td>The combined rate to charge on this sale, unless the rules' <code>conditions</code> list an exception that fits it (e.g. Kentucky's grandfathered fixed-price contracts); <code>null</code> exactly when <code>conditional</code> or <code>not_researched</code>.</td></tr>
 		<tr><td><code>taxes[].tax</code></td><td>What the rule covers: a state (every part there), its local parts (<code>CO:local</code>), one local part, named by its code in <code>parts</code>, where that city or county sets its own taxability or rate (<code>CO:local:01:ttr17</code>, Denver's city tax), the state part with the local taxes the state administers but not a self-collected home-rule city's (<code>CO:administered</code>), <code>CA:GST/HST</code>, a province's HST change (<code>ON/CA:HST</code>), a provincial tax (<code>BC:PST</code>), or <code>*</code> for a <code>nontaxable</code> line.</td></tr>
+		<tr>
+			<td><code>taxes[].name</code></td>
+			<td>
+				What a person would call the tax, for display: the names of the parts it decides (<code>New York, Kings</code>), or a
+				separate tax's name. Until a separate tax's name is stored, it is the area the tax is mapped to as the published list
+				describes it, which can name a group of places (Massachusetts lists its local meals excise by start date). Absent where
+				nothing names it. Key on <code>tax</code>, never on <code>name</code>.
+			</td>
+		</tr>
+		<tr><td><code>taxes[].level</code></td><td><code>state</code>, <code>county</code>, <code>city</code> or <code>district</code>: the level of every part the entry decides, or of the part a separate tax is keyed to. Absent where the parts differ in level or nothing records it.</td></tr>
+		<tr><td><code>taxes[].kind</code></td><td><code>general</code>: parts of the address's sales tax rate. <code>additional</code>: a separate tax charged beside it (a local meals, lodging or rental tax), with its own rate and an empty <code>parts</code>.</td></tr>
 		<tr><td><code>taxes[].parts</code></td><td>The <code>code</code>s of the answer's parts this rule decides; together the entries cover every part once.</td></tr>
 		<tr>
 			<td><code>taxes[].treatment</code></td>
 			<td>
-				The legal treatment: <code>taxable</code>, <code>exempt</code>, <code>zero_rated</code>, <code>conditional</code>,
-				<code>not_a_sale</code> or <code>not_researched</code>. Exempt and zero-rated both mean no tax, but a Canadian return
+				The legal treatment: <code>taxable</code>, <code>special_rate</code> (a rate of its own, such as a separate tax's
+				0.75%), <code>exempt</code>, <code>zero_rated</code>, <code>conditional</code>, <code>not_a_sale</code> or
+				<code>not_researched</code>. Exempt and zero-rated both mean no tax, but a Canadian return
 				reports them on different lines.
 			</td>
 		</tr>
 		<tr><td><code>taxes[].rate</code></td><td>What these parts add to the sale's rate; <code>null</code> when conditional or not researched.</td></tr>
+		<tr>
+			<td><code>taxes[].share</code>, <code>taxes[].fullRate</code></td>
+			<td>
+				Where <code>rate</code> is on only a share of the charge (<code>rule.base</code>, or a price band settled by
+				<code>item.unitPrice</code>): that share, and the rate charged on it. The tax is exactly price × <code>share</code> ×
+				<code>fullRate</code>; <code>rate</code> is that rounded to six places. Massachusetts clothing at $200 is taxed above $175:
+				<code>share</code> 0.125, <code>fullRate</code> 0.0625, $1.5625 (<code>rate</code> 0.007813). Absent where the whole charge is
+				taxed.
+			</td>
+		</tr>
 		<tr><td><code>taxes[].rule</code></td><td>The rule that decided them; <code>null</code> only when not researched.</td></tr>
 		<tr>
 			<td><code>rule.from</code>, <code>rule.to</code>, <code>rule.fromIs</code></td>
@@ -554,6 +813,27 @@ else sendElsewhere();                                   // not_researched: never
 	</tbody>
 </table>
 
+<p>
+	Moving from Stripe Tax or Avalara? <a class="link" href="/docs/code-mapping#treatments">Code mapping</a> has a table of how these
+	treatments read against Stripe's <code>taxability_reason</code> and Avalara's taxable and exempt amounts.
+</p>
+
+<h3 id="settle">Settling a conditional answer</h3>
+<p>
+	A <code>conditional</code> answer has no rate yet. It settles in one of two ways: send a narrower code where the outcomes name
+	one, or send what you know about the sale as <a class="link" href="#facts"><code>facts</code></a>. In Brooklyn, clothing is
+	conditional because the rate depends on the kind of clothing and, for some kinds, the price:
+</p>
+<pre><code>{NARROW_ASK}</code></pre>
+<pre><code>{NARROW_OPEN}</code></pre>
+<p>Each outcome with a <code>code</code> is settled by sending that code instead. A costume is taxed by both parts:</p>
+<pre><code>{NARROW_SEND}</code></pre>
+<pre><code>{NARROW_SETTLED}</code></pre>
+<p>
+	Where the outcomes give no code, or the code's own answer is still conditional (everyday clothing in New York turns on the
+	$110 price), settle it with facts.
+</p>
+
 <h3 id="facts">Sale facts</h3>
 <p>
 	Some rules turn on a fact about the sale, not the place: who buys it, or how it's used. Such an answer is
@@ -576,6 +856,60 @@ else sendElsewhere();                                   // not_researched: never
 <pre><code>{FACTS_SETTLED}</code></pre>
 <p>
 	A fact left out stays unknown, and an entry that still turns on it stays conditional.
+</p>
+<h4 id="chicago-meals">Chicago meal examples</h4>
+<p>
+	For a hot meal (<code>food.prepared.hot</code>), use the seller’s location and send the facts you know.
+	These examples assume a seller inside the Metropolitan Pier and Exposition Authority (MPEA) district.
+	The district charge is one part of the total.
+</p>
+<p>A customer eats at a restaurant. The MPEA charge is 1%.</p>
+<pre><code>{'{"sale":{"sellerType":"restaurant","consumption":"on_premises"}}'}</code></pre>
+<p>
+	A grocery store sells a hot meal to go. Prepared food makes up exactly 50% of receipts, with no other qualifying
+	drink sales. The MPEA charge is zero.
+</p>
+<pre><code>{'{"sale":{"sellerType":"grocery","consumption":"off_premises","sellerPreparedFoodShare":50}}'}</code></pre>
+<p>
+	<a class="link" href="https://tax.illinois.gov/research/taxinformation/sales/mpea.html">Illinois’s rule</a>
+	counts qualifying beverage receipts too. Use <code>sellerPreparedFoodShare</code> only for the actual prepared-food
+	share. If drinks change which side of 50% the seller falls on, verify the charge separately. A restaurant at
+	exactly 50% can still return <code>null</code> for takeout. The API cannot describe a qualifying boat trip.
+</p>
+<p id="price">
+	A price works the same way. Massachusetts taxes only the part of an item of clothing's price above $175. Without the price the
+	answer is conditional, and the rule's case shows the price band it taxes:
+</p>
+<pre><code>{PRICE_OPEN}</code></pre>
+<p>Send the item's price as <code>item.unitPrice</code>, in dollars:</p>
+<pre><code>{PRICE_SEND}</code></pre>
+<pre><code>{PRICE_SETTLED}</code></pre>
+<p>
+	Only $25 of the $200 is taxed, so <code>share</code> is 0.125 and <code>fullRate</code> is the 6.25% charged on that share.
+	The exact tax is price × <code>share</code> × <code>fullRate</code>: $200 × 0.125 × 0.0625 = $1.5625.
+	<code>rate</code> is the same product rounded to six places (0.007813); multiplying the price by it gives $1.5626, so use
+	<code>share</code> and <code>fullRate</code> where they are present.
+</p>
+
+<h3 id="separate">Separate local taxes</h3>
+<p>
+	Some places charge a tax of their own beside the sales tax, such as a local meals, lodging or rental tax. It comes as its
+	own entry in <code>taxes</code>, with <code>kind</code> <code>additional</code>, an empty <code>parts</code> and its own
+	<code>rate</code>, which the entry's <code>rate</code> includes. Many apply where the seller is, so they are settled only with
+	<code>site=seller</code>; a few apply where the buyer receives the sale (Wisconsin's premier resort area taxes) and are
+	settled from the address alone. Boston charges the Massachusetts local option meals excise, 0.75% on top of the state's 6.25%:
+</p>
+<pre><code>{SELLER_SEND}</code></pre>
+<pre><code>{SELLER_SETTLED}</code></pre>
+<p>
+	Without <code>site=seller</code> the address isn't known to be the seller's, so a meals excise that could apply there is
+	<code>conditional</code> and the entry asks where the sale is made, with the rate of each case:
+</p>
+<pre><code>{SELLER_ASK}</code></pre>
+<p>
+	Send <code>site=seller</code> when the sale is made at that address. The
+	<code>name</code> of a separate tax is for display and can be long (the published area description lists every town in the
+	group); key on <code>tax</code>.
 </p>
 
 <h3 id="errors">Errors</h3>
@@ -613,7 +947,9 @@ else sendElsewhere();                                   // not_researched: never
 				Optional. A code from another catalog, as <code>catalog:code</code>: <code>streamlined</code>, <code>stripe</code>,
 				<code>taxjar</code> or <code>avalara</code> (<code>stripe:txcd_10103001</code>; Stripe's <code>txcd_</code> prefix and
 				letter case are optional). Lists only the codes here it maps to, closest first, each with its <code>match</code>; an
-				empty list when it maps to none. The rate lookup takes only codes from this list, so translate first.
+				empty list when it maps to none. The rate lookup takes only codes from this list: a vendor's code sent as
+					<code>code</code> on <code>/v1/rate</code> is a 400, so translate first, and send the <code>match</code>'s
+					<code>facts</code> with our code.
 				<a class="link" href="/docs/code-mapping">Code mapping</a> has every mapping.
 			</td>
 		</tr>
@@ -659,7 +995,7 @@ else sendElsewhere();                                   // not_researched: never
 	<thead><tr><th>Field</th><th>Description</th></tr></thead>
 	<tbody>
 		<tr><td><code>code</code>, <code>description</code>, <code>sstReference</code></td><td>As in the list.</td></tr>
-		<tr><td><code>subcodes</code></td><td>The narrower codes under this one, each with its own rules and facts: <code>food.prepared</code> lists <code>food.prepared.hot</code>, <code>food.prepared.dine_in</code> and five more.</td></tr>
+		<tr><td><code>subcodes</code></td><td>The narrower codes under this one, each with its own rules and facts: <code>food.uncooked</code> lists <code>food.uncooked.raw_animal</code> and <code>food.uncooked.other</code>. Only the next level down: <code>food.prepared.bakery.bread</code> is under <code>food.prepared.bakery</code>, not <code>food.prepared</code>.</td></tr>
 		<tr>
 			<td><code>facts</code></td>
 			<td>

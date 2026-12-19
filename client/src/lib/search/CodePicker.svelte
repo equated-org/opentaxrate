@@ -1,4 +1,5 @@
 <script lang="ts">
+	import TaxabilityBeta from '$lib/TaxabilityBeta.svelte';
 	/**
 	 * What was sold: a taxability code for the lookup's code=, or none for
 	 * the general rate alone. A button opens a searchable list (an ARIA
@@ -183,7 +184,7 @@
 <svelte:window onpointerdown={onwindowdown} />
 
 <div class="picker {size}" bind:this={root} {onfocusout}>
-	<span class="label" id="{uid}-label">What's sold</span>
+	<span class="label" id="{uid}-label">What's sold <TaxabilityBeta /></span>
 	<div class="anchor">
 		<button
 			bind:this={trigger}
@@ -299,6 +300,9 @@
 		font-size: 14px;
 		color: var(--text-muted);
 	}
+	.label {
+		white-space: nowrap;
+	}
 	.anchor {
 		min-width: 0;
 	}
@@ -312,7 +316,7 @@
 		border: 1px solid var(--border-strong);
 		border-radius: 999px;
 		padding: 6px 12px 6px 14px;
-		max-width: min(280px, calc(100vw - 145px));
+		max-width: min(280px, calc(100vw - 190px));
 		cursor: pointer;
 		transition:
 			border-color 150ms,

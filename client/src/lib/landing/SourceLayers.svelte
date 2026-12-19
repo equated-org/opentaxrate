@@ -1,24 +1,24 @@
 <script lang="ts">
 	/**
-	 * How a rate is built from layers of state data: address lists, map
-	 * outlines, and extra map details that never change the rate, beside one
-	 * pixel scene of the three stacked over a city block.
+	 * How a rate is built from layers of state and local data: address lists,
+	 * map outlines, and product rules, beside one tall pixel scene of the three
+	 * stacked over a city block.
 	 */
 	const LAYERS = [
 		{
 			key: 'list',
 			title: 'Address lists',
-			body: 'Many states publish lists of street addresses: “even houses 2700 to 2798 on Airport Way S are in Seattle.” Finding an address is a table lookup, with no map needed.'
+			body: 'Many states publish street ranges ("even houses 2700 to 2798 on Airport Way S are in Seattle"), so matching an address to its tax jurisdictions is a direct table lookup.'
 		},
 		{
 			key: 'outline',
-			title: 'Outlines',
-			body: 'Other states, like Texas and California, publish shapes on a map. We place the address on the map and check which shapes hold it.'
+			title: 'Map outlines',
+			body: 'Other states, like Texas and California, publish tax boundaries on a map. We place the address on the map to find its county, city, and special districts.'
 		},
 		{
-			key: 'details',
-			title: 'Extra map details',
-			body: 'Transit areas, city limits and similar zones from state maps. We report them alongside the rate; they never change it.'
+			key: 'product',
+			title: 'Product rules',
+			body: 'What you sell can change the rate too. A state may exempt diapers while a city adds a local tax on hot food. Pass a product category and we apply the rules for those jurisdictions.'
 		}
 	] as const;
 </script>
@@ -26,7 +26,7 @@
 <section class="layers" aria-labelledby="layers">
 	<h2 id="layers">A rate is built from layers</h2>
 	<div class="split">
-		<img class="scene" src="/sources/layers.webp" width="1254" height="1254" alt="Three map layers stacked over one city block: an address list at the bottom, colored district outlines with a map pin in the middle, and a see-through layer with a bus route on top" />
+		<img class="scene" src="/sources/layers.webp" width="832" height="1248" alt="Three isometric layers stacked from simplest to most detailed: a minimal street grid and address range table on top, colored tax district outlines with a map pin in the middle, and the full neighborhood with product rule cards for hot food, groceries, and software at the bottom" />
 		<ol class="steps">
 			{#each LAYERS as layer (layer.key)}
 				<li>

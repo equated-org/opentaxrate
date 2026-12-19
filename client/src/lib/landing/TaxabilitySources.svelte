@@ -1,4 +1,5 @@
 <script lang="ts">
+	import TaxabilityBeta from '$lib/TaxabilityBeta.svelte';
 	/** The pages the taxability rules cite, by place: each linked to its
 	 *  captures in the evidence archive first, the original second. A page
 	 *  that's gone (offline-originals.json) links to its captures only. */
@@ -14,7 +15,7 @@
 </script>
 
 <section class="mt-12" aria-labelledby="taxability-sources-heading">
-	<h2 id="taxability-sources-heading" class="mb-3 text-xl leading-snug font-semibold">Taxability rules</h2>
+	<h2 id="taxability-sources-heading" class="mb-3 text-xl leading-snug font-semibold">Taxability rules <TaxabilityBeta /></h2>
 	<p class="mb-4 leading-relaxed text-[var(--text-2)]">
 		A rule says how one kind of sale is taxed in one place: whether groceries, software or a
 		service is taxed, exempt or taxed at its own rate, and from what date. Every rule cites the

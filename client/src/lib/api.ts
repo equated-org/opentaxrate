@@ -172,6 +172,13 @@ export interface Taxability {
 	taxes: Array<{
 		/** "NY", "CA:GST/HST", "ON/CA:HST", "BC:PST", or "*" for a nontaxable line. */
 		tax: string;
+		/** What a person would call it: its parts' names, or a separate tax's
+		 *  stored name, else the area it is mapped to. Display only. */
+		name?: string;
+		/** The one level of the parts it decides, where they share one. */
+		level?: RatePart['kind'];
+		/** general: parts of the address's rate; additional: a separate tax. */
+		kind?: 'general' | 'additional';
 		/** The codes of the answer's parts this rule decides. */
 		parts: string[];
 		treatment: RuleTreatment | 'not_researched';
@@ -180,6 +187,10 @@ export interface Taxability {
 		rule: TaxabilityRule | null;
 		/** A separate tax charged as a fixed amount, where it charges it. */
 		amount?: FlatAmount;
+		/** Where rate is on a share of the charge: that share and the rate on
+		 *  it; the tax is price × share × fullRate exactly. */
+		share?: number;
+		fullRate?: number;
 	}>;
 	/** The fixed amounts the settled taxes charge beside rate (Georgia's $5 a
 	 *  room-night), each with its tax: never part of rate. */

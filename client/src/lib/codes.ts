@@ -32,6 +32,8 @@ const GROUPS = [
 			['clothing.formal_wear', 'Formal wear'],
 			['clothing.fur', 'Fur clothing'],
 			['clothing.work_safety', 'Work safety clothing and gear'],
+			['clothing.work_safety.apparel', 'Work clothes, uniforms, safety shoes'],
+			['clothing.work_safety.protective', 'Hard hats, safety glasses, protective gear'],
 			['clothing.other', 'Everyday clothing']
 		]
 	},
@@ -53,6 +55,8 @@ const GROUPS = [
 			['food.juice', 'Drinks over 50% fruit juice'],
 			['food.refrigerated_confection', 'Refrigerated confectionery'],
 			['food.uncooked', 'Assembled, to cook at home'],
+			['food.uncooked.raw_animal', 'With raw meat, fish or egg'],
+			['food.uncooked.other', 'Without raw meat, fish or egg'],
 			['food.candy', 'Candy'],
 			['food.soft_drink', 'Soft drinks'],
 			['food.prepared', 'Prepared food'],
@@ -63,6 +67,7 @@ const GROUPS = [
 			['food.prepared.cold_restaurant', 'Cold food from a restaurant'],
 			['food.prepared.bakery', 'Bakery items'],
 			['food.prepared.bakery.bread', 'Bread, rolls, bagels'],
+			['food.prepared.bakery.other', 'Other bakery goods'],
 			['food.prepared.salad', 'Prepared salad to go'],
 			['food.prepared.platter', 'Platters and trays'],
 			['food.catering', 'Catering'],
@@ -75,7 +80,8 @@ const GROUPS = [
 		codes: [
 			['rental', 'Renting goods'],
 			['rental.recreational', 'Recreational equipment'],
-			['rental.household', 'Household furniture, furnishings']
+			['rental.household', 'Household furniture, furnishings'],
+			['rental.other', 'Other goods (tools, equipment)']
 		]
 	},
 	{
@@ -119,10 +125,13 @@ const GROUPS = [
 			['service.professional.design', 'Interior design'],
 			['service.professional.advertising', 'Advertising'],
 			['service.professional.advertising.placement', 'Media placement'],
+			['service.professional.advertising.placement.outdoor', 'Outdoor advertising space'],
+			['service.professional.advertising.placement.other', 'Other media space, placement fees'],
 			['service.professional.advertising.printed', 'Printed advertising materials'],
 			['service.professional.advertising.digital', 'Digital advertising files'],
 			['service.professional.advertising.other', 'Other advertising services'],
 			['service.professional.lobbying', 'Lobbying'],
+			['service.professional.physician', "Physician's services"],
 			['service.professional.other', 'Other professional service']
 		]
 	},
@@ -136,6 +145,7 @@ const GROUPS = [
 			['construction.real_property.improvement.flooring.resilient', 'Vinyl, linoleum'],
 			['construction.real_property.improvement.flooring.wood', 'Wood, laminate'],
 			['construction.real_property.improvement.flooring.tile', 'Tile, stone'],
+			['construction.real_property.improvement.flooring.other', 'Other floor coverings'],
 			['construction.real_property.improvement.other', 'Other new work'],
 			['construction.real_property.repair', 'Repair, maintenance'],
 			['construction.real_property.landscaping', 'Landscaping, lawn care'],
@@ -154,7 +164,7 @@ const GROUPS = [
 		]
 	},
 	...MATRIX_GROUPS,
-	{ group: 'Menstrual products', codes: [['hygiene.menstrual.pad_tampon_cup', 'Pads, tampons, menstrual cups']] },
+	{ group: 'Menstrual products', codes: [['hygiene.menstrual.pad_tampon_cup', 'Pads, tampons, menstrual cups'], ['hygiene.menstrual.other', 'Other menstrual products']] },
 	{
 		group: 'Travel',
 		codes: [

@@ -158,6 +158,33 @@
 </div>
 {#if words.length && !shown && !reverse.length}<p>No code matches “{query.trim()}”.</p>{/if}
 
+<h2 id="api">From the API</h2>
+<p>
+	<code>GET /v1/products?from=stripe:txcd_10103001</code> returns our codes for a vendor's code, closest first, each with its
+	<code>match</code> (fit, <code>safe</code>, the facts to send). <code>GET /v1/products/{'{code}'}</code> lists a code's
+	<code>mappings</code> in all four catalogs. <code>/v1/rate</code> takes only our codes: a vendor's code there is a 400.
+	Examples are in the <a class="link" href="/docs#products">API reference</a>.
+</p>
+
+<h2 id="treatments">Reading answers after migrating</h2>
+<p>
+	A reading aid, not a guarantee: the vendors define their fields for their own engines, and a row below can disagree with
+	what a vendor returns for the same sale. Compare each answer's rules and citations, not just the label.
+</p>
+<table>
+	<thead><tr><th>OpenTaxRate</th><th>Stripe <code>taxability_reason</code></th><th>Avalara</th></tr></thead>
+	<tbody>
+		<tr><td><code>taxable</code></td><td><code>standard_rated</code></td><td>The whole amount in <code>taxableAmount</code></td></tr>
+		<tr><td><code>special_rate</code> (a tax at a rate of its own)</td><td><code>reduced_rated</code></td><td>The whole amount in <code>taxableAmount</code>, at the lower rate</td></tr>
+		<tr><td><code>exempt</code></td><td><code>product_exempt</code></td><td>The whole amount in <code>exemptAmount</code></td></tr>
+		<tr><td><code>zero_rated</code></td><td><code>zero_rated</code></td><td>Taxable at a rate of 0</td></tr>
+		<tr><td><code>partial</code> with <code>share</code> on a tax</td><td><code>taxable_basis_reduced</code></td><td>Price × <code>share</code> in <code>taxableAmount</code>, the rest in <code>exemptAmount</code></td></tr>
+		<tr><td><code>partial</code> because some taxes tax it and others don't</td><td><code>portion_standard_rated</code> or <code>portion_product_exempt</code></td><td>Taxable for some jurisdictions and exempt for others, in the line's <code>details</code></td></tr>
+		<tr><td><code>not_researched</code></td><td><code>not_supported</code></td><td>No equivalent; don't read it as taxable or exempt</td></tr>
+		<tr><td><code>conditional</code></td><td>No equivalent: settle it with a narrower code or <code>facts</code> first</td><td>No equivalent</td></tr>
+	</tbody>
+</table>
+
 <h2 id="streamlined">Streamlined numbers with a named code</h2>
 <p>
 	Every row of the Streamlined taxability matrix with a named code. <span class="tag exact">exact</span> A named code means the

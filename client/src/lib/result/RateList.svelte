@@ -1,4 +1,5 @@
 <script lang="ts">
+	import TaxabilityBeta from '$lib/TaxabilityBeta.svelte';
 	import { saleRates, type AddressRate, type Facts, type SaleChange, type Trace } from '$lib/api';
 	import RateBar from '$lib/pixel/RateBar.svelte';
 	import Actions from './Actions.svelte';
@@ -89,7 +90,7 @@
 	{#if sale}
 		{@const t = sale.t}
 		<div>
-			<h2 id={preview ? undefined : 'rate-heading'} class="text-sm text-[var(--text-muted)]">{sale.name} here</h2>
+			<h2 id={preview ? undefined : 'rate-heading'} class="text-sm text-[var(--text-muted)]">{sale.name} here <TaxabilityBeta /></h2>
 			<p class="rate-big mt-1 flex flex-wrap items-baseline gap-x-3 leading-none font-semibold tracking-[-0.04em] text-[var(--text)]">
 				{#if t.treatment === 'not_taxed'}
 					<span class="text-[40px]">Not taxed</span><span class="font-num text-[40px] text-[var(--text-muted)]">0%</span>
@@ -105,6 +106,9 @@
 					{#if t.treatment === 'partial'}<span class="text-[22px] tracking-normal text-[var(--text-muted)]">partly taxed</span>{/if}
 				{/if}
 			</p>
+			{#if !preview}
+				<p class="mt-2 text-sm text-[var(--text-2)]">Product taxability is in beta. Check the cited rules before collecting tax.</p>
+			{/if}
 			{#if settled !== null}
 				<p class="mt-2 text-sm text-[var(--text-2)]">For the answers picked below.</p>
 			{:else if asking}
@@ -154,6 +158,9 @@
 	{/if}
 
 	{#if rate.taxability && Object.keys(rate.taxability).length}
+		{#if !sale}
+			<p class="text-sm text-[var(--text-2)]">Product taxability <TaxabilityBeta /> · Check the cited rules before collecting tax.</p>
+		{/if}
 		<Taxability taxability={rate.taxability} {date} parts={rate.parts} {preview} onpick={onask && ((code) => onask({ code }))} headline={!sale} {asking} />
 	{/if}
 
