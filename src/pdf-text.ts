@@ -103,7 +103,7 @@ const pdftotextVersion = () => {
 
 /** The pages of a PDF's text layer, or null when the bytes aren't a PDF
  *  pdftotext can read; with `layout`, as printed (pdftotext -layout). */
-export function pdfPages(bytes: Uint8Array, options: { layout?: boolean } = {}): string[] | null {
+function pdfPages(bytes: Uint8Array, options: { layout?: boolean } = {}): string[] | null {
   if (!isPdf(bytes)) return null;
   const dir = mkdtempSync(path.join(tmpdir(), "otr-pdf-"));
   try {

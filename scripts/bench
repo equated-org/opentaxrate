@@ -14,6 +14,7 @@
 #   scripts/bench taxability [--files] [--cases DIR] [--list | --gate]          the taxability rules against the agencies' own examples (artifacts/taxability/research/evals)
 #   scripts/bench taxability --describe        the same with each case's facts as describe=, with and without its code
 #   scripts/bench compare NAME BASE [SET]      what changed between two runs (SET: dev, eval, history, boundary, or a split)
+#   scripts/bench organize                    build private dev/test state folders (Python 3)
 #   scripts/bench cost                         geocoder dollars recorded so far
 #   scripts/bench competitors ARGS...          other services on the same addresses (scripts/bench.ts)
 #   scripts/bench export [OUT]                 the public dev dataset (bench/benchmark.json's version) into OUT
@@ -64,6 +65,7 @@ splits_of() {
 command=${1:-}; [ $# -gt 0 ] && shift
 name_or_default() { echo "${1:-run-$(date -u +%Y%m%d-%H%M)}"; }
 case "$command" in
+  organize) python3 scripts/tuning/organize.py ;;
   dev|eval|history)
     name=$(name_or_default "${1:-}")
     trial "$(splits_of "$command")" "$name" "${2:-}" ;;
@@ -150,7 +152,7 @@ case "$command" in
     # Snapshots from before 2026-12-17 hold research as artifacts/taxability-research.
     old=$(find "$tmp" -type d -path "*/artifacts/taxability-research" -prune | head -1)
     [ -n "$old" ] && mkdir -p "$(dirname "$old")/taxability" && mv "$old" "$(dirname "$old")/taxability/research"
-    for dir in bench tuning taxability/research; do
+    for dir in bench tuning sets taxability/research; do
       found=$(find "$tmp" -type d -path "*/artifacts/$dir" -prune | head -1)
       [ -n "$found" ] && mkdir -p "artifacts/$(dirname "$dir")" && cp -rn "$found" "artifacts/$(dirname "$dir")/"
     done

@@ -16,7 +16,7 @@
 import { and, eq, gte, inArray, notInArray, lte, or } from "drizzle-orm";
 import { db } from "../db/client.js";
 import { taxRates, taxDefinitions, geoAreas, rateArea } from "../db/schema.js";
-import { STATES } from "../geocoding/providers/match.js";
+import { STATES } from "../coverage.js";
 import { isRateClass, NOT_CLASS_RATES, type ClassCases, type ClassRates, type RatePart } from "./types.js";
 
 /** The outline kinds a part's code may name, most specific first. */

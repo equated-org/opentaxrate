@@ -74,9 +74,9 @@ describe("loading a Streamlined state", () => {
     ]);
     expect(await db.select().from(taxDefinitions).where(inArray(taxDefinitions.state, ["VT"])).orderBy(taxDefinitions.type)).toEqual([
       { state: "VT", type: "01", code: "10675", name: "BURLINGTON", ids: { "Town Code": "035" }, file: "VTR-fixture",
-        kind: "general", scopes: ["VT:local", "VT:administered", "VT"] },
+        kind: "general", scopes: ["VT:local", "VT:administered", "VT"], sourcing: null },
       { state: "VT", type: "45", code: "50", name: null, ids: {}, file: "VTR-fixture",
-        kind: "general", scopes: ["VT:state", "VT:administered", "VT"] },
+        kind: "general", scopes: ["VT:state", "VT:administered", "VT"], sourcing: null },
     ]);
   });
 
@@ -117,6 +117,7 @@ describe("loading a map-read state", () => {
       name: "MONTGOMERY",
       ids: { "Locality Code": "9454", Administered: "SELF" },
       file: "taxrates.csv",
+      sourcing: null,
     });
   });
 
@@ -129,7 +130,7 @@ describe("loading a map-read state", () => {
 });
 
 it("preserves separate taxes across both ordinary reloads and reads restricted scopes", async () => {
-  const extra = { type: "additional", code: "01:7:meal", kind: "additional" as const, file: "policy.json" };
+  const extra = { type: "additional", code: "01:7:meal", kind: "additional" as const, file: "policy.json", sourcing: "seller" as const };
   await db.insert(taxDefinitions).values(STATES.map(state => ({ ...extra, state })));
   try {
     await loadSstState({

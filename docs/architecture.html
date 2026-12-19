@@ -171,6 +171,7 @@
 <li>A street match is also checked on the map when there is no ZIP+4 and the ZIP has more than one rate, because ranges are filed by the hundred-block and a block can straddle a city line. If the map gives a different rate, the address is refused.</li>
 </ol>
 <p>Missouri publishes one total per jurisdiction code (place, county, district combination) because its parts don't always add up; that total is used as one rate.</p>
+<p>Finding the areas and pricing them are separate: <code>src/rates/ranges.ts</code> resolves an address to area ids, and <code>rateAreas</code> (<code>src/rates/area-rates.ts</code>) stacks each area's dated rows. Refresh verifies supplemental polygons with the same <code>rateAreas</code>, without loading street matching.</p>
 <h3 id="map-engine-everywhere-else">Map engine (everywhere else)</h3>
 <ol>
 <li><strong>Locate.</strong> The locator checks permitted cached results, then asks a cheap pair of enabled providers, preferring independent datasets. The most precise dataset's point is accepted with every dataset that agrees with it, its margin widened to their spread; refused when the rest agree on another place. One dataset alone requires a typed-city containment check. Nominatim (public by default, or your own), Photon and Pelias supply OSM results. A deciding boundary triggers one refinement and a full rate recomputation at the corrected point.</li>

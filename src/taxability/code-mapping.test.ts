@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CODE_GROUPS } from "../../client/src/lib/codes.js";
 import { CATALOG_KEYS, CATALOGS, codeMapping, fromCatalog, MAPPING, mappingFor, normalizeCatalogCode } from "./code-mapping.js";
-import { isTaxCode, PUBLIC_CODES } from "./codes.js";
+import { isPublicCode, isTaxCode, PUBLIC_CODES } from "./codes.js";
 import { saleFacts } from "./facts.js";
 import { sstReference } from "./matrix.js";
 import { PRODUCTS } from "./matrix-products.js";
@@ -122,7 +122,7 @@ describe("Streamlined matrix rows", () => {
       if (r.relation === "none") expect(r.named).toBeNull();
       else expect(PUBLIC_CODES as string[], `${r.reference} → ${r.named}`).toContain(r.named);
       if (r.code.startsWith("sst.")) expect(r.code).toBe(`sst.${r.reference}`);
-      else expect(r.named).toBe(r.code);
+      else expect(r.named).toBe(isPublicCode(r.code) ? r.code : null);
     }
     expect(rows.find((r) => r.reference === "20050")).toMatchObject({ relation: "exact", named: "clothing.fur", code: "sst.20050" });
     expect(rows.find((r) => r.reference === "30050")).toMatchObject({ relation: "broader", named: "software.prewritten", facts: { softwareDelivery: "download_only" } });

@@ -1,5 +1,5 @@
 /**
- * Downloads the supplemental polygon layers (supplemental-sources.ts, plus
+ * Downloads the supplemental polygon layers (src/supplemental-sources.ts, plus
  * Washington's dated boundary ZIPs found on its DOR page) and stores each as
  * an immutable snapshot: source_snapshots for the layer, with
  * source_shapes for every polygon and its attributes as published.
@@ -15,7 +15,7 @@ import { sourceShapes, sourceSnapshots } from "../db/schema.js";
 import { geometryOf } from "./geometry.js";
 import { fetchFile, fetchText } from "./states/sources.js";
 import { readDbf, readPolygons, type Shape } from "./tiger.js";
-import { MN_SERVICES, SUPPLEMENTAL_POLYGONS, type PolygonSource } from "./supplemental-sources.js";
+import { MN_SERVICES, SUPPLEMENTAL_POLYGONS, type PolygonSource } from "../supplemental-sources.js";
 import { HISTORY_FROM } from "../coverage.js";
 
 /** "2020Q1" for the quarter holding a day. */

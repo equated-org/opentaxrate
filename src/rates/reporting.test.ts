@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { reportingFor, STATE_REPORTING } from "./reporting.js";
-import { STATES } from "../geocoding/providers/match.js";
+import { STATES } from "../coverage.js";
 import { LocationIdsSchema } from "../api-schema.js";
 import { washingtonLocationIds } from "./index.js";
 

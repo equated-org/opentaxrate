@@ -1,6 +1,6 @@
 # Tax data and transaction-tax parity
 
-[Data maintenance](data.md) · [Supplemental sources and known gaps](../src/ingest/supplemental-sources.ts)
+[Data maintenance](data.md) · [Supplemental sources and known gaps](../src/supplemental-sources.ts)
 
 Local polygon acquisition verified on 2026-10-22: **22 supplemental feeds / 6,915 source polygons**, with three geometry-less records retained as gaps.
 
@@ -59,7 +59,7 @@ Repeated identical content reuses a snapshot; changed content preserves its pred
 
 Existing state adapters still ingest their native sources, including TX, IL, AZ, NM and East Baton Rouge. MO/UT lookup supplements continue through their existing loaders. CA's historical service contains quarters from 2017; normal refresh acquires its **latest edition**, not a complete historical backfill. WA discovery follows actual published dated links, since the live map can lag a quarter. MN's source is explicitly pinned to 2026Q4 and needs a new registry entry when the publisher releases a new service.
 
-Missing statewide exports are recorded in [`SOURCE_ACQUISITION_GAPS`](../src/ingest/supplemental-sources.ts): remaining AL police jurisdictions, KS special districts, LA parishes beyond EBR, FL PointMatch access, current MO districts, remaining IL business-district shapes, and MT/ID/WY resort boundaries. No importer claims those are complete. The audit also identifies rate-change notices, address points and local ordinances requiring separate acquisition work. Montana's stale West Yellowstone rate remains a separate effective-date correction; these acquisition imports do not fix it.
+Missing statewide exports are recorded in [`SOURCE_ACQUISITION_GAPS`](../src/supplemental-sources.ts): remaining AL police jurisdictions, KS special districts, LA parishes beyond EBR, FL PointMatch access, current MO districts, remaining IL business-district shapes, and MT/ID/WY resort boundaries. No importer claims those are complete. The audit also identifies rate-change notices, address points and local ordinances requiring separate acquisition work. Montana's stale West Yellowstone rate remains a separate effective-date correction; these acquisition imports do not fix it.
 
 ## Rules needed for parity
 

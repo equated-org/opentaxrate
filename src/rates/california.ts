@@ -8,7 +8,7 @@ import { sql } from "drizzle-orm";
 import { db } from "../db/client.js";
 import type { LocatedPoint } from "../geocoding/types.js";
 import { RateError } from "../errors.js";
-import { HELD_PREFIX } from "./shapes.js";
+import { HELD_PREFIX } from "../range-polygon-sources.js";
 import { indexedTaxAreas } from "./range-polygons.js";
 import type { Trace } from "./types.js";
 

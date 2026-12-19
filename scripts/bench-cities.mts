@@ -12,7 +12,9 @@
  * It is scored against the published statements: the state's treatment,
  * the local treatment, each named place's, each separate tax, and the
  * combined rate where the statements settle all of it (see score). Only
- * wrong costs.
+ * wrong costs. A case is right only when every check passes and the answer
+ * has a final rate; the checks alone are reported apart as its part-level
+ * outcome (parts).
  * Each sale is asked twice, by code alone and with the case's facts, and the
  * summary shows what the facts changed and what still stands open.
  *
@@ -70,7 +72,8 @@ type Outcome = (typeof WORST)[number];
 type DefaultOutcome = "right" | "wrong" | "none";
 interface CityResult {
   id: string; state: string; code: string; primary: string;
-  outcome: Outcome; bare: Outcome; got: string; checks: number; open: string[]; unsupported: string[];
+  /** parts: the worst check alone, as scored before a right needed a final rate. */
+  outcome: Outcome; parts: Outcome; bare: Outcome; got: string; checks: number; open: string[]; unsupported: string[];
   general?: Outcome; default?: Outcome; declinedAs?: ReturnType<typeof declinedAs>;
   usual?: DefaultOutcome; usualRate?: number | null;
   highest?: DefaultOutcome; highestRate?: number | null;
@@ -111,8 +114,12 @@ async function pooled<T>(list: T[], work: (item: T) => Promise<void>) {
  *    about "local" is about the city and county, so neither it nor the
  *    combined rate is checked on a district where the address has both.
  *
- *  The worst check is the case's outcome; a case with nothing to check at
- *  its address is unscored. */
+ *  The worst check is the case's part-level outcome (parts); a case with
+ *  nothing to check at its address is unscored. The case's outcome is that,
+ *  except that every check passing is right only where the answer has a
+ *  final rate: with none (conditional or not researched as a whole), a check
+ *  that passed on one part doesn't settle the sale, and the case is declined
+ *  or not researched as the answer is. */
 function score(c: Case, parts: RatePart[], t: Taxability, stable: boolean) {
   const got: string[] = [], outcomes: Outcome[] = [];
   const push = (label: string, o: Outcome, detail: string) => { outcomes.push(o); got.push(`${label} ${detail}`); };
@@ -242,7 +249,9 @@ function score(c: Case, parts: RatePart[], t: Taxability, stable: boolean) {
   if (e.leviesComplete && unpublished.length) push("levy", "wrong", `unpublished ${unpublished.map(g => g.tax).join(",")}`);
   if (e.rate !== undefined && stable && !(own.length && districts.length))
     push("rate", t.rate === null ? open : near(t.rate, e.rate) ? "right" : "wrong", `${t.rate} for ${e.rate}`);
-  return { outcome: outcomes.length ? WORST.find(o => outcomes.includes(o))! : "unscored" as Outcome, got: got.join("; "), checks: outcomes.length };
+  const checked: Outcome = outcomes.length ? WORST.find(o => outcomes.includes(o))! : "unscored";
+  const outcome: Outcome = checked === "right" && t.rate === null ? open : checked;
+  return { outcome, parts: checked, got: got.join("; "), checks: outcomes.length };
 }
 
 /** The plain general-rate answer at an address: every part taxable at its general rate, no separate tax. */
@@ -311,10 +320,12 @@ try {
     const b = base.get(c.address.id)!, code = c.code;
     if (!isTaxCode(code)) throw new Error(`${c.id}: code ${code}`);
     const row = { id: c.id, state: c.state, code, primary: c.primary };
-    if ("error" in b) return [{ ...row, outcome: "no_address" as Outcome, bare: "no_address" as Outcome, got: b.error, checks: 0, open: [] as string[], unsupported: [] as string[] }];
-    let facts, unsupported: string[];
-    try { ({ facts, unsupported } = givenFacts(c)); }
+    if ("error" in b) return [{ ...row, outcome: "no_address" as Outcome, parts: "no_address" as Outcome, bare: "no_address" as Outcome, got: b.error, checks: 0, open: [] as string[], unsupported: [] as string[] }];
+    let facts, unsupported: string[], rejected: string[];
+    try { ({ facts, unsupported, rejected } = givenFacts(c)); }
     catch { invalid.push(`${c.id} ${code} ${JSON.stringify(c.given)}`); return []; }
+    // The compile writes API values only: a refused one is a compile defect, listed and not scored.
+    if (rejected.length) { invalid.push(`${c.id} ${code} ${JSON.stringify(c.given)}`); return []; }
     const sale = { state: c.state, parts: b.parts, taxAreas: areas.get(c.address.id) };
     const asked = taxabilityWithFacts(sale, code, c.date, rules, { facts });
     // The label's general rate is from labelDate: use the combined rate only where ours didn't move since.
@@ -376,6 +387,10 @@ try {
     return [...by].sort((a, b) => a[0].localeCompare(b[0])).map(([k, tally]) => line(k, tally.reduce((a, b) => a + b, 0), tally));
   };
   const top = [`${"".padEnd(30)} ${"cases".padStart(6)} ${WORST.map(o => o.slice(0, 8).padStart(8)).join("")}`, ...table(() => "all")];
+  // The checks alone, as scored before a right needed a final rate: right here and open above is a part right, rate open.
+  const partsTally = WORST.map(o => rows.filter(r => r.parts === o).length);
+  top.push(line("parts (checks only)", rows.length, partsTally),
+    `parts right without a final rate: ${rows.filter(r => r.parts === "right" && r.outcome !== "right").length} (${counts(rows.filter(r => r.parts === "right" && r.outcome !== "right").map(r => r.outcome)).map(([k, n]) => `${k} ${n}`).join(", ") || "none"})`);
   // Beside each state's outcomes: what the general rate would score on its not-researched and declined cases.
   const DEFAULTS = [["not_researched", "right"], ["not_researched", "wrong"], ["declined", "right"], ["declined", "wrong"]] as const;
   const defaults = (key: (r: (typeof rows)[number]) => string) => {

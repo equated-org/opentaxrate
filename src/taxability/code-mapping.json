@@ -247,8 +247,7 @@
     {"fit": "none", "note": "TaxJar's menstrual category is pads, liners, tampons and cups: see hygiene.menstrual.pad_tampon_cup."}
    ],
    "avalara": [
-    {"code": "PH401020", "name": "Feminine hygiene products", "fit": "exact", "safe": true},
-    {"code": "PH401027", "name": "Feminine hygiene products / other", "fit": "narrower", "safe": true, "note": "Menstrual products other than pads, tampons and cups."}
+    {"code": "PH401020", "name": "Feminine hygiene products", "fit": "exact", "safe": true}
    ]
   },
   "hygiene.oral": {
@@ -794,28 +793,13 @@
     {"code": "20030", "name": "Protective equipment", "fit": "broader", "note": "Protective equipment also covers sport protection; steel-toed boots and high-visibility vests may be clothing (20010) instead."}
    ],
    "stripe": [
-    {"code": "txcd_30031405", "name": "Protective/Safety Clothing - Occupational Use", "fit": "narrower", "safe": true},
-    {"code": "txcd_30031407", "name": "Protective/Safety Footwear - Occupational Use", "fit": "narrower", "safe": true},
-    {"code": "txcd_30031409", "name": "Protective/Safety Equipment - Occupational Use", "fit": "narrower", "safe": true}
+    {"fit": "none", "note": "Stripe's occupational safety codes are clothing, footwear and equipment apart: see clothing.work_safety.apparel and clothing.work_safety.protective."}
    ],
    "taxjar": [
-    {"code": "46181604A0000", "name": "Clothing - Safety boots", "fit": "narrower", "safe": true},
-    {"code": "46181605A0000", "name": "Clothing - Safety shoes", "fit": "narrower", "safe": true},
-    {"code": "46181802A0001", "name": "Clothing - Safety glasses", "fit": "narrower", "safe": true},
-    {"code": "46181704A0001", "name": "Clothing - Safety helmets", "fit": "narrower", "safe": true},
-    {"code": "46181507A0001", "name": "Clothing - Safety vests", "fit": "narrower", "safe": true},
-    {"code": "46181522A0001", "name": "Clothing - Safety hoods", "fit": "narrower", "safe": true},
-    {"code": "46181516A0001", "name": "Clothing - Safety sleeves", "fit": "narrower", "safe": true},
-    {"code": "46181711A0001", "name": "Clothing - Welders helmet", "fit": "narrower", "safe": true}
+    {"fit": "none", "note": "TaxJar's safety categories are one item each: see clothing.work_safety.apparel and clothing.work_safety.protective."}
    ],
    "avalara": [
-    {"code": "PC040157", "name": "Clothing & related products (b2c) - safety apparel not suitable for everyday wear", "fit": "narrower", "safe": true},
-    {"code": "PC040158", "name": "Clothing & related products (b2c) - protective footwear", "fit": "narrower", "safe": true},
-    {"code": "PC040159", "name": "Clothing & related products (business-to-consumer) - high visibility safety vests", "fit": "narrower", "safe": true},
-    {"code": "PC040305", "name": "Clothing and related products (business-to-customer)-hard hats", "fit": "narrower", "safe": true},
-    {"code": "PC040313", "name": "Clothing and related products (business-to-customer)-safety glasses and goggles", "fit": "narrower", "safe": true},
-    {"code": "PC040312", "name": "Clothing & related products (b2c) - protective gloves not suitable for everyday wear", "fit": "narrower", "safe": true},
-    {"code": "PC040316", "name": "Clothing and related products (business-to-customer)-welders gloves and masks", "fit": "narrower", "safe": true}
+    {"fit": "none", "note": "Avalara's safety codes are one kind each: see clothing.work_safety.apparel and clothing.work_safety.protective."}
    ]
   },
   "clothing.other": {
@@ -939,6 +923,34 @@
    ],
    "avalara": [
     {"code": "PF160059", "name": "Prepared food / take and bake pizza / seller prepared / sold cold / uncooked / packaged", "fit": "narrower", "safe": true}
+   ]
+  },
+  "food.uncooked.raw_animal": {
+   "streamlined": [
+    {"fit": "none", "note": "41040 (prepared food that ordinarily needs cooking) doesn't say whether raw animal food is in it; it stays on food.uncooked."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for food the buyer cooks."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for food the buyer cooks."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "PF160059 (take and bake pizza) names a pizza, not whether raw meat or egg is in it; it stays on food.uncooked."}
+   ]
+  },
+  "food.uncooked.other": {
+   "streamlined": [
+    {"fit": "none", "note": "41040 (prepared food that ordinarily needs cooking) doesn't say whether raw animal food is in it; it stays on food.uncooked."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for food the buyer cooks."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for food the buyer cooks."}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "PF160059 (take and bake pizza) names a pizza, not whether raw meat or egg is in it; it stays on food.uncooked."}
    ]
   },
   "food.candy": {
@@ -1338,6 +1350,20 @@
     {"code": "PR060240", "name": "Rental or lease / rental-purchase agreement (rent-to-own) / furniture / non-business use", "fit": "narrower", "safe": true, "note": "Rent-to-own furniture for non-business use."}
    ]
   },
+  "rental.other": {
+   "streamlined": [
+    {"fit": "none", "note": "Lease or rental is a Library definition with no product reference number."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for renting goods."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for renting goods."}
+   ],
+   "avalara": [
+    {"code": "PR091000", "name": "Rental or lease / operating lease / tangible personal property", "fit": "broader", "note": "Vehicle leases, recreational equipment and household furniture too."}
+   ]
+  },
   "service.goods": {
    "streamlined": [
     {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
@@ -1676,8 +1702,7 @@
     {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
    ],
    "stripe": [
-    {"code": "txcd_20060017", "name": "Technical Support Services", "fit": "broader", "note": "Software work too."},
-    {"code": "txcd_20080010", "name": "Computer Repair", "fit": "narrower"}
+    {"code": "txcd_20060017", "name": "Technical Support Services", "fit": "broader", "note": "Software work too."}
    ],
    "taxjar": [
     {"fit": "none", "note": "No TaxJar category for this service."}
@@ -1779,6 +1804,34 @@
     {"code": "SA030400", "name": "Advertising-media placement", "fit": "exact", "safe": true}
    ]
   },
+  "service.professional.advertising.placement.outdoor": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060002", "name": "Advertising Services", "fit": "broader"}
+   ],
+   "taxjar": [
+    {"code": "19001", "name": "Advertising Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "SA030400 (Advertising-media placement) covers all placement and doesn't name outdoor space; it stays on service.professional.advertising.placement."}
+   ]
+  },
+  "service.professional.advertising.placement.other": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060002", "name": "Advertising Services", "fit": "broader"}
+   ],
+   "taxjar": [
+    {"code": "19001", "name": "Advertising Services", "fit": "broader"}
+   ],
+   "avalara": [
+    {"fit": "none", "note": "SA030400 (Advertising-media placement) covers all placement and doesn't name the medium; it stays on service.professional.advertising.placement."}
+   ]
+  },
   "service.professional.advertising.printed": {
    "streamlined": [
     {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
@@ -1835,6 +1888,20 @@
    ],
    "avalara": [
     {"code": "SL066754", "name": "Lobbying services", "fit": "exact", "safe": true}
+   ]
+  },
+  "service.professional.physician": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"code": "txcd_20060000", "name": "Professional Services", "fit": "broader", "note": "Every professional service."}
+   ],
+   "taxjar": [
+    {"code": "19005", "name": "Professional Services", "fit": "broader", "note": "Every professional service."}
+   ],
+   "avalara": [
+    {"code": "SP140000", "name": "Professional services", "fit": "broader", "note": "Every professional service."}
    ]
   },
   "service.professional.other": {
@@ -2131,6 +2198,93 @@
    ],
    "avalara": [
     {"code": "ON030000", "name": "Non-taxable transaction", "fit": "broader", "note": "Avalara's non-taxable transaction; here only a confirmed non-sale."}
+   ]
+  },
+  "clothing.work_safety.apparel": {
+   "streamlined": [
+    {"code": "20010", "name": "Clothing, except A through D", "fit": "broader", "note": "Clothing for general use; the Streamlined definitions list steel-toed shoes and uniforms as clothing. Safety apparel not suitable for general use is protective equipment (20030)."},
+    {"code": "20030", "name": "Protective equipment", "fit": "broader", "note": "Items worn for protection and not suitable for general use, at work or not; work apparel suitable for general use is clothing (20010)."}
+   ],
+   "stripe": [
+    {"code": "txcd_30031405", "name": "Protective/Safety Clothing - Occupational Use", "fit": "narrower", "note": "Protective clothing can be specialized gear that a state treats as protective equipment (clothing.work_safety.protective)."},
+    {"code": "txcd_30031407", "name": "Protective/Safety Footwear - Occupational Use", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "46181604A0000", "name": "Clothing - Safety boots", "fit": "narrower", "safe": true},
+    {"code": "46181605A0000", "name": "Clothing - Safety shoes", "fit": "narrower", "safe": true},
+    {"code": "46181507A0001", "name": "Clothing - Safety vests", "fit": "narrower", "note": "The name doesn't say high-visibility; another safety vest can be protective equipment."}
+   ],
+   "avalara": [
+    {"code": "PC040157", "name": "Clothing & related products (b2c) - safety apparel not suitable for everyday wear", "fit": "narrower", "note": "Safety apparel not suitable for everyday wear can be specialized gear that a state treats as protective equipment (clothing.work_safety.protective)."},
+    {"code": "PC040158", "name": "Clothing & related products (b2c) - protective footwear", "fit": "narrower", "safe": true},
+    {"code": "PC040159", "name": "Clothing & related products (business-to-consumer) - high visibility safety vests", "fit": "narrower", "safe": true}
+   ]
+  },
+  "clothing.work_safety.protective": {
+   "streamlined": [
+    {"code": "20030", "name": "Protective equipment", "fit": "broader", "note": "Protective equipment for any use, not only work."}
+   ],
+   "stripe": [
+    {"code": "txcd_30031409", "name": "Protective/Safety Equipment - Occupational Use", "fit": "narrower", "safe": true}
+   ],
+   "taxjar": [
+    {"code": "46181802A0001", "name": "Clothing - Safety glasses", "fit": "narrower", "safe": true},
+    {"code": "46181704A0001", "name": "Clothing - Safety helmets", "fit": "narrower", "safe": true},
+    {"code": "46181522A0001", "name": "Clothing - Safety hoods", "fit": "narrower", "note": "A hood can be worn as work apparel (clothing.work_safety.apparel)."},
+    {"code": "46181516A0001", "name": "Clothing - Safety sleeves", "fit": "narrower", "note": "A sleeve can be worn as work apparel (clothing.work_safety.apparel)."},
+    {"code": "46181711A0001", "name": "Clothing - Welders helmet", "fit": "narrower", "safe": true}
+   ],
+   "avalara": [
+    {"code": "PC040305", "name": "Clothing and related products (business-to-customer)-hard hats", "fit": "narrower", "safe": true},
+    {"code": "PC040313", "name": "Clothing and related products (business-to-customer)-safety glasses and goggles", "fit": "narrower", "safe": true},
+    {"code": "PC040312", "name": "Clothing & related products (b2c) - protective gloves not suitable for everyday wear", "fit": "narrower", "safe": true},
+    {"code": "PC040316", "name": "Clothing and related products (business-to-customer)-welders gloves and masks", "fit": "narrower", "safe": true}
+   ]
+  },
+  "food.prepared.bakery.other": {
+   "streamlined": [
+    {"code": "41030", "name": "Bakery items that meet the definition of prepared food sold without eating utensils…", "fit": "broader", "note": "This vendor category also covers bread products."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe has one prepared-food code (txcd_40060003, food.prepared) and no narrower one."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar has one prepared-food category (41000, food.prepared) and no narrower one."}
+   ],
+   "avalara": [
+    {"code": "PF160042", "name": "Prepared food / bakery / seller prepared / single serving / packaged", "fit": "broader", "facts": {"servings": null}, "note": "This vendor category also covers bread products."},
+    {"code": "PF160041", "name": "Prepared food / bakery / seller prepared / sold cold / serving size 2-3 / packaged", "fit": "broader", "facts": {"servings": null}, "note": "This vendor category also covers bread products."},
+    {"code": "PF160063", "name": "Prepared food / bakery / seller prepared / sold cold / serving size 4-5 / packaged", "fit": "broader", "facts": {"servings": null}, "note": "This vendor category also covers bread products."},
+    {"code": "PF160023", "name": "Prepared food / bakery / seller prepared / sold cold / serving size 6 or more / packaged", "fit": "broader", "facts": {"servings": null}, "note": "This vendor category also covers bread products."}
+   ]
+  },
+  "hygiene.menstrual.other": {
+   "streamlined": [
+    {"code": "51175", "name": "Menstrual discharge collection devices, also known as feminine hygiene products, except…", "fit": "broader", "note": "Every menstrual collection product, pads, tampons and cups too."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "Stripe's menstrual code is pads, liners and tampons: see hygiene.menstrual.pad_tampon_cup."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "TaxJar's menstrual category is pads, liners, tampons and cups: see hygiene.menstrual.pad_tampon_cup."}
+   ],
+   "avalara": [
+    {"code": "PH401027", "name": "Feminine hygiene products / other", "fit": "narrower", "note": "Menstrual products other than pads, tampons and cups."}
+   ]
+  },
+  "construction.real_property.improvement.flooring.other": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "none", "note": "No Stripe code for installing flooring."}
+   ],
+   "taxjar": [
+    {"fit": "none", "note": "No TaxJar category for construction or real property services."}
+   ],
+   "avalara": [
+    {"code": "SC155893", "name": "Flooring - installation only (residential property)", "fit": "broader", "facts": {"propertyType": "residential"}, "note": "Any flooring."},
+    {"code": "SC155892", "name": "Flooring - installation only (commercial property)", "fit": "broader", "facts": {"propertyType": "commercial"}, "note": "Any flooring."}
    ]
   }
  }

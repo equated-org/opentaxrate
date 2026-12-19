@@ -132,17 +132,23 @@ export async function scoreCases(cases: TaxabilityCase[], rules: RuleSet): Promi
 }
 
 /** A case's attributes as the API reads them. A set can name attributes the
- *  API doesn't take yet: those are listed, not sent, so the case scores as
- *  a caller would fare today. A bad value for a known one still throws. */
-export function givenFacts(c: Pick<TaxabilityCase, "given">): { facts: SaleFacts; unsupported: string[] } {
+ *  API doesn't take yet (`unsupported`), or give a value the API's own type
+ *  for that attribute refuses (`rejected`: a value the attribute list has
+ *  and the API doesn't take yet, or a malformed one). Neither is sent, both
+ *  are listed, so the case scores as a caller would fare today; the API's
+ *  typing (parseFacts) is what decides, and is not loosened here. */
+export function givenFacts(c: Pick<TaxabilityCase, "given">): { facts: SaleFacts; unsupported: string[]; rejected: string[] } {
   const known: Record<string, unknown> = {};
   const unsupported: string[] = [];
+  const rejected: string[] = [];
+  const shape = saleFacts.shape as Record<string, { safeParse(v: unknown): { success: boolean } }>;
   for (const [group, fields] of Object.entries(c.given ?? {}))
     for (const [field, value] of Object.entries(fields)) {
-      if (field in saleFacts.shape) known[field] = value;
-      else unsupported.push(`${group}.${field}`);
+      if (!(field in shape)) unsupported.push(`${group}.${field}`);
+      else if (value === undefined || !shape[field].safeParse(value).success) rejected.push(`${group}.${field}`);
+      else known[field] = value;
     }
-  return { facts: parseFacts(known), unsupported };
+  return { facts: parseFacts(known), unsupported, rejected };
 }
 
 /** One answer for case `c`, on the parts it was asked at, scored. */
@@ -233,6 +239,10 @@ export function printScore(scored: Scored[], options: { list?: boolean } = {}) {
   for (const s of scored) for (const a of givenFacts(s.case).unsupported) missing.set(a, (missing.get(a) ?? 0) + 1);
   if (missing.size)
     console.log(`attributes the API doesn't take yet: ${[...missing].sort((a, b) => b[1] - a[1]).map(([a, n]) => `${a} ${n}`).join(", ")}`);
+  const refused = new Map<string, number>();
+  for (const s of scored) for (const a of givenFacts(s.case).rejected) refused.set(a, (refused.get(a) ?? 0) + 1);
+  if (refused.size)
+    console.log(`attribute values the API doesn't take (not sent): ${[...refused].sort((a, b) => b[1] - a[1]).map(([a, n]) => `${a} ${n}`).join(", ")}`);
   for (const s of scored)
     if (s.outcome === "wrong" || s.outcome === "kind" || options.list)
       console.log(`  ${s.outcome.padEnd(14)} ${s.case.id.padEnd(7)} ${s.case.code.padEnd(27)} ${s.case.date}  expected ${JSON.stringify(s.case.expected)}, got ${s.got}`);

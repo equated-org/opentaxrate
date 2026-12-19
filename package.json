@@ -27,7 +27,8 @@
     "rates": "scripts/rates",
     "db:generate": "drizzle-kit generate",
     "test": "vitest run",
-    "bench": "scripts/bench"
+    "bench": "scripts/bench",
+    "contract": "tsx scripts/contract.mts"
   },
   "dependencies": {
     "@better-auth/api-key": "^1.7.12",

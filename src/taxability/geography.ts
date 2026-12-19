@@ -1,4 +1,6 @@
-/** Dated seller membership for additional taxes, separate from general rates. */
+/** Dated membership of a point (the request's address: the seller's with
+ *  site=seller, else where the buyer receives the sale) in each separate
+ *  tax's area, apart from the general rates. */
 import { createHash } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
@@ -64,18 +66,19 @@ export async function matchSellerAreas(
     if (![p.lat, p.lon, p.margin].every(Number.isFinite) || Math.abs(p.lat) > 90 || Math.abs(p.lon) > 180 || p.margin < 0)
       throw new Error("Invalid placement: " + p.id);
   }
-  const rows = await connection.execute<{ id: string; tax: string; status: "inside" | "outside" | "unknown" }>(sql`
+  const rows = await connection.execute<{ id: string; tax: string; status: "inside" | "outside" | "unknown"; place: string | null }>(sql`
       with geo_tax_link as (select state,tax,kind,region,excluded from tax_areas where version=${version}),
       geo_tax_point as (
         select id,state,margin,st_setsrid(st_point(lon,lat),4326) as geom
         from jsonb_to_recordset(${JSON.stringify(sites)}::jsonb)
         as s(id text,state text,margin float8,lon float8,lat float8)
       ), geo_tax_shape as (
-        select state,kind,region,geom,
+        -- The name prose uses where the outline stores one (censusAttributes).
+        select state,kind,region,coalesce(attributes->>'place',name) as name,geom,
           coalesce((attributes->>'uncertaintyMetres')::float8,0) as uncertainty
         from geo_areas where ${date}::date between starts_on and ends_on and region not like 'held:%'
       ), hits as (
-        select p.id, l.tax, l.excluded, s.geom is null as missing, st_covers(s.geom,p.geom) as inside,
+        select p.id, l.tax, l.excluded, s.name, s.geom is null as missing, st_covers(s.geom,p.geom) as inside,
           case when s.geom && st_expand(p.geom, (p.margin+s.uncertainty+1)/(100000 * greatest(0.000001,cos(radians(st_y(p.geom))))))
             -- Covers tests straight lon/lat segments. Shorten them before the
             -- geography cast so long edges do not bow away from the tested line.
@@ -89,9 +92,14 @@ export async function matchSellerAreas(
         when bool_or(not excluded and inside and not near) then
           case when bool_or(excluded and (missing or near)) then 'unknown' else 'inside' end
         when bool_or(not excluded and (missing or near)) then 'unknown'
-        else 'outside' end as status
+        else 'outside' end as status,
+        min(name) filter (where not excluded and inside and not near) as place
       from hits group by id,tax`);
-  const result = new Map(sites.map((p) => [p.id, new Map<string, "inside" | "outside" | "unknown">()]));
-  for (const row of rows) result.get(row.id)!.set(row.tax, row.status);
+  const result = new Map(sites.map((p) => [p.id, Object.assign(new Map<string, "inside" | "outside" | "unknown">(), { places: new Map<string, string>() })]));
+  for (const row of rows) {
+    const site = result.get(row.id)!;
+    site.set(row.tax, row.status);
+    if (row.status === "inside" && row.place) site.places.set(row.tax, row.place);
+  }
   return result;
 }

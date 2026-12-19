@@ -9,9 +9,8 @@ import { checkedScopes } from "../taxability/scopes.js";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { db } from "../db/client.js";
 import { taxSets, taxRates, taxDefinitions, geoAreas, rateArea, sourceShapes, sourceSnapshots } from "../db/schema.js";
-import { rateAreas } from "../rates/ranges.js";
-import { isBuiltArea, BUILT_AREA_BASE } from "../rates/range-polygons.js";
-import { HELD_PREFIX } from "../rates/shapes.js";
+import { rateAreas } from "../rates/area-rates.js";
+import { isBuiltArea, BUILT_AREA_BASE, HELD_PREFIX } from "../range-polygon-sources.js";
 import { STATE_FIPS } from "../coverage.js";
 const CALCULATION_SOURCES: Record<string, string> = {
   CA: "ca-tax-history", WA: "wa-loccode_public", MN: "mn-tax-areas",

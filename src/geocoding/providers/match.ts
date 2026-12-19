@@ -1,21 +1,12 @@
+/**
+ * Whether a provider's candidate is the typed address: the same state (by
+ * code or name), house number and street, and the typed city or ZIP. Hides
+ * the street and house-number normalization every provider adapter shares.
+ */
 import { parseStreet, type StreetParts } from "../../address.js";
 import type { AddressToLocate } from "../types.js";
 import { PARAMS } from "../../params.js";
-
-// Photon deployments return either state names or postal abbreviations.
-export const STATES = Object.fromEntries([
-  "AL|Alabama", "AK|Alaska", "AZ|Arizona", "AR|Arkansas", "CA|California",
-  "CO|Colorado", "CT|Connecticut", "DE|Delaware", "DC|District of Columbia",
-  "FL|Florida", "GA|Georgia", "HI|Hawaii", "ID|Idaho", "IL|Illinois",
-  "IN|Indiana", "IA|Iowa", "KS|Kansas", "KY|Kentucky", "LA|Louisiana",
-  "ME|Maine", "MD|Maryland", "MA|Massachusetts", "MI|Michigan", "MN|Minnesota",
-  "MS|Mississippi", "MO|Missouri", "MT|Montana", "NE|Nebraska", "NV|Nevada",
-  "NH|New Hampshire", "NJ|New Jersey", "NM|New Mexico", "NY|New York",
-  "NC|North Carolina", "ND|North Dakota", "OH|Ohio", "OK|Oklahoma", "OR|Oregon",
-  "PA|Pennsylvania", "RI|Rhode Island", "SC|South Carolina", "SD|South Dakota",
-  "TN|Tennessee", "TX|Texas", "UT|Utah", "VT|Vermont", "VA|Virginia",
-  "WA|Washington", "WV|West Virginia", "WI|Wisconsin", "WY|Wyoming",
-].map(s => s.split("|")));
+import { STATES } from "../../coverage.js";
 
 export const normalized = (s: string) => s.trim().toUpperCase().replace(/\s+/g, " ");
 // Keep lettered, fractional, hyphenated and grid numbers distinct.
@@ -31,6 +22,7 @@ export function matchesAddress(a: AddressToLocate, found: { street?: string; hou
   if (!found.street || !found.house || found.country?.toUpperCase() !== "US") return false;
   const state = normalized(a.state);
   const foundState = normalized(found.state ?? "");
+  // Photon deployments return either state names or postal abbreviations.
   if (foundState !== state && foundState !== STATES[state]?.toUpperCase()) return false;
   // The typed city or ZIP must agree, not both: a mailing city or a
   // neighbouring ZIP is common, and independent providers still have to

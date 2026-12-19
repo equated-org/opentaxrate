@@ -35,10 +35,10 @@
  */
 import { shownCondition } from "./decisions.js";
 import type { RatePart } from "../rates/index.js";
-import { isTaxCode, parentOf, SPLIT_FROM, subcodesOf, TAX_CODES, type TaxCode } from "./codes.js";
+import { CHARGES, isTaxCode, parentOf, SPLIT_FROM, subcodesOf, TAX_CODES, type TaxCode } from "./codes.js";
 import { broadScopes } from "./scopes.js";
 import { SELF_COLLECTED } from "./self-collected.js";
-import { parseTaxKey, ruleOn, type Condition, type Rule, type RuleSet, type TaxRate } from "./rules/index.js";
+import { parseTaxKey, ruleOn, type Condition, type Rule, type RuleSet, type Sourcing, type TaxRate } from "./rules/index.js";
 
 const CODES = Object.keys(TAX_CODES) as TaxCode[];
 
@@ -68,14 +68,23 @@ export interface Segment {
   rule: Rule | null;
 }
 
-/** Seller membership by tax identifier for a single dated lookup. */
-export type TaxAreas = ReadonlyMap<string, "inside" | "outside" | "unknown">;
+/** Where the request's address is against each separate tax's area, by
+ *  tax identifier, for a single dated lookup; for a tax the address is
+ *  inside, the name of the outline it was matched in (geo_areas.name,
+ *  "Boston city"), where one is known. `sellerUnknown`: the request doesn't
+ *  say the address is the seller's (no site=seller), so a tax owed where the
+ *  seller is (SeparateTax.sourcing) can't take its membership from it. A
+ *  tax the map doesn't list is unknown: given, the map is the only evidence. */
+export type TaxAreas = ReadonlyMap<string, "inside" | "outside" | "unknown"> & { places?: ReadonlyMap<string, string>; sellerUnknown?: true };
 
 export interface CompiledRules {
   /** The rule deciding `part` for `code` on `date`. */
   ruleFor(state: string, part: RatePart, code: TaxCode, date: string): Rule | null;
-  /** The separate taxes on this code where the seller may be: each with
-   *  its rule, null where it is not researched or its area is unknown. */
+  /** The separate taxes on this code where the address may be: each with
+   *  its rule, null where it is not researched. Where membership can't be
+   *  settled (the address's place is unknown, or a tax owed where the
+   *  seller is when the seller's location is unknown), the rule is a
+   *  question about the location (located). */
   additionalFor(state: string, parts: RatePart[], code: TaxCode, date: string, areas?: TaxAreas): { tax: string; rule: Rule | null }[];
   /** The chain `part` asks. */
   chainOf(state: string, part: Pick<RatePart, "kind" | "code">): string[];
@@ -198,11 +207,29 @@ const ownScope = (key: string) => ["part", "administered", "additional"].include
 
 /** Each code's narrower codes at every depth, in TAX_CODES order. */
 const NARROWER = new Map(CODES.map((code) => [code, CODES.filter((c) => c.startsWith(`${code}.`))]));
+/** A code is a kind of a broader code, unless it is (or narrows) a charge
+ *  billed with that code's sale (CHARGES), which a broad answer leaves out. */
+const charge = (code: TaxCode, narrower: TaxCode) => [...CHARGES].some((c) => c.startsWith(`${code}.`) && (narrower === c || narrower.startsWith(`${c}.`)));
+/** Each code's narrower kinds at every depth: NARROWER without charges. */
+const KINDS = new Map(CODES.map((code) => [code, NARROWER.get(code)!.filter((c) => !charge(code, c))]));
+/** The codes directly under a code that are kinds of it. */
+const kindsOf = (code: TaxCode) => subcodesOf(code).filter((c) => !charge(code, c));
 /** Each code with its broader and narrower codes: every code whose rules
  *  can change its answer. */
 const LINEAGE = new Map(CODES.map((code) => [code, CODES.filter((c) => c === code || code.startsWith(`${c}.`) || c.startsWith(`${code}.`))]));
-/** ... and, for a kind split from siblings (SPLIT_FROM), theirs too. */
-const RELATED = new Map(CODES.map((code) => [code, [...new Set([...LINEAGE.get(code)!, ...(SPLIT_FROM[code] ?? []).flatMap((s) => LINEAGE.get(s)!)])]]));
+/** The split whose fallback also covers its narrower kinds. */
+const SPLIT_KIND = new Map(CODES.map((code) => {
+  for (let c: TaxCode | null = code; c; c = parentOf(c))
+    if (SPLIT_FROM[c]?.length) return [code, c] as const;
+  return [code, code] as const;
+}));
+const splitKind = (code: TaxCode) => SPLIT_KIND.get(code)!;
+const splitSources = (code: TaxCode) => SPLIT_FROM[splitKind(code)] ?? [];
+/** ... and, for a kind split from siblings (SPLIT_FROM), theirs too.
+ *  A descendant shares the split parent's fallback and its date boundaries. */
+const RELATED = new Map(CODES.map((code) => [code, [...new Set([
+  ...LINEAGE.get(code)!, ...LINEAGE.get(splitKind(code))!, ...splitSources(code).flatMap((s) => LINEAGE.get(s)!),
+])]]));
 
 function beforeVerification(rules: RuleSet, key: string, code: TaxCode, date: string): boolean {
   const first = rules.get(`${key}|${code}`)?.[0];
@@ -230,7 +257,7 @@ function resolverOn(rules: RuleSet, date: string) {
 
   /** The narrower codes with a rule of their own under one of `keys`. */
   const ownKinds = (keys: string[], code: TaxCode) =>
-    NARROWER.get(code)!.flatMap((c) =>
+    KINDS.get(code)!.flatMap((c) =>
       keys.flatMap((k) => {
         const rule = own(k, c);
         return rule ? [{ code: c, rule }] : [];
@@ -275,8 +302,9 @@ function resolverOn(rules: RuleSet, date: string) {
    *  one). Undefined for any other code, and for an added kind (an empty
    *  list), which inherits as any subcode does. */
   const fromSplit = (keys: string[], code: TaxCode, each: (source: TaxCode) => Rule | null): Rule | null | undefined => {
-    const sources = SPLIT_FROM[code];
-    if (!sources?.length || !unnamed(keys, code)) return undefined;
+    const anchor = splitKind(code);
+    const sources = splitSources(code);
+    if (!sources.length || !unnamed(keys, anchor)) return undefined;
     const found = sources.map(each);
     if (found.some((r) => !r)) return null;
     const rules = found as Rule[];
@@ -294,7 +322,7 @@ function resolverOn(rules: RuleSet, date: string) {
    *  treated alike, else conditional on which kind it is. A kind split
    *  from its siblings that `skip` says no rule names is left out: its
    *  siblings' cases already answer it; so is an added kind no rule names. */
-  const fromKinds = (tax: string, code: TaxCode, each: (sub: TaxCode) => Rule | null, all: readonly TaxCode[] = subcodesOf(code), skip = (_sub: TaxCode) => false): Rule | null => {
+  const fromKinds = (tax: string, code: TaxCode, each: (sub: TaxCode) => Rule | null, all: readonly TaxCode[] = kindsOf(code), skip = (_sub: TaxCode) => false): Rule | null => {
     const subs = all.filter((sub) => !skip(sub));
     if (!subs.length) return null;
     const found: Rule[] = [];
@@ -418,6 +446,30 @@ function ownCases(rule: Rule | null): Rule | null {
  *  amount, still "taxable" (it adds nothing to the rate) with that amount.
  *  Null where it taxes the code and the tax has no rate on the date: not
  *  researched, never 0 or a part's rate. */
+/** A separate tax's rule where its membership isn't settled: conditional
+ *  on the location, each of its cases where the sale is in its area (a
+ *  settled rule's treatment as one case) beside the case where it isn't,
+ *  which owes nothing. A tax owed where the seller is asks about the
+ *  seller's location; one owed at the destination, where the buyer receives
+ *  it. A rule that charges nothing in any case needs no question. A settled
+ *  rule's two cases are a choice; a conditional rule's are prose, since the
+ *  facts that decide its cases can't say where the seller is. */
+export function located(rule: Rule, sourcing: Sourcing, where: string): Rule {
+  const charges = (k: Pick<Condition, "treatment">) => k.treatment === "taxable" || k.treatment === "special_rate";
+  if (rule.treatment !== "conditional" && !charges(rule as Pick<Condition, "treatment">) && !rule.conditions.some(charges)) return rule;
+  const [inside, outside] = sourcing === "destination"
+    ? [`The buyer receives it inside ${where}`, `The buyer doesn't receive it inside ${where}`]
+    : [`The sale is made at a seller location inside ${where}`, `The sale is not made at a seller location inside ${where}`];
+  const summary = `${rule.summary} Owed only ${sourcing === "destination" ? "where the buyer receives it" : "on a sale made at a seller location"} inside ${where}.`;
+  if (rule.treatment === "conditional")
+    return { ...rule, summary, conditions: [...rule.conditions.map(({ resolve: _, ...k }) => ({ ...k, when: `${inside}; ${k.when}` })), { when: outside, treatment: "exempt" }] };
+  const choice = { kind: "choice" as const, topic: "seller" as const };
+  const { rate, rateClass, base, amount } = rule;
+  const here: Condition = { resolve: choice, when: inside, treatment: rule.treatment as Condition["treatment"], ...(rate !== undefined ? { rate } : {}), ...(rateClass ? { rateClass } : {}), ...(base !== undefined ? { base } : {}), ...(amount ? { amount } : {}) };
+  const { rate: _r, rateClass: _c, base: _b, amount: _a, ...rest } = rule;
+  return { ...rest, treatment: "conditional", summary, conditions: [here, { resolve: choice, when: outside, treatment: "exempt" }] };
+}
+
 function priced(rule: Rule | null, rates: TaxRate[], date: string): Rule | null {
   if (!rule || (rule.treatment !== "taxable" && !rule.conditions.some((k) => k.treatment === "taxable"))) return rule;
   const row = rates.find((r) => r.from <= date && date <= r.to);
@@ -520,7 +572,7 @@ function compile(rules: RuleSet): CompiledRules {
   // Each state's separate taxes (the registry, not the rule keys: a tax
   // answering only through a shared rule is found too), each with the keys
   // it answers to: its own, then its shared ones.
-  const separate = new Map<string, Array<{ tax: string; keys: string[]; rates: TaxRate[] }>>();
+  const separate = new Map<string, Array<{ tax: string; keys: string[]; rates: TaxRate[]; sourcing: Sourcing; where?: string }>>();
   // The codes each separate-tax key has rules for.
   const codesOf = new Map<string, TaxCode[]>();
   for (const list of rules.values()) {
@@ -529,7 +581,7 @@ function compile(rules: RuleSet): CompiledRules {
   }
   for (const [tax, t] of [...(rules.separate ?? [])].sort(([a], [b]) => a.localeCompare(b))) {
     const list = separate.get(tax.slice(0, 2)) ?? separate.set(tax.slice(0, 2), []).get(tax.slice(0, 2))!;
-    list.push({ tax, keys: [tax, ...t.scopes], rates: t.rates });
+    list.push({ tax, keys: [tax, ...t.scopes], rates: t.rates, sourcing: t.sourcing ?? "seller", where: t.area ?? t.name });
   }
   for (const key of keys) {
     const t = parseTaxKey(key);
@@ -573,9 +625,10 @@ function compile(rules: RuleSet): CompiledRules {
    *  sibling the tax has no rule for not being subject to it. */
   const additionalRule = (keys: string[], code: TaxCode, date: string): Rule | null => {
     const rule = ownCases(daily(date).chainRule(keys, code));
-    const sources = SPLIT_FROM[code] ?? [];
+    const anchor = splitKind(code);
+    const sources = splitSources(code);
     if (rule || !sources.length || keys.some((k) => RELATED.get(code)!.some((c) => beforeVerification(rules, k, c, date)))
-      || keys.some((k) => [code, ...NARROWER.get(code)!].some((c) => ruleOn(rules, k, c, date)))) return rule;
+      || keys.some((k) => [anchor, ...NARROWER.get(anchor)!].some((c) => ruleOn(rules, k, c, date)))) return rule;
     const each = sources.map((s) => additionalRule(keys, s, date));
     if (!each.some((r) => r)) return null;
     const first = each[0];
@@ -591,23 +644,30 @@ function compile(rules: RuleSet): CompiledRules {
       // inherits, or, for a kind split from siblings, on those siblings.
       const above: TaxCode[] = [];
       for (let c = parentOf(code); c; c = parentOf(c)) above.push(c);
-      const sources = SPLIT_FROM[code] ?? [];
+      const sources = splitSources(code);
       const reaches = (c: TaxCode) => c === code || c.startsWith(`${code}.`) || above.includes(c) || sources.includes(c);
-      for (const { tax, keys: own, rates } of separate.get(state) ?? []) {
+      for (const { tax, keys: own, rates, sourcing, where } of separate.get(state) ?? []) {
         // A tax with no rule on any code that reaches this one doesn't apply.
         const ruled = own.filter((k) => codesOf.has(k));
         const near = ruled.flatMap((k) => codesOf.get(k)!.filter(reaches));
         if (!near.length) continue;
-        // Explicit seller geography supersedes the general rate parts. A missing
-        // observation cannot establish that the seller is outside.
+        // The address's matched geography supersedes the general rate parts;
+        // without it, a tax keyed to a part is where the parts are. A missing
+        // observation cannot establish that the address is outside.
         const named = parseTaxKey(tax);
         const part = named?.scope === "additional" ? named.part : "";
         const membership = areas ? areas.get(tax) ?? "unknown" : !part ? "unknown" : parts.some((p) => p.code === part) ? "inside" : "outside";
         if (membership === "outside") continue;
-        const rule = additionalRule(ruled, code, date);
+        const unpriced = additionalRule(ruled, code, date);
         // Before the first verified date the evidence cannot establish zero.
         const relevant = (c: TaxCode) => ruled.some((k) => beforeVerification(rules, k, c, date) || ruleOn(rules, k, c, date));
-        if (rule || near.some(relevant)) found.push({ tax, rule: membership === "inside" ? priced(rule, rates, date) : null });
+        if (!unpriced && !near.some(relevant)) continue;
+        const rule = priced(unpriced, rates, date);
+        // Settled where the address is inside and is where the tax is owed:
+        // the destination, or the seller's own location (site=seller).
+        const settled = membership === "inside" && (sourcing === "destination" || !areas?.sellerUnknown);
+        const place = areas?.places?.get(tax) ?? parts.find((p) => p.code === part)?.name ?? where ?? tax;
+        found.push({ tax, rule: rule && !settled ? located(rule, sourcing, place) : rule });
       }
       return found;
     },

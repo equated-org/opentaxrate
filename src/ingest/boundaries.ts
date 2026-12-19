@@ -31,6 +31,13 @@ async function acquire(path: string, offline: boolean) {
   return downloadedBytes(url, response);
 }
 
+/** A Census outline's stored attributes. `place` is the name prose uses
+ *  (a separate tax's "{place}"): the file's NAME ("Boston", not the legal
+ *  "Boston city"), but a county keeps its full name ("Hood County"). */
+export function censusAttributes(kind: string, r: Record<string, string>) {
+  return { class: r.CLASSFP, status: r.FUNCSTAT, lsad: r.LSAD, place: (kind === "county" ? r.NAMELSAD : r.NAME) || r.NAMELSAD };
+}
+
 export async function ingestBoundaries(year: string, offline: boolean) {
   const day = year + "-01-01";
   let total = 0;
@@ -44,7 +51,7 @@ export async function ingestBoundaries(year: string, offline: boolean) {
     const rows = records.map((r, i) => ({ r, i })).filter(({ r }) => states.has(r.STATEFP));
     if (!rows.length || (id === "us" && new Set(rows.map((x) => x.r.STATEFP)).size !== states.size)) throw Error("Incomplete " + name);
     const [held] = await db.execute<{ n: number }>(sql`select count(*)::int n from geo_areas
-      where purpose='reference' and source=${source} and sha256=${digest} and starts_on=${day}`);
+      where purpose='reference' and source=${source} and sha256=${digest} and starts_on=${day} and attributes ? 'place'`);
     if (held.n === rows.length) {
       total += held.n;
       continue;
@@ -66,7 +73,7 @@ export async function ingestBoundaries(year: string, offline: boolean) {
           if (!rings?.length || !r.GEOID?.startsWith(r.STATEFP) || (id !== "us" && r.STATEFP !== id))
             throw Error("Invalid feature " + name + " " + i);
           const lines = JSON.stringify({ type: "MultiLineString", coordinates: rings });
-          const attrs = JSON.stringify({ class: r.CLASSFP, status: r.FUNCSTAT, lsad: r.LSAD });
+          const attrs = JSON.stringify(censusAttributes(kind, r));
           return sql`('reference',${"census:" + kind + ":" + r.GEOID},${states.get(r.STATEFP)},${kind},${r.NAMELSAD || r.NAME},
             ${day},${source},${digest},${attrs}::jsonb,st_multi(st_buildarea(st_setsrid(st_geomfromgeojson(${lines}),4326))))`;
         });

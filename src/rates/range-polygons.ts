@@ -4,7 +4,7 @@ import { and, eq, gte, inArray, like, lte } from "drizzle-orm";
 import { PARAMS } from "../params.js";
 import { db } from "../db/client.js";
 import { taxSets, taxRates, taxDefinitions, geoAreas, rateArea } from "../db/schema.js";
-import { RANGE_POLYGON_SOURCES, rangePolygonPrefix, type RangePolygonState } from "../range-polygon-sources.js";
+import { RANGE_POLYGON_SOURCES, rangePolygonPrefix, isBuiltArea, type RangePolygonState } from "../range-polygon-sources.js";
 import { marginOf, type LocatedPoint } from "../geocoding/types.js";
 import { traceOutline, type Trace } from "./types.js";
 import { WHOLE_CODE_TYPE } from "../coverage.js";
@@ -102,13 +102,6 @@ async function mayCharge(state: string, town: string, date: string) {
       lte(taxRates.startsOn, date), gte(taxRates.endsOn, date)));
   return rows.some((r) => /^\d{5}$/.test(r.code));
 }
-
-/** Verification builds a tax area the boundary files don't list (its
- *  complete components dated in the state's rate file) under ids from
- *  state FIPS × 1,000,000 + 900,001; the loader's own count from + 1. No
- *  ZIP's ranges name such an area, so a ZIP's candidates can't exclude it. */
-export const BUILT_AREA_BASE = 900_000;
-export const isBuiltArea = (id: number) => id % 1_000_000 > BUILT_AREA_BASE;
 
 /** What the indexed supplemental outlines say at a point:
  *   - verified: the complete tax areas holding it (none when they and the

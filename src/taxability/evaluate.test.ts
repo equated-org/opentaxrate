@@ -1,14 +1,19 @@
 import { expect, it } from "vitest";
 import { givenFacts, scoreAnswer, scoreCases, type TaxabilityCase } from "./evaluate.js";
+import { parseFacts } from "./facts.js";
 
 it("sends the attributes the API takes and lists the rest, so a case scores as a caller would fare today", () => {
   expect(givenFacts({ given: { sale: { sellerProvidesUtensils: false, notAnAttribute: 4 }, buyer: { use: "business" } } }))
-    .toEqual({ facts: { sellerProvidesUtensils: false, use: "business" }, unsupported: ["sale.notAnAttribute"] });
-  expect(givenFacts({})).toEqual({ facts: {}, unsupported: [] });
+    .toEqual({ facts: { sellerProvidesUtensils: false, use: "business" }, unsupported: ["sale.notAnAttribute"], rejected: [] });
+  expect(givenFacts({})).toEqual({ facts: {}, unsupported: [], rejected: [] });
 });
 
-it("rejects a bad value for an attribute the API takes", () => {
-  expect(() => givenFacts({ given: { buyer: { use: "sometimes" } } })).toThrow();
+it("lists, and doesn't send, a value the API's type for that attribute refuses", () => {
+  expect(givenFacts({ given: { buyer: { use: "sometimes", exemptStatus: "exempt_organization" }, sale: { sellerPreparedFoodShare: "80", rentalDays: 3 } } }))
+    .toEqual({ facts: { rentalDays: 3 }, unsupported: [], rejected: ["buyer.use", "buyer.exemptStatus", "sale.sellerPreparedFoodShare"] });
+  // The API's own typing is unchanged: it still refuses them.
+  expect(() => parseFacts({ exemptStatus: "exempt_organization" })).toThrow();
+  expect(() => parseFacts({ sellerPreparedFoodShare: "80" })).toThrow();
 });
 
 const tax = "IL:additional:mpea";

@@ -109,3 +109,24 @@ describe("quotes on a cited page", () => {
     }
   });
 });
+
+describe("rules removed since a baseline", () => {
+  it("passes a removal only where a person's approval names it, with who and why", async () => {
+    const { mkdtempSync, writeFileSync } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const path = await import("node:path");
+    const { approvedRemovals } = await import("./fetch.js");
+    const file = path.join(mkdtempSync(path.join(tmpdir(), "otr-approved-")), "approved.json");
+    writeFileSync(file, JSON.stringify([
+      { rule: "AR food.uncooked 2018-01-01", approved: "owner, 2026-12-18", why: "the code answers from its two kinds" },
+      { rule: "ZZ goods.general 2020-01-01", approved: "owner, 2026-12-18", why: "kept, in fact" },
+    ]));
+    expect(approvedRemovals(file, ["AR food.uncooked 2018-01-01", "KY food.uncooked 2007-07-01"])).toEqual({
+      approved: ["AR food.uncooked 2018-01-01"],
+      unapproved: ["KY food.uncooked 2007-07-01"],
+      unused: ["ZZ goods.general 2020-01-01"],
+    });
+    writeFileSync(file, JSON.stringify([{ rule: "AR food.uncooked 2018-01-01", approved: " ", why: "x" }]));
+    expect(() => approvedRemovals(file, [])).toThrow(/who approved it and why/);
+  });
+});

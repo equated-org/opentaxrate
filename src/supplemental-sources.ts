@@ -1,10 +1,13 @@
 /**
- * The list of supplemental polygon layers supplemental.ts downloads, found
- * in the nationwide source audit, each with its role: a tax area that
- * verify-polygons.ts may index, a civil boundary or validation layer kept
+ * The list of supplemental polygon layers ingest/supplemental.ts downloads,
+ * found in the nationwide source audit, each with its role: a tax area that
+ * ingest/verify-polygons.ts may index, a civil boundary or validation layer kept
  * only as evidence, or a conditional charge left out of the general rate.
  * Also the known gaps: sources still needed, and why they aren't loaded.
  * None of these layers' rate attributes replaces a dated rate table.
+ *
+ * Data only, outside the ingest tree, so a reader (the regions endpoint,
+ * the CLI) can name a layer's source without loading the writer.
  */
 export interface PolygonSource {
   id: string;
@@ -24,7 +27,7 @@ export interface PolygonSource {
 const ca = "https://services6.arcgis.com/snwvZ3EmaoXJiugR/arcgis/rest/services";
 /** Minnesota's quarterly combined-area layers, one service per quarter
  *  (locgnrl_sales_usetax_areas_2018Q3 onward), found by listing them
- *  (supplemental.ts minnesotaSources). */
+ *  (ingest/supplemental.ts minnesotaSources). */
 export const MN_SERVICES = "https://services9.arcgis.com/LLh6i97mwBitl1k5/arcgis/rest/services";
 const sd = "https://sdgis.sd.gov/host/rest/services/Hosted";
 const tn = "https://tnmap.tn.gov/arcgis/rest/services/COMMUNITY/SST/MapServer";

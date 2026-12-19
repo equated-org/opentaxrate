@@ -47,7 +47,7 @@ describe("regional lookup integration", () => {
   });
 });
 
-it("reuses a point for an explicit on-site sale and never carries it to another request", async () => {
+it("places the address for a separate tax, on-site or not, and never carries a point to another request", async () => {
   const policy = await import("./taxability/index.js");
   const geography = await import("./taxability/geography.js");
   const rules = policy.ruleSet([{
@@ -62,7 +62,9 @@ it("reuses a point for an explicit on-site sale and never carries it to another 
   const sale = {...query,site:"seller" as const,codes:["goods.general" as const]};
   await lookUpRate(sale);
   await lookUpRate({...sale,street:"A different address"});
+  // Without site=seller the address still places the tax's area (where the
+  // buyer receives the sale): a fresh request locates again.
   await lookUpRate({...sale,site:undefined});
   expect(match).toHaveBeenCalledExactlyOnceWith(query.date,"batch",[expect.objectContaining({lon:point.lon,lat:point.lat})]);
-  expect(locator).toHaveBeenCalledTimes(2);
+  expect(locator).toHaveBeenCalledTimes(3);
 });

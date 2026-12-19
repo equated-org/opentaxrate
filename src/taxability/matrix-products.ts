@@ -256,10 +256,27 @@ export const PRODUCTS = {
  *  ("sst.30050"), which is still accepted and answers the same, for callers
  *  who already use one, but isn't listed or offered. Here, beside the rows,
  *  so the client can import it without the server's code list. */
-export const isPublicCode = (code: string) => !code.startsWith("sst.");
+/** Named codes with incomplete research remain callable, but are held
+ *  out of the public product catalog until their coverage is reviewed. */
+const UNLISTED_CODES = new Set([
+  "fee.handling",
+  "hygiene.oral",
+  "travel.parking.residential",
+  "travel.vehicle.replacement",
+  "travel.vehicle.car_sharing",
+]);
+export const isPublicCode = (code: string) => !code.startsWith("sst.") && !UNLISTED_CODES.has(code);
 
 type Product = (typeof PRODUCTS)[keyof typeof PRODUCTS];
 type ProductCode = Product[0];
+
+/** Every row's raw code ("sst.51300") is accepted. A row with a named code
+ *  (51300 is hygiene.oral since December 2026; production accepted
+ *  sst.51300 before) keeps its raw code as an alias, answered as the named
+ *  code, so a caller who sends the raw code is never refused. */
+export const RAW_ALIASES: ReadonlyMap<string, ProductCode> = new Map(
+  Object.entries(PRODUCTS).flatMap(([ref, [code]]): Array<[string, ProductCode]> => (code === `sst.${ref}` ? [] : [[`sst.${ref}`, code]])),
+);
 
 export const MATRIX_CODES = Object.fromEntries(
   Object.entries(PRODUCTS).map(([ref, [code, label]]) => [code, label + " (Streamlined definition " + ref + ")."]),

@@ -10,11 +10,22 @@
  * share it, which keeps the range tables narrow. County and city outlines
  * from the Census Bureau settle a ZIP the files split, by where the address
  * falls.
+ *
+ * This entry gathers the table families and owns rateArea, the one filter
+ * that keeps reference outlines out of every rate read. Migrations discover
+ * the families in schema/*.ts directly, not through this file.
  */
+
+import { eq } from "drizzle-orm";
+import { geoAreas } from "./schema/areas.js";
 
 export * from "./schema/areas.js";
 export * from "./schema/taxes.js";
 export * from "./schema/ranges.js";
 export * from "./schema/sources.js";
 export * from "./schema/runtime.js";
-export { rateArea } from "./rate-areas.js";
+
+/** The rate engines' outlines among geo_areas (purpose 'rate'), never a
+ *  reference outline of the same kind. Every rate read, update or delete
+ *  adds it; an insert is a rate outline by default. */
+export const rateArea = eq(geoAreas.purpose, "rate");

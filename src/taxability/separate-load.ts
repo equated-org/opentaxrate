@@ -58,7 +58,7 @@ export function applyPlan(state: string, entries: TaxEntry[], areas: AreaRow[], 
     const shared = t.shared?.length ? t.shared : was?.shared;
     const note = t.note ?? was?.note;
     // A note says why a tax known to exist has no rate.
-    const entry: TaxEntry = { tax, ...(note && !rates.length ? { note } : {}), ...(shared?.length ? { shared } : {}), rates };
+    const entry: TaxEntry = { tax, ...(was?.name ? { name: was.name } : {}), ...(note && !rates.length ? { note } : {}), ...(shared?.length ? { shared } : {}), rates };
     if (i >= 0) nextEntries[i] = entry;
     else nextEntries.push(entry);
 

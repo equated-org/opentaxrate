@@ -34,6 +34,41 @@ The public development datasets are in
 [opentaxrate-bench](https://github.com/equated-org/opentaxrate-bench);
 [bench/benchmark.json](../bench/benchmark.json) pins their version and splits.[^public]
 
+## Local development and test sets
+
+Run `pnpm bench organize` with Python 3 after installing or updating inputs.
+Open `artifacts/sets/README.md` to find the same state in both splits.
+Each folder contains standalone files. Keep the entire tree private.
+
+| Path under `artifacts/sets/` | Use |
+|---|---|
+| `dev/general/IN/` | Indiana addresses and official rates for tuning |
+| `test/general/IN/` | Reserved address splits for final scoring |
+| `dev/taxability/PA/` | Pennsylvania agency examples, product facts and city cases |
+| `test/taxability/PA/` | Reserved product and city cases for final scoring |
+
+General rate folders keep each address CSV with its official answers when
+available. The `original` directory holds the first state checks. History,
+typos and boundary points retain their own names. The r4 and r5 refresh
+samples are under `supplemental`. The unsplit r3 pool and smoke fixtures
+remain in the input archive.
+
+Taxability uses the current city labels. The earlier city editions remain
+in research. Run one suite at a time because some edge checks reuse city
+cases. For example, use these commands for two development suites.
+
+```sh
+pnpm bench taxability --cases artifacts/sets/dev/taxability/IN/products
+pnpm bench cities artifacts/sets/dev/taxability/PA/pilot artifacts/tuning/pa-pilot
+```
+
+The organizer replaces its generated directory on each run. Edit the source
+files listed in `artifacts/sets/manifest.json`. The standard release commands
+still read the original inputs and follow the pinned split definitions.
+`pnpm bench backup` includes the organized files in the private Restic
+`bench` snapshot when present. `pnpm bench restore` keeps existing files.
+Rebuild after restoring older backups.
+
 ## A quick check, with nothing to install
 
 ```bash
@@ -125,7 +160,7 @@ is [boundary/score.ts](../scripts/tuning/boundary/score.ts). See
 
 [^public]: Held-out sets, recorded geocodes, state-lookup replays and other providers' raw answers remain private. Rows without a redistribution licence publish source references rather than address text; `fetch` skips these, so a public run can have fewer addresses than the full development run.
 
-[^replay]: `KEYS_ENV` names an optional local credentials file; never commit it. The trial runner uses enabled providers with `STATE_LOOKUPS=MO` and Nominatim disabled. Replays live in `artifacts/tuning` (`TUNE_DIR` overrides it); a maintainer with backup credentials can use `pnpm bench restore`. Changes inside geocoder adapters need fresh calls because replays store already-matched answers; use a new `TUNE_DIR`. See [tuning notes](../scripts/tuning/README.md).
+[^replay]: `KEYS_ENV` names an optional local credentials file; never commit it. The trial runner uses enabled providers with `STATE_LOOKUPS=MO` and Nominatim disabled. Replays live in `artifacts/tuning` (`TUNE_DIR` overrides it); a maintainer with backup credentials can use `pnpm bench restore`. Changes inside geocoder adapters need fresh calls because replays store already-matched answers; use a new `TUNE_DIR`. A replayed answer takes no slot in Geocodio's shared budget, so parallel splits can't skip it and fall through to a live provider: a rerun on the same replays gives the same answers. See [tuning notes](../scripts/tuning/README.md).
 
 ## Taxability
 
@@ -227,7 +262,13 @@ nor each other's cases, with the attribute list in
 
 Many cases are twins that differ in one attribute and have opposite answers.
 An attribute the API doesn't take yet is not sent, and the scorer counts it
-below the totals, so the score is what a caller would get today.
+below the totals, so the score is what a caller would get today. So is a
+value the API's type for a known attribute refuses (a value the attribute
+list has and the API doesn't take yet, such as `exemptStatus:
+"exempt_organization"`, or a malformed one, such as a number written as
+text): it is listed as not sent, by attribute, rather than stopping the run.
+The API itself still refuses it. The city benchmark, whose compile writes
+API values only, lists such a case as invalid instead.
 
 `pnpm bench taxability --describe` sends each case's `facts` sentence as
 `describe=` (`src/taxability/describe-bench.ts`) and scores the answer the
@@ -377,6 +418,10 @@ When codes or sale facts grow narrower, a relabel table read from the dev cases'
 sale (matched by its code, product and facts sentence) the narrowest code and every fact the text
 states. The case builder applies it to every case of that sale, held-out ones included, keeps the case
 id, and records the earlier code and facts in `codeWas` and `givenWas` so runs compare case by case.
+Where the law itself shows a statement's figure wrong (Illinois's parking excise tax is 9% on a monthly
+space, 35 ILCS 525/10-10, where the statement stored the 6% hourly-to-weekly rate), the same entry's
+`to.levies` corrects that separate tax's expected rate, with the source in its `note`; the case keeps
+the replaced expectation in `expectedWas`. The compiled cases are never edited by hand.
 
 ```sh
 pnpm bench cities CASES_DIR OUT_DIR --rates OUT_DIR/rates.json
@@ -384,7 +429,13 @@ pnpm bench cities CASES_DIR OUT_DIR --rates OUT_DIR/rates.json
 
 The run looks each address up by its point (no geocoding), asks the code with the case's general
 facts, and writes `summary.txt` (by state and by product) and `results.jsonl`. Each statement is
-one check, and the worst check is the case's outcome:
+one check, and the worst check is the case's part-level outcome (`parts` in `results.jsonl`). The
+case's outcome is the same, except that a case is *right* only when every check passes and the
+answer has a final rate: where the answer as a whole is conditional or not researched (no final
+rate), a check that passed on one part doesn't settle the sale, and the case counts as declined or
+not researched, as the answer is. The summary keeps the checks alone on a `parts (checks only)` line
+under the totals, with the count of part-level rights that have no final rate. Runs before
+2026-12-18 counted those as right; compare old runs on `parts`.
 
 - **State, local and each named place:** taxed or not, read from what that part adds to the rate. A
   statement about "local" is about the city and county; a district is judged by it only where the

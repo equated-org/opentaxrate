@@ -55,7 +55,7 @@ import { db } from "../../db/client.js";
 import { and, eq, ne } from "drizzle-orm";
 import { broadScopes, checkedScopes, checkedSharedScopes } from "../scopes.js";
 import { bindings } from "../geography.js";
-import { taxRules, taxDefinitions, taxRates } from "../../db/schema.js";
+import { taxAreas, taxRules, taxDefinitions, taxRates } from "../../db/schema.js";
 import { parentOf, TAX_CODES, type TaxCode } from "../codes.js";
 import { rulesDir } from "../../paths.js";
 import { RATE_CLASSES, type RateClass } from "../../rates/types.js";
@@ -173,6 +173,31 @@ export type TaxRate = { citation?: Citation; from: string; to: string } & ({ rat
 export interface SeparateTax {
   scopes: string[];
   rates: TaxRate[];
+  /** Its name as stored (taxes.json `name`, tax_definitions.name), where one
+   *  is; "{place}" in it stands for the place the seller was matched in
+   *  ("{place} local option meals excise"). */
+  name?: string;
+  /** The areas it is mapped to, as areas.json describes them (its included
+   *  rows' `area`, "; " between several): a name of last resort. */
+  area?: string;
+  /** Where the tax is owed (taxes.json `sourcing`, tax_definitions.sourcing):
+   *  "destination" where the buyer receives the sale, as its source says;
+   *  absent where the seller makes it (the default, where the source doesn't
+   *  say). A seller's tax is settled from an address only with site=seller. */
+  sourcing?: Sourcing;
+}
+
+/** Where a separate tax is owed: at the seller's location, or where the buyer receives the sale. */
+export type Sourcing = "seller" | "destination";
+
+/** Each separate tax's area description: its included rows' areas, in order, "; " between. */
+export function areaNames(rows: Iterable<{ tax: string; area: string }>): Map<string, string> {
+  const by = new Map<string, string[]>();
+  for (const { tax, area } of rows) {
+    const list = by.get(tax) ?? [];
+    if (!list.includes(area)) by.set(tax, [...list, area]);
+  }
+  return new Map([...by].map(([tax, list]) => [tax, list.join("; ")]));
 }
 
 /** The rules by `${tax}|${code}`, each list in date order; the general
@@ -248,12 +273,12 @@ let loaded: Promise<RuleSet> | null = null;
  * snapshot. Offline file-only callers use the same default scopes as ingestion. */
 export function loadRules(): Promise<RuleSet> {
   loaded ??= db.transaction(async (tx) => {
-    const registry = await tx.select({ state: taxDefinitions.state, type: taxDefinitions.type, code: taxDefinitions.code, scopes: taxDefinitions.scopes })
+    const registry = await tx.select({ state: taxDefinitions.state, type: taxDefinitions.type, code: taxDefinitions.code, scopes: taxDefinitions.scopes, name: taxDefinitions.name, sourcing: taxDefinitions.sourcing })
       .from(taxDefinitions).where(ne(taxDefinitions.kind, "metadata"));
     const scopes = new Map<string, string[]>();
     const separate = new Map<string, SeparateTax>();
-    for (const { state, type, code, scopes: list } of registry) {
-      if (type === "additional") separate.set(`${state}:additional:${code}`, { scopes: list, rates: [] });
+    for (const { state, type, code, scopes: list, name, sourcing } of registry) {
+      if (type === "additional") separate.set(`${state}:additional:${code}`, { scopes: list, rates: [], ...(name ? { name } : {}), ...(sourcing === "destination" ? { sourcing } : {}) });
       else {
         // Retain only exceptions. A state's thousands of identical default
         // chains share the same compiled lookup, including synthetic parts.
@@ -294,7 +319,16 @@ export function loadRules(): Promise<RuleSet> {
       })),
       separate,
     );
-    return Object.assign(rules, { scopes, areaVersion: rows.find(r => r.areaVersion)?.areaVersion ?? undefined });
+    const areaVersion = rows.find(r => r.areaVersion)?.areaVersion ?? undefined;
+    if (areaVersion) {
+      const links = await tx.selectDistinct({ tax: taxAreas.tax, area: taxAreas.area }).from(taxAreas)
+        .where(and(eq(taxAreas.version, areaVersion), eq(taxAreas.excluded, false))).orderBy(taxAreas.tax, taxAreas.area);
+      for (const [tax, area] of areaNames(links)) {
+        const t = separate.get(tax);
+        if (t) t.area = area;
+      }
+    }
+    return Object.assign(rules, { scopes, areaVersion });
   }, { isolationLevel: "repeatable read", accessMode: "read only" })
     .catch((error) => {
       loaded = null;
@@ -337,8 +371,10 @@ const day = z
 // The share of a charge taxed, where the law taxes only part of it.
 const share = z.number().gt(0).lt(1);
 const rateClass = z.enum(RATE_CLASSES);
-// A rate a rule or a separate tax charges, as a decimal.
-const rateValue = z.number().gt(0).max(0.3);
+// A rate a rule or a separate tax charges, as a decimal. The bound is a
+// sanity check, set above the highest published local rate (Pittsburgh's
+// 37.5% parking tax).
+const rateValue = z.number().gt(0).max(0.5);
 // A fixed amount a separate tax charges, in dollars per unit (tax_rates
 // holds it in its rate column, numeric(8, 6)).
 const amountValue = z.number().gt(0).lt(100);
@@ -406,7 +442,14 @@ export const TaxesFile = z.array(
   z
     .object({
       tax: z.string().refine((t) => parseTaxKey(t)?.scope === "additional", "not a separate tax key: XX:additional:<code>"),
+      /** The tax's name, where reviewed: "{place}" stands for the place the
+       *  seller is matched in, for a tax several places each impose. */
+      name: z.string().min(1).optional(),
       note: z.string().optional(),
+      /** Where the tax is owed, from its source's own words: "destination"
+       *  where the source says the sale is taxed where the buyer receives
+       *  it. Absent: at the seller's location. */
+      sourcing: z.object({ at: z.literal("destination"), source: z.object({ url: z.string().url(), quote: z.string().min(10) }).strict() }).strict().optional(),
       shared: z.array(z.string()).optional(),
       rates: z
         .array(
@@ -439,7 +482,8 @@ export function readTaxFiles(dir = RULES_DIR): { areas: z.infer<typeof bindings>
   const taxesJson = read("taxes.json");
   const entries = TaxesFile.parse(taxesJson ?? []);
   const separate = new Map<string, SeparateTax>();
-  for (const tax of areas.flatMap((a) => a.taxes).sort()) separate.set(tax, { scopes: [], rates: [] });
+  const described = areaNames(areas.flatMap((a) => (a.excluded ? [] : a.taxes.map((tax) => ({ tax, area: a.area })))));
+  for (const tax of areas.flatMap((a) => a.taxes).sort()) separate.set(tax, { scopes: [], rates: [], ...(described.has(tax) ? { area: described.get(tax) } : {}) });
   // A package that maps separate taxes states their rates, even as an empty
   // list: a missing file would load every mapped tax with no rate at all.
   const problems: string[] = separate.size && taxesJson === undefined ? [`taxes.json is missing, but areas.json maps ${separate.size} separate taxes`] : [];
@@ -447,7 +491,7 @@ export function readTaxFiles(dir = RULES_DIR): { areas: z.infer<typeof bindings>
     const tax = separate.get(e.tax);
     if (!tax) problems.push(`taxes.json: ${e.tax} isn't mapped in areas.json`);
     else if (tax.scopes.length || tax.rates.length) problems.push(`taxes.json: ${e.tax} is listed twice`);
-    else separate.set(e.tax, { scopes: e.shared ?? [], rates: e.rates.map((r) => ({ ...fileRate(r), citation: rateCitation(e.tax, r) })) });
+    else separate.set(e.tax, { ...tax, scopes: e.shared ?? [], rates: e.rates.map((r) => ({ ...fileRate(r), citation: rateCitation(e.tax, r) })), ...(e.name ? { name: e.name } : {}), ...(e.sourcing ? { sourcing: e.sourcing.at } : {}) });
   }
   if (problems.length) throw new Error(`The separate taxes have problems:\n  ${problems.join("\n  ")}`);
   return { areas, entries, separate };
@@ -468,9 +512,11 @@ export function storedCitation(source: string): Citation | undefined {
 
 /** Include the rate rows in the same archive, watch and verification passes as product rules. */
 export function evidenceRows({ rules, entries }: Pick<ReturnType<typeof readRuleFiles>, "rules" | "entries">) {
-  return [...rules, ...entries.flatMap(({ tax, rates }) => rates.map((r) => ({
-    file: "taxes.json", tax, code: "additional", from: r.from, to: r.to, value: fileRate(r), citations: [rateCitation(tax, r)],
-  })))];
+  return [...rules, ...entries.flatMap(({ tax, rates, sourcing }) => [
+    ...rates.map((r) => ({ file: "taxes.json", tax, code: "additional", from: r.from, to: r.to, value: fileRate(r), citations: [rateCitation(tax, r)] })),
+    // Where the tax is owed is checked against its page as a rule is.
+    ...(sourcing ? [{ file: "taxes.json", tax, code: "sourcing", from: rates[0]?.from ?? "", to: undefined as string | undefined, value: sourcing.at, citations: [{ title: `Where ${tax} is owed`, ...sourcing.source }] }] : []),
+  ])];
 }
 
 /** A taxes.json rate row as the resolver reads it. */

@@ -1,7 +1,7 @@
 import { afterAll, expect, it, vi } from "vitest";
 import { AddressRateSchema, ProductDetailSchema } from "../api-schema.js";
 import { app } from "../server.js";
-import { TAX_CODES } from "./codes.js";
+import { isPublicCode, TAX_CODES } from "./codes.js";
 import { definitionsFor, parseFacts, saleFacts, type FactField } from "./facts.js";
 import { PRODUCTS } from "./matrix-products.js";
 import { loadRules, ruleSet } from "./rules/index.js";
@@ -44,14 +44,19 @@ async function get(path: string) {
 
 it("lists only named codes, keeps their SST references and still answers for an sst code", async () => {
   const products: Array<{ code: string; description: string; sstReference: number | null }> = await get("/v1/products");
-  expect(products.map(p => p.code)).toEqual(Object.keys(TAX_CODES).filter(c => !c.startsWith("sst.")));
+  expect(products.map(p => p.code)).toEqual(Object.keys(TAX_CODES).filter(isPublicCode));
   for (const p of products) expect(p.description, p.code).not.toMatch(/Streamlined definition/);
-  const named = Object.entries(PRODUCTS).filter(([, [code]]) => !code.startsWith("sst."));
+  const named = Object.entries(PRODUCTS).filter(([, [code]]) => isPublicCode(code));
   expect(products.filter(p => p.sstReference !== null)).toHaveLength(named.length);
   for (const [ref, [code]] of named)
     expect(products.find(p => p.code === code)?.sstReference).toBe(Number(ref));
   expect(await get("/v1/products/hygiene.child_diaper")).toMatchObject({ sstReference: 20011, description: "Children's diapers." });
   expect((await get("/v1/products/sst.52080")).sstReference).toBe(52080);
+  expect(products.some(p => p.code === "hygiene.oral")).toBe(false);
+  expect((await get("/v1/products/hygiene.oral")).sstReference).toBe(51300);
+  // A raw row code production accepted before its row got a named code.
+  expect(await get("/v1/products/sst.51300")).toMatchObject({ code: "sst.51300", sstReference: 51300 });
+  expect((await get("/v1/products/travel.parking")).subcodes).not.toContain("travel.parking.residential");
   expect((await get("/v1/products/software.prewritten")).sstReference).toBeNull();
   expect((await get("/v1/products/food.prepared")).subcodes).toContain("food.prepared.hot");
   expect((await app.request("/v1/products/toString")).status).toBe(400);

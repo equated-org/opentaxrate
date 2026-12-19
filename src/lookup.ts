@@ -18,8 +18,8 @@ import { validPoint, marginOf } from "./geocoding/types.js";
 import { compiledOf } from "./taxability/compile.js";
 import type { TaxAreas } from "./taxability/compile.js";
 import type { LocatedPoint, Locate } from "./geocoding/types.js";
-import { addNeededFacts, type SaleFacts } from "./taxability/facts.js";
-import { loadRules, taxabilityByCode, type Taxability, type TaxCode } from "./taxability/index.js";
+import { type SaleFacts } from "./taxability/facts.js";
+import { loadRules, namedCode, taxabilityByCode, type SentCode, type Taxability } from "./taxability/index.js";
 import { describedTaxability, type Described } from "./taxability/describe.js";
 import { cachedPicker, jevPicker, memoryStore, openRouterPicker, paidPicker as paidDescribe, type Picker } from "./taxability/picker.js";
 import { PARAMS } from "./params.js";
@@ -33,9 +33,9 @@ export interface RateQuery {
   zip?: string;
   /** YYYY-MM-DD; today when absent. */
   date?: string;
-  /** What was sold, one or more codes; adds how each is taxed there
-   *  (taxability/). */
-  codes?: TaxCode[];
+  /** What was sold, one or more codes as sent (a raw row code answers as
+   *  its named code); adds how each is taxed there (taxability/). */
+  codes?: SentCode[];
   site?: "seller";
   facts?: SaleFacts;
   /** What was sold, in plain words, alone or beside one code
@@ -91,27 +91,27 @@ export async function lookUpRate(q: RateQuery, options: LookupOptions = {}): Pro
     const rules = q.describe || q.codes?.length ? await loadRules() : undefined;
     let areas: TaxAreas | undefined;
     if (rules?.areaVersion) {
-      // A delivery address alone cannot establish seller membership.
-      areas = new Map();
+      // The address places each separate tax's area. Without site=seller it
+      // is where the buyer receives the sale, not the seller's location: a
+      // tax owed where the seller is then asks about it (compile.ts located).
+      const sellerUnknown = q.site !== "seller" ? { sellerUnknown: true as const } : {};
+      areas = Object.assign(new Map(), sellerUnknown);
       const relevant = q.describe
         ? [...(rules.separate?.keys() ?? [])].some(k => k.startsWith(state + ":additional:"))
-        : q.codes?.some(code => compiledOf(rules).additionalFor(state, [], code, date, areas).length);
-      if (q.site === "seller" && relevant) {
+        : q.codes?.some(code => compiledOf(rules).additionalFor(state, [], namedCode(code)!, date, areas).length);
+      if (relevant) {
         const p = await placement();
         if (p && validPoint(p)) {
           const hits = await matchSellerAreas(date, rules.areaVersion, [{id:"seller",state,lat:p.lat,lon:p.lon,margin:marginOf(p)}]);
-          areas = hits.get("seller")!;
+          areas = Object.assign(hits.get("seller")!, sellerUnknown);
         }
       }
     }
     const rate: LookupResult = q.describe
       ? { ...general, taxability: await describedEntry(Object.assign({}, general, { taxAreas: areas }), q.describe, q.codes?.[0], date, policy, budget) }
       : q.codes?.length
-        ? { ...general, taxability: taxabilityByCode({ ...general, taxAreas: areas }, q.codes, date, rules!, q.facts) }
+        ? { ...general, taxability: taxabilityByCode({ ...general, taxAreas: areas }, q.codes, date, rules!, q.facts, options.includeFacts) }
         : general;
-    if (options.includeFacts && !q.describe && rate.taxability) {
-      for (const item of Object.values(rate.taxability)) addNeededFacts(item, q.facts);
-    }
     if (!options.regions) return rate;
     const regions = await regionsAt(state, date, placement);
     return { ...rate, regions };
@@ -127,13 +127,13 @@ const describeCache = memoryStore();
 /** The one taxability entry describe= adds: keyed by the code sent, or by
  *  the text as sent. Jev reads it where the policy allows Jev and, with a
  *  budget, only when the budget pays for each call. */
-async function describedEntry(general: AddressRate, text: string, code: TaxCode | undefined, date: string, policy: ProviderPolicy, budget?: AccountBudget) {
+async function describedEntry(general: AddressRate, text: string, code: SentCode | undefined, date: string, policy: ProviderPolicy, budget?: AccountBudget) {
   const jev = policy.allows("jev") ? jevPicker() : null;
   const paid: Picker | null = jev && budget ? paidDescribe(jev, () => budget.spend("jev", toMicros(JEV_PRICE))) : jev;
   const picker = paid && cachedPicker(paid, describeCache);
   // Second models (describeSecond, off by default), only beside Jev.
   const second = picker ? PARAMS.describeSecond.flatMap((m) => { const o = openRouterPicker(m); return o ? [cachedPicker(o, describeCache)] : []; }) : [];
-  return { [code ?? text]: await describedTaxability(general, { code, text }, date, await loadRules(), picker, second.length === PARAMS.describeSecond.length ? second : []) };
+  return { [code ?? text]: await describedTaxability(general, { code: code && namedCode(code)!, text }, date, await loadRules(), picker, second.length === PARAMS.describeSecond.length ? second : []) };
 }
 
 /** Jev, asked only when the budget pays for the pick. */

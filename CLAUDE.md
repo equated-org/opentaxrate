@@ -16,6 +16,7 @@ Start with the local docs and read the relevant subsystem note before changing c
 | [Configuration](docs/configuration.md) | Environment settings, credentials, provider limits and accounts |
 | [Data maintenance](docs/data.md) | Local refresh, source archives, snapshots and production releases |
 | [Benchmarks](docs/benchmarks.md) | The benchmark sets, where they live, and how to benchmark a change (`pnpm bench`) |
+| [Jurisdiction and product coverage](.agent-skills/jurisdiction-coverage/SKILL.md) | Research official sources with Aside, repair tax and rate gaps, add independent cases and verify results |
 | [Maintenance runs](docs/maintenance/cron.md) · [Skill](.agent-skills/maintenance/SKILL.md) | The fortnightly tax-rate update, step by step, and the [sources](docs/maintenance/sources.md) it watches |
 | [Tax-rule scope](docs/tax-rules.md) | Research and taxability rules outside the implemented rate lookup |
 | [Web client](client/README.md) | Client setup, commands, configuration and fixtures |

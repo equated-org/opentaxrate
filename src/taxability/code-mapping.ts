@@ -19,7 +19,7 @@
  *  review, the entries a caller may resolve automatically. */
 import data from "./code-mapping.json" with { type: "json" };
 import type { TaxCode } from "./codes.js";
-import { PRODUCTS } from "./matrix-products.js";
+import { isPublicCode, PRODUCTS } from "./matrix-products.js";
 import { CATALOG_KEYS, normalizeCatalogCode, type Catalog } from "./catalog-code.js";
 
 export { CATALOG_KEYS, normalizeCatalogCode, type Catalog };
@@ -48,7 +48,9 @@ export type CatalogInfo = { name: string; url: string; read: string; note?: stri
 export const CATALOGS = data.catalogs as Record<Catalog, CatalogInfo>;
 
 /** Every public code's entries, by catalog, in the code list's order. */
-export const MAPPING = data.codes as unknown as Record<string, Record<Catalog, Entry[]>>;
+export const MAPPING = Object.fromEntries(
+  Object.entries(data.codes).filter(([code]) => isPublicCode(code)),
+) as unknown as Record<string, Record<Catalog, Entry[]>>;
 
 /** An entry with its page and read date filled in from its catalog. */
 export type SourcedEntry = Entry & { url: string; read: string };
@@ -124,8 +126,8 @@ export function codeMapping(): Array<{ section: string; rows: MappingRow[] }> {
     const raw = code.startsWith("sst.");
     // A row the data calls exact, else one a named code contains (the row is narrower).
     const [match] = fromCatalog("streamlined", reference).filter((t) => t.fit === "exact" || t.fit === "narrower");
-    const named = raw ? (match?.code ?? null) : code;
-    const relation = !raw || match?.fit === "exact" ? "exact" : named ? "broader" : "none";
+    const named = raw ? (match?.code ?? null) : isPublicCode(code) ? code : null;
+    const relation = named && (!raw || match?.fit === "exact") ? "exact" : named ? "broader" : "none";
     sections[index].rows.push({ reference, label, code, relation, named, ...(raw && match?.facts ? { facts: match.facts } : {}) });
   }
   return sections.filter((s) => s.rows.length);

@@ -89,7 +89,6 @@ const registry = {
   rentalDays: fact("sale", amount("days"), "How many days is the rental or stay?"),
   propertyType: fact("sale", z.enum(["residential", "commercial"]), "Is the property residential or commercial?"),
   workType: fact("sale", z.enum(["new_construction", "improvement", "repair", "maintenance", "fabrication"]), "Is the work new construction, an improvement, a repair, routine maintenance, or fabrication (making goods, or altering them into a new or different item)?"),
-  liveEntertainment: fact("sale", z.boolean(), "Is it sold where live entertainment is provided, during the performance?"),
   stayType: fact("sale", z.enum(["transient", "permanent_resident"]), "Is the customer staying as a temporary guest (transient), or living there as their permanent home?"),
   deliverySupply: fact("order", z.enum(["with_goods", "separate"]), "Is delivery part of the sale of the goods, or sold as a separate service?"),
   rentalTaxBasis: fact("sale", z.enum(["receipts", "acquisition"]), "Does the rental company pay tax on the rental payments received (receipts) or on its purchase cost of the rented item (acquisition)?"),
@@ -268,10 +267,12 @@ export function productFacts(code: TaxCode, rules: RuleSet): FactDefinitions {
 
 // Use only surviving alternatives. A missing rule or a manual choice must
 // never turn into a question that a transaction field cannot answer.
-export function addNeededFacts(item: Taxability, supplied: SaleFacts = {}) {
-  if (item.treatment !== "conditional" || !item.outcomes) return;
-  const keys = new Set<FactField>();
-  for (const outcome of item.outcomes) {
+export function addNeededFacts(item: Taxability, supplied: SaleFacts = {}, unpriced: FactField[] = []) {
+  if (item.treatment !== "conditional") return;
+  // Price bands cannot be shown as priced alternatives before the caller
+  // supplies the price, but the decision can still identify missing facts.
+  const keys = new Set<FactField>(item.outcomes ? [] : unpriced);
+  for (const outcome of item.outcomes ?? []) {
     for (const match of outcome.anyOf ?? (outcome.facts ? [outcome.facts] : [])) {
       for (const field of fields) {
         if (match[field] !== undefined && supplied[field] === undefined) keys.add(field);

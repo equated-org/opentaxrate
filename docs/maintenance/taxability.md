@@ -102,6 +102,15 @@ general rate. Two rates in force on one day, a rate for a tax `areas.json`
 doesn't map, or a shared key that is itself a tax or another state's stop
 the ingest.
 
+A tax is owed at the seller's location unless its entry says otherwise: a
+source whose own words place the sale where the buyer receives it
+(Wisconsin's premier resort area tax: "a sale is sourced to the location
+where the purchaser receives the product") gets `"sourcing": { "at":
+"destination", "source": { "url", "quote" } }`, the quote that sentence.
+Without `site=seller` the lookup settles a destination tax from the address
+and asks whether the sale is made at a seller location inside a seller
+tax's area. Leave the default where the source says nothing about it.
+
 Use the publisher’s URL for the specific capture and copy the relevant
 row into `source.quote`. For XLSX files use the archive’s comma-separated
 cells, including empty cells. For a PDF table use the complete printed row
@@ -149,6 +158,22 @@ must have `taxes.json` (an empty list at least), and ingest refuses a
 package that drops every rate of a tax still mapped. The keys, figures and
 addresses above illustrate the shape only.
 
+Each entry's `name` is what callers see for the tax (`taxes[].name`): what
+the publisher calls it, from the entry's own quote, its rules' citations or
+summaries, or its area, in sentence case with no rate, date or key words
+("Acton local room occupancy excise"). A key that one place imposes names
+that place; a key several places each impose writes `{place}`, which the
+answer fills with the outline the seller was matched in ("{place} local option
+meals excise" reads "Boston local option meals excise"): the outline's
+`place` attribute, the Census NAME, a county keeping its full name ("Hood
+County"). Where no source names the tax, describe what it taxes ("{place}
+local tax on lodging") rather than invent a name. A mapped tax with no rates
+gets an entry with a `note` and no `rates` to carry its name. Write names as a
+reviewed mapping applied by a script, not by hand
+(`artifacts/taxability/research/round1/tax-names/`); after a boundary
+edition loaded before the `place` attribute, rerun
+`pnpm ingest --kind boundaries --no-fetch` so `{place}` reads the short name.
+
 `npx tsx scripts/taxability/convert-separate-rates.mts [RULES_DIR] [--check]` moves a
 fixed rate written on separate-tax rules into `taxes.json` and makes those
 rules `taxable`. It leaves alone a tax whose rate differs by product on
@@ -169,6 +194,13 @@ naming one key are one tax: its dated rates and its areas. A row with
 (a county levy whose reach inside cities its source doesn't state, a list
 row printed 0 or blank): the place stays not researched, and its `note`
 (written to the taxes.json entry, which the service doesn't load) says why.
+Where a state lets its localities levy a tax at rates their own ordinances
+set and publishes no statewide table, one rate-null tax maps every
+locality not yet researched, with a shared rule naming the codes the
+enabling law reaches (Virginia meals, Arkansas advertising and promotion,
+Ohio lodging): a sale there answers not researched for those codes
+instead of silently charging nothing. Research a locality's own page to
+give it a priced tax and drop it from the catch-all.
 A row with `excluded: true` names a place inside the tax's area that the
 tax doesn't reach (a city inside a county whose tax is on its
 unincorporated area); the loader writes the exclusions as one
@@ -215,7 +247,12 @@ Here, what to do:
   rate apart from its own. Never a rate class: a separate tax is not a
   rate part. Use separate tags for taxes that can stack. A tax may span
   multiple rate parts. If a smaller area qualifies, encode
-  that condition explicitly until a verified polygon is available.
+  that condition explicitly until a verified polygon is available: map
+  the tax to the smallest loaded outline that holds every place it could
+  reach (the county, less the excluded cities) and let the rule ask where
+  the sale is, in the source's words (Alabama's police-jurisdiction and
+  Baldwin lodging-district taxes). Never link an id no outline supplies;
+  `pnpm taxability:audit` refuses it.
   Never infer membership from the postal city. Before the earliest
   verified date, or on a broader product with only a narrower rule,
   the additional tax remains unresearched. See the
@@ -582,6 +619,8 @@ accuracy on agency examples.
 
 ### Check local coverage
 
+Use the [jurisdiction and product coverage skill](../../.agent-skills/jurisdiction-coverage/SKILL.md) to close gaps locally or explicitly request an inventory only. Scheduled maintenance checks what changed. A coverage audit also looks for absent authorities, untested products and local exceptions, even when no watched page changed. Reuse the current run's dated reports and archive. For each affected group, repair rules, rates and areas, build independent cases in a separate context and rerun coverage and benchmarks. Route changes through steps 3 and 4. Keep unresolved items open with the specific evidence still needed.
+
 Reconcile each publisher’s schedule with the active tax and product keys,
 including independently administered taxes, exceptions and effective dates.
 For each new or changed district, save publisher evidence for seller points
@@ -638,7 +677,10 @@ to compare every stored condition with the reviewed file and replay the
 decisions. It checks every rule changed since the run’s `policy-before` snapshot
 (`npx tsx src/cli.ts taxability verify --since "$dir/policy-before"`: each citation quotes its page, the page is
 archived, the quote is on it; a removed rule fails, for a person to
-approve), runs the regression suite including `src/taxability/index.test.ts`, and scores the benchmark against
+approve: `--approved FILE` names the removals a person approved, a JSON list
+of `{ "rule": "<tax> <code> <from>", "approved": who and when, "why" }`, and
+only a removal not on it fails; a baseline filed under an older schema, such
+as one with a sale fact removed since, is compared as filed), runs the regression suite including `src/taxability/index.test.ts`, and scores the benchmark against
 the accepted run's: the wrong count can't rise, and no case may be newly
 wrong (`taxability score --gate` lists the wrong ids with a fingerprint of
 the case set; the accepted run's line is `taxability-wrong:`). If the cases
@@ -663,19 +705,38 @@ and publish needs one.
 
 ## Adding a code
 
+A code held for coverage review remains callable and retains its research and catalog mappings; the public product list, picker and reverse catalog lookup omit it until reviewed.
+
 A new code (clothing and alcohol; rental and service.goods, November 2026) is researched for every
 place at once, outside the scheduled run:
 
 - Define it in `src/taxability/codes.ts` with what it includes and excludes,
   name it in `client/src/lib/codes.ts`, and point any broader definition
   that excluded it (goods.general, food.grocery) at it.
-- A subcode inherits its parent's rule wherever no rule names it. A kind cut
+- A subcode inherits its parent's rule wherever no rule names it. Descendants of an unrevised split inherit the split parent’s sibling fallback as well. A kind cut
   out of sibling codes that covered it before (a salad from cold prepared
   food, a costume from everyday clothing) goes in `SPLIT_FROM` with those
   siblings, so it answers as they do and the broad code's answer doesn't
   change; a kind added to the parent's scope that no code covered goes there
   with an empty list. Diff the compiled table for the existing codes before
   and after (every chain and code): nothing but the new codes should change.
+- A code split because a rule's `choice` asked exactly that distinction
+  (raw animal food or not in assembled uncooked food, December 2026) takes
+  that question's branches as rules on the new codes, each keeping the
+  citation whose quote states its branch and every other exception of the
+  rule; where both kinds now have rules, the parent's rule goes, so the
+  broad code answers from its kinds (settled where they agree, else asking
+  which kind). A branch no quote states stays a question.
+- A code for a charge stated separately on its parent's bill, not a kind
+  of what the parent sells (`food.catering.service`), goes in `CHARGES`:
+  the parent answers without it, so a place that treats the charge apart
+  doesn't turn the parent into a question, and the charge answers by its
+  own rule, else the parent's.
+- After the freeze, a kind cut out of an `.other` code (a physician's
+  services from `service.professional.other`) goes in `SPLIT_FROM` with that
+  `.other` code, whose definition and rules stay as they were: callers who
+  send `.other` keep its old meaning, and a place whose rule tells the kind
+  apart keeps asking there. Only the new code settles it.
 - Inheriting is right only where the parent's rule is right for the kind. A
   settled parent rule whose prose exception is the new kind (Minnesota's
   "clothing exempt, except fur") gives the kind the parent's main treatment
@@ -709,6 +770,33 @@ place at once, outside the scheduled run:
   rest unread) isn't a rule: the code stays not researched there.
 - Where no official text settles a place, write no rule and list the gap in
   the commit message.
+
+## The frozen contract
+
+Codes and sale facts are frozen from the December 2026 release: a caller's
+code or fact never disappears or changes meaning. Add a narrower code under
+a broad one instead of redefining the broad one, and a new fact or value
+instead of renaming one; a code whose meaning must change becomes a new code.
+`src/contract.json` records every public code (with a hash of its
+definition), every fact with its type, unit, bounds and values, and the API's
+parameters, response fields and enum values; `src/contract.test.ts` fails on
+a removal, rename or changed definition unless `contract.json`'s `deprecated`
+lists the key as `"<release>: what a caller gets now"` (kept accepted, as an
+alias or a no-op). Run `pnpm contract` after adding codes or facts to record
+them, and note the change in the release's entry in
+`client/src/lib/data-releases.json`.
+
+The contract file does not list the raw Streamlined codes (`sst.NNNNN`), so
+the test can't catch one dropped: a row promoted to a named code keeps its
+raw code as an alias (`RAW_ALIASES` in `matrix-products.ts`; `sst.51300`
+answers as `hygiene.oral`), and `src/taxability/index.test.ts` checks that
+every Streamlined row's raw code still parses. A raw code is never removed.
+
+Where two sibling codes both fit a sale, the one naming the narrower
+circumstance wins (dine-in, bakery and platter over hot; vegetable juice is
+`food.grocery`, not `food.juice`). That precedence is written on
+`/docs/taxability#precedence` and in unreleased siblings' definitions, never
+by rewording a released one.
 
 ## Code mapping
 

@@ -67,6 +67,11 @@ Use `&detail=rules` to keep rule summaries and conditions without citations.
 Omit `detail` or use `detail=full` for the complete response with evidence.
 In every mode, read the sale rate from `taxability[code].rate` and check `amounts` for separate fixed charges.
 
+When an item's `rate` is `null` its `treatment` says why. `conditional`: send a narrower code from its `outcomes`, or the sale's facts as JSON, for example `&facts={"item":{"unitPrice":200}}`. `not_researched`: no rule has been researched there, so never charge the general rate in its place.
+Taxes that apply where the seller is, such as a local meals tax, are settled only with `&site=seller`; without it such a tax is a question about where the sale is made.
+Already using Stripe, TaxJar, Avalara or Streamlined codes? `GET /v1/products?from=stripe:txcd_10103001` returns the matching codes; `/v1/rate` accepts only OpenTaxRate codes.
+The [API reference](https://opentaxrate.com/docs) has an example of each.
+
 ## Quick start
 
 ```bash

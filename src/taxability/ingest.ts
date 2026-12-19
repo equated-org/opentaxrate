@@ -100,7 +100,7 @@ export async function loadTaxabilityRules(options: { dir?: string; fetch?: boole
     const registry = Array.from(separate, ([tax, t]) => ({
       // The whole rest of the key is the code, colons and all.
       state: tax.slice(0, 2), type: "additional", code: tax.slice("XX:additional:".length),
-      kind: "additional" as const, scopes: t.scopes, file: "areas.json",
+      kind: "additional" as const, scopes: t.scopes, file: "areas.json", name: t.name ?? null, sourcing: t.sourcing ?? "seller",
     }));
     for (let i = 0; i < registry.length; i += 500)
       await tx.insert(taxDefinitions).values(registry.slice(i, i + 500));

@@ -77,7 +77,7 @@ fresh lookup session and obtains the entire period.
   Unverified features get a `held:` marker among the rate outlines in `geo_areas`.
   Nearby lookups decline or, in California, ask CDTFA.
 
-See [supplemental sources](../src/ingest/supplemental-sources.ts) for known gaps.
+See [supplemental sources](../src/supplemental-sources.ts) for known gaps.
 
 </details>
 
@@ -229,7 +229,8 @@ Under `artifacts/`, each backed-up group has a restic tag in the private R2 buck
 | `evidence/raw/` | Agency files, responses and citations | `sources` |
 | `taxability/rules/` | Reviewed rules, area mappings and watch list | `policy` |
 | `taxability/research/` | Examples, holdouts and analysis scripts | `research` |
-| `bench/`, `tuning/` | Benchmarks, recorded answers and results | `bench` |
+| `bench/`, `tuning/` | Benchmark inputs, recorded answers and results | `bench` |
+| `sets/` | Private dev and test files by track and jurisdiction, rebuilt with `pnpm bench organize` | `bench` |
 | `evidence/text/`, `evidence/cache/` | Extracted text and file hashes | Local only |
 | `maintenance/`, `design/` | Run history and design work | Local only |
 
@@ -425,15 +426,83 @@ Separate-tax rate rows come from the next taxability ingest, not the
 migration: until then a separate tax whose rule says `taxable` answers
 not researched.
 
-To bring a release forward, run `pnpm rates restore TAG --db D` with a new
-local database. Set `DATABASE_URL` to D and run `pnpm migrate`. The
-SQL-only 0024 upgrade above stops too early. Ingest taxability
-(`pnpm ingest --kind taxability --no-fetch`), check `pnpm taxability:audit`
-and the benchmarks, then publish the migrated database as a new release.
-Deploy the matching code first: its migration runs on production's 0024
-database in place. Then pull the new release. `pnpm rates pull` of an
-older release into the new schema stops with the migration-count message
-before touching the database, as there is no compatibility view.
+To publish the new schema, bring the last release forward (below) and
+publish the migrated database as a new release. The SQL-only 0024 upgrade
+above stops too early. Deploy the matching code first: its migration runs
+on production's 0024 database in place. Then pull the new release.
+`pnpm rates pull` of an older release into the new schema stops with the
+migration-count message before touching the database, as there is no
+compatibility view.
+
+### Bring a release forward
+
+A release rebuilt from the last published one, with the working tree's
+code, rules and every rate and boundary change made since. Migrating and
+reloading taxability alone is not enough: it ships the release's rates
+and ranges for every state the working database refreshed since (in
+December 2026, Vermont's road ranges, Utah's address points and
+Alabama's rates, among them Eufaula's 4.5% from 2026-12-01). Work in a
+new database; never in the release's own or the working one.
+
+1. **Restore and migrate.** `MAINT_RUN=RUN pnpm rates maintain prepare TAG`
+   (a tag, or the path of a local dump) restores the release into
+   `opentaxrate_maint_RUN`, migrates it and keeps a baseline for the
+   rate diff. Point `DATABASE_URL` at that database for every step below.
+2. **List the sources that moved.** Compare the loaded editions with the
+   working database's:
+
+   ```sh
+   q="select state||'|'||kind||'|'||file||'|'||rows from sales_tax_data_releases order by 1"
+   diff <(docker compose exec -T db psql -U opentaxrate -d opentaxrate_maint_RUN -Atc "$q") \
+        <(docker compose exec -T db psql -U opentaxrate -d opentaxrate -Atc "$q")
+   ```
+
+   Each state in a differing line was refreshed after the release.
+3. **Refresh those states from the saved downloads**, Alaska and Colorado
+   aside: `OPENTAXRATE_DOWNLOAD_MAX_AGE_HOURS=1000000 pnpm refresh VT UT AL`.
+   Refresh reads every saved edition and download back. It fetches only
+   directory listings (the Streamlined rate and boundary indexes, TIGER's
+   ADDRFEAT folder), filed in the archive as usual, and an edition the
+   archive doesn't hold yet, which is genuinely new and is filed like any
+   download. Don't pass `--dir` with copies of archived files: each copy
+   would be filed again under the copy's path. Refresh also reloads the
+   states' class rates and supplemental outlines.
+4. **Shared geography and districts.** `pnpm ingest --kind boundaries
+   --year 2026 --no-fetch`, then `pnpm ingest --kind boundaries --geojson
+   FILE` for each `artifacts/taxability/rules/*.geojson`.
+5. **Class rates.** `OPENTAXRATE_DOWNLOAD_MAX_AGE_HOURS=1000000 pnpm ingest --kind class-rates` (archived files;
+   Illinois reads every archived IDOR edition).
+6. **Rules.** `pnpm ingest --kind taxability --no-fetch`, then
+   `pnpm taxability:audit`.
+7. **Check.** `MAINT_RUN=RUN pnpm rates maintain check` (invariants, and
+   every rate changed against the release). Then compare each state's
+   content hashes with the working database's: address and ZIP ranges, ZIP
+   street names, rate and reference outlines, and rates by class. Run
+   `docker compose exec -T db psql -U opentaxrate -d DB -At -F'|' <
+   scripts/content-hashes.sql | sort` on each and diff. Expect only:
+   Alaska and Colorado as in the release (below); Vermont's single-day
+   district areas dated by the refresh day, with one `held:` marker; and
+   Illinois grocery rows from every archived IDOR edition, which the
+   working database may lack. Anything else is a finding.
+8. **Benchmark and publish** as for any release ([release checks](#release-checks)):
+   `pnpm rates snapshot --check --db D`, the address, taxability and
+   regions sets, then `pnpm rates publish`.
+
+**Alaska and Colorado** take their rates from the states' rate services
+(pinpoint lookups whose request carries the day), so saved answers can't
+be replayed for a new day and a refresh needs the live services. Carry
+their rate rows forward from the last release unchanged, and say so in
+the release notes ("Alaska and Colorado rates as in TAG"). Refresh them
+in a networked maintenance run, whose answers are archived, when they
+need to move.
+
+The December 2026 run (`opentaxrate_maint_blockers_forward`, from
+`data-2026-12-17-coverage`): restore and migration 73 s, refresh of VT,
+UT and AL 42 s (three listings fetched, nothing else), geography 101 s,
+class rates 18 s, rules 151 s, check 84 s with no failure and one rate
+in force changed (Eufaula). Every state's ranges, street names, outlines
+and rates then matched the working database except the expected lines
+above.
 
 ## Snapshots and releases
 

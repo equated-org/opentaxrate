@@ -3,7 +3,7 @@ import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "./db/client.js";
 import { sourceSnapshots } from "./db/schema.js";
 import { marginOf, validPoint, type LocatedPoint, type Locate } from "./geocoding/types.js";
-import { SUPPLEMENTAL_POLYGONS } from "./ingest/supplemental-sources.js";
+import { SUPPLEMENTAL_POLYGONS } from "./supplemental-sources.js";
 
 type Kind = "transit" | "tax_area" | "special_district" | "civil" | "boundary_change" | "police_jurisdiction" | "incentive_zone";
 interface Definition { id: string; state: string; kind: Kind; type: string; names: string[]; ids: string[]; edition?: string }

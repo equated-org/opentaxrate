@@ -207,7 +207,7 @@ backup() {
   scripts/backup-sources.sh artifacts/evidence/raw >&2 || die "Backing up artifacts/evidence/raw failed."
   BACKUP_TAG=research scripts/backup-sources.sh artifacts/taxability/research >&2 || die "Backing up taxability research failed."
   set --
-  for d in artifacts/bench artifacts/tuning; do [ -d "$d" ] && set -- "$@" "$d"; done
+  for d in artifacts/bench artifacts/tuning artifacts/sets; do [ -d "$d" ] && set -- "$@" "$d"; done
   if [ $# -gt 0 ]; then
     BACKUP_TAG=bench scripts/backup-sources.sh "$@" >&2 || die "Backing up $* failed."
   fi

@@ -61,7 +61,7 @@ import { AddressRateSchema, CoverageSchema, ErrorSchema, ProductDetailSchema, Pr
 import { definitionsFor, parseFacts, productFacts, type FactField, type SaleFacts } from "./taxability/facts.js";
 import { sstReference } from "./taxability/matrix.js";
 import { CATALOG_KEYS, fromCatalog, MAPPING, normalizeCatalogCode, type Catalog, type Entry, type MappedFacts } from "./taxability/code-mapping.js";
-import { isPublicCode, isTaxCode, loadRules, parseCodes, publicDescription, PUBLIC_CODES, researchedCodes, subcodesOf, type TaxCode } from "./taxability/index.js";
+import { isPublicCode, loadRules, namedCode, parseCodes, publicDescription, PUBLIC_CODES, researchedCodes, subcodesOf, type SentCode, type TaxCode } from "./taxability/index.js";
 import { isProvince, provinceParts } from "./rates/canada.js";
 
 const query = RateQuerySchema;
@@ -202,7 +202,7 @@ app.get(rateRoute.path, async (c) => {
   }
 });
 
-type Query = Omit<z.infer<typeof query>, "address" | "state" | "code" | "describe" | "facts"> & { facts?: SaleFacts; state: string; date: string; codes?: TaxCode[]; describe?: string };
+type Query = Omit<z.infer<typeof query>, "address" | "state" | "code" | "describe" | "facts"> & { facts?: SaleFacts; state: string; date: string; codes?: SentCode[]; describe?: string };
 
 /** A lookup with a key: charged, answered from the caller's own recent
  *  answers when it can, and logged. */
@@ -361,7 +361,7 @@ app.openapi(createRoute({
     }),
   },
   responses: {
-    200: json(z.array(ProductMatchSchema), "Every named code; with from=, the ones the catalog's code maps to (none: an empty list). Streamlined sst.NNNNN codes are accepted too but not listed."),
+    200: json(z.array(ProductMatchSchema), "Every listed product code; with from=, the listed codes the catalog's code maps to (none: an empty list). Streamlined sst.NNNNN and codes held for research are accepted too."),
     400: refusal("from= isn't catalog:code with a known catalog."),
     401: refusal("Invalid key."),
   },
@@ -390,8 +390,10 @@ app.openapi(createRoute({
   },
 }), async c => {
   const { code } = c.req.valid("param");
-  if (!isTaxCode(code)) return c.json({ code: "BAD_REQUEST" as const, error: "Unknown product code." }, 400);
-  return c.json({ ...product(code), subcodes: subcodesOf(code), facts: productFacts(code, await loadRules()), mappings: mappingsOf(code) }, 200);
+  // A raw row code with a named code (sst.51300) answers as that code, under the code sent.
+  const named = namedCode(code);
+  if (!named) return c.json({ code: "BAD_REQUEST" as const, error: "Unknown product code." }, 400);
+  return c.json({ ...product(named), code, subcodes: subcodesOf(named).filter(isPublicCode), facts: productFacts(named, await loadRules()), mappings: mappingsOf(named) }, 200);
 });
 
 const coverageRoute = createRoute({

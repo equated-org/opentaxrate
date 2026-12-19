@@ -12,15 +12,10 @@ import { sql } from "drizzle-orm";
 import { db } from "../db/client.js";
 import { marginOf, type LocatedPoint } from "../geocoding/types.js";
 import type { OutlineGeometry } from "./types.js";
+import { HELD_PREFIX } from "../range-polygon-sources.js";
 
 type Point = { lon: number; lat: number };
 
-/** A supplemental tax-area feature that ingestion found but couldn't verify
- *  is kept as a coverage marker: "held:<source>:<feature>:<from>", with no
- *  area. It says only that a tax here needs verification; it never carries
- *  a rate, and it outranks verified outlines it overlaps. */
-export const HELD_PREFIX = "held:";
-export const heldFips = (source: string, feature: string, from: string) => `${HELD_PREFIX}${source}:${feature}:${from}`;
 export const isHeld = (fips: string) => fips.startsWith(HELD_PREFIX);
 
 export interface PlacedShape {

@@ -12,7 +12,7 @@
  * challenge or error page never filed over a good copy.
  */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import tls from "node:tls";
@@ -20,9 +20,9 @@ import { gunzipSync } from "node:zlib";
 import { unzipSync } from "fflate";
 import { copiesByUrl, downloadedBytes, sourcesRoot } from "../ingest/archive.js";
 import { readXlsx } from "../ingest/states/sources.js";
-import { evidenceRows, readRuleFiles, RULES_DIR } from "./rules/index.js";
+import { evidenceRows, readRuleFiles, readTaxFiles, RULE_FILE, RULES_DIR } from "./rules/index.js";
 
-export const WATCH_FILE = path.join(RULES_DIR, "watch.json");
+const WATCH_FILE = path.join(RULES_DIR, "watch.json");
 const INTERMEDIATES_FILE = new URL("../../../src/taxability/rules/intermediates.pem", import.meta.url).pathname;
 
 const BROWSER = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 OpenTaxRate";
@@ -88,14 +88,9 @@ export function evidenceLink(sha256: string, quote?: string, options: { startOnl
   return `${EVIDENCE}/sha256/${sha256}${fragment}`;
 }
 
-/** A PDF page's text as the evidence archive shows it: lines joined into
- *  paragraphs, blank lines kept as breaks (evidence/worker.js pdfPage). */
-export const pdfParagraphs = (page: string) =>
-  page.split(/\n\s*\n/).map((p) => p.split("\n").map((l) => l.trim()).filter(Boolean).join(" ")).filter(Boolean);
-
 /** A dated Wayback Machine snapshot: its contents never change, so once
  *  archived it isn't fetched again. */
-export const snapshot = (url: string) => /^https?:\/\/web\.archive\.org\/web\/\d{8,14}(?:[a-z]{2}_)?\//.test(url);
+const snapshot = (url: string) => /^https?:\/\/web\.archive\.org\/web\/\d{8,14}(?:[a-z]{2}_)?\//.test(url);
 
 /** The name a newly archived page is filed under: its own, but with an
  *  extension when its path has none, so ".../pst" can't collide with the
@@ -203,7 +198,7 @@ function utf16WithoutMark(bytes: Uint8Array): "utf-16le" | "utf-16be" | undefine
  *  of valid UTF-8 (a windows-1252 page's curly quote or bullet) is read in
  *  the page's declared single-byte encoding, else windows-1252, so no
  *  U+FFFD stands in for it. Valid UTF-8 is always read as UTF-8. */
-export function decodeText(bytes: Uint8Array): string {
+function decodeText(bytes: Uint8Array): string {
   if (bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) bytes = bytes.subarray(3);
   else if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder("utf-16le").decode(bytes.subarray(2));
   else if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder("utf-16be").decode(bytes.subarray(2));
@@ -263,7 +258,7 @@ function has(command: string) {
  *  most text so, paragraphs ending in a carriage return) and of UTF-16LE
  *  text, in file order. The fallback carries some of the file's own names
  *  (styles, fonts) as lines of their own; a quote is still found whole. */
-export function wordText(bytes: Uint8Array): string {
+function wordText(bytes: Uint8Array): string {
   for (const [command, args] of [["antiword", ["-w", "0"]], ["catdoc", ["-w"]]] as const) {
     if (!has(command)) continue;
     const dir = mkdtempSync(path.join(tmpdir(), "otr-doc-"));
@@ -512,7 +507,7 @@ export const looseForTest = (s: string) => ({ loose: loose(s), mapped: looseMapp
 /** A host that answered with a challenge, not the page. */
 export const challenged = (text: string) => /just a moment\.\.\.|cf-chl|enable javascript and cookies to continue|access denied/i.test(text.slice(0, 4000));
 
-export interface SourceCheck {
+interface SourceCheck {
   url: string;
   /** Watch-list page, cited page, or both. */
   role: Array<"watched" | "cited">;
@@ -637,7 +632,7 @@ export function describeSourceChecks(checks: SourceCheck[]): string {
 export function verifyChangedRules(baseline: string, dir = RULES_DIR): { changed: string[]; removed: string[]; problems: string[] } {
   const key = (r: { tax: string; code: string; from: string }) => `${r.tax} ${r.code} ${r.from}`;
   const before = new Map<string, string>();
-  const previous = evidenceRows(readRuleFiles(baseline));
+  const previous = baselineRows(baseline);
   if (!previous.length || path.resolve(baseline) === path.resolve(dir)) throw Error("Expected a separate, populated policy baseline");
   for (const { file, ...rule } of previous) before.set(key(rule), canonical(rule));
   const rules = evidenceRows(readRuleFiles(dir));
@@ -678,6 +673,37 @@ export function verifyChangedRules(baseline: string, dir = RULES_DIR): { changed
   const now = new Set(rules.map((r) => key(r)));
   const removed = [...before.keys()].filter((k) => !now.has(k));
   return { changed, removed, problems };
+}
+
+/** A baseline's rows: as readRuleFiles reads them or, for a baseline filed
+ *  under an older schema that no longer validates (a sale fact removed since),
+ *  each rule as filed. The baseline is only what changes are measured from:
+ *  the rules being verified are still read and checked in full, and a rule
+ *  whose filed text differs from it counts as changed, its quotes checked. */
+function baselineRows(dir: string): Array<{ file: string; tax: string; code: string; from: string }> {
+  try {
+    return evidenceRows(readRuleFiles(dir));
+  } catch {
+    const rows = readdirSync(dir).filter((f) => RULE_FILE.test(f)).sort()
+      .flatMap((file) => (JSON.parse(readFileSync(path.join(dir, file), "utf8")) as Array<{ tax: string; code: string; from: string }>).map((r) => ({ ...r, file })));
+    return [...rows, ...evidenceRows({ rules: [], entries: readTaxFiles(dir).entries })];
+  }
+}
+
+/** Removals a person approved (`taxability verify --approved FILE`): a JSON
+ *  list of `{ rule: "<tax> <code> <from>", approved: who and when, why }`.
+ *  A removed rule not on it still fails; an entry naming no removed rule is
+ *  reported, as it approves nothing. */
+export function approvedRemovals(file: string, removed: string[]): { approved: string[]; unapproved: string[]; unused: string[] } {
+  const entries = JSON.parse(readFileSync(file, "utf8")) as Array<{ rule: string; approved: string; why: string }>;
+  const bad = entries.filter((e) => !e.rule || !e.approved?.trim() || !e.why?.trim());
+  if (bad.length) throw Error(`${file}: each approval names the rule, who approved it and why: ${bad.map((e) => e.rule).join(", ")}`);
+  const listed = new Set(entries.map((e) => e.rule));
+  return {
+    approved: removed.filter((r) => listed.has(r)),
+    unapproved: removed.filter((r) => !listed.has(r)),
+    unused: [...listed].filter((r) => !removed.includes(r)),
+  };
 }
 
 /** A rule as text with its keys sorted, so key order isn't a change. */

@@ -169,7 +169,7 @@ async function sha256Of(file: string) {
 /** The lock a commit holds on its destination ("<destination>.commit-lock"),
  *  so two writers (two downloads in one process, or two filing processes)
  *  never both take an empty place and overwrite each other's copy. */
-export const COMMIT_LOCK = ".commit-lock";
+const COMMIT_LOCK = ".commit-lock";
 
 /** Runs `fn` holding `destination`'s lock: made with open("wx"), so only one
  *  process at a time has it; a lock older than ten minutes was left by a
@@ -365,7 +365,7 @@ const isCopyFile = (name: string) => name !== "manifest.jsonl" && !name.endsWith
 /** The SHA-256 and size of every file under artifacts/raw-sources (relative
  *  paths), and the files holding each hash: what each path really holds
  *  now, whatever the manifest says was put there. */
-export interface SourceHashes {
+interface SourceHashes {
   hashOf: Map<string, string>;
   sizeOf: Map<string, number>;
   filesOf: Map<string, string[]>;
@@ -468,11 +468,11 @@ export interface ManifestEntry {
  *  a written account of the page as a browser showed it (its sections quoted
  *  word for word), filed because the site refuses automated downloads. An
  *  Internet Archive capture needs no mark: its URL says so (waybackCapture). */
-export type Via = "browser";
+type Via = "browser";
 
 /** The first line a browser transcription is filed with:
  *  "Read in the Aside browser on 2026-12-18 from <URL>". */
-export const BROWSER_READ = /^Read in the [^\n]{1,40} browser on \d{4}-\d{2}-\d{2} from \S/;
+const BROWSER_READ = /^Read in the [^\n]{1,40} browser on \d{4}-\d{2}-\d{2} from \S/;
 
 /** Whether a copy's first bytes are a browser transcription's (BROWSER_READ). */
 export const isBrowserRead = (head: Uint8Array) => BROWSER_READ.test(Buffer.from(head.subarray(0, 512)).toString("utf8"));
@@ -554,7 +554,7 @@ export function captureRuns<T extends { at: string; sha256: string; via?: string
   return runs;
 }
 
-export interface Copy {
+interface Copy {
   /** A file holding exactly these bytes (sha256), wherever they are now. */
   file: string;
   sha256: string;

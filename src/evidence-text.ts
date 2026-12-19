@@ -29,7 +29,7 @@ export const quoteId = (quote: string) => `q-${createHash("sha256").update(quote
 /** The archived copy's text view, opening at the quote's mark. */
 export const markLink = (sha256: string, quote: string) => `${EVIDENCE}/sha256/${sha256}?view=text#${quoteId(quote)}`;
 
-export const HTML_READER = "OpenTaxRate's HTML reader (src/taxability/fetch.ts pageText)";
+const HTML_READER = "OpenTaxRate's HTML reader (src/taxability/fetch.ts pageText)";
 
 const head = (file: string) => {
   const buffer = Buffer.alloc(1024);
@@ -44,7 +44,7 @@ const head = (file: string) => {
  *  the bytes every time and compared with the kept one, so a change to the
  *  reader never leaves a stale text: a text that changed loses its marks
  *  and crop, which are made again. */
-export function htmlText(sha256: string, file: string, kind: "html" | "text" = "html"): PdfText | null {
+function htmlText(sha256: string, file: string, kind: "html" | "text" = "html"): PdfText | null {
   const text = pageText(new Uint8Array(readFileSync(file)));
   if (text === null) return null;
   const kept = path.join(textDir(), `${sha256}.json`);
@@ -147,7 +147,7 @@ export function pinCitation(c: Citation, catalog: Catalog, texts: Map<string, Pd
 /** Types whose text the archive shows (and marks): documents always, and a
  *  text file or an API's JSON answer when a rule quotes it. */
 const isTextData = (type: string) => /^(text\/|application\/(json|xml|gzip|vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet))/.test(type);
-export const hasTextView = (type: string) => isTextData(type) || isDocument(type);
+const hasTextView = (type: string) => isTextData(type) || isDocument(type);
 const isDocument = (type: string) => /^(text\/html|application\/(pdf|msword))/.test(type);
 
 /**

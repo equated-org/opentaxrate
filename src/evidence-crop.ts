@@ -31,10 +31,10 @@ export const CROP_MODELS: Record<string, { in: number; out: number }> = {
 const SHOWN = 160;
 /** Pages longer than this many lines aren't cropped: on a whole code or act
  *  the site's menus are a sliver, and a model may cut the page short. */
-export const MAX_LINES = 3000;
+const MAX_LINES = 3000;
 const MAX_TOKENS = 60;
 
-export const cropPrompt = (lines: string[]) =>
+const cropPrompt = (lines: string[]) =>
   "Below is the text of an archived web page, one numbered line per block (long lines are cut short here). " +
   "Which lines are the page's main content: the document itself (a statute, regulation, ruling, notice, publication or guidance), from its own title or heading " +
   "to its last part, with everything that belongs to it (its notes, history, effective dates, footnotes, tables and contact lines for its subject), " +
@@ -69,7 +69,7 @@ export function unionOf(answers: TextCrop["answers"]): { firstLine: number; last
 }
 
 /** Where each line starts in a text. */
-export const lineStarts = (text: string) => {
+const lineStarts = (text: string) => {
   const starts = [0];
   for (let i = text.indexOf("\n"); i >= 0; i = text.indexOf("\n", i + 1)) starts.push(i + 1);
   return starts;

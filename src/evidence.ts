@@ -48,7 +48,7 @@ import { updateEvidenceTexts } from "./evidence-text.js";
 import { cropPages } from "./evidence-crop.js";
 import { pageText, quoteFinder } from "./taxability/fetch.js";
 
-export interface Capture {
+interface Capture {
   at: string;
   sha256: string;
   bytes: number;
@@ -107,7 +107,7 @@ export function typeOf(file: string, head: Buffer): string {
  *  bodyless POST), its whole body's SHA-256, or cut short with no way to
  *  know the rest (a line from before bodySha256 whose url.txt is missing or
  *  isn't this request's). */
-export type RequestBody = { kind: "none" } | { kind: "whole"; sha256: string; from: "line" | "body" | "url.txt" } | { kind: "cut"; why: string };
+type RequestBody = { kind: "none" } | { kind: "whole"; sha256: string; from: "line" | "body" | "url.txt" } | { kind: "cut"; why: string };
 
 /** A request's body, from its manifest line: the line's bodySha256; else a
  *  body under 2,000 characters, which is whole (an empty body too, told
@@ -147,12 +147,6 @@ export function sidecarBody(entry: ManifestEntry, root: string): string | null |
   return text.slice(newline + 1).replace(/\n$/, "");
 }
 
-/** The SHA-256 of a POST's whole body (requestBody), or undefined. */
-export function requestBodySha256(entry: ManifestEntry, root: string): string | undefined {
-  const body = requestBody(entry, root);
-  return body.kind === "whole" ? body.sha256 : undefined;
-}
-
 /** The catalog entry a manifest line's answer is filed under: the URL for
  *  a GET; "<url> (<METHOD>)" for a request with no body that isn't a GET;
  *  "<url> (<METHOD> <first 12 of the whole body's sha256>)" for one with a
@@ -169,7 +163,7 @@ export function catalogKey(entry: ManifestEntry, root: string): string {
 
 /** Captures that aren't evidence of their page, from KNOWN-BAD.md's table:
  *  rows "| `<sha256>` | <file> | <marked as> | <why> |". */
-export function knownBad(root: string): Map<string, string> {
+function knownBad(root: string): Map<string, string> {
   const bad = new Map<string, string>();
   let text = "";
   try {

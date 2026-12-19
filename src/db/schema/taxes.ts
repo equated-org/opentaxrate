@@ -46,6 +46,11 @@ export const taxDefinitions = pgTable(
      *  "XX:administered", "XX"), or a separate tax's shared keys
      *  ("CA:additional:lodging"). Empty for metadata. */
     scopes: text("scopes").array().notNull().default(sql`'{}'::text[]`),
+    /** A separate tax only: where it is owed, "seller" (its seller's
+     *  location, the default where the source doesn't say) or
+     *  "destination" (where the buyer receives the sale, as its source
+     *  says: taxes.json `sourcing`). Null for every other kind. */
+    sourcing: text("sourcing", { enum: ["seller", "destination"] }),
     /** The release or file it came from, e.g. "taxrates.csv", "areas.json". */
     file: text("file").notNull(),
   },
@@ -54,6 +59,8 @@ export const taxDefinitions = pgTable(
     check("ck_tax_definitions_kind", sql`${t.kind} in ('general','combined','additional','metadata')
       and (${t.type} = 'additional') = (${t.kind} = 'additional')
       and (${t.kind} <> 'metadata' or cardinality(${t.scopes}) = 0)`),
+    check("ck_tax_definitions_sourcing", sql`(${t.kind} = 'additional') = (${t.sourcing} is not null)
+      and (${t.sourcing} is null or ${t.sourcing} in ('seller','destination'))`),
     // A separate tax inherits only its own state's separate-tax keys; a
     // general part never a separate tax's.
     check("ck_tax_definitions_scopes", sql`case when ${t.kind} = 'additional'

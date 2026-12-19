@@ -6,7 +6,7 @@
  * a code or a full name, and the ZIP optional; or a Canadian address, the
  * province as a code or a name and the postal code ("M5V 3L9") optional.
  */
-import { STATES } from "./geocoding/providers/match.js";
+import { STATES } from "./coverage.js";
 import { postalCode, PROVINCES } from "./rates/canada.js";
 
 export interface ParsedAddress {

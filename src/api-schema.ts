@@ -265,11 +265,16 @@ export const TaxabilitySchema = z
       z
         .object({
           tax: z.string().openapi({ description: "What the rule covers: a state, a local rule, an additional product tax (IL:additional:x:0160001:restaurant), CA:GST/HST, a province's HST change (ON/CA:HST), a provincial tax (BC:PST), or * for a nontaxable line.", example: "NY" }),
+          name: z.string().optional().openapi({ description: "What a person would call this tax. For general parts, their names (parts[].name), comma-separated. For a separate tax (kind additional), its stored name, with the place the seller was matched in where the tax is one several places each impose; until a name is stored, the area it is mapped to, as the published list describes it. Absent where nothing names it. Display only: key on tax.", example: "New York, Kings" }),
+          level: z.enum(["state", "county", "city", "district"]).optional().openapi({ description: "The level of government of every part this entry decides, or of the part a separate tax's key names. Absent where the parts are of different levels or nothing records it.", example: "state" }),
+          kind: z.enum(["general", "additional"]).openapi({ description: "general: parts of the address's rate. additional: a separate tax charged beside the general sales tax (a local meals, lodging or rental tax), with its own rate; parts is empty.", example: "general" }),
           parts: z.array(z.string()).openapi({ description: "The codes of the answer's parts this rule decides; together the entries cover every part once. An additional product tax has an empty array and contributes its own rate." }),
           treatment: z.enum([...TREATMENTS, "not_researched"]),
           rate: z.number().nullable().openapi({ description: "What these parts add to the sale's rate; null when conditional or not researched." }),
           rule: TaxabilityRuleSchema.nullable().openapi({ description: "Null only when not researched." }),
           amount: FlatAmountSchema.optional().openapi({ description: "A separate tax charged as a fixed amount, where it charges it: that amount. Its rate is 0; the amount is never in any rate." }),
+          share: z.number().optional().openapi({ description: "Where rate is on a share of the charge (the rule's base, or its price bands at item.unitPrice): that share. The tax is exactly price × share × fullRate; rate is that product rounded to six places. Usually below 1; 2 where a part's rate is charged twice. Absent where the whole charge is taxed at rate.", example: 0.125 }),
+          fullRate: z.number().optional().openapi({ description: "Beside share: the rate these parts charge on the share taxed (Massachusetts' 6.25% on clothing above $175).", example: 0.0625 }),
         })
         .openapi("TaxGroup"),
     ),
@@ -277,7 +282,7 @@ export const TaxabilitySchema = z
       description: "The fixed amounts the settled taxes charge beside rate (Georgia's $5 a room-night state fee), each with its tax: never part of rate; multiply by the nights, days, rentals or items yourself. Absent when there are none.",
     }),
     neededFacts: FactDefinitionsSchema.optional().openapi({
-      description: "With include=facts, missing fields used by the remaining priced alternatives. Any one alternative may need only a subset.",
+      description: "With include=facts, missing fields used by the remaining alternatives, including the price when the rate depends on price bands. Any one alternative may need only a subset.",
     }),
     question: z.string().optional().openapi({ description: "Prompt for the priced alternatives below, when a single selection applies." }),
     outcomes: z
@@ -422,6 +427,11 @@ const summaryItem = z.object({
     tax: z.string(),
     rate: z.number().nullable(),
     amount: FlatAmountSchema.optional(),
+    share: z.number().optional(),
+    fullRate: z.number().optional(),
+    name: z.string().optional(),
+    level: z.enum(["state", "county", "city", "district"]).optional(),
+    kind: z.enum(["general", "additional"]).optional(),
   })),
   amounts: TaxabilitySchema.shape.amounts,
   neededFacts: TaxabilitySchema.shape.neededFacts,
@@ -470,10 +480,10 @@ export const RateQuerySchema = z.object({
     description: `What was sold, one or more codes separated by commas, from: ${PUBLIC_CODES.join(", ")}. A Streamlined sst.NNNNN code is accepted too. Adds taxability to the answer, one entry per code; an unknown code is a 400.`,
     example: "food.catering,nontaxable",
   }),
-  site: z.literal("seller").optional().openapi({ description: "For on-site sales, confirm this address is the seller's premises for additional taxes." }),
+  site: z.literal("seller").optional().openapi({ description: "seller: the address is the seller's premises, as for a sale over the counter. Separate taxes owed where the seller is (a local meals excise, Chicago's restaurant tax) are settled only then; without it the address is where the buyer receives the sale, a tax owed there is settled from it, and a seller-located tax that could apply is a question (\"The sale is made at a seller location inside ...\")." }),
   facts: z.string().max(2000).optional().openapi({
-    description: "JSON object of known sale facts for one code, without describe. Facts describe the sale in general terms: what the item is like (item), who sells it and how (sale), who buys it (buyer) and how it is billed and delivered (order). A field is a boolean, one of a list of values, or a number: send the amount itself, such as {\"sale\":{\"sellerType\":\"restaurant\",\"sellerPreparedFoodShare\":80}} for a seller whose sales are 80% prepared food; each place's rule holds its own threshold. Send flat fields or group them under item, sale, buyer or order. Omit unknown facts. An unknown field or a value outside a field's type or bounds is a 400. See /v1/products/{code} and outcomes[].facts or anyOf.",
-    example: '{"use":"business","businessBuyer":true}',
+    description: "JSON object of known sale facts for one code, without describe. Facts describe the sale in general terms: what the item is like (item), who sells it and how (sale), who buys it (buyer) and how it is billed and delivered (order). A field is a boolean, one of a list of values, or a number: send the amount itself, such as {\"sale\":{\"sellerType\":\"restaurant\",\"sellerPreparedFoodShare\":80}} for a seller whose sales are 80% prepared food; each place's rule holds its own threshold. Send flat fields or group them under item, sale, buyer or order. Omit unknown facts. An unknown field or a value outside a field's type or bounds is a 400. Facts are read only from this parameter; a separate unitPrice= is ignored. See /v1/products/{code} and outcomes[].facts or anyOf.",
+    example: '{"item":{"unitPrice":200}}',
   }),
   describe: z.string().trim().min(1).max(200).optional().openapi({
     description:

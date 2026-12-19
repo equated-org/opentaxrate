@@ -19,7 +19,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-export interface Disagreement {
+interface Disagreement {
   /** The primary model's words here ("" where it has none). */
   a: string;
   /** The other model's words here. */
@@ -89,7 +89,7 @@ export function onePagePdf(file: string, page: number): Buffer {
   }
 }
 
-export interface Answer {
+interface Answer {
   text: string;
   model: string;
   cost: number;

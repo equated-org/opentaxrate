@@ -28,7 +28,7 @@ import { indexVerifiedPolygons } from "./ingest/verify-polygons.js";
  *   taxability mark-browser       mark the manifest's browser transcriptions (found by their first line) via browser
  *   taxability file-answer URL PATH [--method M] [--body-file F] [--from P]
  *                                 file a saved lookup answer (a POST or query) under its request, dated by the file's time
- *   taxability verify --since DIR [--dir D]
+ *   taxability verify --since DIR [--dir D] [--approved FILE]
  *                                 check citations for rules added or changed since the supplied baseline directory
  *   evidence                      upload every source copy the evidence archive lacks, and its catalog (src/evidence.ts)
  *   check --cases file.csv        published cases against the lookup
@@ -42,7 +42,7 @@ import { refreshAddressRates } from "./ingest/refresh.js";
 import { lookUpRate } from "./lookup.js";
 import { refreshSupplemental } from "./ingest/supplemental.js";
 import { STATE_FIPS } from "./coverage.js";
-import { SUPPLEMENTAL_POLYGONS } from "./ingest/supplemental-sources.js";
+import { SUPPLEMENTAL_POLYGONS } from "./supplemental-sources.js";
 import { parseCodes, PUBLIC_CODES } from "./taxability/index.js";
 
 const [command, ...args] = process.argv.slice(2);
@@ -178,13 +178,20 @@ async function main() {
       }
       if (positional[0] === "verify") {
         const baseline = requiredDirectory("--since");
-        const { verifyChangedRules } = await import("./taxability/fetch.js");
+        const { approvedRemovals, verifyChangedRules } = await import("./taxability/fetch.js");
         const { changed, removed, problems } = verifyChangedRules(baseline, flag("--dir"));
         console.log(`${changed.length} rules added or changed since ${baseline}${changed.length ? ":" : "."}`);
         for (const c of changed) console.log(`  ${c}`);
-        if (removed.length) {
-          console.log(`${removed.length} rules removed since ${baseline}; a person approves removals:`);
-          for (const r of removed) console.log(`  ${r}`);
+        const approvals = flag("--approved");
+        const { approved, unapproved, unused } = approvals ? approvedRemovals(approvals, removed) : { approved: [], unapproved: removed, unused: [] };
+        if (approved.length) {
+          console.log(`${approved.length} rules removed with approval (${approvals}):`);
+          for (const r of approved) console.log(`  ${r}`);
+        }
+        for (const r of unused) console.log(`Approval for ${r} names no removed rule.`);
+        if (unapproved.length) {
+          console.log(`${unapproved.length} rules removed since ${baseline}; a person approves removals (--approved FILE):`);
+          for (const r of unapproved) console.log(`  ${r}`);
           process.exitCode = 1;
         }
         if (problems.length) {

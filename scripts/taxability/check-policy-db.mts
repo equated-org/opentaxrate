@@ -146,7 +146,8 @@ try {
     missing,
   });
   assert.equal(missing.length, 0, "Unresolved active shapes");
-  const expected = new Set([...files.map((f) => f.file), "areas.json", "taxes.json", "watch.json", "read-off-scans.json"]);
+  // local-base-research.json is not loaded: check-code-coverage validates it and verifies its quotes.
+  const expected = new Set([...files.map((f) => f.file), "areas.json", "taxes.json", "watch.json", "read-off-scans.json", "local-base-research.json"]);
   assert.deepEqual(
     readdirSync(RULES_DIR).filter((f) => f.endsWith(".json") && !expected.has(f)),
     [],

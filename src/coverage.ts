@@ -1,10 +1,10 @@
 /**
  * What both sides of OpenTaxRate agree on about the states: their FIPS
- * codes, which way each one's addresses are read (Streamlined and Missouri
- * address ranges, or the map), how far back loaded rows go, and the code
- * type Missouri's whole-location rates are filed under. The refresh job
- * writes by these and the lookups read by them, so neither imports the
- * other.
+ * codes and names, which way each one's addresses are read (Streamlined
+ * and Missouri address ranges, or the map), how far back loaded rows go,
+ * and the code type Missouri's whole-location rates are filed under. The
+ * refresh job writes by these and the lookups read by them, so neither
+ * imports the other.
  */
 
 /** Every state with a sales tax question to answer, and DC, by FIPS code. */
@@ -18,6 +18,22 @@ export const STATE_FIPS: Record<string, string> = {
   TN: "47", TX: "48", UT: "49", VT: "50", VA: "51", WA: "53", WV: "54",
   WI: "55", WY: "56",
 };
+
+/** Each state's and DC's postal code and name, for reading an address's
+ *  state either way and for labelling a rate's state part. */
+export const STATES = Object.fromEntries([
+  "AL|Alabama", "AK|Alaska", "AZ|Arizona", "AR|Arkansas", "CA|California",
+  "CO|Colorado", "CT|Connecticut", "DE|Delaware", "DC|District of Columbia",
+  "FL|Florida", "GA|Georgia", "HI|Hawaii", "ID|Idaho", "IL|Illinois",
+  "IN|Indiana", "IA|Iowa", "KS|Kansas", "KY|Kentucky", "LA|Louisiana",
+  "ME|Maine", "MD|Maryland", "MA|Massachusetts", "MI|Michigan", "MN|Minnesota",
+  "MS|Mississippi", "MO|Missouri", "MT|Montana", "NE|Nebraska", "NV|Nevada",
+  "NH|New Hampshire", "NJ|New Jersey", "NM|New Mexico", "NY|New York",
+  "NC|North Carolina", "ND|North Dakota", "OH|Ohio", "OK|Oklahoma", "OR|Oregon",
+  "PA|Pennsylvania", "RI|Rhode Island", "SC|South Carolina", "SD|South Dakota",
+  "TN|Tennessee", "TX|Texas", "UT|Utah", "VT|Vermont", "VA|Virginia",
+  "WA|Washington", "WV|West Virginia", "WI|Wisconsin", "WY|Wyoming",
+].map(s => s.split("|")));
 
 /** Rows that ended before this are dropped when loading. */
 export const HISTORY_FROM = process.env.OPENTAXRATE_HISTORY_FROM || "2020-01-01";

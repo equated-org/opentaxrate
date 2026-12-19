@@ -9,6 +9,8 @@ Every benchmark runs through one CLI, `pnpm bench` (`scripts/bench`), and
 scores answers against each state's own official answer. Read
 `scripts/tuning/README.md` for how each set was built.
 
+For [cities and products](../../docs/benchmarks.md#cities-and-products), compare the same dev case IDs before and after. Separate passing component checks from complete answers. Send unresolved taxes and missing test coverage to [jurisdiction-coverage](../jurisdiction-coverage/SKILL.md). Keep expected answers independent of engine output.
+
 ## Where the sets live
 
 `bench/benchmark.json` names the dev and eval splits and the dataset

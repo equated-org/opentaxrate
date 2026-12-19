@@ -44,16 +44,16 @@
  *   evaluate.ts     the benchmark: the rules against the agencies' examples
  */
 import type { AddressRate, RatePart } from "../rates/index.js";
-import { TAX_CODES, type TaxCode } from "./codes.js";
-import type { FactDefinitions } from "./facts.js";
+import { namedCode, TAX_CODES, type SentCode, type TaxCode } from "./codes.js";
+import { addNeededFacts, type FactDefinitions } from "./facts.js";
 import { extendOutcomes } from "./outcomes.js";
 import { decide, decisionInput, exceptionFor, shownCondition, type FactMatch, type SaleFacts } from "./decisions.js";
 import { caseWordsOf, compiledOf, differs, keysFor, type TaxAreas } from "./compile.js";
-import { loadRules as loadRuleSet, type Band, type Condition, type FlatAmount, type Rule, type RuleSet, type PartTreatment } from "./rules/index.js";
+import { loadRules as loadRuleSet, parseTaxKey, type Band, type Condition, type FlatAmount, type Rule, type RuleSet, type PartTreatment, type SeparateTax } from "./rules/index.js";
 import { matrixEvidence } from "./matrix.js";
 import { SELF_COLLECTED } from "./self-collected.js";
 
-export { TAX_CODES, PUBLIC_CODES, isPublicCode, isTaxCode, parentOf, publicDescription, subcodesOf, type TaxCode } from "./codes.js";
+export { TAX_CODES, PUBLIC_CODES, isPublicCode, isTaxCode, namedCode, parentOf, publicDescription, subcodesOf, type SentCode, type TaxCode } from "./codes.js";
 export { fileRules, ruleSet, type Rule, type RuleSet, type PartTreatment, type Citation, type Condition, type FlatAmount, type SeparateTax } from "./rules/index.js";
 export { caseWordsOf, compiledOf, type CaseWords, type CompiledRules, type Segment } from "./compile.js";
 
@@ -69,6 +69,17 @@ export interface TaxGroup {
   /** What the rule covers: "NY", "CA:GST/HST", "ON/CA:HST", "BC:PST"; "*"
    *  for a nontaxable line, which no rule decides. */
   tax: string;
+  /** What a person would call it: the names of the parts it decides; for a
+   *  separate tax, its stored name (with the place the seller was matched
+   *  in), else the area it is mapped to as stored. Absent where nothing
+   *  names it. */
+  name?: string;
+  /** The level of government of every part it decides, or of the part a
+   *  separate tax is keyed to; absent where they differ or nothing records it. */
+  level?: RatePart["kind"];
+  /** general: parts of the address's rate; additional: a separate tax
+   *  (tax_definitions.kind), charged beside the general rate. */
+  kind: "general" | "additional";
   /** General parts this rule decides. An additional product tax has none. */
   parts: string[];
   treatment: PartTreatment | "not_researched";
@@ -80,6 +91,11 @@ export interface TaxGroup {
   /** A separate tax charged as a fixed amount, where it charges it: that
    *  amount, beside its rate (0), never in it. */
   amount?: FlatAmount;
+  /** Where `rate` is on a share of the charge (base, bands at the price):
+   *  that share and the rate before it, so price × share × fullRate is the
+   *  tax exactly. Absent where the whole charge is taxed. */
+  share?: number;
+  fullRate?: number;
 }
 
 /** The case used to price a settled group, alongside the original cited rule.
@@ -186,13 +202,53 @@ export function bandShare(bands: Band[], price?: number): number | null {
 /** The share of the charge `k` taxes: its bands', else its base, else all of it. */
 const shareOfCharge = (k: Priced) => (k.bands ? bandShare(k.bands) : k.base ?? 1);
 
+/** A rate on a share of the charge as that share and the parts' rate on the
+ *  whole (TaxGroup.share, fullRate); nothing where the whole is taxed. */
+function shareFields(k: Priced, parts: RatePart[]): Pick<TaxGroup, "share" | "fullRate"> {
+  const share = shareOfCharge(k);
+  if (share === null || share === 1 || (k.treatment !== "taxable" && k.treatment !== "special_rate")) return {};
+  const fullRate = rateOf({ ...k, base: undefined, bands: undefined }, parts);
+  return fullRate === null ? {} : { share, fullRate };
+}
+
+/** A group's parts, as the answer states them. */
+const partsOf = (t: Pick<TaxGroup, "parts">, parts: RatePart[]) => t.parts.flatMap((code) => parts.find((p) => p.code === code) ?? []);
+
+/** Stands for the matched place in a separate tax's stored name. */
+const PLACE = "{place}";
+
+/** How a group reads to a caller (TaxGroup.name, level, kind): a general
+ *  group by its parts' names and their one level; a separate tax by its
+ *  stored name, with the place the seller was matched in, or the part its
+ *  key names, for "{place}", else its area as stored, at that part's level. */
+function labelOf(tax: string, parts: RatePart[], answer: Sale, separate?: Pick<SeparateTax, "name" | "area">): Pick<TaxGroup, "name" | "level" | "kind"> {
+  const one = <T,>(values: T[]) => (values.length && values.every((v) => v === values[0]) ? values[0] : undefined);
+  if (!separate) {
+    const names = parts.flatMap((p) => (p.name ? [p.name] : []));
+    const level = one(parts.map((p) => p.kind));
+    return { ...(names.length ? { name: names.join(", ") } : {}), ...(level ? { level } : {}), kind: "general" };
+  }
+  const key = parseTaxKey(tax);
+  const part = key?.scope === "additional" && key.part ? answer.parts.find((p) => p.code === key.part) : undefined;
+  const place = answer.taxAreas?.places?.get(tax) ?? part?.name ?? undefined;
+  const stored = separate.name;
+  const name = stored && (!stored.includes(PLACE) || place) ? stored.replace(PLACE, place ?? "") : separate.area;
+  return { ...(name ? { name } : {}), ...(part ? { level: part.kind } : {}), kind: "additional" };
+}
+
 /** A case with bands as the sale's price settles them: its share of the
- *  charge as a base. Left as it is without the price. */
+ *  charge as a base, or exempt where no part of the price falls in a band
+ *  (an item at or under a threshold is not taxed, not taxed at nothing).
+ *  Left as it is without the price. */
 export function atPrice(k: Condition, price: number | undefined): Condition {
   if (!k.bands) return k;
   const share = bandShare(k.bands, price);
   if (share === null) return k;
   const { bands: _, ...rest } = k;
+  if (share === 0 && (k.treatment === "taxable" || k.treatment === "special_rate")) {
+    const { rate: _r, rateClass: _c, base: _b, amount: _a, ...plain } = rest;
+    return { ...plain, treatment: "exempt" };
+  }
   return { ...rest, base: share };
 }
 
@@ -309,7 +365,7 @@ function evaluate(
 ): Taxability {
   // Not a sale: no rule is consulted, every part in one group.
   if (code === "nontaxable")
-    return { treatment: "not_taxed", rate: 0, taxes: answer.parts.length ? [{ tax: "*", parts: answer.parts.map((p) => p.code), treatment: "not_a_sale", rate: 0, rule: NOT_A_SALE }] : [] };
+    return { treatment: "not_taxed", rate: 0, taxes: answer.parts.length ? [{ tax: "*", ...labelOf("*", answer.parts, answer), parts: answer.parts.map((p) => p.code), treatment: "not_a_sale", rate: 0, rule: NOT_A_SALE }] : [] };
   const state = answer.state.toUpperCase();
   const compiled = compiledOf(rules);
   // Parts grouped by the rule that decided them, in the order the parts
@@ -334,19 +390,23 @@ function evaluate(
   }
   // A matching part establishes location only. The extra tax contributes
   // its own increment, without charging or replacing that part again.
+  const extras = new Set<string>();
   for (const extra of compiled.additionalFor(state, answer.parts, code, date, answer.taxAreas)) {
     groups.set(extra.tax, { ...extra, parts: [] });
+    extras.add(extra.tax);
   }
   const taxes = Array.from(groups.values(), ({ tax, rule, parts, classCases }, index): TaxGroup => {
     const codes = parts.map((p) => p.code);
-    if (!rule) return { tax, parts: codes, treatment: "not_researched", rate: null, rule: null };
+    const label = labelOf(tax, parts, answer, extras.has(tax) ? rules.separate?.get(tax) ?? {} : undefined);
+    if (!rule) return { tax, ...label, parts: codes, treatment: "not_researched", rate: null, rule: null };
     const { tax: _tax, code: _code, notes: _notes, follows: _follows, treatment, ...rest } = rule;
     if (treatment === "follows") throw new Error(`Unresolved rule for ${tax}`);
     if (treatment === "conditional" || rule.conditions.some((c) => c.resolve)) {
       onDecision?.(index, rule, Boolean(classCases));
       rest.conditions = rule.conditions.map(shownCondition);
     }
-    return { tax, parts: codes, treatment, rate: rateOf(rule, parts), rule: { ...rest, treatment }, ...(charges(rule) ? { amount: rule.amount } : {}) };
+    const rate = rateOf(rule, parts);
+    return { tax, ...label, parts: codes, treatment, rate, rule: { ...rest, treatment }, ...(charges(rule) ? { amount: rule.amount } : {}), ...(rate !== null ? shareFields(rule, parts) : {}) };
   });
   const result = answerOf(taxes, answer.parts);
   if (result.treatment === "not_researched") {
@@ -397,7 +457,7 @@ const onCases = (rule: Rule, cases: Array<{ when: string; rate: number }>): Rule
 
 /** What one undecided tax adds to the sale's rate in case `k` (rateOf on
  *  its parts); null where it can't be computed. */
-const shareOf = (t: TaxGroup, k: Condition, parts: RatePart[]) => rateOf(k, t.parts.flatMap((code) => parts.find((p) => p.code === code) ?? []));
+const shareOf = (t: TaxGroup, k: Condition, parts: RatePart[]) => rateOf(k, partsOf(t, parts));
 
 function outcomesOf(taxes: TaxGroup[], parts: RatePart[]): { outcomes: Outcome[]; independent?: true } {
   const none = { outcomes: [] };
@@ -522,8 +582,8 @@ export function settleCases(t: Taxability, parts: RatePart[], picks: Map<number,
     const k = picks.get(i);
     const rate = k && g.rule && g.treatment !== "not_a_sale" && g.treatment !== "not_researched" ? caseRate(g, k, parts) : null;
     if (!k || rate === null) return g;
-    const { amount: _, ...rest } = g;
-    const settled = { ...rest, treatment: k.treatment, rate, ...(charges(k) ? { amount: k.amount } : {}) };
+    const { amount: _, share: _s, fullRate: _f, ...rest } = g;
+    const settled = { ...rest, treatment: k.treatment, rate, ...(charges(k) ? { amount: k.amount } : {}), ...shareFields(k, partsOf(g, parts)) };
     selectedCases.set(settled, k);
     return settled;
   });
@@ -547,22 +607,30 @@ export function reopenCases(t: Taxability, parts: RatePart[], reopen: Set<number
       ...(rule.amount ? { amount: rule.amount } : {}),
     };
     const exceptions = rule.conditions.filter((k) => differs(k, rule as Rule));
-    const { amount: _, ...rest } = g;
+    const { amount: _, share: _s, fullRate: _f, ...rest } = g;
     return { ...rest, treatment: "conditional" as const, rate: null, rule: { ...rule, treatment: "conditional" as const, conditions: [main, ...exceptions] } };
   });
   return answerOf(taxes, parts);
 }
 
 /** One entry per code asked. */
-export function taxabilityByCode(answer: Sale, codes: TaxCode[], date: string, rules: RuleSet, facts?: SaleFacts): Record<string, Taxability> {
-  return Object.fromEntries(codes.map((code) => [code, taxabilityWithFacts(answer, code, date, rules, { facts }).answer]));
+export function taxabilityByCode(answer: Sale, codes: SentCode[], date: string, rules: RuleSet, facts?: SaleFacts, includeFacts = false): Record<string, Taxability> {
+  return Object.fromEntries(codes.map((code) => {
+    // Keyed by the code as sent; a raw row code answers as its named code.
+    const sale = taxabilityWithFacts(answer, namedCode(code)!, date, rules, { facts });
+    if (includeFacts) {
+      const missing = sale.pending.flatMap(({ decision }) => decision.kind === "facts" ? decision.missing : []);
+      addNeededFacts(sale.answer, facts, missing);
+    }
+    return [code, sale.answer];
+  }));
 }
 
-/** "food.catering,nontaxable" → codes, or the first word that isn't one. */
-export function parseCodes(text: string): { codes: TaxCode[] } | { unknown: string } {
+/** "food.catering,nontaxable" → codes as sent, or the first word that isn't one. */
+export function parseCodes(text: string): { codes: SentCode[] } | { unknown: string } {
   const codes = [...new Set(text.split(",").map((s) => s.trim()).filter(Boolean))];
-  const unknown = codes.find((c) => !Object.hasOwn(TAX_CODES, c));
-  return unknown !== undefined ? { unknown } : { codes: codes as TaxCode[] };
+  const unknown = codes.find((c) => !namedCode(c));
+  return unknown !== undefined ? { unknown } : { codes: codes as SentCode[] };
 }
 
 /** The codes with a rule in force on `date` for every tax a place has;
