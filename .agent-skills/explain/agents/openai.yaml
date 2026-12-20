@@ -1,0 +1,3 @@
+interface:
+  display_name: "Explain"
+  short_description: "Write a three-part HTML explainer tracing real code and one example"

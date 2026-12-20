@@ -1,35 +1,46 @@
 # CLAUDE.md
 
-OpenTaxRate looks up US sales tax rates from the states’ published data.
+OpenTaxRate looks up US and Canadian sales tax rates and product taxability from published tax-agency data.
 The API and CLI live in `src/`; the SvelteKit web client lives in `client/`.
 
 ## Documentation
 
-Start with the local docs and read the relevant subsystem note before changing code.
+Read the relevant subsystem note or runbook before changing code.
 
 | Document | Use it for |
 | --- | --- |
-| [README](README.md) | Setup, development, API and CLI overview |
-| [Architecture](docs/architecture.html) | Lookup engines, data flow, tables and rate stacking |
-| [Subsystem notes](docs/context/index.html) | [API and CLI](docs/context/api.html), [engine dispatch](docs/context/engine.html), [ranges](docs/context/range-engine.html), [maps](docs/context/map-engine.html), [geocoding](docs/context/geocoding.html), [refresh and schema](docs/context/refresh.html) |
-| [State coverage](docs/state-coverage.html) | Supported sources, state-specific behavior and known gaps |
-| [Configuration](docs/configuration.md) | Environment settings, credentials, provider limits and accounts |
-| [Data maintenance](docs/data.md) | Local refresh, source archives, snapshots and production releases |
-| [Benchmarks](docs/benchmarks.md) | The benchmark sets, where they live, and how to benchmark a change (`pnpm bench`) |
-| [Jurisdiction and product coverage](.agent-skills/jurisdiction-coverage/SKILL.md) | Research official sources with Aside, repair tax and rate gaps, add independent cases and verify results |
-| [Maintenance runs](docs/maintenance/cron.md) · [Skill](.agent-skills/maintenance/SKILL.md) | The fortnightly tax-rate update, step by step, and the [sources](docs/maintenance/sources.md) it watches |
-| [Tax-rule scope](docs/tax-rules.md) | Research and taxability rules outside the implemented rate lookup |
-| [Web client](client/README.md) | Client setup, commands, configuration and fixtures |
-| [Self-hosted geocoders](docs/self-hosted-geocoders.html) | Geocoder infrastructure and setup |
+| [README](README.md) | Quick start, API examples, and doc index |
+| [Architecture](docs/architecture.html) | Lookup engines, data flow, tables, and rate stacking |
+| [Subsystem notes](docs/context/index.html) | [API/CLI](docs/context/api.html), [engine](docs/context/engine.html), [ranges](docs/context/range-engine.html), [maps](docs/context/map-engine.html), [geocoding](docs/context/geocoding.html), [refresh](docs/context/refresh.html) |
+| [State coverage](docs/state-coverage.html) | Supported sources, state behavior, and gaps |
+| [Configuration](docs/configuration.md) | Environment settings, credentials, geocoder limits, and accounts |
+| [Development](docs/development.md) | Local setup and unit/database test commands |
+| [Data maintenance](docs/data.md) | Refresh, schema, artifact backups, evidence archive, and releases |
+| [Benchmarks](docs/benchmarks.md) | Datasets, scoring rules, and `pnpm bench` commands |
+| [Fortnightly maintenance](docs/maintenance/cron.md) | Scheduled runbook, [sources](docs/maintenance/sources.md), [taxability](docs/maintenance/taxability.md), [benchmark refresh](docs/maintenance/bench-refresh.md) |
+| [Tax-rule scope](docs/tax-rules.md) | Supported product/separate-tax scope and explicit limits |
+| [Web client](client/README.md) | Client setup, build, fixtures, and showcase checks |
+| [Self-hosted geocoders](docs/self-hosted-geocoders.html) | Self-hosted Photon/Pelias/Nominatim setup |
+
+## Skills
+
+Canonical skills live in `.agent-skills/<name>/SKILL.md` (see `.agent-skills/README.md`) and are symlinked into `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex and Antigravity). `AGENTS.md` symlinks to `CLAUDE.md`.
+
+| Skill | Use it for |
+| --- | --- |
+| `maintenance` | Fortnightly data refresh, evidence audit/sync, and approved production rollouts |
+| `benchmark` | Measuring and comparing accuracy before/after engine, param, or data changes |
+| `jurisdiction-coverage` | Auditing and closing local jurisdiction/product/rate gaps with Aside and independent cases |
+| `explain` | Writing three-part HTML explainers using the shared HTML design |
 
 ## Development rules
 
-- Update the matching subsystem note in the same change as the code it describes. Keep internal plans, research and development logs outside the public repository; check the implementation when a document appears stale.
-- Return an explicit refusal when the published evidence cannot settle one rate. Preserve dated source evidence and the separation between tax-data ingestion and request-time lookup.
-- Measure accuracy with `pnpm bench` and [the benchmark skill](.agent-skills/benchmark/SKILL.md): baseline, change, compare, and keep a change only if no set's wrong answers rise.
-- Use Node.js 22+ and pnpm. For backend changes, run `pnpm typecheck` and relevant `pnpm test` tests. For client changes, run `pnpm --dir client check`, relevant `pnpm --dir client test` tests, and `pnpm --dir client build` when the build is affected. Report checks that could not run.
-- Follow [the shared HTML style](.agent-skills/shared/html-design/STYLE.md) and [template](.agent-skills/shared/html-design/template.html) when writing HTML documentation or plans.
-- Keep secrets in ignored environment files. Preserve the server's `deploy/.env` during deployment.
-- Follow [data maintenance](docs/data.md) for production data: refresh and benchmark locally, publish a release, then pull that release into production. Never refresh or ingest on the production server; use `pull`, not `install`, for an existing production database.
-- Every published data release goes in `client/src/lib/data-releases.json` (the public /docs/releases page), newest first, with a few bullets on what changed. Record a new or dropped source in [sources](docs/maintenance/sources.md).
-- Do not add Claude co-author trailers or generated-by credits to commits. Preserve human authorship.
+- Update the matching subsystem note in the same change as the code it describes. Keep internal plans, research, and logs outside the public repo; trust code over stale docs.
+- Return an explicit refusal when published evidence cannot settle one rate. Preserve dated source evidence and the separation between ingestion and request-time lookup.
+- Measure accuracy with `pnpm bench` and the `benchmark` skill: baseline, change, compare, and keep a change only if no set's wrong answers rise.
+- Use Node.js 22+ and pnpm. Run `pnpm typecheck` and relevant `pnpm test` for backend changes; run `pnpm --dir client check`, relevant `pnpm --dir client test`, and `pnpm --dir client build` (when affected) for client changes. Report any check that could not run.
+- Follow `.agent-skills/shared/html-design/STYLE.md` and `template.html` when writing HTML docs or plans.
+- Keep secrets in ignored env files and preserve the server's `deploy/.env` during deploys.
+- Follow `docs/data.md` for production data: refresh and benchmark locally, publish a GitHub Release, then `pull` into production (never refresh/ingest on production, and never use `install` on an existing production DB).
+- Record every published data release in `client/src/lib/data-releases.json` (newest first) and any new/dropped source in `docs/maintenance/sources.md`.
+- Do not add co-author trailers or generated-by credits to commits. Preserve human authorship.

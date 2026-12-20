@@ -1,0 +1,3 @@
+interface:
+  display_name: "OpenTaxRate benchmark"
+  short_description: "Measure and compare accuracy against official state answers"

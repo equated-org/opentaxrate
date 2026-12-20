@@ -1,3 +1,26 @@
-# Repository authoring resources
+# Repository skills and authoring resources
 
-For HTML documentation and plans, follow [the shared HTML style](shared/html-design/STYLE.md) and start from [its template](shared/html-design/template.html). Both are kept in this repository so contributors and agents use the same layout, components, and light/dark themes.
+Edit skills here in `.agent-skills/<name>/SKILL.md`, never through a symlink.
+
+## Agent discovery paths
+
+| Tool | Instructions | Skills path |
+| --- | --- | --- |
+| Claude Code | `CLAUDE.md` | `.claude/skills/<name>` → `../../.agent-skills/<name>` |
+| Codex | `AGENTS.md` (→ `CLAUDE.md`) | `.agents/skills/<name>` → `../../.agent-skills/<name>` |
+| Antigravity (`agy`) | `AGENTS.md` (→ `CLAUDE.md`) | `.agents/skills/<name>` → `../../.agent-skills/<name>` |
+
+### Adding a skill
+
+1. Create `.agent-skills/<name>/SKILL.md` with `name` and a one-sentence `description` in frontmatter.
+2. Reference repository files by repo-root path (e.g. `docs/maintenance/cron.md`) so paths resolve identically through `.agent-skills/`, `.agents/skills/`, and `.claude/skills/`. Sibling skills can use `../<other>/SKILL.md`.
+3. Add both symlinks:
+
+```bash
+ln -s ../../.agent-skills/<name> .claude/skills/<name>
+ln -s ../../.agent-skills/<name> .agents/skills/<name>
+```
+
+## Shared HTML design
+
+For HTML docs and explainers, follow `shared/html-design/STYLE.md` and start from `shared/html-design/template.html`.

@@ -681,7 +681,7 @@ cron() {
   pnpm install --frozen-lockfile --silent
   status=0
   claude -p "You are the unattended 14-day maintenance run for OpenTaxRate, in $tree, a worktree of main: push with 'git push origin HEAD:main'.
-Follow docs/maintenance/cron.md from start to finish as an unattended run, starting with docs/maintenance/bench-refresh.md (its step 0) and including docs/maintenance/taxability.md (its step 1b): MAINT_AUTO_PUBLISH=yes is set, so publish only if every gate in step 3 holds; otherwise stop and leave the report for a human. Keep policy data in artifacts and stop if the taxability gate fails. After publishing, push the release log (and refreshed public catalog) to main and deploy the site with scripts/deploy-site.sh.
+Follow docs/maintenance/cron.md from start to finish as an unattended run, starting with docs/maintenance/bench-refresh.md (Step 0) and including docs/maintenance/taxability.md (Step 3): MAINT_AUTO_PUBLISH=yes is set, so publish only if every gate in Step 4 holds; otherwise stop and leave the report for a human. Keep policy data in artifacts and stop if the taxability gate fails. After publishing, push the release log (and refreshed public catalog) to main and deploy the site with scripts/deploy-site.sh.
 Use MAINT_RUN=$(date -u +%F). KEYS_ENV=$KEYS_ENV holds the keys the bench needs. Never touch production.
 End with the short report the prompt asks for." \
     --dangerously-skip-permissions ${CLAUDE_MODEL:+--model "$CLAUDE_MODEL"} --output-format text || status=$?
