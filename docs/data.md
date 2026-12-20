@@ -314,6 +314,7 @@ link checks. Run `pnpm taxability:audit` to compare the loaded links and
 hashes with the policy files and the local archive.
 
 - **Text** comes from the archived file. Extracts live in `artifacts/evidence/text/<sha256>.json`.
+  For gzip responses, the viewer highlights the extracted text and serves the original compressed file at `/raw`.
 - **Highlights** use the same matching rules as citation checks. Overlapping
   quotes share a highlight and keep separate anchors.
 - **Web pages** can hide navigation when two models agree on the content

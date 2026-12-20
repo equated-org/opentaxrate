@@ -372,7 +372,7 @@ async function capturePage(env, hash, places, asked, view, full) {
 	if (type === 'application/pdf' || type === 'application/msword') return pdfPage(env, hash, url, (marks) => card(hash, places, shown, asked, marks), view);
 	// A web page's text (a text file's, or an API's JSON answer's, where a
 	// rule quotes it), with its marks: the text view, and the header's links.
-	const textObject = /^(text\/|application\/(json|xml|vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet))/.test(type) ? await env.EVIDENCE.get(`text/${hash}.json`) : null;
+	const textObject = /^(text\/|application\/(json|xml|gzip|vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet))/.test(type) ? await env.EVIDENCE.get(`text/${hash}.json`) : null;
 	const text = textObject ? await textObject.json() : null;
 	const hasText = Array.isArray(text?.pages);
 	const head = card(hash, places, shown, asked, text?.marks ?? []);

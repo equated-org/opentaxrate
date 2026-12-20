@@ -58,6 +58,7 @@ describe("the evidence Worker and known-bad captures", () => {
 });
 
 describe("the evidence Worker's marks", () => {
+  const compressed = "e".repeat(64);
   const pdf = "a".repeat(64), web = "b".repeat(64), plain = "c".repeat(64), partly = "d".repeat(64);
   const quotes = {
     heated: "Food sold in a heated state is taxable.",
@@ -79,6 +80,10 @@ describe("the evidence Worker's marks", () => {
         citedBy: [{ rule: "NY goods from 2020-01-01", tax: "NY", code: "goods", from: "2020-01-01", quote: quotes.statute }],
       },
       "https://tax.example.gov/partly-scanned.pdf": { captures: [{ at: "2026-10-01T00:00:00Z", sha256: partly, bytes: 10, type: "application/pdf" }], citedBy: [] },
+      "https://tax.example.gov/answers.json.gz": {
+        captures: [{ at: "2026-10-01T00:00:00Z", sha256: compressed, bytes: 38, type: "application/gzip" }],
+        citedBy: [],
+      },
       "https://law.example.gov/rule.json": {
         captures: [{ at: "2026-10-01T00:00:00Z", sha256: plain, bytes: 10, type: "application/json" }],
         citedBy: [],
@@ -112,6 +117,8 @@ describe("the evidence Worker's marks", () => {
       get: async (key: string) => {
         if (key === "catalog.json") return object(JSON.stringify(catalog));
         if (key === `text/${pdf}.json`) return object(JSON.stringify({ sha256: pdf, pages: [page1, page2], layout: [page1, page2], scanned: false, extractedWith: "pdftotext 24.02.0", marks: pdfMarks }));
+        if (key === `text/${compressed}.json`)
+          return object(JSON.stringify({ kind: "text", pages: ['{"taxable":true}'], marks: [{ id: "q-answer", quote: "true", page: 1, start: 11, end: 15 }] }));
         if (key === `text/${web}.json`) return object(JSON.stringify(web_));
         if (key === `text/${partly}.json`) return object(JSON.stringify({ sha256: partly, pages: ["Typed page one.", "", "Typed page three."], layout: ["Typed page one.", "", "Typed page three."], scanned: false, extractedWith: "pdftotext 24.02.0" }));
         if (key === `text/${partly}.machine.json`)
@@ -151,6 +158,11 @@ describe("the evidence Worker's marks", () => {
     } finally {
       pdfMarks.pop();
     }
+  });
+
+  it("highlights a quote in the extracted text of a gzip response", async () => {
+    const html = await go(`/sha256/${compressed}?view=text`);
+    expect(html).toContain('<mark class="q" id="q-answer">true</mark>');
   });
 
   it("draws the header's quotes with CSS, so no text search finds them there", async () => {
