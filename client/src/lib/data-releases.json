@@ -1,5 +1,24 @@
 [
   {
+    "tag": "data-2026-12-19-products",
+    "published": "2026-12-20",
+    "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-19-products",
+    "dump": {
+      "name": "opentaxrate-2026-12-20.dump",
+      "bytes": 1439400168
+    },
+    "changes": [
+      "Product taxability is in beta, with 39,304 dated rules for 131 product codes. Check the cited rules before collecting tax.",
+      "Eufaula, Alabama’s local rate rose from 4% to 4.5% on December 1, 2026. Added reviewed Utah address points, Vermont road ranges and historical Illinois grocery rates.",
+      "In Indiana, sandwich, bakery and bottled water answers now account for preparation and how utensils are provided. Some sales require the package serving count.",
+      "Confirmed hotel tax rules for Lehigh, Susquehanna and Wayne counties in Pennsylvania and extended Pittsburgh parking coverage back to January 2026. Bedford County hotel rates remain unresolved for January 1 through December 18, 2026.",
+      "Alaska and Colorado general rates carry over from data-2026-12-17-coverage. Rates remain unknown for 775 separate taxes. Affected lookups can return “not researched”.",
+      "On 108,117 held-out city and product cases, 1,183 answers were wrong (1.09% of all cases), 81,674 were correct and 17,196 declined. The remaining 8,064 lacked research, an address or a score. This sample has been evaluated repeatedly.",
+      "In a separate held-out test of sales requiring additional facts, 33 of 188 answers were wrong (17.6%). Chicago MPEA takeout and boat sales can require manual review. Verify Minneapolis wine-license exclusions against the state map.",
+      "API clients should allow taxes[].rule.citations to be absent."
+    ]
+  },
+  {
     "tag": "data-2026-12-17-coverage",
     "published": "2026-12-17",
     "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-17-coverage",
