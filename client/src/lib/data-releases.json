@@ -1,5 +1,20 @@
 [
   {
+    "tag": "data-2026-12-21",
+    "published": "2026-12-21",
+    "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-21",
+    "dump": {
+      "name": "opentaxrate-2026-12-21.dump",
+      "bytes": 1465299042
+    },
+    "changes": [
+      "Rates refreshed from the states' own editions: Arizona TPT table of 2026-12-01 (six rates changed), Louisiana Remote Sellers Commission rates for 2026-12-01 (eight rates changed from 5.25% to 5%), Kansas 2027 Q1 edition of 2026-12-18 (announced from 2027-01-01), Texas special purpose districts (two changed), and Illinois monthly tables with 6,336 announced rows.",
+      "Alaska and Colorado rates and outlines re-read from their state lookup services on 2026-12-21; announced Alaska changes are loaded through 2029.",
+      "Product taxability rules are unchanged from data-2026-12-19-products. Cited pages were refetched: 380 changed, 32 no longer show a cited quote and 194 blocked or failed; the archived copies still hold every cited quote.",
+      "Benchmarks as the last release: dev 99.70% (2 wrong), history 98.32% (0 wrong), boundary 7 wrong, taxability 6 wrong. No set's wrong count rose."
+    ]
+  },
+  {
     "tag": "data-2026-12-19-products",
     "published": "2026-12-20",
     "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-19-products",
