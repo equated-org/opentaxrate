@@ -1,13 +1,11 @@
 <script lang="ts">
 	import releases from '$lib/data-releases.json';
 	import { releaseDate } from '$lib/release-date';
-
-	const size = (bytes: number) => `${Math.round(bytes / 1e6).toLocaleString('en-US')} MB`;
 </script>
 
 <svelte:head>
 	<title>Data releases · OpenTaxRate Docs</title>
-	<meta name="description" content="Every published OpenTaxRate data release, with what changed in each and where to download it." />
+	<meta name="description" content="Every published OpenTaxRate data release, with change notes and links to GitHub releases." />
 </svelte:head>
 
 <h1>Data releases</h1>
@@ -26,7 +24,6 @@
 	<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-[var(--text-2)]">
 		<time class="basis-full sm:basis-auto" datetime={release.published}>Published {releaseDate(release.published)}</time>
 		<a class="link" href={release.url}>GitHub release</a>
-		<a class="link" href={`${release.url.replace('/tag/', '/download/')}/${release.dump.name}`}>Download dump ({size(release.dump.bytes)})</a>
 	</div>
 	<ul class="mt-4 list-disc space-y-2 pl-5 leading-relaxed">
 		{#each release.changes as change, i (i)}

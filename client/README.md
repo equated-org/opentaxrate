@@ -32,6 +32,7 @@ The home page shows the date and first bullet of the newest entry in
 Keep each bullet to one change and make the first one stand alone. Use full
 month names in the notes (December 17, 2026). Keep `published` in ISO format
 for the shared UTC date formatter and preserve the release tag as the heading.
+Link to each GitHub release so visitors can review the files before downloading.
 
 ## What’s sold
 
