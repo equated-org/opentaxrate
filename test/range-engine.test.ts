@@ -4,7 +4,7 @@ import path from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { and, eq, inArray, sql, like } from "drizzle-orm";
 import { client, db } from "../src/db/client.js";
-import { taxSets, salesTaxDataReleases, taxRates, taxDefinitions, geoAreas, addressRanges, zipRanges, sourceSnapshots } from "../src/db/schema.js";
+import { taxSets, salesTaxDataReleases, taxRates, taxDefinitions, taxRules, geoAreas, addressRanges, zipRanges, sourceSnapshots } from "../src/db/schema.js";
 import { fetchRangePolygons, loadRangePolygons, readRangePolygons } from "../src/ingest/range-polygons.js";
 import { geometryOf } from "../src/ingest/geometry.js";
 import { sstRateAt } from "../src/rates/ranges.js";
@@ -36,6 +36,8 @@ describe("polygons loaded for range states", () => {
   const rate = (state: string, type: string, code: string, value: number) =>
     ({ state, type, code, rate: String(value), startsOn: "2020-01-01", endsOn: "9999-12-31" });
   async function clear() {
+    // Before the definitions: loadRules refuses a separate-tax rule whose tax is gone.
+    for (const state of states) await db.delete(taxRules).where(like(taxRules.tax, `${state}:additional:%`));
     for (const table of [addressRanges, zipRanges, taxSets, taxRates,
       taxDefinitions, geoAreas, salesTaxDataReleases])
       await db.delete(table).where(inArray(table.state, states));

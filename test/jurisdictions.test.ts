@@ -6,13 +6,14 @@
  * map-read state no other test uses).
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { inArray, sql } from "drizzle-orm";
+import { inArray, like, sql } from "drizzle-orm";
 import { client, db } from "../src/db/client.js";
 import {
   taxSets,
   salesTaxDataReleases,
   taxRates,
   taxDefinitions,
+  taxRules,
   geoAreas,
   addressRanges,
   zipRanges,
@@ -25,7 +26,14 @@ import { geometryOf } from "../src/ingest/geometry.js";
 
 const STATES = ["VT", "XJ"];
 
+/** Refuses to delete anywhere but a *_test database. The cleanup calls it too:
+ *  vitest runs afterAll even when beforeAll threw. */
 async function clear() {
+  const [{ name }] = await db.execute<{ name: string }>(sql`select current_database() as name`);
+  if (!name.endsWith("_test"))
+    throw new Error(`These tests replace Vermont's rows; run them on a *_test database, not ${name}.`);
+  // Before the definitions: loadRules refuses a separate-tax rule whose tax is gone.
+  for (const state of STATES) await db.delete(taxRules).where(like(taxRules.tax, `${state}:additional:%`));
   for (const table of [
     addressRanges,
     zipRanges,
@@ -39,9 +47,6 @@ async function clear() {
 }
 
 beforeAll(async () => {
-  const [{ name }] = await db.execute<{ name: string }>(sql`select current_database() as name`);
-  if (!name.endsWith("_test"))
-    throw new Error(`These tests replace Vermont's rows; run them on a *_test database, not ${name}.`);
   await clear();
 });
 

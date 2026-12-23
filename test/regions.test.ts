@@ -9,6 +9,7 @@ import { SUPPLEMENTAL_POLYGONS } from "../src/supplemental-sources.js";
 const now = new Date("2026-10-22T12:00:00Z");
 const point = { lon: -122.5, lat: 47.5, accuracy: "rooftop" as const };
 const rings: Array<Array<[number, number]>> = [[[-123, 47], [-122, 47], [-122, 48], [-123, 48], [-123, 47]]];
+const STATES = ["WA", "UT", "TN"];
 const snapshots: string[] = [];
 async function fixture(id: string, metadata: Record<string, unknown>, attributes: Record<string, unknown>, count = 1) {
   const result = await loadEvidence({ id, state: id.slice(0, 2).toUpperCase(), url: "https://example.test/regions" },
@@ -19,6 +20,8 @@ async function fixture(id: string, metadata: Record<string, unknown>, attributes
 beforeAll(async () => {
   const [{ name }] = await db.execute<{ name: string }>(sql`select current_database() as name`);
   if (!name.endsWith("_test")) throw new Error("Regional fixtures require a *_test database");
+  // Real snapshots from a loaded release would answer beside the fixtures.
+  await db.delete(sourceSnapshots).where(inArray(sourceSnapshots.state, STATES));
   await fixture("wa-rta", { quarter: "2026Q3" }, { RTA_NAME: "Previous district" });
   await fixture("wa-rta", { quarter: "2026Q4" }, { RTA_NAME: "Transit district", GlobalID: "publisher-id", RATE: 0.01 }, 2);
   await fixture("wa-ptba", { quarter: "2026Q4", recordsWithoutGeometry: [{ id: "3", attributes: { PTBA_NAME: "Unmapped" } }] }, { PTBA_NAME: "Benefit area", PTBA_LOC: "0012" });

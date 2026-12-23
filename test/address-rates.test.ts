@@ -114,7 +114,12 @@ const COUNTY_AREA = 56_999_001;
 const CITY_AREA = 56_999_002;
 const DISTRICT_AREA = 56_999_003;
 
+/** Refuses to delete anywhere but a *_test database. The cleanup calls it too:
+ *  vitest runs afterAll even when beforeAll threw. */
 async function clear() {
+  const [{ name }] = await db.execute<{ name: string }>(sql`select current_database() as name`);
+  if (!name.endsWith("_test"))
+    throw new Error(`These tests replace Wyoming's rows; run them on a *_test database, not ${name}.`);
   for (const table of [
     addressRanges,
     zipRanges,
@@ -137,9 +142,6 @@ beforeAll(async () => {
   PARAMS.vendorOnlyTaxes = [];
   // The fixtures replace every Wyoming row; on a loaded database that would
   // wipe the real state.
-  const [{ name }] = await db.execute<{ name: string }>(sql`select current_database() as name`);
-  if (!name.endsWith("_test"))
-    throw new Error(`These tests replace Wyoming's rows; run them on a *_test database, not ${name}.`);
   await clear();
   await db.insert(salesTaxDataReleases).values([
     { state: "WY", kind: "rates", file: "WYR-fixture", rows: 3 },
