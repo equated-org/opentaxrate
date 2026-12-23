@@ -7,7 +7,7 @@
  * type error in server.ts, and test/openapi.test.ts parses real answers.
  */
 import { z } from "@hono/zod-openapi";
-import { RATE_ERROR_CODES } from "./errors.js";
+import { ADDRESS_REASONS, RATE_ERROR_CODES } from "./errors.js";
 import rateClasses from "./rates/rate-classes.json" with { type: "json" };
 import { RATE_CLASSES } from "./rates/types.js";
 import { factMatch } from "./taxability/decisions.js";
@@ -453,6 +453,7 @@ export const ErrorSchema = z
   .object({
     error: z.string().openapi({ description: "Why, as a person reads it.", example: "This address is within 12 m of a city line ..." }),
     code: z.enum(ERROR_CODES).openapi({ description: "Stable, for a program." }),
+    reason: z.enum(ADDRESS_REASONS).optional().openapi({ description: "More specific cause of ADDRESS_NEEDS_CONFIRMATION, when known." }),
     trace: TraceSchema.optional().openapi({ description: "On a 422, with include=trace." }),
   })
   .openapi("Error");

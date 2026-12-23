@@ -8,6 +8,7 @@
  * Rates are dated, and the key includes the date, so an answer can only go
  * stale by the loaded data changing; the hours bound how long that lasts.
  */
+import { PARAMS } from "./params.js";
 import type { RateQuery } from "./lookup.js";
 
 const MAX_ANSWERS = 5_000;
@@ -53,6 +54,7 @@ export function answerKey(q: RateQuery & { date: string; detail?: "summary" | "r
     norm(q.city),
     (q.zip ?? "").replace("-", ""),
     q.date,
+    ...(PARAMS.uniformStreetGap ? [`uniformStreetGap:${PARAMS.uniformStreetGap}`] : []),
     [...include].sort().join("+"),
     ...(q.detail && q.detail !== "full" ? [`detail:${q.detail}`] : []),
     ...(q.site ? [`site:${q.site}`] : []),

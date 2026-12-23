@@ -78,11 +78,20 @@ interface Options {
   /** Their directions, for a street typed without its own. */
   zipDirections?: (address: AddressToLocate) => Promise<ReadonlyMap<string, ReadonlySet<string>> | null>;
 }
-export interface GeocodeTrace { provider: string; outcome: "cached" | "matched" | "no-match" | "skipped" | "failed" }
+type ProviderOutcome = "matched" | "no-match" | "skipped" | "failed";
+type PointRejection = "POINTS_DISAGREE" | "POINT_UNVERIFIED";
+export interface GeocodeTrace {
+  provider: string;
+  outcome: "cached" | "cached-no-match" | ProviderOutcome;
+}
+interface Attempt {
+  point?: SourcedPoint | null;
+  outcome: ProviderOutcome;
+}
 // Coalesce duplicate requests in this process, without retaining non-storable results.
-const inFlight = new Map<string, Promise<SourcedPoint | null | undefined>>();
+const inFlight = new Map<string, Promise<Attempt>>();
 
-export function createLocator(address: AddressToLocate, options: Options = {}): Locate & { trace: GeocodeTrace[] } {
+export function createLocator(address: AddressToLocate, options: Options = {}): Locate & { trace: GeocodeTrace[]; rejection?: PointRejection } {
   const providers = options.providers ?? geocoderProviders();
   const cache = options.cache ?? postgresGeocodeCache;
   const budget = options.budget ?? postgresGeocodeBudget;
@@ -117,7 +126,7 @@ export function createLocator(address: AddressToLocate, options: Options = {}): 
       if (result !== undefined && (result === null || (validPoint(result) && result.provider === p.id
         && typeof result.source === "string" && result.source.length > 0))) {
         remember(p.id, result);
-        trace.push({ provider: p.id, outcome: "cached" });
+        trace.push({ provider: p.id, outcome: result ? "cached" : "cached-no-match" });
       }
     } catch { /* Cache outages still require a budget reservation before calls. */ }
   }
@@ -125,24 +134,21 @@ export function createLocator(address: AddressToLocate, options: Options = {}): 
     considered.add(p.id);
     if (memo.has(p.id)) return memo.get(p.id);
     const flightKey = `${p.cacheId}:${key}`;
-    const run = async () => {
+    const run = async (): Promise<Attempt> => {
       if (readOnly || !await budget.reserve(p)) {
-        trace.push({ provider: p.id, outcome: "skipped" });
-        return undefined;
+        return { outcome: "skipped" };
       }
       try {
         const point = await p.geocode(await withStreets(), AbortSignal.timeout(6_000));
         if (point && (!validPoint(point) || point.provider !== p.id || !point.source)) throw new Error("Invalid geocoder point");
         budget.success(p);
-        trace.push({ provider: p.id, outcome: point ? "matched" : "no-match" });
         if (p.storable && cacheEnabled) {
           try { await cache.put(key, p.cacheId, point); } catch { /* Do not lose a valid placement. */ }
         }
-        return point;
+        return { point, outcome: point ? "matched" : "no-match" };
       } catch (error) {
         budget.failure(p, error);
-        trace.push({ provider: p.id, outcome: "failed" });
-        return undefined;
+        return { outcome: "failed" };
       }
     };
     let pending = inFlight.get(flightKey);
@@ -150,7 +156,8 @@ export function createLocator(address: AddressToLocate, options: Options = {}): 
       pending = run().finally(() => { inFlight.delete(flightKey); });
       inFlight.set(flightKey, pending);
     }
-    const point = await pending;
+    const { point, outcome } = await pending;
+    trace.push({ provider: p.id, outcome });
     remember(p.id, point);
     return point;
   }
@@ -194,6 +201,10 @@ export function createLocator(address: AddressToLocate, options: Options = {}): 
     }
     const remaining = points();
     if (!remaining.length) return null;
+    const reject = (reason: PointRejection) => {
+      locate.rejection = reason;
+      return null;
+    };
     // Datasets that disagree still bound where the address is: the most
     // precise point, with a margin reaching every other dataset's point. The
     // engine answers only if no rate line crosses that circle, so a rural
@@ -204,17 +215,17 @@ export function createLocator(address: AddressToLocate, options: Options = {}): 
       // and these points are the evidence: a refinement must agree with all.
       const wide = placement(remaining);
       const metres = Math.ceil(Math.max(...remaining.map(p => metresBetween(wide, p) + marginOf(p))));
-      if (metres > PARAMS.wideMetres) return null;
+      if (metres > PARAMS.wideMetres) return reject("POINTS_DISAGREE");
       accepted = remaining;
       return { ...wide, metres };
     }
     // One dataset: it must agree with itself, and pass the plausibility check.
-    if (remaining.some(a => remaining.some(b => !compatible(a, b)))) return null;
+    if (remaining.some(a => remaining.some(b => !compatible(a, b)))) return reject("POINTS_DISAGREE");
     const single = placement(remaining);
     try {
       if (await checkSingle(address, single)) { accepted = remaining; return single; }
     } catch { /* No city outline/check available: refuse. */ }
-    return null;
+    return reject("POINT_UNVERIFIED");
   }
 
   async function sharpen() {
@@ -259,6 +270,6 @@ export function createLocator(address: AddressToLocate, options: Options = {}): 
         source: (point.placedBy ?? []).join(", "), marginMetres: marginOf(point), spreadMetres: point.metres ?? 0 };
     return point;
   };
-  const locate: Locate = need => placed(need ? (refined ??= sharpen()) : (base ??= initial()));
+  const locate: Locate & { rejection?: PointRejection } = need => placed(need ? (refined ??= sharpen()) : (base ??= initial()));
   return Object.assign(locate, { trace });
 }

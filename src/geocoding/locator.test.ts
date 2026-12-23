@@ -62,6 +62,7 @@ describe("staged locator", () => {
   it("does not use disagreement as a single-source fallback", async () => {
     const { locate, options } = setup([provider("a", "tiger"), provider("b", "osm", 25000)], true);
     expect(await locate()).toBeNull();
+    expect(locate.rejection).toBe("POINTS_DISAGREE");
     expect(options.checkSingle).not.toHaveBeenCalled();
   });
 
@@ -79,6 +80,7 @@ describe("staged locator", () => {
   it.each([true, false])("accepts a lone point only when the city check passes (%s)", async single => {
     const { locate } = setup([provider("a", "tiger")], single);
     expect(Boolean(await locate())).toBe(single);
+    expect(locate.rejection).toBe(single ? undefined : "POINT_UNVERIFIED");
   });
 
   it("refines even when the old edge is just 10 m away, and only once", async () => {
@@ -166,8 +168,25 @@ describe("staged locator", () => {
   it("coalesces concurrent requests for the same address", async () => {
     const p = provider("a", "tiger");
     const { options } = setup([p], true);
-    await Promise.all([createLocator(address, options)(), createLocator(address, options)()]);
+    const first = createLocator(address, options);
+    const second = createLocator(address, options);
+    await Promise.all([first(), second()]);
     expect(p.geocode).toHaveBeenCalledTimes(1);
+    expect(first.trace).toEqual([{ provider: "a", outcome: "matched" }]);
+    expect(second.trace).toEqual(first.trace);
+  });
+
+  it("distinguishes a cached negative from a failed call without recording points", async () => {
+    const a = provider("a", "osm");
+    const b = provider("b", "tiger");
+    vi.mocked(b.geocode).mockRejectedValue(new Error("unavailable"));
+    const { locate, rows } = setup([a, b]);
+    rows.set(`${addressCacheKey(address)}:${a.cacheId}`, null);
+    expect(await locate()).toBeNull();
+    expect(locate.trace).toEqual([
+      { provider: "a", outcome: "cached-no-match" },
+      { provider: "b", outcome: "failed" },
+    ]);
   });
 });
 

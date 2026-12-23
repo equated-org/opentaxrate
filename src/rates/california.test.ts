@@ -26,7 +26,7 @@ afterEach(() => {
 });
 
 it.each(["2026-12-30", "2027-01-01"])("declines %s before either undated CDTFA request", async (date) => {
-  await expect(addressRates.at(address, date)).rejects.toMatchObject({ status: 422 });
+  await expect(addressRates.at(address, date)).rejects.toMatchObject({ status: 422, reason: "DATE_UNAVAILABLE" });
   const locate = vi.fn();
   await expect(addressRates.at({ ...address, zip: null, locate }, date)).rejects.toMatchObject({ status: 422 });
   expect(locate).not.toHaveBeenCalled();

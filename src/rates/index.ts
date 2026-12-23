@@ -348,9 +348,9 @@ async function rangeRate(query: AddressRateQuery, state: string, date: string): 
 const californiaDay = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" });
 function requireCaliforniaToday(date: string, at: Date) {
   if (date !== californiaDay.format(at))
-    throw new RateError(
+    throw RateError.address(
+      "DATE_UNAVAILABLE",
       `No verified California tax area settles this address on ${date}. CDTFA's live lookup only covers today in California.`,
-      422,
     );
 }
 

@@ -1,10 +1,36 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseStreet } from "../../address.js";
+import { uniformNeighbours } from "./between.js";
+import type { StreetRow } from "./exact.js";
 import { bySpelling, keepsTyped } from "./correct.js";
 import { jevChoice } from "./jev.js";
 
 const typed = (line: string) => parseStreet(`1 ${line}`)!;
 const filed = (street: string) => parseStreet(`1 ${street}`);
+
+describe("a gap on a street filed in one tax area", () => {
+  const row = (house: number, changes: Partial<StreetRow> = {}): StreetRow => ({
+    state: "GA", city: "EXAMPLE", zip5: "30339", streetKey: "MAIN", street: "MAIN ST SE",
+    preDirectional: "", postDirectional: "SE", suffix: "ST", parity: "O",
+    houseLow: house, houseHigh: house, houseText: null, unitLow: null, unitHigh: null,
+    plus4: null, startsOn: "2026-01-01", endsOn: "9999-12-31", areaId: 7, ...changes,
+  });
+  const rows = [row(101), row(603)];
+  const gap = (line: string, ranges = rows) => uniformNeighbours(ranges, parseStreet(line)!, "EXAMPLE");
+
+  it("bounds a plain house number with both same-side neighbours", () => {
+    expect(gap("351 Main St")).toEqual({ below: 101, above: 603, areaIds: [7] });
+    expect(gap("351 Main St SE")).toEqual(gap("351 Main St"));
+    for (const line of ["101 Main St", "701 Main St", "352 Main St", "351 Main St NW", "351 Main Dr", "351A Main St", "351 Main St Apt 2"])
+      expect(gap(line)).toBeNull();
+  });
+
+  it("requires agreement even for rows on the other side or restricted to a unit", () => {
+    for (const conflict of [{ areaId: 8, parity: "E" }, { areaId: 8, unitLow: "1" }, { city: "OTHER" }, { postDirectional: "NW" }])
+      expect(gap("351 Main St", [...rows, row(810, conflict)])).toBeNull();
+    expect(gap("351 Main St", [row(101), row(603, { unitLow: "1" })])).toBeNull();
+  });
+});
 
 describe("reading a typed street as one the ZIP's file has", () => {
   it("keeps a numbered street's number and a typed direction", () => {

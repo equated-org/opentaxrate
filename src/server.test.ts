@@ -7,6 +7,18 @@ import { app } from "./server.js";
 
 const base = { state: "CT", rate: 0.0635, parts: [] };
 afterEach(() => vi.clearAllMocks());
+it("keeps the 422 code and returns the specific reason with or without a trace", async () => {
+  const { RateError } = await import("./errors.js");
+  for (const include of ["", "&include=trace"]) {
+    lookup.mockRejectedValueOnce(RateError.address("NEAR_BOUNDARY", "Too close to tell."));
+    const response = await app.request("/v1/rate?state=TX" + include);
+    expect(response.status).toBe(422);
+    const body = await response.json();
+    expect(body).toMatchObject({ code: "ADDRESS_NEEDS_CONFIRMATION", reason: "NEAR_BOUNDARY" });
+    expect("trace" in body).toBe(Boolean(include));
+  }
+});
+
 describe("regional API expansion", () => {
   it("passes regions independently of trace and leaves plain requests unexpanded", async () => {
     lookup.mockImplementation(async (_q, options) => options.regions ? { ...base, regions: { matches: [], coverage: [] } } : base);
@@ -55,6 +67,18 @@ describe("regional API expansion", () => {
         expect(body.regions).toEqual({ matches: [], coverage: [] });
         expect(log.mock.lastCall?.[1].response).toEqual(body);
       }
+      const { RateError } = await import("./errors.js");
+      const attempt = { provider: "census", outcome: "no-match" };
+      lookup.mockImplementationOnce(async (_, options) => {
+        options.geocoding.push(attempt);
+        throw RateError.address("ADDRESS_UNPLACED", "No placement.");
+      });
+      const declined = await keyed.request("/v1/rate?state=TX&include=trace", { headers: { "x-api-key": key } });
+      expect(declined.status).toBe(422);
+      const { trace, ...body } = await declined.json();
+      expect(trace).toBeDefined();
+      expect(body).toEqual({ error: "No placement.", code: "ADDRESS_NEEDS_CONFIRMATION", reason: "ADDRESS_UNPLACED" });
+      expect(log.mock.lastCall?.[1].response).toEqual({ ...body, geocoding: [attempt] });
     } finally {
       vi.doUnmock("./requests.js");
       vi.unstubAllEnvs();

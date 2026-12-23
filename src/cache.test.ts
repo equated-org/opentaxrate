@@ -4,6 +4,7 @@
  */
 import { describe, expect, it, vi } from "vitest";
 import { AnswerCache, answerKey, cacheFromEnv } from "./cache.js";
+import { PARAMS } from "./params.js";
 import { lookUpRate } from "./lookup.js";
 
 vi.mock("./lookup.js", async (original) => {
@@ -14,6 +15,18 @@ vi.mock("./lookup.js", async (original) => {
 const q = { state: "tx", street: "1100  Congress Ave.", city: "Austin", zip: "78701", date: "2026-10-21" };
 
 describe("the key", () => {
+  it("isolates experimental street-gap answers from ordinary lookups", () => {
+    const original = PARAMS.uniformStreetGap;
+    try {
+      PARAMS.uniformStreetGap = 0;
+      const key = answerKey(q, []);
+      PARAMS.uniformStreetGap = 600;
+      expect(answerKey(q, [])).not.toBe(key);
+    } finally {
+      PARAMS.uniformStreetGap = original;
+    }
+  });
+
   it("is the same however the address is typed, and differs by date and include", () => {
     const key = answerKey(q, []);
     expect(answerKey({ ...q, site: "seller" }, [])).not.toBe(key);

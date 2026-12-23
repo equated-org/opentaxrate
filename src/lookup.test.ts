@@ -1,14 +1,31 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 const { locator, regional } = vi.hoisted(() => ({ locator: vi.fn(), regional: vi.fn() }));
-vi.mock("./geocoding/index.js", () => ({ createLocator: () => locator }));
+vi.mock("./geocoding/index.js", () => ({ createLocator: vi.fn(() => locator) }));
 vi.mock("./regions.js", () => ({ regionsAt: regional }));
 import { addressRates, type AddressRate } from "./rates/index.js";
 import { lookUpRate } from "./lookup.js";
+import { RateError } from "./errors.js";
+import { createLocator } from "./geocoding/index.js";
+import type { GeocodeTrace } from "./geocoding/locator.js";
 
 const point = { lon: -122.35, lat: 47.62, accuracy: "rooftop" as const };
 const query = { state: "wa", street: "400 Broad St", city: "Seattle", date: "2026-10-22" };
 const rate = { state: "WA", rate: 0.1055, stateRate: 0.065, localRate: 0.0405, parts: [], match: "street", locationIds: {} } as unknown as AddressRate;
 afterEach(() => { vi.restoreAllMocks(); locator.mockReset(); regional.mockReset(); });
+
+it("records provider outcomes and refines only an unplaced address refusal", async () => {
+  const trace: GeocodeTrace[] = [{ provider: "pelias", outcome: "matched" }];
+  for (const reason of ["ADDRESS_UNPLACED", "NEAR_BOUNDARY"] as const) {
+    vi.mocked(createLocator).mockReturnValueOnce(Object.assign(vi.fn(), { rejection: "POINT_UNVERIFIED" as const, trace }));
+    vi.spyOn(addressRates, "at").mockRejectedValueOnce(RateError.address(reason, "No unique rate."));
+    const geocoding: GeocodeTrace[] = [];
+    await expect(lookUpRate(query, { geocoding })).rejects.toMatchObject({
+      code: "ADDRESS_NEEDS_CONFIRMATION",
+      reason: reason === "ADDRESS_UNPLACED" ? "POINT_UNVERIFIED" : reason,
+    });
+    expect(geocoding).toEqual(trace);
+  }
+});
 
 describe("regional lookup integration", () => {
   it("leaves unexpanded answers and street lookups unchanged", async () => {

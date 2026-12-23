@@ -46,6 +46,7 @@ import { RateError } from "./errors.js";
 import { lookUpRate, type LookupResult } from "./lookup.js";
 import { limitFromEnv } from "./limits.js";
 import { answerKey, cacheFromEnv } from "./cache.js";
+import type { GeocodeTrace } from "./geocoding/locator.js";
 import { geocoderCoverage } from "./geocoding/registry.js";
 import { suggestFromEnv } from "./suggest.js";
 import { policyFor, resolveAccess, type Access, type AccessVariables } from "./access.js";
@@ -197,8 +198,8 @@ app.get(rateRoute.path, async (c) => {
     return c.json(answer);
   } catch (error) {
     if (!(error instanceof RateError)) throw error;
-    if (trace && error.status === 422) return c.json({ error: error.message, code: error.code, trace }, 422);
-    return c.json({ error: error.message, code: error.code }, error.status);
+    if (trace && error.status === 422) return c.json({ ...error.body(), trace }, 422);
+    return c.json(error.body(), error.status);
   }
 });
 
@@ -244,11 +245,12 @@ async function keyedLookup(
     return c.json(hit as object);
   }
   c.header("X-OpenTaxRate-Cache", "miss");
+  const geocoding: GeocodeTrace[] = [];
   const budget = a.userId ? accountBudget(a.userId) : meteredBudget();
   const done = (status: number, response: unknown, charged: number) =>
     logRequest(caller, { ...logged, status, response, cached: false, providers: budget.paid, chargedMicros: charged, geoCostMicros: budget.spentMicros, ms: Date.now() - started });
   try {
-    const rate = await lookUpRate(q, { trace, regions: include.includes("regions"), includeFacts: include.includes("facts"), policy: policyFor(a), budget });
+    const rate = await lookUpRate(q, { trace, regions: include.includes("regions"), includeFacts: include.includes("facts"), policy: policyFor(a), budget, geocoding });
     const formatted = formatRate(rate, q.detail);
     const answer = trace ? { ...formatted, trace } : formatted;
     // An answer the model couldn't read the text for is logged, but never
@@ -263,8 +265,9 @@ async function keyedLookup(
       await done(500, { code: "INTERNAL" }, 0).catch(() => {});
       throw error;
     }
-    const body = trace && error.status === 422 ? { error: error.message, code: error.code, trace } : { error: error.message, code: error.code };
-    await done(error.status, { error: error.message, code: error.code }, 0);
+    const body = error.body();
+    await done(error.status, geocoding.length ? { ...body, geocoding } : body, 0);
+    if (trace && error.status === 422) return c.json({ ...body, trace }, 422);
     return c.json(body, error.status);
   }
 }

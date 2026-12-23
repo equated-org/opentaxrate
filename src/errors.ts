@@ -22,7 +22,26 @@ export const RATE_ERROR_CODES = [
 
 export type RateErrorCode = (typeof RATE_ERROR_CODES)[number];
 
+export const ADDRESS_REASONS = [
+  "PO_BOX", "STREET_UNPARSED", "ADDRESS_UNPLACED", "POINTS_DISAGREE",
+  "POINT_UNVERIFIED", "ZIP_REQUIRED", "ZIP_AMBIGUOUS", "RANGE_CONFLICT", "HOUSE_NUMBER_GAP", "MULTIPLE_STREETS",
+  "NEAR_BOUNDARY", "DISTRICT_UNMAPPED", "DATE_UNAVAILABLE",
+] as const;
+export type AddressReason = (typeof ADDRESS_REASONS)[number];
+
 export class RateError extends Error {
+  reason?: AddressReason;
+
+  static address(reason: AddressReason, message: string) {
+    const error = new RateError(message, 422);
+    error.reason = reason;
+    return error;
+  }
+
+  body() {
+    return { error: this.message, code: this.code, ...(this.reason && { reason: this.reason }) };
+  }
+
   constructor(
     message: string,
     readonly status: 422 | 502 | 504,

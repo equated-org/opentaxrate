@@ -62,6 +62,7 @@ import { RateError } from "../errors.js";
 import { sameBreakdown, traceOutline, type Breakdown, type RatePart, type Trace, type TracedOutline } from "./types.js";
 import { marginOf, type LocatedPoint, type Locate } from "../geocoding/types.js";
 import { outlinesAt, pointsAcross, shapesHolding, type PlacedShape } from "./shapes.js";
+import { streetsInZip } from "../geocoding/zip-streets.js";
 import { parseStreet, streetKeysOf } from "../address.js";
 import { districtCode } from "../coverage.js";
 import { PARAMS } from "../params.js";
@@ -110,9 +111,24 @@ export async function geoRateAt(
     const zip5 = /^\d{5}/.exec(typed?.zip ?? "")?.[0];
     const byZip = zip5 && !pjState ? await wholeZipRate(state, zip5, typed?.city ?? "", await ratesOn(state, date), date, street) : null;
     if (byZip) return { alternatives: [], ...byZip, files, placedBy: [], wholeZip: zip5 };
-    throw new RateError(
+    const parsed = parseStreet(street ?? "");
+    // A literal plus can separate two real streets. Never choose a side
+    // or turn it into a space when both names exist in the supplied ZIP.
+    if (zip5 && parsed && street?.includes("+")) {
+      const pieces = street.split("+");
+      const first = parseStreet(pieces[0]);
+      const second = parseStreet(`1 ${pieces[1] ?? ""}`);
+      if (pieces.length === 2 && first && second && first.streetKey !== second.streetKey) {
+        const names = await streetsInZip({ state, street, city: typed?.city ?? "", zip: zip5 }).catch(() => null);
+        if (names?.has(first.streetKey) && names.has(second.streetKey) && !names.has(parsed.streetKey))
+          throw RateError.address("MULTIPLE_STREETS", "The address names two streets in this ZIP. A single location could not be verified.");
+      }
+    }
+    if (street?.trim() && !parsed) throw RateError.address("STREET_UNPARSED", "The street line could not be read as a numbered address.");
+    if (parsed?.streetKey === "POBOX") throw RateError.address("PO_BOX", "The PO box does not establish a physical tax location.");
+    throw RateError.address(
+      "ADDRESS_UNPLACED",
       `${state}'s local rates follow city and county lines, and this address couldn't be placed on the map. Verify the street, city and ZIP.`,
-      422,
     );
   }
 
@@ -192,9 +208,9 @@ export async function geoRateAt(
     const maybe = rates.get(`maybe:${s.fips}`);
     // A county's unmapped district matters only outside its rated cities.
     if (maybe && (s.kind !== "county" || !inRatedCity(inside, rates)))
-      throw new RateError(
+      throw RateError.address(
+        "DISTRICT_UNMAPPED",
         `${s.name} is ${pct(answer.rate)}, or ${pct(answer.rate - Number(rates.get(`01x:${s.fips}`)?.rate ?? rates.get(`rc:${s.fips}`)?.rate ?? 0) + Number(maybe.rate))} in one of its districts, which have no published outlines. Confirm which applies.`,
-        422,
       );
   }
 
@@ -228,11 +244,11 @@ export async function geoRateAt(
         // Re-evaluate every outline, rate and deciding edge at the new point.
         if (sharper) return geoRateAt(state, sharper, date, street, trace, typed);
       }
-      throw new RateError(
+      throw RateError.address(
+        "NEAR_BOUNDARY",
         breakdownDiffers
           ? `This address is within ${margin} m of the ${s.name.trim() || `${s.kind} ${s.fips}`} line: its rate is ${pct(answer.rate)} on either side, but the jurisdictions it is paid to differ. Confirm the address's city or county.`
           : `This address is within ${margin} m of the ${s.name.trim() || `${s.kind} ${s.fips}`} line, too close to tell from the map whether it is ${pct(answer.rate)}${Number.isNaN(other.rate) ? " or another rate" : ` or ${pct(other.rate)}`}. Confirm the rate with the address's city or county.`,
-        422,
       );
     }
     if (breakdownDiffers && !alternatives.some((a) => sameBreakdown(a, other)))

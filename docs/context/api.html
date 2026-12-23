@@ -420,7 +420,7 @@
 <tr>
 <td><code>ADDRESS_NEEDS_CONFIRMATION</code></td>
 <td>422</td>
-<td>default for any <code>RateError</code> with status 422</td>
+<td>Default for a 422. Clients can read the optional <code>reason</code> for a more specific cause and fall back to <code>code</code> for older records and other refusals.</td>
 </tr>
 <tr>
 <td><code>UNSUPPORTED_STATE</code></td>
@@ -480,6 +480,8 @@
 <p><code>new RateError(message, status, resultCode?, code?)</code></p>
 <ul>
 <li><code>status</code> is <code>422 | 502 | 504</code>, used as the HTTP status.</li>
+<li>On an address refusal, <code>reason</code> can identify an unplaced street (<code>PO_BOX</code>, <code>STREET_UNPARSED</code>, <code>MULTIPLE_STREETS</code>, <code>ADDRESS_UNPLACED</code>), rejected coordinates (<code>POINTS_DISAGREE</code>, <code>POINT_UNVERIFIED</code>), range evidence (<code>ZIP_REQUIRED</code>, <code>ZIP_AMBIGUOUS</code>, <code>HOUSE_NUMBER_GAP</code>, <code>RANGE_CONFLICT</code>), geographic uncertainty (<code>NEAR_BOUNDARY</code>, <code>DISTRICT_UNMAPPED</code>) or a gap in dated coverage (<code>DATE_UNAVAILABLE</code>). These codes describe the lookup outcome. A street that could not be placed may still be a valid address.</li>
+<li>For keyed 422s, request history stores the reason and, when available, <code>response.geocoding</code>, an array of provider names and outcomes. The rate endpoint returns the reason. Only an explicit <code>include=trace</code> request receives the map trace, which stays out of history.</li>
 <li><code>code</code> defaults from the status: 422 to <code>ADDRESS_NEEDS_CONFIRMATION</code>, 504 to <code>UPSTREAM_TIMEOUT</code>, else <code>UPSTREAM_UNAVAILABLE</code>.</li>
 <li><code>resultCode</code> is optional and not sent to clients.</li>
 </ul>

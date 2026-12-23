@@ -29,9 +29,10 @@ import {
   addressRanges,
 } from "../db/schema.js";
 import { parseStreet } from "../address.js";
-import { RateError } from "../errors.js";
+import { RateError, type AddressReason } from "../errors.js";
 import type { StandardAddress } from "../standardize/index.js";
 import { citiesInZip, normalizeCity, zipAreas, zipDefaultAreas } from "./places.js";
+import { uniformStreetNeighbours } from "./streets/between.js";
 import { findStreet, listedInZip } from "./streets/index.js";
 import type { StreetPicker } from "./streets/jev.js";
 import { HISTORY_FROM, RANGE_FIPS, WHOLE_CODE_TYPE } from "../coverage.js";
@@ -288,9 +289,9 @@ export async function sstRateAt(input: Lookup, date: string): Promise<SstRate> {
     if (byZip4) return byZip4;
   }
   if (!zip5)
-    throw new RateError(
+    throw RateError.address(
+      "ZIP_REQUIRED",
       `${input.state}'s files have no range for this street. Add the ZIP code.`,
-      422,
     );
   const inZip = await zipAreas(input.state, zip5, date);
   // A ZIP alone answers only for a city its ranges name, so a mistyped ZIP
@@ -344,11 +345,29 @@ export async function sstRateAt(input: Lookup, date: string): Promise<SstRate> {
         inZip,
         fips,
         date,
+        "NEAR_BOUNDARY",
       );
     if (onMap.length) {
       if (point.placedBy?.length) notes.push(`placed by ${point.placedBy.join(", ")}`);
       const byMap = await answer(onMap, "map");
       if (byMap) return traced(byMap, input.trace);
+    }
+  }
+  // Only a remaining split-ZIP refusal is eligible. Never displace an
+  // answer or override a ZIP+4, a map point, or a standardized ZIP.
+  if (!point && !plus4 && input.zip === zip5 && inZip.length > 1 && cityNamed) {
+    const gap = await uniformStreetNeighbours(input.state, input.street, zip5, city, date);
+    if (gap && inZip.includes(gap.areaIds[0])) {
+      if (gap.above - gap.below <= PARAMS.uniformStreetGap) {
+        notes.push(`between listed houses ${gap.below} and ${gap.above} on a street with one tax area`);
+        const inferred = await answer(gap.areaIds, "street");
+        if (inferred) return inferred;
+      }
+      throw await refusal(
+        input,
+        `The house number falls in a gap between listed houses ${gap.below} and ${gap.above}. ZIP ${zip5} has multiple taxing areas.`,
+        inZip, fips, date, "HOUSE_NUMBER_GAP",
+      );
     }
   }
   throw await refusal(
@@ -361,6 +380,7 @@ export async function sstRateAt(input: Lookup, date: string): Promise<SstRate> {
     inZip,
     fips,
     date,
+    inZip.length > 1 ? "ZIP_AMBIGUOUS" : "ADDRESS_UNPLACED",
   );
 }
 
@@ -489,11 +509,12 @@ async function refusal(
   areaIds: number[],
   fips: string,
   date: string,
+  code: AddressReason = "RANGE_CONFLICT",
 ) {
   if (!areaIds.length)
-    return new RateError(
+    return RateError.address(
+      code,
       `${reason} Verify the street, city and ZIP; no rate has been guessed.`,
-      422,
     );
   const rated = await rateAreas(input.state, fips, [...new Set(areaIds)], date);
   const cities = await citiesOf(input.state, rated.map((a) => a.areaId));
@@ -510,9 +531,9 @@ async function refusal(
       const where = [...names].slice(0, 3).join(", ");
       return `${+(rate * 100).toFixed(4)}%${where ? ` (${where})` : ""}`;
     });
-  return new RateError(
+  return RateError.address(
+    code,
     `${reason} It could be ${options.join(" or ")}. Confirm the full street address, or pick the rate.`,
-    422,
   );
 }
 

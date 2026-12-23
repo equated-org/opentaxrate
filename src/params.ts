@@ -42,6 +42,9 @@ const DEFAULTS = {
   // Street ranges, map conflicts and state lookups
   /** A map point agreed by two datasets can override a house range at this margin. Zero disables it. At 40 m it overrode three correct dev ranges. */
   preciseMetres: 0,
+  /** Experimental last resort for a split ZIP. Maximum span in house numbers
+   * on a street filed entirely in one area. Zero keeps the normal refusal. */
+  uniformStreetGap: 0,
   /** Prefer a range containing the house over a conflicting map unless preciseMetres applies.
    * With preciseMetres zero on 2026-10-23, dev wrong fell from 7 to 4 and eval wrong from 2 to 1. */
   streetOverMap: true,

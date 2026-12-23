@@ -22,6 +22,8 @@ import { type SaleFacts } from "./taxability/facts.js";
 import { loadRules, namedCode, taxabilityByCode, type SentCode, type Taxability } from "./taxability/index.js";
 import { describedTaxability, type Described } from "./taxability/describe.js";
 import { cachedPicker, jevPicker, memoryStore, openRouterPicker, paidPicker as paidDescribe, type Picker } from "./taxability/picker.js";
+import { RateError } from "./errors.js";
+import type { GeocodeTrace } from "./geocoding/locator.js";
 import { PARAMS } from "./params.js";
 
 export type LookupResult = AddressRate & { taxability?: Record<string, Taxability | Described>; regions?: Regions };
@@ -50,6 +52,8 @@ const TRACE_CLIP_METRES = { min: 3_000, max: 20_000 };
 
 export interface LookupOptions {
   trace?: Trace;
+  /** Provider outcomes only, for the keyed request log on refusal. */
+  geocoding?: GeocodeTrace[];
   regions?: boolean;
   includeFacts?: boolean;
   /** The outside services this lookup may use (access.ts); every one when
@@ -115,6 +119,13 @@ export async function lookUpRate(q: RateQuery, options: LookupOptions = {}): Pro
     if (!options.regions) return rate;
     const regions = await regionsAt(state, date, placement);
     return { ...rate, regions };
+  } catch (error) {
+    if (error instanceof RateError && error.status === 422) {
+      if (error.reason === "ADDRESS_UNPLACED" && locator.rejection)
+        error.reason = locator.rejection;
+      options.geocoding?.push(...locator.trace);
+    }
+    throw error;
   } finally {
     if (trace) await drawOutlines(state, trace, date);
   }
