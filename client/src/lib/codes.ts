@@ -16,7 +16,7 @@ import type { TaxCode } from '../../../src/taxability/codes';
 type Group = { group: string; codes: Array<[code: TaxCode, name: string]> };
 
 const GROUPS = [
-	{ group: 'Goods', codes: [['goods.general', 'General goods']] },
+	{ group: 'Goods', codes: [['goods.general', 'General goods'], ['goods.bicycle', 'New bicycle']] },
 	{
 		group: 'Clothing',
 		codes: [
@@ -34,6 +34,7 @@ const GROUPS = [
 			['clothing.work_safety', 'Work safety clothing and gear'],
 			['clothing.work_safety.apparel', 'Work clothes, uniforms, safety shoes'],
 			['clothing.work_safety.protective', 'Hard hats, safety glasses, protective gear'],
+			['clothing.maternity', 'Maternity clothing'],
 			['clothing.other', 'Everyday clothing']
 		]
 	},
@@ -72,6 +73,7 @@ const GROUPS = [
 			['food.prepared.platter', 'Platters and trays'],
 			['food.catering', 'Catering'],
 			['food.catering.service', 'Catering staff, setup, cleanup'],
+			['food.catering.customer_food', "Cooking the customer's own food"],
 			['food.catering.other', 'Catered food and drink']
 		]
 	},
@@ -81,6 +83,7 @@ const GROUPS = [
 			['rental', 'Renting goods'],
 			['rental.recreational', 'Recreational equipment'],
 			['rental.household', 'Household furniture, furnishings'],
+			['rental.heavy_equipment', 'Heavy equipment, no operator'],
 			['rental.other', 'Other goods (tools, equipment)']
 		]
 	},
@@ -110,6 +113,7 @@ const GROUPS = [
 			['service.goods.cleaning.automatic_car_wash', 'Automatic car wash'],
 			['service.goods.cleaning.rug', 'Rug, carpet, upholstery cleaning'],
 			['service.goods.cleaning.other', 'Other cleaning'],
+			['service.goods.lapidary', 'Cutting, polishing gemstones'],
 			['service.goods.other', 'Engraving, embroidery, other'],
 			['service.professional', 'Professional services'],
 			['service.professional.legal', 'Legal'],
@@ -132,6 +136,9 @@ const GROUPS = [
 			['service.professional.advertising.other', 'Other advertising services'],
 			['service.professional.lobbying', 'Lobbying'],
 			['service.professional.physician', "Physician's services"],
+			['service.professional.veterinary', 'Veterinary'],
+			['service.professional.surveying', 'Land surveying'],
+			['service.professional.real_estate', 'Real estate commission'],
 			['service.professional.other', 'Other professional service']
 		]
 	},

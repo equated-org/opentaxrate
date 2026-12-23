@@ -197,3 +197,9 @@ it("tests an enum by one value, by any of several, or by any but some", async ()
   expect(validDecisions({ treatment: "conditional", conditions: [restaurant, hot("taxable")] })).toBe(true);
   expect(validDecisions({ treatment: "conditional", conditions: [restaurant, hot("exempt")] })).toBe(false);
 });
+
+it("keeps prescription-only status independent of a prescription used for the sale", () => {
+  expect(parseFacts({ item: { prescription: true, prescriptionRequired: false } }))
+    .toEqual({ prescription: true, prescriptionRequired: false });
+  expect(parseFacts({ item: { prescription: true } })).toEqual({ prescription: true });
+});

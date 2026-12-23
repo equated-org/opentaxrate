@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -34,7 +34,7 @@ const RULES = ruleSet(rows as Rule[], SEPARATE);
  *  seller against a tax keyed to a mapped area (a Census place, a district),
  *  so without this such a tax is unknown and the sale isn't researched. */
 const areasOf = (...inside: string[]): TaxAreas =>
-  new Map(rows.filter((r) => r.tax.includes(":additional:")).map((r) => [r.tax, inside.includes(r.tax) ? "inside" : "outside"] as const));
+  new Map([...rows.filter((r) => r.tax.includes(":additional:")).map((r) => r.tax), ...SEPARATE.keys()].map((tax) => [tax, inside.includes(tax) ? "inside" : "outside"] as const));
 
 /** No outcome pairs conditions of different cases. Where several taxes are
  *  undecided, a combined outcome is one wording every undecided tax's rule
@@ -145,15 +145,15 @@ describe("taxability", () => {
   it("has clothing and alcohol codes, each kind under its broad code", () => {
     expect(subcodesOf("clothing")).toEqual([
       "clothing.accessories", "clothing.equipment", "clothing.baby", "clothing.children", "clothing.costume",
-      "clothing.formal_wear", "clothing.fur", "clothing.work_safety", "clothing.other",
+      "clothing.formal_wear", "clothing.fur", "clothing.work_safety", "clothing.maternity", "clothing.other",
     ]);
     expect(subcodesOf("clothing.equipment")).toEqual(["clothing.equipment.bicycle_helmet", "clothing.equipment.sport_wear", "clothing.equipment.other"]);
     expect(subcodesOf("alcohol")).toEqual(["alcohol.off_premises", "alcohol.on_premises"]);
     expect(parentOf("clothing.other")).toBe("clothing");
     expect(parentOf("alcohol.on_premises")).toBe("alcohol");
     expect(parentOf("clothing")).toBeNull();
-    expect(subcodesOf("service.goods")).toEqual(["service.goods.repair", "service.goods.cleaning", "service.goods.other"]);
-    expect(subcodesOf("rental")).toEqual(["rental.recreational", "rental.household", "rental.other"]);
+    expect(subcodesOf("service.goods")).toEqual(["service.goods.repair", "service.goods.cleaning", "service.goods.lapidary", "service.goods.other"]);
+    expect(subcodesOf("rental")).toEqual(["rental.recreational", "rental.household", "rental.heavy_equipment", "rental.other"]);
     expect(parentOf("service.goods.repair")).toBe("service.goods");
     expect(parentOf("service.goods")).toBeNull();
   });
@@ -194,9 +194,10 @@ describe("taxability", () => {
   it("answers rentals and work on goods from the researched rules", () => {
     const at = (state: string, parts: RatePart[], code: TaxCode, date = "2026-10-30") => taxabilityOf({ state, parts }, code, date, RULES);
     const one = (code: string, rate: number): RatePart[] => [{ kind: "state", name: code, code, rate, ids: {} }];
-    // Renting goods is taxed like their sale in New York; Alabama taxes it by a separate rental tax, not the sales tax.
+    // Renting goods is taxed like their sale in New York; Alabama taxes it by its rental tax, not the sales tax,
+    // at a rate that turns on what is rented (linens, vehicles, other goods), so the broad code asks which.
     expect(at("NY", ny, "rental")).toMatchObject({ treatment: "taxable", rate: 0.08875 });
-    expect(at("AL", one("01", 0.04), "rental")).toMatchObject({ treatment: "not_taxed", rate: 0 });
+    expect(at("AL", one("01", 0.04), "rental").treatment).toBe("conditional");
     // New York taxes repairs but not shoe repair or tailoring: a case for each kind, the rest taxed.
     const nyRepair = at("NY", ny, "service.goods.repair");
     expect(nyRepair.treatment).toBe("conditional");
@@ -238,8 +239,11 @@ describe("taxability", () => {
     expect(when).toEqual(expect.arrayContaining([["service.professional.design", "taxable"], ["service.professional.lobbying", "taxable"], ["service.professional.other", "exempt"]]));
     expect(taxabilityOf({ state: "KY", parts: ky }, "service.professional.other", "2026-10-30", RULES)).toMatchObject({ treatment: "not_taxed", rate: 0 });
     expect(taxabilityOf({ state: "KY", parts: ky }, "service.professional.design", "2026-10-30", RULES)).toMatchObject({ treatment: "taxable", rate: 0.06 });
-    // Before Kentucky taxed design, every kind it lists was exempt: the broad code settles.
-    expect(taxabilityOf({ state: "KY", parts: ky }, "service.professional", "2022-06-01", RULES)).toMatchObject({ treatment: "not_taxed", rate: 0 });
+    // Before Kentucky taxed design it was exempt; pet care, taxed since July 2018, still leaves the broad code open.
+    expect(taxabilityOf({ state: "KY", parts: ky }, "service.professional.design", "2022-06-01", RULES)).toMatchObject({ treatment: "not_taxed", rate: 0 });
+    const earlier = taxabilityOf({ state: "KY", parts: ky }, "service.professional", "2022-06-01", RULES);
+    expect(earlier).toMatchObject({ treatment: "conditional", rate: null });
+    expect(earlier.taxes[0].rule!.conditions.filter((c) => c.treatment === "taxable").every((c) => c.when.startsWith("service.professional.veterinary"))).toBe(true);
   });
 
   it("refuses rule files that can't be right: an impossible day, a zero rate, overlaps, a special rate whose local parts go uncovered", () => {
@@ -255,6 +259,8 @@ describe("taxability", () => {
         return "";
       } catch (error) {
         return (error as Error).message;
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
       }
     };
     expect(problems([{ ...base, tax: "ZZ", code: "food.grocery", from: "2021-01-01", treatment: "exempt" }])).toBe("");
@@ -342,6 +348,20 @@ describe("taxability", () => {
     // A costume was everyday clothing: it follows clothing.other's own rule, not the broad clothing rule.
     const clothing = ruleSet([r("clothing", "taxable"), r("clothing.other", "exempt")]);
     expect(at("clothing.costume", clothing)).toMatchObject({ treatment: "not_taxed", rate: 0 });
+    expect(at("clothing.maternity", clothing)).toMatchObject({ treatment: "not_taxed", rate: 0 });
+    // Codes added since: each answers as the code it was cut from, not as the broad code, until a rule names it.
+    for (const [code, source, parent] of [
+      ["service.professional.veterinary", "service.professional.other", "service.professional"],
+      ["service.professional.surveying", "service.professional.other", "service.professional"],
+      ["service.professional.real_estate", "service.professional.other", "service.professional"],
+      ["service.goods.lapidary", "service.goods.other", "service.goods"],
+      ["rental.heavy_equipment", "rental.other", "rental"],
+      ["food.catering.customer_food", "food.catering.other", "food.catering"],
+    ] as const)
+      expect(at(code, ruleSet([r(parent, "taxable"), r(source, "exempt")])), code).toMatchObject({ treatment: "not_taxed", rate: 0 });
+    // A bicycle has no broad code: it answers as general goods, whose own answer a bicycle rule never turns into a question.
+    expect(at("goods.bicycle", ruleSet([r("goods.general", "taxable")]))).toMatchObject({ treatment: "taxable", rate: 0.07 });
+    expect(at("goods.general", ruleSet([r("goods.general", "taxable"), r("goods.bicycle", "exempt")]))).toMatchObject({ treatment: "taxable", rate: 0.07 });
     expect(at("clothing.costume", ruleSet([...clothing.values()].flat().concat(r("clothing.costume", "taxable"))))).toMatchObject({ treatment: "taxable", rate: 0.07 });
     // A salad to go was cold food from a store or a restaurant: conditional on which, each case sending that code.
     const kinds = ["hot", "dine_in", "sandwich", "cold", "cold_restaurant", "bakery", "platter"] as const;

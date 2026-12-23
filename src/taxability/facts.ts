@@ -48,6 +48,7 @@ const registry = {
   needsCooking: fact("item", z.boolean(), "Does the buyer have to cook it before eating?"),
   servings: fact("item", amount("count"), "How many servings or pieces are sold together for one price?"),
   unitPrice: fact("item", amount("dollars"), "What is the price of one item, pair or other unit sold, in dollars?"),
+  prescriptionRequired: fact("item", z.boolean(), "Can this drug legally be dispensed only on a prescription from a qualified health professional?"),
   prescription: fact("item", z.boolean(), "Is it sold on a licensed practitioner's prescription?"),
   sweetened: fact("item", z.boolean(), "Does the drink contain a natural or artificial sweetener?"),
   abv: fact("item", amount("percent"), "What is its alcohol by volume, in percent?"),

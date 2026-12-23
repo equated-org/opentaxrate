@@ -23,6 +23,7 @@ const WORDS: Record<string, string> = {
 	'hygiene.adult_diaper': 'incontinence',
 	'hygiene.menstrual': 'tampons sanitary pads period cup',
 	'hygiene.menstrual.other': 'menstrual disc sponge',
+	'clothing.maternity': 'pregnancy pregnant postpartum',
 	'clothing.work_safety.apparel': 'steel toe boots work uniform safety vest',
 	'clothing.work_safety.protective': 'hard hat respirator welding mask goggles',
 	'food.prepared.bakery.other': 'pastry muffin doughnut cookie cake pie',

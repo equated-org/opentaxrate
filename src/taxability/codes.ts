@@ -39,6 +39,7 @@ export const TAX_CODES = {
   "hygiene.menstrual.pad_tampon_cup": "Menstrual pads and liners, tampons and menstrual cups. Not menstrual discs, sponges or other collection devices, which are the rest of hygiene.menstrual.",
   "hygiene.menstrual.other": "Menstrual collection products other than pads, liners, tampons and cups, including menstrual discs and sponges.",
   "goods.general": "Tangible goods sold at retail that no narrower code here describes: furniture, tools, electronics, household goods. Not food, clothing or alcohol (each has its own codes), not a rental (rental), and not medicine or other goods a jurisdiction treats on their own.",
+  "goods.bicycle": "A new bicycle sold at retail. Not a used bicycle, not parts, accessories or a helmet sold with or for one, and not renting one (rental.recreational) or repairing one (service.goods.repair.other).",
 
   clothing: "Clothing and footwear for people to wear, and the accessories and gear worn with them (the subcodes): shirts, trousers, dresses, coats, underwear, hats, gloves, shoes, uniforms, costumes, formal wear. Not diapers, fabric or sewing supplies, or a costume mask sold alone.",
   "clothing.accessories": "Things worn or carried with clothing for adornment or convenience: jewelry, watches, handbags and purses, wallets, briefcases, non-prescription sunglasses, umbrellas, hair ornaments. Belts and scarves are clothing, not accessories.",
@@ -54,6 +55,7 @@ export const TAX_CODES = {
   "clothing.work_safety": "Clothing and gear made to protect the wearer at work: steel-toed boots, hard hats, safety glasses, high-visibility vests, protective work gloves.",
   "clothing.work_safety.apparel": "Work apparel and footwear: safety shoes, work clothes, uniforms and high-visibility vests. Excludes separate protective equipment.",
   "clothing.work_safety.protective": "Protective work equipment and devices: hard hats, safety glasses, respirators, welding masks and specialized protective gloves.",
+  "clothing.maternity": "Everyday maternity clothing designed to accommodate body changes during pregnancy and the postpartum period. Ordinary loose-fitting clothing is clothing.other.",
   "clothing.other": "Everyday clothing and footwear in adult sizes: a kind of clothing that is none of the kinds listed under clothing; not an accessory, protective, sport or work-safety gear, a baby's or child's size, a costume, formal wear or fur.",
 
   alcohol: "Alcoholic beverages: beer, wine, spirits, hard cider and drinks mixed with them, sold in a container or served. Not alcohol-free beer or wine.",
@@ -81,6 +83,7 @@ export const TAX_CODES = {
 
   "food.catering": "Food and drink the seller prepares and serves at the customer's event, with the service on the same bill: staff, setup, rentals and service charges.",
   "food.catering.service": "A caterer's or food seller's separately stated charge for serving staff, setup or cleanup at the event. Not a gratuity.",
+  "food.catering.customer_food": "A cook's or personal chef's charge for preparing food the customer bought and supplied, where the cook sells no food. Not a meal made with any food the cook supplies, and not a caterer's separately stated charge for staff, setup or cleanup (food.catering.service).",
   "food.catering.other": "Catered food and drink served at the customer's event, with the service, setup and rentals billed in one price with it: none of the kinds listed under food.catering, not a separately stated charge for staff, setup or cleanup.",
 
   "software.saas": "Prewritten software the customer uses remotely, by subscription or access, without receiving a copy.",
@@ -92,6 +95,7 @@ export const TAX_CODES = {
   rental: "Renting or leasing tangible goods to the customer for a charge, short term or long: equipment and tools, a tent, a generator, party glassware, linens and furniture. Not a motor vehicle, which most places tax apart; not lodging, storage space or other real property; and not goods sold on installment.",
   "rental.recreational": "Renting recreational equipment: skis, bicycles, golf clubs, boats, all-terrain vehicles.",
   "rental.household": "Renting household furniture, fixtures and furnishings.",
+  "rental.heavy_equipment": "Short-term rental, without an operator, of heavy construction, earthmoving or industrial equipment: excavators, bulldozers, cranes, forklifts, aerial lifts. Not hand or power tools, and not equipment that comes with an operator.",
   "rental.other": "Renting other goods: tools and equipment, a tent, a generator, party glassware and linens; none of the kinds listed under rental, neither recreational equipment nor household furniture, fixtures and furnishings.",
 
   "service.goods": "Work done for a charge on tangible goods the customer owns and keeps: repairing, cleaning or customizing them (the subcodes). The charge for the work; parts or materials separately stated are goods.general. Not work on a building or land (construction.real_property).",
@@ -107,6 +111,7 @@ export const TAX_CODES = {
   "service.goods.cleaning.automatic_car_wash": "An automatic or tunnel car wash run by machine, with no staff washing the vehicle.",
   "service.goods.cleaning.rug": "Cleaning rugs, carpets or upholstery, at the cleaner's plant or on the customer's premises.",
   "service.goods.cleaning.other": "Cleaning the customer's other goods: jewelry, a computer or other equipment; none of the kinds listed under service.goods.cleaning, neither laundry, rugs or upholstery nor a vehicle.",
+  "service.goods.lapidary": "Cutting, polishing or engraving precious and semi-precious stones that belong to the customer. Not stones the seller supplies, not engraving metal or other goods, and not repairing jewelry (service.goods.repair.other).",
   "service.goods.other": "Other work on the customer's goods: engraving, embroidery, monogramming, printing or painting on them, framing them; none of the kinds listed under service.goods.",
 
   "service.professional": "Professional advice or work sold to the customer: legal, accounting, consulting, engineering and similar, where the product is the professional's work rather than goods or software.",
@@ -130,6 +135,9 @@ export const TAX_CODES = {
   "service.professional.advertising.other": "Advertising services with nothing delivered: advice, concepts, copywriting, public relations; none of the kinds listed under service.professional.advertising.",
   "service.professional.lobbying": "Lobbying a government on the customer's behalf.",
   "service.professional.physician": "Professional medical services rendered by a licensed physician (a doctor of medicine or osteopathy): examining, diagnosing and treating a patient. Not drugs, devices or other goods sold with them.",
+  "service.professional.veterinary": "A veterinarian's professional services for animals: examination, treatment, surgery. Not medicine or other goods sold with them, and not grooming or boarding.",
+  "service.professional.surveying": "Land surveying: measuring and mapping land, its boundaries and features. Not engineering or architectural design (service.professional.engineering).",
+  "service.professional.real_estate": "A real estate broker's or agent's commission or fee for arranging a sale or lease of real property. Not the price or rent of the property, and not managing, appraising or inspecting it.",
   "service.professional.other": "A professional service that is none of the kinds listed under service.professional: not legal, accounting, consulting, IT, engineering, design, advertising or lobbying.",
 
   "construction.real_property": "Building, repairing, painting, improving, cleaning or landscaping the customer's building or land, labour and materials billed together, sold to the owner (not to another contractor).",
@@ -187,7 +195,13 @@ export const namedCode = (code: string): TaxCode | null => (isTaxCode(code) ? co
  *  services from service.professional.other) leaves that code's meaning as
  *  it was: the ".other" code still covers the kind, so a place whose rule
  *  treats the kind apart keeps its question on the ".other" code, and only
- *  the new code settles it. */
+ *  the new code settles it. A cook's charge on the customer's own food is
+ *  split from food.catering.other, not listed empty: as an added kind it
+ *  would miss the local and separate taxes filed for food.catering.other,
+ *  and answer without them.
+ *
+ *  Codes with no parent are siblings too: a new bicycle is split from
+ *  goods.general, which stays a code with no subcodes. */
 export const SPLIT_FROM: Partial<Record<TaxCode, readonly TaxCode[]>> = {
   "food.prepared.salad": ["food.prepared.cold", "food.prepared.cold_restaurant"],
   "clothing.baby": ["clothing.other"],
@@ -195,8 +209,16 @@ export const SPLIT_FROM: Partial<Record<TaxCode, readonly TaxCode[]>> = {
   "clothing.costume": ["clothing.other"],
   "clothing.formal_wear": ["clothing.other"],
   "clothing.fur": ["clothing.other"],
+  "clothing.maternity": ["clothing.other"],
   "clothing.work_safety": ["clothing.other", "clothing.equipment"],
   "service.professional.physician": ["service.professional.other"],
+  "service.professional.veterinary": ["service.professional.other"],
+  "service.professional.surveying": ["service.professional.other"],
+  "service.professional.real_estate": ["service.professional.other"],
+  "service.goods.lapidary": ["service.goods.other"],
+  "rental.heavy_equipment": ["rental.other"],
+  "goods.bicycle": ["goods.general"],
+  "food.catering.customer_food": ["food.catering.other"],
   "construction.real_property.landscaping": [],
   "construction.real_property.cleaning": [],
 };
@@ -206,8 +228,12 @@ export const SPLIT_FROM: Partial<Record<TaxCode, readonly TaxCode[]>> = {
  *  (food.catering is the catering bill as one sale, its meaning since the
  *  codes were first published, answered as food.catering.other), so a
  *  charge treated apart doesn't turn the parent's answer into a question.
- *  The charge is answered by its own rule, else by its parent's. */
-export const CHARGES: ReadonlySet<TaxCode> = new Set<TaxCode>(["food.catering.service"]);
+ *  The charge is answered by its own rule, else by its parent's. *
+ *  food.catering.customer_food is here too: a cook's charge for preparing
+ *  food the customer supplied is labour alone, not a kind of the catering
+ *  bill its parent means, so a place that treats it apart leaves
+ *  food.catering answered as before. */
+export const CHARGES: ReadonlySet<TaxCode> = new Set<TaxCode>(["food.catering.service", "food.catering.customer_food"]);
 
 // A kind is split from its own siblings only.
 for (const [code, sources] of Object.entries(SPLIT_FROM) as Array<[TaxCode, readonly TaxCode[]]>)

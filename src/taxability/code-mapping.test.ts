@@ -100,7 +100,7 @@ describe("code mapping", () => {
     expect(fromCatalog("stripe", "10103001")).toEqual(fromCatalog("stripe", "TXCD_10103001"));
     expect(fromCatalog("avalara", "pa0010000")[0]).toMatchObject({ code: "food.prepared", fit: "exact" });
     expect(fromCatalog("streamlined", "20050")[0]).toMatchObject({ code: "clothing.fur", fit: "exact" });
-    expect(fromCatalog("taxjar", "20010").map((t) => t.fit)).toEqual(["narrower", "broader"]);
+    expect(fromCatalog("taxjar", "20010").map((t) => t.fit)).toEqual(["narrower", "broader", "broader"]);
     expect(fromCatalog("taxjar", "99999")).toEqual([]);
     expect(normalizeCatalogCode("avalara", " p0000000 ")).toBe("P0000000");
     for (const t of CATALOG_KEYS.flatMap((c) => Object.values(MAPPING).flatMap((m) => m[c].flatMap((e) => (e.code ? fromCatalog(c, e.code) : [])))))

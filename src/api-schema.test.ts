@@ -115,7 +115,7 @@ describe("products and catalog mappings", () => {
     expect(z.array(ProductMatchSchema).parse(body)).toEqual(body);
     expect(body).toEqual([expect.objectContaining({ code: "software.saas", match: expect.objectContaining({ catalog: "stripe", code: "txcd_10103001", fit: "narrower", safe: true, facts: { "buyer.use": "business" } }) })]);
     const both = await (await app.request("/v1/products?from=taxjar:20010")).json();
-    expect(both.map((p: { match: { fit: string } }) => p.match.fit)).toEqual(["narrower", "broader"]);
+    expect(both.map((p: { match: { fit: string } }) => p.match.fit)).toEqual(["narrower", "broader", "broader"]);
     expect(both.some((p: { match: { safe?: true } }) => p.match.safe)).toBe(false);
     expect(await (await app.request("/v1/products?from=avalara:ZZ999999")).json()).toEqual([]);
     const all = await (await app.request("/v1/products")).json();

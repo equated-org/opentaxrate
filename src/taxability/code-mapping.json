@@ -543,6 +543,20 @@
     {"code": "P0000000", "name": "Tangible personal property (tpp)", "fit": "broader", "note": "All tangible personal property; its narrower Avalara codes map to narrower codes here."}
    ]
   },
+  "goods.bicycle": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions has no reference number for bicycles."}
+   ],
+   "stripe": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "taxjar": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "avalara": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ]
+  },
   "clothing": {
    "streamlined": [
     {"code": "20010", "name": "Clothing, except A through D", "fit": "narrower", "note": "Clothing alone, without accessories, gear, diapers, fur or the low-price class."},
@@ -800,6 +814,20 @@
    ],
    "avalara": [
     {"fit": "none", "note": "Avalara's safety codes are one kind each: see clothing.work_safety.apparel and clothing.work_safety.protective."}
+   ]
+  },
+  "clothing.maternity": {
+   "streamlined": [
+    {"code": "20010", "name": "Clothing, except A through D", "fit": "broader", "note": "Includes ordinary apparel as well as maternity clothing."}
+   ],
+   "stripe": [
+    {"code": "txcd_30011000", "name": "Clothing & Footwear", "fit": "broader", "note": "Includes ordinary apparel as well as maternity clothing."}
+   ],
+   "taxjar": [
+    {"code": "20010", "name": "Clothing", "fit": "broader", "note": "Includes ordinary apparel as well as maternity clothing."}
+   ],
+   "avalara": [
+    {"code": "PC040100", "name": "Clothing and related products (business-to-customer)-general", "fit": "broader", "note": "Includes ordinary apparel as well as maternity clothing."}
    ]
   },
   "clothing.other": {
@@ -1191,6 +1219,20 @@
     {"fit": "none", "note": "No Avalara code for a caterer's staff or setup charge; equipment and room rental (PR062482, PR062498) are rentals."}
    ]
   },
+  "food.catering.customer_food": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "taxjar": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "avalara": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ]
+  },
   "food.catering.other": {
    "streamlined": [
     {"code": "41000", "name": "Prepared Food", "fit": "broader"}
@@ -1348,6 +1390,20 @@
    ],
    "avalara": [
     {"code": "PR060240", "name": "Rental or lease / rental-purchase agreement (rent-to-own) / furniture / non-business use", "fit": "narrower", "safe": true, "note": "Rent-to-own furniture for non-business use."}
+   ]
+  },
+  "rental.heavy_equipment": {
+   "streamlined": [
+    {"fit": "none", "note": "Lease or rental is a Library definition with no product reference number."}
+   ],
+   "stripe": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "taxjar": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "avalara": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
    ]
   },
   "rental.other": {
@@ -1568,6 +1624,20 @@
    ],
    "avalara": [
     {"fit": "none", "note": "No Avalara code for cleaning other goods."}
+   ]
+  },
+  "service.goods.lapidary": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "taxjar": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "avalara": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
    ]
   },
   "service.goods.other": {
@@ -1902,6 +1972,48 @@
    ],
    "avalara": [
     {"code": "SP140000", "name": "Professional services", "fit": "broader", "note": "Every professional service."}
+   ]
+  },
+  "service.professional.veterinary": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "taxjar": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "avalara": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ]
+  },
+  "service.professional.surveying": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "taxjar": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "avalara": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ]
+  },
+  "service.professional.real_estate": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "taxjar": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "avalara": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
    ]
   },
   "service.professional.other": {
