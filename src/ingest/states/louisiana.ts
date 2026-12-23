@@ -59,7 +59,7 @@ const FRENCH_QUARTER_ZONE: Array<[number, number]> = [
 ];
 /** The French Quarter EDD's own tax, which the lookup's 3601 rate leaves out
  *  (renewed by its voters for 2026-07-01 to 2031-06-30). */
-const FRENCH_QUARTER_TAX = 0.002495;
+const FRENCH_QUARTER_TAX = 0.00245;
 /** EBR's domicile letters as the lookup's codes. */
 const EBR_LETTERS: Record<string, string> = {
   A: "1701", B: "1700", C: "1706", D: "1702", E: "1707", F: "1705", G: "1703", H: "1708",
