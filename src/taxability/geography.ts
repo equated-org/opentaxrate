@@ -6,6 +6,7 @@ import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { taxAreas } from "../db/schema.js";
 import { db } from "../db/client.js";
+import { STATES } from "../coverage.js";
 import type { TaxAreas } from "./compile.js";
 
 export const bindings = z
@@ -56,6 +57,15 @@ export async function installAreaLinks(areas: z.infer<typeof bindings>, tx: Pick
   return version;
 }
 
+/** The state's name where a tax's area is the whole state ("Oregon
+ *  (statewide)", "north-dakota"), mapped to every county: a seller in any of
+ *  them owes it, so prose names the state and not the county matched. */
+const wholeState = (state: string, area: string) => {
+  const name: string | undefined = (STATES as Record<string, string>)[state];
+  const plain = area.toLowerCase().replace(/\(?statewide\)?/, "").replace(/-/g, " ").trim();
+  return name && plain === name.toLowerCase() ? name : undefined;
+};
+
 export async function matchSellerAreas(
   date: string,
   version: string,
@@ -66,8 +76,8 @@ export async function matchSellerAreas(
     if (![p.lat, p.lon, p.margin].every(Number.isFinite) || Math.abs(p.lat) > 90 || Math.abs(p.lon) > 180 || p.margin < 0)
       throw new Error("Invalid placement: " + p.id);
   }
-  const rows = await connection.execute<{ id: string; tax: string; status: "inside" | "outside" | "unknown"; place: string | null }>(sql`
-      with geo_tax_link as (select state,tax,kind,region,excluded from tax_areas where version=${version}),
+  const rows = await connection.execute<{ id: string; tax: string; status: "inside" | "outside" | "unknown"; place: string | null; area: string | null }>(sql`
+      with geo_tax_link as (select state,area,tax,kind,region,excluded from tax_areas where version=${version}),
       geo_tax_point as (
         select id,state,margin,st_setsrid(st_point(lon,lat),4326) as geom
         from jsonb_to_recordset(${JSON.stringify(sites)}::jsonb)
@@ -78,7 +88,7 @@ export async function matchSellerAreas(
           coalesce((attributes->>'uncertaintyMetres')::float8,0) as uncertainty
         from geo_areas where ${date}::date between starts_on and ends_on and region not like 'held:%'
       ), hits as (
-        select p.id, l.tax, l.excluded, s.name, s.geom is null as missing, st_covers(s.geom,p.geom) as inside,
+        select p.id, l.tax, l.excluded, l.area, s.name, s.geom is null as missing, st_covers(s.geom,p.geom) as inside,
           case when s.geom && st_expand(p.geom, (p.margin+s.uncertainty+1)/(100000 * greatest(0.000001,cos(radians(st_y(p.geom))))))
             -- Covers tests straight lon/lat segments. Shorten them before the
             -- geography cast so long edges do not bow away from the tested line.
@@ -93,13 +103,15 @@ export async function matchSellerAreas(
           case when bool_or(excluded and (missing or near)) then 'unknown' else 'inside' end
         when bool_or(not excluded and (missing or near)) then 'unknown'
         else 'outside' end as status,
-        min(name) filter (where not excluded and inside and not near) as place
+        min(name) filter (where not excluded and inside and not near) as place,
+        min(area) filter (where not excluded and inside and not near) as area
       from hits group by id,tax`);
   const result = new Map(sites.map((p) => [p.id, Object.assign(new Map<string, "inside" | "outside" | "unknown">(), { places: new Map<string, string>() })]));
   for (const row of rows) {
     const site = result.get(row.id)!;
     site.set(row.tax, row.status);
-    if (row.status === "inside" && row.place) site.places.set(row.tax, row.place);
+    const place = (row.area && wholeState(row.tax.slice(0, 2), row.area)) ?? row.place;
+    if (row.status === "inside" && place) site.places.set(row.tax, place);
   }
   return result;
 }

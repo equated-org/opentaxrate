@@ -102,6 +102,22 @@ it("unions overlapping outlines, preserves uncertainty on edges and detects miss
   });
 });
 
+it("names the state, not the county matched, for a tax on the whole state", async () => {
+  await db.transaction(async (tx) => {
+    await tx.execute(sql`create temp table geo_areas (like public.geo_areas including all) on commit drop`);
+    await tx.execute(sql`create temp table tax_areas (like public.tax_areas including all) on commit drop`);
+    await tx.execute(sql`insert into geo_areas
+      (purpose,region,state,kind,name,starts_on,ends_on,source,sha256,attributes,geom)
+      values ('reference','custom:a','OR','county','Multnomah County',${day},${day},'fixture','fixture','{}',st_multi(st_makeenvelope(0,40,1,41,4326)))`);
+    const named = async (area: string) => {
+      const version = await installAreaLinks([{ state: "OR", area, kind: "county", ids: ["custom:a"], taxes: ["OR:additional:test"] }], tx);
+      return (await matchSellerAreas(day, version, [{ id: "p", state: "OR", lat: 40.5, lon: 0.5, margin: 20 }], tx)).get("p")!.places?.get("OR:additional:test");
+    };
+    for (const area of ["Oregon (statewide)", "Oregon statewide", "Oregon", "oregon"]) expect(await named(area)).toBe("Oregon");
+    expect(await named("Oregon counties")).toBe("Multnomah County");
+  });
+});
+
 it("proves the base independently of location only if every applicable chain agrees", () => {
   const exempt = { ...base, treatment: "exempt" as const };
   const rules = ruleSet([exempt, extra]);
