@@ -653,7 +653,7 @@ GET /v1/products?from=stripe:txcd_10103001
 </p>
 
 <h3 id="taxability">Taxability <TaxabilityBeta /></h3>
-<p>Product taxability is in beta. Verify product rates and exemptions against the cited sources before collecting tax.</p>
+<p>Check the cited rules before collecting tax.</p>
 <p>
 	Name what was sold with <code>code</code> and the answer says whether that sale is taxed at the address on the date, at what
 	rate, and the government page that says so. The general <code>rate</code> and <code>parts</code> don't change. Rules are

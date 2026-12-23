@@ -56,7 +56,7 @@
 </svelte:head>
 
 <h1>Taxability codes <TaxabilityBeta /></h1>
-<p>Product taxability is in beta. Coverage varies by location and product. Check the cited rules and sale details before collecting tax.</p>
+<p>Coverage varies by location and product. Check the cited rules and sale details before collecting tax.</p>
 <p class="lead">
 	Name what was sold with <code>code</code>, and the answer says whether that sale is taxed at the address, at what rate, and
 	which government page says so.

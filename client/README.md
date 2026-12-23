@@ -19,7 +19,7 @@ build time, so the client must be built from a full checkout: the taxability
 rule files (`../artifacts/taxability/rules/{us,ca}-*.json`), which `/sources`
 reduces to the pages they cite; the code list (`../src/taxability/codes.ts`)
 for `/docs/taxability` (regrouped into about ten categories by `src/lib/docs/categories.ts`; the picker keeps `src/lib/codes.ts`'s groups), the code mapping (`code-mapping.json` through `code-mapping.ts`: every named code's Streamlined, Stripe, TaxJar and Avalara codes, and the Streamlined rows from `matrix-products.ts`; typed codes are matched with `catalog-code.ts`, the normaliser the API shares) for `/docs/code-mapping`, the shared Streamlined item labels in `matrix-products.ts` for the picker, and the `TaxCode` type, which `src/lib/codes.ts`
-checks its names against. `src/lib/offline-originals.json` lists the cited
+checks its names against. Maternity clothing has its own picker entry. Search terms such as pregnancy and postpartum also find it. `src/lib/offline-originals.json` lists the cited
 pages that are no longer online (written by `scripts/evidence/check-links.mts
 --write-offline`, see [data maintenance](../docs/data.md#links)): a lookup's
 citations and `/sources` name those originals without linking them, beside
@@ -36,8 +36,12 @@ Link to each GitHub release so visitors can review the files before downloading.
 
 ## What’s sold
 
-Product taxability is in beta. The product picker, sale results, sources and API
-docs share `TaxabilityBeta.svelte`. Keep the general rate heading unmarked.
+Product taxability is in beta. The product picker, sources and API docs share
+`TaxabilityBeta.svelte`. Show Beta once beside “What’s sold”. Product results
+remind users to check the cited rules. General rates carry no beta label.
+
+The result shows how the rate was matched. When the lookup supplies no map
+point, label the search pin as a reference or a street-only location.
 
 The home page reads the distinct rule codes during prerendering. The picker
 groups items into eight topics and groups specialist matrix entries by product family.

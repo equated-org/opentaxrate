@@ -24,13 +24,12 @@
 		parts: RatePart[];
 		refused: boolean;
 		match: Match | null;
-		stateName: string;
 		/** Where the search box put the address, when it had a point. */
 		fallback: (LonLat & { from?: 'street' }) | null;
 		theme: MapTheme;
 	}
 
-	let { trace, parts, refused, match, stateName, fallback, theme }: Props = $props();
+	let { trace, parts, refused, match, fallback, theme }: Props = $props();
 
 	setWorkerUrl(workerUrl);
 
@@ -170,33 +169,13 @@
 			for (const p of fit) b.extend([p.lon, p.lat]);
 			map.fitBounds(b, { padding, maxZoom: 17, duration });
 		} else if (fallback) {
-			addPin(fallback, 'where the search box put it');
+			addPin(fallback, fallback.from === 'street' ? 'Street only · house number unknown' : 'Pin for reference only');
 			map.easeTo({ center: [fallback.lon, fallback.lat], zoom: match === 'statewide' ? 6 : 15.5, duration });
 		} else if (trace) {
 			const b = outlineBounds(trace);
 			if (b) map.fitBounds(b, { padding, maxZoom: 15, duration });
 		}
 	}
-
-	const note = $derived.by(() => {
-		if (trace?.point) return null;
-		const where = fallback?.from === 'street' ? ' (on the street: OpenStreetMap has the street but not this house number)' : '';
-		if (!fallback) return 'The outlines the engine tested. It sent no point to show.';
-		switch (match) {
-			case 'street':
-			case 'zip4':
-			case 'zip5':
-				return `The street range decided the rate, not the map. The pin is where the search box put the address${where}, only to center the map.`;
-			case 'zip_area':
-				return `No geocoder placed the address; its whole ZIP has one rate, so the outlines its ZIP area touches decided it. The pin is where the search box put the address${where}.`;
-			case 'statewide':
-				return `One rate across ${stateName}. The pin is where the search box put the address${where}.`;
-			case 'authority':
-				return `${stateName}'s tax office decided the rate. The pin is where the search box put the address${where}.`;
-			default:
-				return `This API sent no trace, so the map shows only where the search box put the address${where}.`;
-		}
-	});
 
 	const legend = $derived(
 		(trace?.outlines ?? [])
@@ -230,11 +209,8 @@
 		<div bind:this={container} class="h-full w-full" role="region" aria-label="Map of where the address fell"></div>
 	</div>
 
-	{#if note}
-		<p class="overlay top-3 left-3 max-w-[22rem] text-[13px] leading-snug">{note}</p>
-	{/if}
 	{#if tilesFailed}
-		<p class="overlay top-3 left-3 text-[13px]">The basemap couldn't load; the outlines are drawn without it.</p>
+		<p class="overlay top-3 left-3 text-[13px]">The background map couldn't load.</p>
 	{/if}
 
 	{#if legend.length}

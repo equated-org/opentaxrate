@@ -1,5 +1,4 @@
 <script lang="ts">
-	import TaxabilityBeta from '$lib/TaxabilityBeta.svelte';
 	import { saleRates, type AddressRate, type Facts, type SaleChange, type Trace } from '$lib/api';
 	import RateBar from '$lib/pixel/RateBar.svelte';
 	import Actions from './Actions.svelte';
@@ -90,7 +89,7 @@
 	{#if sale}
 		{@const t = sale.t}
 		<div>
-			<h2 id={preview ? undefined : 'rate-heading'} class="text-sm text-[var(--text-muted)]">{sale.name} here <TaxabilityBeta /></h2>
+			<h2 id={preview ? undefined : 'rate-heading'} class="text-sm text-[var(--text-muted)]">{sale.name}</h2>
 			<p class="rate-big mt-1 flex flex-wrap items-baseline gap-x-3 leading-none font-semibold tracking-[-0.04em] text-[var(--text)]">
 				{#if t.treatment === 'not_taxed'}
 					<span class="text-[40px]">Not taxed</span><span class="font-num text-[40px] text-[var(--text-muted)]">0%</span>
@@ -106,24 +105,24 @@
 					{#if t.treatment === 'partial'}<span class="text-[22px] tracking-normal text-[var(--text-muted)]">partly taxed</span>{/if}
 				{/if}
 			</p>
-			{#if !preview}
-				<p class="mt-2 text-sm text-[var(--text-2)]">Product taxability is in beta. Check the cited rules before collecting tax.</p>
-			{/if}
 			{#if settled !== null}
 				<p class="mt-2 text-sm text-[var(--text-2)]">For the answers picked below.</p>
 			{:else if asking}
 				<p class="mt-2 text-sm text-[var(--text-2)]">Answer below to get the rate for this sale.</p>
 			{:else if t.treatment === 'not_researched'}
-				<p class="mt-2 text-sm text-[var(--text-2)]">No rule for this sale here yet. Don't charge the general rate below for it.</p>
+				<p class="mt-2 text-sm text-[var(--text-2)]">We haven’t verified this sale. Don’t assume the general rate applies.</p>
 			{:else if t.treatment === 'conditional'}
-				<p class="mt-2 text-sm text-[var(--text-2)]">It turns on a fact about the sale; each case is below.</p>
+				<p class="mt-2 text-sm text-[var(--text-2)]">The rate depends on the sale details below.</p>
 			{/if}
 			<p class="mt-2 text-sm text-[var(--text-muted)]">
-				Most other sales here: <span class="font-num font-medium text-[var(--text)]">{pct(rate.rate)}</span> · on {date} · {rate.match ===
+				General rate <span class="font-num font-medium text-[var(--text)]">{pct(rate.rate)}</span> · {date} · {rate.match ===
 					'statewide' && isProvince(rate.state)
 					? 'one rate across the province'
 					: (MATCH_SHORT[rate.match] ?? rate.match)}
 			</p>
+			{#if !preview}
+				<p class="mt-2 text-sm text-[var(--text-muted)]">Check the cited rules before collecting tax.</p>
+			{/if}
 		</div>
 	{:else}
 		<div>
@@ -159,7 +158,7 @@
 
 	{#if rate.taxability && Object.keys(rate.taxability).length}
 		{#if !sale}
-			<p class="text-sm text-[var(--text-2)]">Product taxability <TaxabilityBeta /> · Check the cited rules before collecting tax.</p>
+			<p class="text-sm text-[var(--text-2)]">Check the rules for each product before collecting tax.</p>
 		{/if}
 		<Taxability taxability={rate.taxability} {date} parts={rate.parts} {preview} onpick={onask && ((code) => onask({ code }))} headline={!sale} {asking} />
 	{/if}

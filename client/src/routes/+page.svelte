@@ -27,7 +27,6 @@
 	import { isCode } from '$lib/codes';
 	import { PARSE_HINT } from '$lib/search/parse';
 	import { resolve, type Suggestion } from '$lib/search/suggest';
-	import { stateName } from '$lib/states';
 	import { theme } from '$lib/theme.svelte';
 
 	// Signed in, the home page is the dashboard; a shared lookup (?q=) still
@@ -450,7 +449,6 @@
 							parts={result.kind === 'rate' ? result.rate.parts : []}
 							refused={result.kind === 'refusal'}
 							match={result.kind === 'rate' ? result.rate.match : null}
-							stateName={stateName(result.query.state)}
 							{fallback}
 							theme={theme.resolved}
 						/>

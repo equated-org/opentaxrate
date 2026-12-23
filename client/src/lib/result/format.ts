@@ -113,7 +113,7 @@ export function partRows(rate: AddressRate, trace: Trace | null): PartRow[] {
 /** The few words after the date under the big rate. */
 export const MATCH_SHORT: Record<string, string> = {
 	statewide: 'one rate statewide',
-	street: 'matched by street range',
+	street: 'based on your street address',
 	zip4: 'matched by ZIP+4',
 	zip5: 'one rate across the ZIP',
 	map: 'placed on the map',

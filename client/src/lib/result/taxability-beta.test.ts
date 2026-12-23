@@ -18,11 +18,11 @@ it('labels the product picker before selection and keeps the general rate unmark
 	expect(result()).not.toContain('>Beta</span>');
 });
 
-it('shows the beta notice on single and multiple product answers', () => {
+it('keeps the verification reminder without repeating Beta on product answers', () => {
 	const open = { treatment: 'not_researched' as const, rate: null, taxes: [] };
 	for (const codes of [['food.water'], ['food.water', 'food.prepared.hot']]) {
 		const html = result(Object.fromEntries(codes.map((code) => [code, open])));
-		expect(html).toContain('>Beta</span>');
+		expect(html).not.toContain('>Beta</span>');
 		expect(html).toContain('before collecting tax');
 	}
 });
