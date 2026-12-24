@@ -49,8 +49,8 @@ describe("the evidence completeness check", () => {
     vi.stubEnv("OPENTAXRATE_DOWNLOAD_DIR", root);
     await downloadedBytes("https://review.example/page.html", new Response("<p>A sentence on the page.</p>"));
     const out = run(root);
-    expect(line(out, 4)).toMatch(/^FAIL/);
-    expect(after(out, 4)).toContain(path.join(root, "taxability/research/evals"));
+    expect(line(out, 4)).toMatch(/^FAIL .*5 failing/);
+    expect(after(out, 4)).toContain(path.join(root, "taxability/research/benchmarks/agency/evals"));
   }, 60_000);
 
   it("checks each entry's size and each cut-short body's url.txt, and each case's quote on its copies", async () => {
@@ -67,9 +67,12 @@ describe("the evidence completeness check", () => {
     const lines = (await readFile(path.join(sources, "manifest.jsonl"), "utf8")).trim().split("\n").map((l) => JSON.parse(l));
     await writeFile(path.join(sources, "manifest.jsonl"), lines.map(({ bodySha256: _, ...l }, i) => JSON.stringify(i === 0 ? { ...l, bytes: 99999 } : l)).join("\n") + "\n");
     for (const l of lines.slice(1)) await writeFile(path.join(sources, path.dirname(l.file), "url.txt"), `POST https://review.example/other\n${prefix}wrong\n`);
-    await mkdir(path.join(root, "taxability/research/evals"), { recursive: true });
-    await mkdir(path.join(root, "taxability/research/evals-holdout"), { recursive: true });
-    await writeFile(path.join(root, "taxability/research/evals/x.json"), JSON.stringify([
+    await mkdir(path.join(root, "taxability/research/benchmarks/agency/evals"), { recursive: true });
+    await mkdir(path.join(root, "taxability/research/benchmarks/heldout/evals-holdout"), { recursive: true });
+    for (const name of ["examples-2026-12", "examples-followup", "local-layer-cases"]) {
+      await mkdir(path.join(root, "taxability/research/benchmarks/dev", name), { recursive: true });
+    }
+    await writeFile(path.join(root, "taxability/research/benchmarks/agency/evals/x.json"), JSON.stringify([
       { id: "x-01", sources: [{ url: "https://review.example/page.html", quote: "A sentence on the page." }] },
       { id: "x-02", sources: [{ url: "https://review.example/page.html", quote: "A sentence that isn't." }] },
     ]));

@@ -12,8 +12,8 @@
  *   1. every taxability citation has an archived copy
  *   2. every citation's quote is on one of its copies
  *   3. every watched page (artifacts/taxability/rules/watch.json) has a copy
- *   4. every benchmark case's source has a copy (<artifacts>/taxability/research/evals
- *      and evals-holdout, plus local product examples when present)
+ *   4. every benchmark case's source has a copy (<artifacts>/taxability/research/benchmarks/agency/evals
+ *      and benchmarks/heldout/evals-holdout, plus the three dev example folders)
  *   5. no cited page's only copies are known-bad captures (artifacts/evidence/raw/KNOWN-BAD.md)
  *   6. every manifest entry's bytes are archived: a file with its SHA-256
  *      and its recorded size, at its path or moved aside to previous/
@@ -167,15 +167,13 @@ const walk = (dir: string) => {
         }
   }
 };
-for (const corpus of ["taxability/research/evals", "taxability/research/evals-holdout"]) {
-  const dir = path.join(artifacts, corpus);
+for (const corpus of [
+  "agency/evals", "heldout/evals-holdout", "dev/examples-2026-12", "dev/examples-followup", "dev/local-layer-cases",
+]) {
+  const dir = path.join(artifacts, "taxability/research/benchmarks", corpus);
   // A corpus that isn't there is a failure, never a pass with nothing checked.
   if (!existsSync(dir)) cases.failures.push(`${dir} is missing (restore it: pnpm bench restore)`);
   else walk(dir);
-}
-for (const folder of ["examples-2026-12", "examples-followup", "local-layer-cases"]) {
-  const examples = path.join(artifacts, "taxability/research", folder);
-  if (existsSync(examples)) walk(examples);
 }
 for (const u of caseUrls) {
   cases.checked++;

@@ -71,10 +71,10 @@ A correct combined rate does not guarantee a correct jurisdiction breakdown; bou
 
 ## Taxability
 
-Score product rules against agency worked examples (`artifacts/taxability/research/evals/`):
+See the [research layout](maintenance/taxability.md#research-layout) for dev inputs, mixed suites and reusable caches. Score product rules against agency worked examples (`artifacts/taxability/research/benchmarks/agency/evals/`):
 
 ```bash
-pnpm bench taxability --files --cases artifacts/taxability/research/examples-2026-12  # cited local examples
+pnpm bench taxability --files --cases artifacts/taxability/research/benchmarks/dev/examples-2026-12  # cited local examples
 pnpm bench taxability --files                                                          # file-only rules check
 pnpm bench taxability --gate                                                           # database rules + fingerprint gate
 pnpm bench taxability --describe [--cases DIR] [--out FILE]                            # test describe= picker (cached)
@@ -85,9 +85,9 @@ Outcomes: **right** (all taxes match source), **wrong** (taxed vs. exempt mismat
 Other taxability verification commands:
 
 - `pnpm exec tsx scripts/taxability/check-tax-decisions.mts` — validates every `resolve` branch and compiled segment.
-- `pnpm taxability:geo` — checks custom district outlines, links, and positive/negative edge cases (`artifacts/taxability/research/geography/`).
-- `pnpm bench regions` — scores regional US/Canada examples and boundary-pair checks against the local database (`artifacts/taxability/research/regions/`).
-- Attribute sets: `attributes-dev` (development) and `evals-attributes` (held out — never read while authoring rules).
+- `pnpm taxability:geo` — checks custom district outlines, links, and positive/negative edge cases (`artifacts/taxability/research/analysis/geography/`).
+- `pnpm bench regions` — scores regional US/Canada examples and boundary-pair checks against the local database (`artifacts/taxability/research/benchmarks/suites/regions/`).
+- Attribute sets: `benchmarks/dev/attributes-dev` (development) and `benchmarks/heldout/evals-attributes` (held out — never read while authoring rules).
 
 ## Cities and products
 

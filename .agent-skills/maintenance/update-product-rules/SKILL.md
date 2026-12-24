@@ -7,7 +7,9 @@ description: Run one cycle of improving product tax rules. Score the test cases,
 
 One cycle: **score → test → facts → law → repair → check.** Repeat until a stop condition below. Scope it to the whole country, one state or one product. Work locally; releases belong to `.agent-skills/maintenance/refresh-rates/SKILL.md`.
 
-Work in a new folder, `run=artifacts/taxability/research/<name>-<date>`. Copy `artifacts/taxability/rules` to `$run/policy-before` and to `$run/rules`, and edit only the second copy (`OPENTAXRATE_POLICY_DIR`) until step 6.
+Look up the state in `artifacts/taxability/research/inventory/US/XX/README.md`. Follow the provision ID to the source and the mapping, and check local authority records and place reviews. Keep provisional findings separate from accepted rules.
+
+Work in a new folder, `run=artifacts/taxability/research/runs/tune-<YYYYMMDD>` (add a suffix for repeated runs). Copy `artifacts/taxability/rules` to `$run/policy-before` and to `$run/rules`, and edit only the second copy (`OPENTAXRATE_POLICY_DIR`) until step 6.
 
 ## 1. Score
 
@@ -58,11 +60,15 @@ Follow "Find" in `.agent-skills/maintenance/autodiscover-product-rules/SKILL.md`
 
 ## 5. Repair
 
+Record the dated provision ID, source, disposition and affected rule keys in the repair report. Use `$run/states/XX/report.json` for state findings and `$run/states/XX/separate.json` for proposed local taxes. Rebuild the research directory after writing reports with `python3 scripts/taxability/inventory.py`. A mapping alone never authorizes a rule.
+
 Wrong answers first, then the largest groups of refusals. Give each state file one owner, and `taxes.json` and `areas.json` one owner. Rule format: `docs/maintenance/taxability.md`.
 
 - The law decides, never the test's label. Fix the general rule, not the case.
 - Cite an archived page with an exact quote for every change.
 - Never fill a gap with 0%, the general rate or an assumed fact. Refuse and record what is missing.
+- Before adding a separate tax, check that no local rule for that place already charges it. Never list a place as both inside and outside an area.
+- A narrower code that asks a question can make its broader code ask too. Check the broad code's answer with no facts before and after.
 - An absence from a list isn't an exemption unless the list is complete by its own words or by law.
 
 ## 6. Check
@@ -70,7 +76,8 @@ Wrong answers first, then the largest groups of refusals. Give each state file o
 1. `check-tax-decisions.mts`, then `pnpm exec tsx src/cli.ts taxability verify --since "$run/policy-before"`.
 2. Move the rules into `artifacts/taxability/rules`, load them locally (separate taxes only score after a load), and run `pnpm bench taxability --gate`, `pnpm typecheck` and the tests in `src/taxability`.
 3. Score the same dev cases and compare **case by case**. Undo any change that makes wrong answers rise or turns a right answer wrong.
-4. At the end, run the held-out set once and report only totals. Never open its cases.
+4. List the products that used to answer with no facts and now ask, for the release notes.
+5. At the end, run the held-out set once and report only totals. Never open its cases.
 
 **Stop** when everything left is a fair question, waits on the owner, or needs many small places read for a few cases each.
 

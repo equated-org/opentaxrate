@@ -62,7 +62,7 @@ Each backed-up group under `artifacts/` has a restic tag in the private Cloudfla
 | --- | --- | --- |
 | `evidence/raw/` | Agency files, lookup responses, and cited pages | `sources` |
 | `taxability/rules/` | Reviewed rules, `areas.json`, `taxes.json`, custom GeoJSON, `watch.json` | `policy` |
-| `taxability/research/` | Examples, holdouts, coverage reports, analysis scripts | `research` |
+| `taxability/research/` | [Research inventory](maintenance/taxability.md#research-inventory), dated records, runs, examples and holdouts | `research` |
 | `bench/` | Address tests: inputs, `runs/` (replays and scores), `sets/` (the dev/test view from `pnpm bench organize`) | `bench` |
 | `maintenance/` | One folder per release run: checks, reports and notes | `records` |
 | `archive/` | Finished one-off work, kept for reference. Nothing reads it | `records` |
@@ -90,6 +90,8 @@ BACKUP_TAG=policy scripts/backup-sources.sh artifacts/taxability/rules
 BACKUP_TAG=policy scripts/backup-sources.sh --restore "$(mktemp -d)"
 pnpm bench restore   # restores benchmarks and research without overwriting existing files
 ```
+
+The [research layout](maintenance/taxability.md#research-layout) changed on December 24. `pnpm bench restore` normalizes old research input paths and benchmark manifest source paths in its temporary copy before merging. For a specific earlier snapshot restore the research and bench tags by ID into a separate empty directory. Run `python3 scripts/taxability/restore_layout.py PATH/TO/artifacts/taxability/research PATH/TO/artifacts/bench/sets/manifest.json` on that copy. Keep an untouched copy for replaying older scripts. Rebuild the inventory after installing the normalized data. The move lists under `runs/history/` document the two steps in order.
 
 **Full backup + public evidence upload:** `pnpm rates backup` (and `pnpm bench backup`) snapshots all five private restic tags, then publishes source documents to the public [evidence archive](#evidence). Benchmarks and research stay private. Release publication stops if backup fails.
 

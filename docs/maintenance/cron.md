@@ -58,10 +58,11 @@ Follow [taxability.md](taxability.md):
 
 1. Run `pnpm rates maintain taxability` to refetch all cited and watched pages (`artifacts/maintenance/<run>/taxability/sources.txt`).
 2. Review changed pages, missing quotes, blocked fetches, and `watch.json` updates; update affected rules and dated separate rates in `taxes.json`. Then run one `.agent-skills/maintenance/update-product-rules/SKILL.md` cycle on the affected states, places or products. An unattended run may propose new product codes or sale facts in its report but never add them.
-3. Run `pnpm rates maintain taxability-check` and verify `pnpm taxability:audit` and `pnpm bench regions`. If a gate fails, keep the draft in `artifacts/` and restore `policy-before`.
-4. On pass, rebuild the public index with `pnpm taxability:index`.
+3. Advance discovery by one unit, even when nothing changed: "Every run" in `.agent-skills/maintenance/autodiscover-product-rules/SKILL.md`. Findings go into the dated record and the report; a rule changes only through the update cycle above.
+4. Run `pnpm rates maintain taxability-check` and verify `pnpm taxability:audit` and `pnpm bench regions`. If a gate fails, keep the draft in `artifacts/` and restore `policy-before`.
+5. On pass, rebuild the public index with `pnpm taxability:index`.
 
-If nothing changed across rates, geography, or taxability, report what was checked and stop.
+If nothing changed across rates, geography, or taxability, report what was checked and what discovery read, then stop.
 
 ## Step 4: Verify gates or ask approval
 
@@ -69,7 +70,7 @@ Run the benchmark and local evidence check:
 
 ```bash
 KEYS_ENV=path/to/keys.env pnpm rates maintain bench
-pnpm exec tsx scripts/evidence/check-evidence.mts
+NODE_OPTIONS=--max-old-space-size=16000 pnpm exec tsx scripts/evidence/check-evidence.mts
 ```
 
 An unattended run (`MAINT_AUTO_PUBLISH=yes`) publishes only if **every gate** holds; otherwise it stops and leaves a report for a human:

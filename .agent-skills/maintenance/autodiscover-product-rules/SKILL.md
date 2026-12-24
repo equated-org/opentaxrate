@@ -7,7 +7,7 @@ description: Find taxes, products and conditions we don't cover by reading the l
 
 Answer two questions: **what does the law tax that we don't know about**, and **do we get it right?** Start from the law and work towards products. The product list never decides where to look.
 
-Plan the work yourself. Write throwaway scripts in the run folder when they help, and don't add them to the repo. The one fixed tool is `freeze.mts`, which decides whether a set of cases can be trusted.
+Plan the work yourself. Write throwaway scripts in the run folder when they help, and don't add them to the repo. Use `freeze.mts` to validate cases and `python3 scripts/taxability/inventory.py` to rebuild the research directory.
 
 ## Rules
 
@@ -21,9 +21,20 @@ Plan the work yourself. Write throwaway scripts in the run folder when they help
 5. **Nobody opens held-out cases:** any folder named `evals*`, `test` or `heldout`.
 6. **Finding isn't publishing.** New codes, new sale facts and releases are the owner's decision.
 
+## Every run
+
+A maintenance run reads one more unit of law even when nothing changed:
+
+1. Pick a state with no dated record (`date` is null in `artifacts/taxability/research/inventory/US/XX/manifest.json`); when every state has one, the oldest.
+2. Give a fresh finder that state's `next_unit`, or its list of governments and documents when there is no record. Do "Find" for it and set the new `next_unit`.
+3. Label and freeze cases for what it found, score them, and hand every miss to `.agent-skills/maintenance/update-product-rules/SKILL.md`.
+4. Report the state, what was new and what is still open. Reading nothing new is a result; skipping the step is not.
+
 ## 1. Find
 
-Keep one record per place and date in `artifacts/taxability/research/discovery/<place>/<day>/`. Continue an existing one from the `next_unit` in its `record.json`. Files are append-only JSON lines; the newest row for an `id` wins.
+Let `R=artifacts/taxability/research`. The coordinator looks up `$R/inventory/US/XX/manifest.json` for a state and assigns a neutral jurisdiction, scope and date. Give a fresh finder only the roster, official publications and neutral source pointers. Keep the generated provision, review, tuning and mapping views away from independent authors.
+
+Append US findings under `$R/discovery/us-xx/YYYY-MM-DD/` using a lowercase postal code. Record counties, cities and districts by stable ID within the state. Continue a dated record from its `next_unit` or start one when only regional material exists. Put experimental scripts and cases in `$R/runs/<name>-<date>/`. Files are append-only JSON lines; the newest row for an `id` wins.
 
 | File | One row is |
 | --- | --- |
@@ -34,9 +45,10 @@ Keep one record per place and date in `artifacts/taxability/research/discovery/<
 | `mappings.jsonl` | what a provision means for us: existing code or fact, missing code, fact, tax or area, or out of scope (`docs/tax-rules.md`) |
 | `record.json` | scope, counts, open questions, `next_unit` |
 
-- **List before reading.** List the governments (start from the Census roster in `artifacts/taxability/research/autodiscover/roster/roster.csv`, then the state's own registers) and the documents. Those lists are what "complete" is measured against.
+- **List before reading.** List the governments (start from the Census roster in `artifacts/taxability/research/discovery/autodiscover/roster/roster.csv`, then the state's own registers) and the documents. Those lists are what "complete" is measured against.
 - **Look past the sales tax chapter:** definitions, exemptions, lodging, meals, rental, alcohol, admissions, parking, fees, district acts, recent session laws, rulings, and return instructions.
-- **Record first, map later.** Write down every distinction, including those that fit no code. Never force the nearest code.
+- **Record first, map later.** Write down every distinction, including those that fit no code. After the source review, a separate mapper records each provision ID and its dispositions. Never force the nearest code.
+- Rebuild the directory with `python3 scripts/taxability/inventory.py` after each completed batch. Follow `docs/maintenance/taxability.md#research-inventory` for the handoff. Never generate policy automatically from mappings.
 - **Check for misses.** A fresh context that hasn't seen the record searches from different starting points. A new kind of tax means the list was incomplete, so go back.
 
 Call a place complete only for a named date and scope, when nothing is `unchecked`, `unresolved`, `reading` or `blocked`, and the fresh search found no new kind of tax. Otherwise report the open counts.

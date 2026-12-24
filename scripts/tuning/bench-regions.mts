@@ -14,7 +14,7 @@ import { pageText, quoteOnPage } from "../../src/taxability/fetch.js";
 import { matchSellerAreas, type Site } from "../../src/taxability/geography.js";
 import { loadRules, taxabilityOf } from "../../src/taxability/index.js";
 
-const root = path.join(researchDir(), "regions");
+const root = path.join(researchDir(), "benchmarks/suites/regions");
 const archive = copiesByUrl();
 const texts = new Map<string, string>();
 const sha = (bytes: Buffer) => createHash("sha256").update(bytes).digest("hex");
@@ -34,7 +34,7 @@ function evidence(url: string, quote: string) {
 function agencyCases() {
   const verified: { c: TaxabilityCase; pins: string[] }[] = [];
   const unverified: string[] = [];
-  for (const dir of ["evals", "examples-followup", "local-layer-cases", "examples-2026-12", "additional-taxes/cases", "additional-taxes/components"]) {
+  for (const dir of ["benchmarks/agency/evals", "benchmarks/dev/examples-followup", "benchmarks/dev/local-layer-cases", "benchmarks/dev/examples-2026-12", "benchmarks/suites/additional-taxes/cases", "benchmarks/suites/additional-taxes/components"]) {
     for (const c of loadCases(path.join(researchDir(), dir))) {
       const refs = [...(c.source ? [c.source] : []), ...(c.sources ?? [])];
       const pins = refs.map((s) => s.quote && evidence(s.url, s.quote));

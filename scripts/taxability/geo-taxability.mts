@@ -17,7 +17,7 @@ import { pageText, quoteOnPage } from "../../src/taxability/fetch.js";
 import type { RatePart } from "../../src/rates/types.js";
 
 const date = "2026-12-17";
-const dir = path.join(researchDir(), "geography");
+const dir = path.join(researchDir(), "analysis/geography");
 const categories: TaxCode[] = [
   "food.prepared.dine_in",
   "food.prepared.cold_restaurant",

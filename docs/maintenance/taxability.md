@@ -6,12 +6,32 @@ This is Step 3 of the fortnightly maintenance run ([cron.md](cron.md)). It keeps
 
 Read first: `CLAUDE.md`, `src/taxability/codes.ts`, `artifacts/taxability/rules/*.json`, and `artifacts/taxability/rules/watch.json`.
 
+## Research layout
+
+Under `artifacts/taxability/research/`, start at `README.md`. Use `inventory/` to find a place and `discovery/` for dated records, local sources, the original pilot, and regional and nationwide research. `analysis/` holds coverage and geography audits. `notes/` holds briefs and decisions. `runs/` holds controls, tuning and earlier experiments. `cache/describe-picks.json` stores reusable product selections. Preserve it to avoid paid requests on a rerun.
+
+Under `benchmarks/`, `agency/` supplies the default score, `dev/` holds development inputs, `heldout/` holds reserved sets and `suites/` keeps linked studies intact. Both `suites/` and `discovery/` can contain sealed folders. Keep `evals*`, `test` and `heldout` closed at any depth. Use the approved scorer for aggregate results. Keep the separate generated view in `artifacts/bench/sets/`.
+
+## Research inventory
+
+From the repository root, run `python3 scripts/taxability/inventory.py` after discovery, controls or tuning and after restoring research. Open `artifacts/taxability/research/inventory/README.md`. The command reads local files and rebuilds a private US directory. It never queries a database, opens evaluation sets, or installs rules. The roster, raw capture manifest and dated research remain authoritative. References in JSON use repository-relative paths except the state entries, which are relative to the inventory. Archive file names in CSV are relative to `artifacts/evidence/raw/`.
+
+With `R=artifacts/taxability/research`, use the following path through the records.
+
+1. Open `$R/inventory/US/XX/manifest.json`. Check the date, status, next unit and older records. The state folder separates counties, municipalities, townships, districts and remaining areas. Authority IDs refer to governments. Geographic IDs identify review areas. Some have no reliable crosswalk. Never infer a match from a name or an empty family list.
+2. Continue `$R/discovery/us-xx/YYYY-MM-DD/`. Each JSONL file is append-only and the last row per ID wins within a date. The generated state view uses the most recent dated record. Regional reports and earlier reviews remain linked even when there is no dated record. Preserve the government roster in `$R/discovery/autodiscover/roster/roster.csv`. Give independent authors only the inputs allowed by the discovery skill.
+3. Follow `provisions.csv` to the original provision, its source ID in `sources.csv`, and the URL and hash in the evidence manifest. A matching capture identifies an edition. Check the actual quote, applicability, date and local scope separately. A catalog mapping describes a possible implementation. It does not prove that a rule exists.
+4. A reviewer uses the update-product-rules skill to author a dated rule in a staged copy of `us-XX.json`. Separate levies and boundaries can require `taxes.json` and `areas.json`. Record the provision and rule identifiers together in the run report. Verify citations and compare dev results before promotion. Only accepted rules become lookup data through ingestion.
+5. Use `$R/runs/controls-YYYYMMDD/merged/places/XX.json` for new place reviews and `$R/runs/tune-YYYYMMDD/states/XX/` for repair reports and proposals. Keep paths used by benchmarks and active work stable. The private research README lists older work grouped under `notes/` and `runs/`. For old paths consult `$R/runs/history/MOVES.json` first, then `$R/runs/history/2026-12-24-layout.json`. Resolve the first matching path segment only. Tuning links point to proposals even when a later release adopts changes. Check current policy for acceptance.
+
+The directory links to recurring feeds and the policy watch list without copying either. Its generated files can be overwritten on refresh. Keep research notes in the dated records.
+
 ## Rules
 
 - **Official sources only:** statutes, regulations, bulletins, notices, matrices, and agency rate tables. Never cite a commercial guide.
 - **Exact quotes:** every rule and separate-tax rate must cite its official URL and quote the controlling text verbatim.
 - **Explicit uncertainty:** when evidence cannot settle a treatment, write `conditional` with explicit decision criteria, or omit the rule (`not_researched`). Never guess or fall back to the general rate.
-- **Keep evals blind:** never read `artifacts/taxability/research/evals/` when writing or editing rules. If `pnpm bench taxability --list` shows a wrong case, read the official page it cites and decide from the law.
+- **Keep evals blind:** never read `artifacts/taxability/research/benchmarks/agency/evals/` when writing or editing rules. If `pnpm bench taxability --list` shows a wrong case, read the official page it cites and decide from the law.
 - **Archive everything read:** file every official page downloaded during research, cited or not.
 
 ## Step 1: Fetch
@@ -40,7 +60,7 @@ Special fetch cases:
 2. Inspect every **QUOTE GONE** entry to see whether the page was reworded, moved, or substantively changed.
 3. Search official agency news for changes announced in the last two months or taking effect in the next two quarters.
 4. Update `watch.json` for new recurring indexes or new legislative session URLs.
-5. **Streamlined matrix replay** (`#product-matrix-replay`): when an SST member publishes a new Taxability Matrix or Certificate of Compliance, archive both, check question 302010 before extending state rules to local parts, verify `src/taxability/matrix-2026.ts` with `pnpm exec tsx scripts/taxability/check-taxability-matrices.mts`, and score local cited examples with `pnpm bench taxability --files --cases artifacts/taxability/research/examples-2026-12`.
+5. **Streamlined matrix replay** (`#product-matrix-replay`): when an SST member publishes a new Taxability Matrix or Certificate of Compliance, archive both, check question 302010 before extending state rules to local parts, verify `src/taxability/matrix-2026.ts` with `pnpm exec tsx scripts/taxability/check-taxability-matrices.mts`, and score local cited examples with `pnpm bench taxability --files --cases artifacts/taxability/research/benchmarks/dev/examples-2026-12`.
 
 If nothing changed, note "no taxability changes" in the run report and stop.
 
@@ -120,7 +140,7 @@ DATABASE_URL=... pnpm exec tsx scripts/taxability/check-code-coverage.mts [RULES
 pnpm taxability:geo
 ```
 
-`check-code-coverage.mts` checks every public code across state parts, local parts, own-base jurisdictions (crediting statewide mandates recorded in `local-base-research.json`), separate taxes, and dev cases. `pnpm taxability:geo` verifies custom district outlines and writes `artifacts/taxability/research/geography/district-coverage.json`.
+`check-code-coverage.mts` checks every public code across state parts, local parts, own-base jurisdictions (crediting statewide mandates recorded in `local-base-research.json`), separate taxes, and dev cases. `pnpm taxability:geo` verifies custom district outlines and writes `artifacts/taxability/research/analysis/geography/district-coverage.json`.
 
 ## Step 4: Verify and gate
 

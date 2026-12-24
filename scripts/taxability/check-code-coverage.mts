@@ -59,9 +59,9 @@ const valued = new Set(["--date", "--out", "--population", "--cases"]);
 const positional = args.filter((a, i) => !a.startsWith("--") && !valued.has(args[i - 1] ?? ""));
 const dir = path.resolve(positional[0] ?? rulesDir());
 const date = opt("--date") ?? new Date().toISOString().slice(0, 10);
-const out = path.resolve(opt("--out") ?? path.join(researchDir(), "coverage"));
+const out = path.resolve(opt("--out") ?? path.join(researchDir(), "analysis/coverage"));
 const report = args.includes("--report");
-const casesDir = path.resolve(opt("--cases") ?? path.join(researchDir(), "city-eval", "cases-dev-relabel"));
+const casesDir = path.resolve(opt("--cases") ?? path.join(researchDir(), "benchmarks/suites/city-eval", "cases-dev-relabel"));
 const populationFile = opt("--population") ?? path.join(out, "inputs", "sub-est2024.csv");
 // The held-out sets are the test: never read here.
 requireDevPath(casesDir);

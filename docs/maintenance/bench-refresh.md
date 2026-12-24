@@ -4,7 +4,7 @@
 
 Step 0 of the fortnightly maintenance run ([cron.md](cron.md)). Runs a small fresh address sample every 14 days and redraws the full address benchmark once a quarter. Helper scripts written for a refresh live in `artifacts/bench/refresh/<run>/` (never committed).
 
-Read first: [benchmarks.md](../benchmarks.md), `bench/benchmark.json`, `scripts/tuning/README.md`, and `artifacts/maintenance/bench-refresh.json` (`last_refresh` and `next_due`). Reference docs and prior samplers/labellers live in `artifacts/bench/` (`pnpm bench restore` if absent).
+Read first: [benchmarks.md](../benchmarks.md), `bench/benchmark.json`, `scripts/tuning/README.md`, and `artifacts/maintenance/bench-refresh.json` (`last_refresh` and `next_due`; if the file is missing, create it with the date in `bench/benchmark.json` and three months later). Reference docs and prior samplers/labellers live in `artifacts/bench/` (`pnpm bench restore` if absent).
 
 ## Rules
 

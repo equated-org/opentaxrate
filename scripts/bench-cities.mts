@@ -297,7 +297,7 @@ try {
   // --files reads the rule files as they stand (no ingest), with the database's area links.
   const loaded = await loadRules();
   const rules = process.argv.includes("--files") ? Object.assign(fileRules(), { areaVersion: loaded.areaVersion }) : loaded;
-  const annotationFile = flag("--usual-annotations") ?? join(researchDir(), "city-eval", "usual-annotations.json");
+  const annotationFile = flag("--usual-annotations") ?? join(researchDir(), "benchmarks/suites/city-eval", "usual-annotations.json");
   const namedUsual = usualAnnotations(existsSync(annotationFile) ? JSON.parse(readFileSync(annotationFile, "utf8")) : [], rules);
   // One job per address: its rate parts on the case date and on the label's.
   const jobs = [...new Map(cases.map(c => [cityLookupKey(c), c])).values()];

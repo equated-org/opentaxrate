@@ -14,10 +14,10 @@ import { execFileSync } from "node:child_process";
 const { rules: rows, separate } = readRuleFiles();
 const rules = ruleSet(rows as Rule[], separate);
 const date = "2026-12-16";
-const EXAMPLES = path.join(researchDir(), "examples-2026-12");
+const EXAMPLES = path.join(researchDir(), "benchmarks/dev/examples-2026-12");
 
 describe("state product examples", () => {
-  it.runIf(existsSync(EXAMPLES))("scores the local examples separately from the held-out benchmark", async () => {
+  it.runIf(existsSync(researchDir()))("scores the local examples separately from the held-out benchmark", async () => {
     const scores = await scoreTaxability(rules, EXAMPLES);
     expect(scores.length).toBeGreaterThanOrEqual(184);
     expect(new Set(scores.map(s => s.case.id)).size).toBe(scores.length);
@@ -125,7 +125,7 @@ describe("qualifications in the state definitions", () => {
 });
 
 describe("scoring the evaluation cases", () => {
-  it.runIf(existsSync(EXAMPLES))("scores the local cases from a checkout with no database connection", () => {
+  it.runIf(existsSync(researchDir()))("scores the local cases from a checkout with no database connection", () => {
     const cases = EXAMPLES;
     const gate = execFileSync(process.execPath, [
       "--import", "tsx", "src/cli.ts", "taxability", "score", "--files", "--cases", cases, "--gate",

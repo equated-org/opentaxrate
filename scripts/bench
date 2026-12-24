@@ -11,7 +11,7 @@
 #   scripts/bench all [NAME] [PARAMS]          dev, history and boundary, one line each
 #   scripts/bench regions                     offline regional rule and boundary checks for the US and Canada
 #   scripts/bench cities CASES OUT [--sample N] [--states AL,CO] [--rates FILE]   address and product cases built from what states and cities publish
-#   scripts/bench taxability [--files] [--cases DIR] [--list | --gate]          the taxability rules against the agencies' own examples (artifacts/taxability/research/evals)
+#   scripts/bench taxability [--files] [--cases DIR] [--list | --gate]          the taxability rules against the agencies' own examples (artifacts/taxability/research/benchmarks/agency/evals)
 #   scripts/bench taxability --describe        the same with each case's facts as describe=, with and without its code
 #   scripts/bench compare NAME BASE [SET]      what changed between two runs (SET: dev, eval, history, boundary, or a split)
 #   scripts/bench organize                    build private dev/test state folders (Python 3)
@@ -80,7 +80,7 @@ case "$command" in
   regions) pnpm exec tsx scripts/tuning/bench-regions.mts ;;
   cities) pnpm exec tsx scripts/bench-cities.mts "$@" ;;
   taxability)
-    # --describe asks Jev for cases its cache (artifacts/taxability/research/describe-picks.json) lacks.
+    # --describe asks Jev for cases its cache (artifacts/taxability/research/cache/describe-picks.json) lacks.
     TYPESAFE_API_KEY=${TYPESAFE_API_KEY:-$(grep -s '^TYPESAFE_API_KEY=' .env | cut -d= -f2-)}
     export TYPESAFE_API_KEY
     npx tsx src/cli.ts taxability score "$@" ;;
@@ -156,6 +156,10 @@ case "$command" in
     tops=$(dirname "$(find "$tmp" -type d -path "*/artifacts/bench" -prune | head -1)")
     [ -d "$tops/tuning" ] && mv "$tops/tuning" "$tops/bench/runs"
     [ -d "$tops/sets" ] && mv "$tops/sets" "$tops/bench/sets"
+    # Normalize only the restored copy, before merging it into the working tree.
+    research=$(find "$tmp" -type d -path "*/artifacts/taxability/research" -prune | head -1)
+    [ -n "$research" ] || die "Missing research backup"
+    python3 scripts/taxability/restore_layout.py "$research" "$tops/bench/sets/manifest.json" || die "Cannot migrate restored research"
     for dir in bench taxability/research; do
       found=$(find "$tmp" -type d -path "*/artifacts/$dir" -prune | head -1)
       [ -n "$found" ] && mkdir -p "artifacts/$(dirname "$dir")" && cp -rn "$found" "artifacts/$(dirname "$dir")/"

@@ -37,6 +37,10 @@ Canonical skills live in `.agent-skills/` (see `.agent-skills/README.md`) and ar
 | `benchmark` | Measuring accuracy before and after a change |
 | `explain` | Writing three-part HTML explainers using the shared HTML design |
 
+## Research inventory
+
+For US product research start with `artifacts/taxability/research/inventory/README.md` and [the inventory runbook](docs/maintenance/taxability.md#research-inventory). Rebuild with `python3 scripts/taxability/inventory.py`. New tuning and control runs go under `artifacts/taxability/research/runs/`. The [research layout](docs/maintenance/taxability.md#research-layout) groups inputs by purpose. Only `cache/` is disposable. Keep sealed sets closed inside mixed suites and discovery runs. Give independent authors only the inputs permitted by their skill.
+
 ## Development rules
 
 - Update the matching subsystem note in the same change as the code it describes. Keep internal plans, research, and logs outside the public repo; trust code over stale docs.

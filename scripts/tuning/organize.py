@@ -72,15 +72,24 @@ def general(bench, config, add):
 
 
 def taxability(research, add):
+    # A complete private installation must not silently lose a suite on refresh.
+    # Smaller stand-alone sample installs do not have the inventory.
+    required = (research / "inventory").is_dir()
+
+    def inputs(path):
+        if required and not path.exists():
+            raise ValueError(f"Missing benchmark input {path}")
+        return path
+
     suites = {
-        "products": "evals", "attributes": "attributes-dev", "local": "local-layer-cases",
-        "examples": "examples-2026-12", "followup": "examples-followup",
-        "rates": "additional-taxes/cases", "components": "additional-taxes/components",
-        "sweep": "round1/sweep-dev", "probes": "preflight80/probes",
-        "regression": "preflight80/checks", "water": "independent-in-pa/release-checks",
+        "products": "benchmarks/agency/evals", "attributes": "benchmarks/dev/attributes-dev", "local": "benchmarks/dev/local-layer-cases",
+        "examples": "benchmarks/dev/examples-2026-12", "followup": "benchmarks/dev/examples-followup",
+        "rates": "benchmarks/suites/additional-taxes/cases", "components": "benchmarks/suites/additional-taxes/components",
+        "sweep": "benchmarks/suites/round1/sweep-dev", "probes": "benchmarks/suites/preflight80/probes",
+        "regression": "benchmarks/suites/preflight80/checks", "water": "benchmarks/suites/independent-in-pa/release-checks",
     }
     for suite, folder in suites.items():
-        directory = research / folder
+        directory = inputs(research / folder)
         paths = list(directory.glob("*.json"))
         if suite == "products":
             for layer in ("dev", "dev2", "dev3", "districts"):
@@ -92,8 +101,8 @@ def taxability(research, add):
                 dest.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n")
 
     # Private state files can be placed by filename without inspecting sale labels.
-    for suite, folder in (("products", "evals-holdout"), ("attributes", "evals-attributes")):
-        for path in sorted((research / folder).glob("*.json")):
+    for suite, folder in (("products", "benchmarks/heldout/evals-holdout"), ("attributes", "benchmarks/heldout/evals-attributes")):
+        for path in sorted(inputs(research / folder).glob("*.json")):
             match = re.fullmatch(r"(?:(?:ca|us)-)?([a-zA-Z]{2})", path.stem)
             if not match:
                 raise ValueError("Unrecognized private case file " + path.name)
@@ -102,11 +111,11 @@ def taxability(research, add):
 
     # The active suite has one copy per state. The CSV indexes point to JSONL lines.
     for fold in ("dev", "test"):
-        suites = [("large-refresh/frozen/combined", "sales"), ("large-refresh/frozen/components", "sales-parts")]
+        suites = [("benchmarks/suites/large-refresh/frozen/combined", "sales"), ("benchmarks/suites/large-refresh/frozen/components", "sales-parts")]
         if fold == "dev":
-            suites.append(("final-dev/wave/frozen", "sales-national"))
+            suites.append(("benchmarks/suites/final-dev/wave/frozen", "sales-national"))
         for folder, suite in suites:
-            source = research / folder / fold
+            source = inputs(research / folder / fold)
             for path in sorted(source.glob("[A-Z][A-Z].jsonl")):
                 for file in (path, path.with_suffix(".csv")):
                     with file.open("rb") as stream:
@@ -114,33 +123,33 @@ def taxability(research, add):
                     dest = add(fold, "taxability", path.stem, f"{suite}/{file.name}", file, count)
                     shutil.copyfile(file, dest)
 
-    cities = research / "city-eval"
-    source_cases = research / "source-round3"
+    cities = research / "benchmarks/suites/city-eval"
+    source_cases = research / "benchmarks/suites/source-round3"
     for fold, suite, folder in [
         ("dev", "cities", cities / "cases-dev-relabel"),
         ("test", "cities", cities / "evals-cities-relabel"),
-        ("dev", "final-rate", research / "autodiscover/frozen/dev"),
-        ("test", "final-rate", research / "autodiscover/frozen/test"),
-        ("dev", "caller", research / "caller-dev/dev"),
-        ("dev", "caller-replay", research / "caller-dev/replay"),
+        ("dev", "final-rate", research / "discovery/autodiscover/frozen/dev"),
+        ("test", "final-rate", research / "discovery/autodiscover/frozen/test"),
+        ("dev", "caller", research / "benchmarks/dev/caller-dev/dev"),
+        ("dev", "caller-replay", research / "benchmarks/dev/caller-dev/replay"),
         ("dev", "source-cases", source_cases / "frozen/dev"),
         ("test", "source-cases", source_cases / "frozen/heldout"),
         ("dev", "source-variants", source_cases / "tuned/dev"),
-        ("dev", "pilot", research / "independent-in-pa/frozen/cases-dev"),
+        ("dev", "pilot", research / "benchmarks/suites/independent-in-pa/frozen/cases-dev"),
         *(("dev", f"edge-{k}", cities / "cases-edge" / k) for k in ("seller", "conflict", "levies")),
     ]:
-        for path in sorted(folder.glob("[A-Z][A-Z].jsonl")):
+        for path in sorted(inputs(folder).glob("[A-Z][A-Z].jsonl")):
             with path.open("rb") as stream:
                 count = sum(bool(line.strip()) for line in stream)
             dest = add(fold, "taxability", path.stem, f"{suite}/{path.name}", path, count)
             shutil.copyfile(path, dest)
 
-    sample = research / "addresses-1000/addresses.json"
-    if sample.is_file():
+    sample = research / "benchmarks/dev/addresses-1000/addresses.json"
+    if inputs(sample).is_file():
         for state, rows in group(json.loads(sample.read_text()), "state").items():
             dest = add("dev", "taxability", state, "sample/addresses.json", sample, len(rows))
             dest.write_text(json.dumps(rows, indent=2) + "\n")
-    for path in (research / "regions/sources").glob("nc-[0-9]*.json"):
+    for path in inputs(research / "benchmarks/suites/regions/sources").glob("nc-[0-9]*.json"):
         for source in (path, path.with_suffix(".meta")):
             if source.exists():
                 shutil.copyfile(source, add("dev", "taxability", "NC", "wake/" + source.name, source))

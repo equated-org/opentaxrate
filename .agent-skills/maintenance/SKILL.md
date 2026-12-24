@@ -17,6 +17,8 @@ Pick the skill that matches the request. Paths in every skill start at the repos
 
 The fortnightly run is `refresh-rates`. It calls `update-product-rules` for what changed, which calls `autodiscover-product-rules` for law nobody has read.
 
+For US product research use `artifacts/taxability/research/inventory/README.md` as the directory. Follow `docs/maintenance/taxability.md#research-inventory` to refresh the links. Use `research/benchmarks/dev/` for development inputs and `research/runs/` for new work. Mixed suites and discovery folders can contain sealed subfolders. Independent labellers work from neutral assignments and publications only.
+
 ## Rules for all of them
 
 - **Production needs a person's explicit approval,** every time.

@@ -182,7 +182,7 @@ function main(run: string) {
   if (!written.length) throw Error(`No cases in ${join(run, "cases")}`);
 
   const wanted = new Set(written.map((w) => w.addressId)), pool = new Map<string, Site>();
-  for (const f of ["placed.csv", "found-placed.csv"]) readPool(readFileSync(join(researchDir(), "city-eval", "addresses", f), "utf8"), wanted, pool);
+  for (const f of ["placed.csv", "found-placed.csv"]) readPool(readFileSync(join(researchDir(), "benchmarks/suites/city-eval", "addresses", f), "utf8"), wanted, pool);
 
   const archive = copiesByUrl(), texts = new Map<string, string>(), seen = new Map<string, boolean>();
   const quoted = (url: string, quote: string) => {

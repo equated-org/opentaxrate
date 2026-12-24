@@ -1,6 +1,6 @@
 /**
  * The taxability rules scored against cases taken from the agencies' own
- * worked examples and statements (artifacts/taxability/research/evals/**.json), each with the
+ * worked examples and statements (artifacts/taxability/research/benchmarks/agency/evals/**.json), each with the
  * sentence that settles it. The cases were written apart from the rules,
  * so a rule and its test don't share a reading.
  *
@@ -64,7 +64,7 @@ export interface Scored {
 
 /** The cases live outside the repository with the other benchmark sets
  *  (the caller's research folder, src/paths.ts; backed up by `pnpm bench backup`). */
-const DEFAULT_DIR = join(researchDir(), "evals");
+const DEFAULT_DIR = join(researchDir(), "benchmarks/agency/evals");
 
 /** Range states whose files carry only the state's rate: no local sales
  *  taxes (read from the loaded rates, 2026-10-30). */
@@ -219,6 +219,7 @@ export function casesHash(dir = DEFAULT_DIR): string {
 /** Score every case against imported or checked-in rules. */
 export function scoreTaxability(rules: RuleSet, dir?: string, filesOnly = false) {
   const cases = loadCases(dir);
+  if (!cases.length) throw new Error(`No taxability cases in ${dir ?? DEFAULT_DIR}`);
   if (!filesOnly) return scoreCases(cases, rules);
   const offline = cases.filter(c => !c.seller);
   if (offline.length !== cases.length) console.warn(`Skipped ${cases.length - offline.length} seller cases requiring PostGIS`);
