@@ -763,6 +763,15 @@ GET /v1/products?from=stripe:txcd_10103001
 			</td>
 		</tr>
 		<tr>
+			<td><code>combined</code></td>
+			<td>
+				With <code>independent</code>: each total the whole sale can come to, highest first,
+				<code>{'{ rate, amounts?, cases: [{ tax, when }] }'}</code>. A total holds where one of the <code>when</code> cases of every
+				listed tax does. Absent where the cases can't be checked against each other or there are over 24 totals; combine
+				<code>outcomes</code> then.
+			</td>
+		</tr>
+		<tr>
 			<td><code>outcomes[].facts</code>, <code>anyOf</code></td>
 			<td>
 				The facts that make a case: send them as <code>facts</code> to settle it. <code>anyOf</code> lists alternative sets; send

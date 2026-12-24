@@ -1,10 +1,11 @@
-import { afterAll, expect, it, vi } from "vitest";
-import { AddressRateSchema, ProductDetailSchema } from "../api-schema.js";
+import { afterAll, describe, expect, it, vi } from "vitest";
+import { AddressRateSchema, ProductDetailSchema, TaxabilitySchema } from "../api-schema.js";
 import { app } from "../server.js";
 import { isPublicCode, TAX_CODES } from "./codes.js";
+import { taxabilityWithFacts } from "./index.js";
 import { definitionsFor, parseFacts, saleFacts, type FactField } from "./facts.js";
 import { PRODUCTS } from "./matrix-products.js";
-import { loadRules, ruleSet } from "./rules/index.js";
+import { loadRules, ruleSet, type Rule } from "./rules/index.js";
 
 const { key, log } = vi.hoisted(() => {
   const key = "otr_master_" + "ab".repeat(24);
@@ -202,4 +203,52 @@ it("keeps prescription-only status independent of a prescription used for the sa
   expect(parseFacts({ item: { prescription: true, prescriptionRequired: false } }))
     .toEqual({ prescription: true, prescriptionRequired: false });
   expect(parseFacts({ item: { prescription: true } })).toEqual({ prescription: true });
+});
+
+describe("the whole sale's totals where several taxes are open (combined)", () => {
+  const date = "2026-12-24";
+  const parts = [{ kind: "state" as const, code: "45:00", rate: 0.1 }];
+  const row = (tax: string, more: object) => ({ tax, code: "food.prepared.hot", from: "2020-01-01", fromIs: "effective", summary: "Test", citations: [], conditions: [], treatment: "taxable", ...more }) as unknown as Rule;
+  const facts = (match: object[]) => ({ kind: "facts", match });
+  const district = "ZZ:additional:district", city = "ZZ:additional:city";
+  const open = (tax: string, rate: number, match: object, otherwise: object) => row(tax, { treatment: "conditional", conditions: [
+    { when: `${tax} owed`, treatment: "special_rate", rate, resolve: facts([match]) },
+    { when: `${tax} not owed`, treatment: "exempt", resolve: facts([otherwise]) },
+  ] });
+  const registry = new Map([district, city].map((t) => [t, { scopes: [], rates: [{ from: "2020-01-01", to: "9999-12-31", rate: 0.01 }], area: "Loop" }]));
+  const inside = new Map([[district, "inside"], [city, "inside"]] as const);
+  const ask = (rules: Rule[], areas: object = inside, given = {}) =>
+    taxabilityWithFacts({ state: "ZZ", parts, taxAreas: areas as never }, "food.prepared.hot", date, ruleSet([row("ZZ", {}), ...rules], registry), { facts: given }).answer;
+  const premises = open(district, 0.01, { consumption: "on_premises" }, { consumption: "off_premises" });
+  const eating = open(city, 0.005, { sellerType: "restaurant" }, { sellerType: "grocery" });
+
+  it("adds every open tax into each total, beside the outcome for each tax alone", () => {
+    const t = ask([premises, eating]);
+    expect(t.outcomes?.map((o) => o.rate)).toEqual([0.105, 0.1, 0.11, 0.1]);
+    expect(t.combined?.map((c) => c.rate)).toEqual([0.115, 0.11, 0.105, 0.1]);
+    expect(t.combined?.[0].cases).toEqual([{ tax: city, when: [`${city} owed`] }, { tax: district, when: [`${district} owed`] }]);
+    expect(TaxabilitySchema.parse(t).combined).toEqual(t.combined);
+    // One tax settled by the facts: a single open tax has no totals to combine.
+    expect(ask([premises, eating], inside, { consumption: "on_premises" }).combined).toBeUndefined();
+  });
+
+  it("never combines cases whose facts contradict", () => {
+    const dine = open(city, 0.005, { consumption: "on_premises" }, { consumption: "off_premises" });
+    expect(ask([premises, dine]).combined?.map((c) => c.rate)).toEqual([0.115, 0.1]);
+  });
+
+  it("checks a located case by its own facts, and lists none where a case is only words", () => {
+    const delivery = Object.assign(new Map(inside), { sellerUnknown: true as const });
+    const dine = open(city, 0.005, { consumption: "on_premises" }, { consumption: "off_premises" });
+    const t = ask([premises, dine], delivery);
+    // 11%: on the premises inside the district, by a seller outside the city.
+    expect(t.combined?.map((c) => c.rate)).toEqual([0.115, 0.11, 0.105, 0.1]);
+    expect(t.combined?.[0].cases.every((c) => c.when.length === 1)).toBe(true);
+    const prose = row(city, { treatment: "conditional", conditions: [{ when: "A meal", treatment: "special_rate", rate: 0.005 }, { when: "Not a meal", treatment: "exempt" }] });
+    for (const areas of [inside, delivery]) {
+      const words = ask([premises, prose], areas);
+      expect(words.independent).toBe(true);
+      expect(words.combined).toBeUndefined();
+    }
+  });
 });

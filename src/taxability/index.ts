@@ -131,6 +131,16 @@ export interface Taxability {
    *  is one tax's case (its `tax`), at that case's rate for its tax plus
    *  the settled taxes; combine one case per tax. */
   independent?: true;
+  /** On an independent answer, the whole sale's possible totals (combinedOf). */
+  combined?: CombinedTotal[];
+}
+
+/** One total an independent answer can come to: every open tax charged in
+ *  one of the cases listed for it, plus the settled taxes. */
+export interface CombinedTotal {
+  rate: number;
+  amounts?: ChargedAmount[];
+  cases: { tax: string; when: string[] }[];
 }
 
 export interface Outcome {
@@ -149,7 +159,7 @@ export interface Outcome {
 }
 
 /** At most this many combinations are listed; past it, none are. */
-const MOST_OUTCOMES = 24;
+export const MOST_OUTCOMES = 24;
 
 const NOT_A_SALE: ShownRule = {
   from: "0000-01-01",
@@ -264,7 +274,7 @@ function rateOf(k: Priced, parts: RatePart[]): number | null {
   return sum ?? (k.treatment === "special_rate" && k.rate !== undefined ? (share === null ? null : k.rate * share) : 0);
 }
 
-const round = (n: number) => Math.round(n * 1e6) / 1e6;
+export const round = (n: number) => Math.round(n * 1e6) / 1e6;
 
 /** A rule or case of a separate tax that charges its fixed amount. */
 const charges = (k: { treatment: string; amount?: FlatAmount }): k is { treatment: "taxable"; amount: FlatAmount } => k.treatment === "taxable" && k.amount !== undefined;

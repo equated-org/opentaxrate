@@ -203,6 +203,8 @@ export interface Taxability {
 	/** The undecided taxes turn on their facts independently: combine one
 	 *  outcome per tax. */
 	independent?: true;
+	/** On an independent answer, each total the whole sale can come to. */
+	combined?: Array<{ rate: number; amounts?: Array<FlatAmount & { tax: string }>; cases: Array<{ tax: string; when: string[] }> }>;
 	/** Only with include=facts, when conditional: the typed facts that would
 	 *  settle it, keyed as facts= takes them ("buyer.use"). */
 	neededFacts?: Record<string, FactDefinition>;
@@ -244,6 +246,7 @@ export interface Interpreted {
  *  independent answer each combination of one case per tax (the settled
  *  taxes counted once). */
 export function saleRates(t: Taxability): number[] {
+	if (t.combined) return [...new Set(t.combined.map((c) => c.rate))].sort((a, b) => b - a);
 	const outcomes = t.outcomes ?? [];
 	let rates = outcomes.map((o) => o.rate);
 	if (t.independent) {

@@ -156,6 +156,22 @@
 			{:else if t.treatment === 'conditional'}
 				{#if headline}<p class="mt-1 text-sm text-[var(--text-2)]">The answer turns on facts this code doesn't carry; each is listed below.</p>{/if}
 				{#if t.outcomes?.length && !asking}
+					{#if t.combined}
+						<p class="mt-2 text-[13px] text-[var(--text-2)]">The whole sale comes to one of these totals, depending on each tax below.</p>
+						<ul class="mt-3 flex flex-col gap-3 text-sm">
+							{#each t.combined as total, j (j)}
+								<li class="flex items-baseline gap-3">
+									<span class="font-num w-14 shrink-0 font-semibold text-[var(--text)]">{pct(total.rate)}</span>
+									<ul class="flex flex-col gap-1 text-[var(--text-2)]">
+										{#each total.cases as c (c.tax)}
+											{@const group = t.taxes.find((g) => g.tax === c.tax)}
+											<li><span class="font-medium">{group ? taxName(group, namedParts) : c.tax}:</span> {c.when.map((when) => caseText({ when })).join('; or ')}</li>
+										{/each}
+									</ul>
+								</li>
+							{/each}
+						</ul>
+					{:else}
 					{#if t.independent}
 						<p class="mt-2 text-[13px] text-[var(--text-2)]">
 							These taxes turn on their facts independently: pick one case for each tax. Each rate is that case plus the settled taxes.
@@ -169,6 +185,7 @@
 							</li>
 						{/each}
 					</ul>
+					{/if}
 				{/if}
 			{/if}
 

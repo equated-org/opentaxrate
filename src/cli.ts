@@ -61,7 +61,12 @@ async function main() {
   switch (command) {
     case "serve": {
       const { app } = await import("./server.js");
+      const { loadRules } = await import("./taxability/index.js");
       const port = Number(process.env.PORT || 8080);
+      // Compiling the rules holds the process for many seconds: before it
+      // listens, not during the first request with a code. A database without
+      // usable rules still serves rates; a request with a code reports why.
+      await loadRules().catch((error) => console.error("taxability rules not loaded:", error instanceof Error ? error.message : error));
       serve({ fetch: app.fetch, port });
       console.log(`opentaxrate listening on :${port}`);
       return "keep";

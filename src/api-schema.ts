@@ -351,6 +351,21 @@ export const TaxabilitySchema = z
       description:
         "Set when several taxes are undecided and their cases don't pair up: the taxes turn on their facts independently; combine one case per tax. Each outcome is then one tax's case; the sale's rate is the settled taxes' rate plus each chosen case's share (its rate less the settled taxes').",
     }),
+    combined: z
+      .array(
+        z.object({
+          rate: z.number().openapi({ description: "The whole sale's rate: the settled taxes and every undecided tax.", example: 0.12 }),
+          amounts: z.array(ChargedAmountSchema).optional().openapi({ description: "The fixed amounts charged at this total, beside its rate." }),
+          cases: z.array(
+            z.object({
+              tax: z.string().openapi({ description: "An undecided tax (taxes[].tax).", example: "IL:additional:mpea" }),
+              when: z.array(z.string()).openapi({ description: "The cases in which it charges this share; one of them holds." }),
+            }),
+          ).openapi({ description: "One entry per undecided tax: the total holds where one of the cases of every entry does." }),
+        }),
+      )
+      .optional()
+      .openapi({ description: "Only on an independent answer: each total the whole sale can come to, highest first, with no adding up to do. Cases whose facts contradict are never combined; whether the seller can be inside one tax's area and outside another's isn't checked. Absent where a case is only words, so it can't be checked, or there are over 24 totals: then combine outcomes, one case per tax." }),
   })
   .openapi("Taxability", {
     description: "How one kind of sale is taxed at the address on the date: the parts grouped by the rule that decided them, with the rules and their official sources.",

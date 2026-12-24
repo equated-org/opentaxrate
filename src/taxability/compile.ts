@@ -446,6 +446,13 @@ function ownCases(rule: Rule | null): Rule | null {
  *  amount, still "taxable" (it adds nothing to the rate) with that amount.
  *  Null where it taxes the code and the tax has no rate on the date: not
  *  researched, never 0 or a part's rate. */
+/** What a case `located` made says of the sale besides where the seller or
+ *  buyer is: the original case's predicate, or null where nothing. It can't
+ *  settle the case (the location stays open), but shows which cases of two
+ *  taxes can't be one sale (combinedOf). Never serialized. */
+const locatedCases = new WeakMap<Condition, Condition["resolve"] | null>();
+export const locatedCaseOf = (k: Condition): Condition["resolve"] | null | undefined => locatedCases.get(k);
+
 /** A separate tax's rule where its membership isn't settled: conditional
  *  on the location, each of its cases where the sale is in its area (a
  *  settled rule's treatment as one case) beside the case where it isn't,
@@ -461,8 +468,16 @@ export function located(rule: Rule, sourcing: Sourcing, where: string): Rule {
     ? [`The buyer receives it inside ${where}`, `The buyer doesn't receive it inside ${where}`]
     : [`The sale is made at a seller location inside ${where}`, `The sale is not made at a seller location inside ${where}`];
   const summary = `${rule.summary} Owed only ${sourcing === "destination" ? "where the buyer receives it" : "on a sale made at a seller location"} inside ${where}.`;
-  if (rule.treatment === "conditional")
-    return { ...rule, summary, conditions: [...rule.conditions.map(({ resolve: _, ...k }) => ({ ...k, when: `${inside}; ${k.when}` })), { when: outside, treatment: "exempt" }] };
+  if (rule.treatment === "conditional") {
+    const within = rule.conditions.map(({ resolve, ...k }) => {
+      const c: Condition = { ...k, when: `${inside}; ${k.when}` };
+      if (resolve) locatedCases.set(c, resolve);
+      return c;
+    });
+    const beyond: Condition = { when: outside, treatment: "exempt" };
+    locatedCases.set(beyond, null);
+    return { ...rule, summary, conditions: [...within, beyond] };
+  }
   const choice = { kind: "choice" as const, topic: "seller" as const };
   const { rate, rateClass, base, amount } = rule;
   const here: Condition = { resolve: choice, when: inside, treatment: rule.treatment as Condition["treatment"], ...(rate !== undefined ? { rate } : {}), ...(rateClass ? { rateClass } : {}), ...(base !== undefined ? { base } : {}), ...(amount ? { amount } : {}) };
