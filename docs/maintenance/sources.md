@@ -35,26 +35,32 @@ Every downloaded input is archived under `artifacts/evidence/raw/` ([data.md](..
 
 ## Watch list
 
-Check these recurring feeds every 14 days during Step 1 of [cron.md](cron.md). Load announced future-dated changes as soon as published.
+Two JSON files say what to check. Agents read and update the files; this page only explains them.
 
-| Feed | Cadence | Where to check |
+| File | Holds | Who checks it |
 | --- | --- | --- |
-| SST rate & boundary files (24 states) | Quarterly (~2 months ahead) | `streamlinedsalestax.org/ratesandboundry` (`latestSstFiles`) |
-| SST Taxability Matrices & CoCs | Annual / revised | [SST OTM](https://sst.streamlinedsalestax.org/otm) & [form version API](https://sst.streamlinedsalestax.org/api/forms/VersionList/FormType/1) |
-| Missouri DOR rates & boundaries | Quarterly | `dor.mo.gov` sales/use documents & `archived-reports` |
-| Texas Comptroller EDI rates, boundaries & local hotel reports | Quarterly (hotel: annual) | `comptroller.texas.gov` (`Sales_Tax_Boundaries`); `data.texas.gov` local hotel reporting |
-| Colorado & Alaska rate services | Continuous (dated) | `salestaxlookup.colorado.gov`, `alaska.atr.avalara.com` |
-| Minnesota & Washington tax-area layers | Quarterly | ArcGIS `MN_SERVICES` (`locgnrl_sales_usetax_areas_<YYYYQn>`); `dor.wa.gov` boundary ZIPs |
-| California CDTFA tax areas | Quarterly | `CA_SalesandUsetaxRates_2017toPresent` (`DateStamp`) |
-| Monthly / semiannual adapters (AZ, NM, IL, AL, LA EBR, UT) | Monthly–semiannual | Each adapter's URLs (`src/ingest/states/`); check AZ `CLASS_CODES`, AL `CLASS_COUNTY_RULES`, IL grocery/medicine layouts, UT `<yy>q<n>simple.xlsx` |
-| Hand-kept state tables (FL DR-15DSS, NY Pub 718, VA, HI, ID, MS, PA, MT, SC ST-500, DC) | Annual or on change | Each adapter's `publications` and agency rate notices |
-| Canada GST/HST, PST, QST, RST | On budget change | CRA rate page & provincial budgets (`src/rates/canada.ts`) |
-| Census TIGER/Line | Yearly (Jan 1 vintage) | `www2.census.gov/geo/tiger/TIGER<year>` |
-| External product code lists | Unannounced | [Stripe](https://docs.stripe.com/tax/tax-codes), [TaxJar](https://developers.taxjar.com/api/reference/#categories), [Avalara](https://taxcode.avatax.avalara.com/) vs. `src/taxability/code-mapping.json` |
+| [`feeds.json`](feeds.json) | Recurring rate and boundary publications, one entry per publication | An agent, in Step 1 of [cron.md](cron.md) |
+| `artifacts/taxability/rules/watch.json` | Pages about what is taxed, and local tax lists | `pnpm rates maintain taxability` refetches them all; an agent reads what changed |
+
+Each entry in `feeds.json`:
+
+| Field | Meaning |
+| --- | --- |
+| `id`, `name`, `places` | Stable name, publisher and publication, and the states it covers (`US` for all) |
+| `check` | The page that shows the newest edition |
+| `everyDays` | How often to look: 14, or longer for yearly publications |
+| `edition`, `checked` | The newest edition seen there, and the day someone last looked |
+| `loaded` | The edition our data uses. Different from `edition` means there is work to do |
+| `code` | The file that loads it, or that holds the figures by hand |
+| `note` | Anything the next reader needs: layout traps, blocked pages, announced changes |
+
+**Every run:** open each entry whose `checked` is older than `everyDays`, update `edition` and `checked`, and load what is new. Load announced future changes as soon as they are published. If a page moved, replace its URL. If it is gone, find the official replacement before removing the entry. **Every quarter,** also search each state agency's site for publications the file is missing.
+
+Never write a `checked` date for a page nobody opened.
 
 ## City and product lists
 
-Taxability pages and ~170+ local/product tax lists (lodging, meals, alcohol, rental, resort, and local grocery schedules) are tracked in `artifacts/taxability/rules/watch.json`, not duplicated in markdown. `pnpm rates maintain taxability` refetches every entry in `watch.json` plus every cited rule URL and reports diffs.
+Taxability pages and ~170+ local/product tax lists (lodging, meals, alcohol, rental, resort, and local grocery schedules) are in `watch.json`. `pnpm rates maintain taxability` also refetches every page a rule cites and reports the differences.
 
 ### Local tax register
 
@@ -81,6 +87,6 @@ Past rates do not imply past outlines ([map-engine.html](../context/map-engine.h
 
 1. Verify it is an official publication (state or designated agent) and note its terms.
 2. Pick its role: rates, rate outlines, supplemental polygons, taxability rules/watch list, or validation only.
-3. Implement loading with edition dates and archive every downloaded input (or add recurring URLs to `artifacts/taxability/rules/watch.json`).
+3. Implement loading with edition dates and archive every downloaded input and add its page to `feeds.json` (rates, boundaries) or `watch.json` (what is taxed).
 4. Add fixture tests, update the matching `docs/context/*.html` note and `docs/state-coverage.html`, and benchmark before and after.
 5. Record unacquirable sources with reasons in `SOURCE_ACQUISITION_GAPS` (`src/supplemental-sources.ts`).

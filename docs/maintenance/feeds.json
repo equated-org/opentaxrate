@@ -1,0 +1,1334 @@
+[
+  {
+    "id": "sst-rates",
+    "name": "Streamlined Sales Tax Governing Board: state rate files",
+    "places": [
+      "AR",
+      "GA",
+      "IA",
+      "IN",
+      "KS",
+      "KY",
+      "MI",
+      "MN",
+      "NC",
+      "ND",
+      "NE",
+      "NJ",
+      "NV",
+      "OH",
+      "OK",
+      "RI",
+      "SD",
+      "TN",
+      "UT",
+      "VT",
+      "WA",
+      "WI",
+      "WV",
+      "WY"
+    ],
+    "check": "https://www.streamlinedsalestax.org/ratesandboundry/Rates/",
+    "everyDays": 14,
+    "edition": "ARR2027Q1DEC02 GAR2027Q1DEC16 IAR2025Q3MAY30 INR2008Q4MAY7 KSR2027Q1DEC18 KYR2012Q4Aug13 MIR2023Q1DEC22 MNR2027Q1NOV20 NCR2026Q3APR23 NDR2027Q1NOV09 NER2027Q1NOV20 NJR2018Q1OCT16 NVR2025Q4NOV05 OHR2027Q1NOV16 OKR2027Q1NOV20 RIR2019Q2MAR27 SDR2027Q1DEC7 TNR2027Q1DEC08 UTR2027Q1NOV13 VTR2027Q1NOV20 WAR2027Q1DEC1 WIR2027Q1NOV20 WVR2027Q1SEP11 WYR2027Q1NOV10",
+    "checked": "2026-12-24",
+    "loaded": "ARR2027Q1DEC02 GAR2027Q1DEC16 IAR2025Q3MAY30 INR2008Q4MAY7 KSR2027Q1DEC18 KYR2012Q4Aug13 MIR2023Q1DEC22 MNR2027Q1NOV20 NCR2026Q3APR23 NDR2027Q1NOV09 NER2027Q1NOV20 NJR2018Q1OCT16 NVR2025Q4NOV05 OHR2026Q4SEP17 OKR2027Q1NOV20 RIR2019Q2MAR27 SDR2027Q1DEC7 TNR2027Q1DEC08 UTR2027Q1NOV13 VTR2027Q1NOV20 WAR2027Q1DEC1 WIR2027Q1NOV20 WVR2027Q1SEP11 WYR2027Q1NOV10",
+    "code": "src/ingest/downloads.ts",
+    "note": "Quarterly, up to two months ahead. The file name carries state, quarter and date; a state can replace a file within a quarter. Ohio's new file has the same 675 rows as the loaded one, so no rate changes."
+  },
+  {
+    "id": "sst-boundaries",
+    "name": "Streamlined Sales Tax Governing Board: state boundary files",
+    "places": [
+      "AR",
+      "GA",
+      "IA",
+      "IN",
+      "KS",
+      "KY",
+      "MI",
+      "MN",
+      "NC",
+      "ND",
+      "NE",
+      "NJ",
+      "NV",
+      "OH",
+      "OK",
+      "RI",
+      "SD",
+      "TN",
+      "UT",
+      "VT",
+      "WA",
+      "WI",
+      "WV",
+      "WY"
+    ],
+    "check": "https://www.streamlinedsalestax.org/ratesandboundry/Boundary/",
+    "everyDays": 14,
+    "edition": "ARB2027Q1DEC02 GAB2027Q1NOV20 IAB2026Q4AUG31 INB2005Q1JAN6 KSB2027Q1DEC18 KYB2013Q2MAR13 MIB2023Q1DEC15 MNB2027Q1NOV20 NCB2027Q1NOV17 NDB2027Q1NOV09 NEB2027Q1DEC18 NJB2019Q2MAR27 NVB2025Q4NOV05 OHB2026Q4DEC22 OKB2027Q1NOV20 RIB2019Q2MAR27 SDB2027Q1DEC3 TNB2027Q1NOV30 UTB2027Q1NOV13 VTB2027Q1NOV20 WAB2027Q1DEC1 WIB2027Q1NOV20 WVB2027Q1DEC17 WYB2027Q1NOV17",
+    "checked": "2026-12-24",
+    "loaded": "ARB2027Q1DEC02 GAB2027Q1NOV20 IAB2026Q4AUG31 INB2005Q1JAN6 KSB2027Q1DEC18 KYB2013Q2MAR13 MIB2023Q1DEC15 MNB2027Q1NOV20 NCB2027Q1NOV17 NDB2027Q1NOV09 NEB2027Q1NOV20 NJB2019Q2MAR27 NVB2025Q4NOV05 OHB2026Q4SEP17 OKB2027Q1NOV20 RIB2019Q2MAR27 SDB2027Q1DEC3 TNB2027Q1NOV30 UTB2027Q1NOV13 VTB2027Q1NOV20 WAB2027Q1DEC1 WIB2027Q1NOV20 WVB2027Q1AUG31 WYB2027Q1NOV17",
+    "code": "src/ingest/downloads.ts",
+    "note": "New since the load: NE, OH, WV. West Virginia replaces 26 rows from 2027-01-01 (Farmington among them); Nebraska adds 177,104 rows and drops 81,757; Ohio was not compared."
+  },
+  {
+    "id": "sst-taxability-matrix",
+    "name": "Streamlined Sales Tax Governing Board: taxability matrices",
+    "places": [
+      "AR",
+      "GA",
+      "IA",
+      "IN",
+      "KS",
+      "KY",
+      "MI",
+      "MN",
+      "NC",
+      "ND",
+      "NE",
+      "NJ",
+      "NV",
+      "OH",
+      "OK",
+      "RI",
+      "SD",
+      "TN",
+      "UT",
+      "VT",
+      "WA",
+      "WI",
+      "WV",
+      "WY"
+    ],
+    "check": "https://sst.streamlinedsalestax.org/otm/",
+    "everyDays": 14,
+    "edition": "2026.0 for most states; KS 2026.2 (2026-09-14), OK 2026.1 (2026-07-31)",
+    "checked": "2026-12-24",
+    "loaded": "2026.0 for most states; KS 2026.2 (2026-09-14), OK 2026.1 (2026-07-31)",
+    "code": "src/taxability/code-mapping.json",
+    "note": "Versions come from https://sst.streamlinedsalestax.org/api/forms/VersionList/FormType/1, unchanged since the copy filed 2026-12-17. Form types 2 to 7 return empty lists, so certificates of compliance can't be checked there."
+  },
+  {
+    "id": "mo-rates",
+    "name": "Missouri Department of Revenue: jurisdiction total rate file",
+    "places": [
+      "MO"
+    ],
+    "check": "https://dor.mo.gov/taxation/business/tax-types/sales-use/",
+    "everyDays": 14,
+    "edition": "Q4 2026",
+    "checked": "2026-12-24",
+    "loaded": "Q4 2026",
+    "code": "src/ingest/missouri.ts",
+    "note": "The Q1 2027 file answered 404. Older files are under archived-reports/. The sales column was headed SalesTaxRate(0000) before 2025; 2023 and some 2024 names lack a hyphen (q32023, q12024)."
+  },
+  {
+    "id": "mo-boundaries",
+    "name": "Missouri Department of Revenue: boundary database",
+    "places": [
+      "MO"
+    ],
+    "check": "https://dor.mo.gov/taxation/business/tax-types/sales-use/",
+    "everyDays": 14,
+    "edition": "Q4 2026",
+    "checked": "2026-12-24",
+    "loaded": "Q4 2026",
+    "code": "src/ingest/missouri.ts",
+    "note": "The Q1 2027 file answered 404. Q3 2025 was published as .xlsx, not .csv."
+  },
+  {
+    "id": "mo-rate-tables",
+    "name": "Missouri Department of Revenue: sales and use tax rate tables",
+    "places": [
+      "MO"
+    ],
+    "check": "https://dor.mo.gov/taxation/business/tax-types/sales-use/rate-tables/2027/",
+    "everyDays": 14,
+    "edition": "January to March 2027 (updated 2026-12-09)",
+    "checked": "2026-12-24",
+    "loaded": "Q4 2026",
+    "code": "src/ingest/missouri.ts",
+    "note": "Published before the file the loader reads, so it shows changes first; no loader reads this table. From 2027-01-01, 175 codes change their sales rate, 13 are new and 7 are gone: Columbia 7.975 to 8.975%, Cass County 5.85 to 6.1%, Worth County 6.6 to 6.225%, Ash Grove 7.975 to 7.475%. The year is in the address."
+  },
+  {
+    "id": "tx-city-rates",
+    "name": "Texas Comptroller: city rates",
+    "places": [
+      "TX"
+    ],
+    "check": "https://comptroller.texas.gov/taxes/sales/city.php",
+    "everyDays": 14,
+    "edition": "Q4 2026 (October 1, 2026)",
+    "checked": "2026-12-24",
+    "loaded": "Q4 2026 (October 1, 2026)",
+    "code": "src/ingest/states/texas.ts",
+    "note": "Sheets have had typos in rates and taxpayer IDs. January 2027 was not out yet."
+  },
+  {
+    "id": "tx-spd-rates",
+    "name": "Texas Comptroller: special purpose district rates",
+    "places": [
+      "TX"
+    ],
+    "check": "https://comptroller.texas.gov/taxes/sales/spd.php",
+    "everyDays": 14,
+    "edition": "Q4 2026 (October 1, 2026)",
+    "checked": "2026-12-24",
+    "loaded": "Q4 2026 (October 1, 2026)",
+    "code": "src/ingest/states/texas.ts",
+    "note": "January 2027 was not out yet."
+  },
+  {
+    "id": "tx-edi-rates",
+    "name": "Texas Comptroller: EDI rate files",
+    "places": [
+      "TX"
+    ],
+    "check": "https://comptroller.texas.gov/taxes/file-pay/edi/sales-tax-rates.php",
+    "everyDays": 14,
+    "edition": "Q4 2026 (October 1, 2026)",
+    "checked": "2026-12-24",
+    "loaded": "Q4 2026 (October 1, 2026)",
+    "code": "src/ingest/states/texas.ts",
+    "note": "Also lists past quarters back to 2022, used for history."
+  },
+  {
+    "id": "tx-boundaries",
+    "name": "Texas Comptroller: sales tax boundary layers",
+    "places": [
+      "TX"
+    ],
+    "check": "https://services.arcgis.com/8BKVd7DzccTE7TwW/arcgis/rest/services/Sales_Tax_Boundaries/FeatureServer?f=json",
+    "everyDays": 14,
+    "edition": "Q4 2026",
+    "checked": "2026-12-24",
+    "loaded": "Q4 2026",
+    "code": "src/ingest/states/texas.ts"
+  },
+  {
+    "id": "tx-hotel-reports",
+    "name": "Texas Comptroller: local hotel occupancy tax reports",
+    "places": [
+      "TX"
+    ],
+    "check": "https://comptroller.texas.gov/transparency/local/hotel-reporting/",
+    "everyDays": 90,
+    "edition": "2025 reports (updated 2026-03-06)",
+    "checked": "2026-12-24",
+    "loaded": "2025 reports (updated 2026-03-06)",
+    "code": null,
+    "note": "Yearly. Data set er34-v24h on data.texas.gov; used for the taxability rules, not by a loader. Also in watch.json, which watches the wording."
+  },
+  {
+    "id": "co-rate-service",
+    "name": "Colorado Department of Revenue: sales tax lookup service",
+    "places": [
+      "CO"
+    ],
+    "check": "https://salestaxlookup.colorado.gov/",
+    "everyDays": 14,
+    "edition": "rates from 2027-01-01",
+    "checked": "2026-12-24",
+    "loaded": "rates in force 2026-12-21",
+    "code": "src/ingest/states/ttr.ts",
+    "note": "The loader reads only rates in force on the day it runs, so rerun it on or after 2027-01-01. Changes that day: Sterling 3 to 4%, Sugar City 0 to 2%, Edgewater 3.5 to 4%, Mancos 4 to 4.4%, Cedaredge 2 to 3%, Fruita 3 to 3.2%, Palisade 2 to 3%, Oak Creek 3 to 5%, Basalt 3 to 3.5%, Pueblo 3.7 to 3.867%, Wheat Ridge 3.5 to 4.5%, Cortez 0 to 3.85% (0 only from 2026-10-18), Sedgwick County 3 to 4%, Larimer County 1.05 to 1.35%, Kiowa County 0 to 1.5%, Gunnison County 1 to 1.5%."
+  },
+  {
+    "id": "co-rate-changes",
+    "name": "Colorado Department of Revenue: sales tax rate changes",
+    "places": [
+      "CO"
+    ],
+    "check": "https://tax.colorado.gov/sales-tax-rate-changes",
+    "everyDays": 14,
+    "edition": "changes effective 2027-01-01 (updated 2026-12-22)",
+    "checked": "2026-12-24",
+    "loaded": "changes effective 2026-07-01",
+    "code": "src/ingest/states/ttr.ts",
+    "note": "Refuses plain requests; use the browser. Read it with co-rate-service. New from 2027-01-01: Adams County Fire Protection District 1%, Basalt & Rural Fire Protection District 0.55%, East Grand Fire Protection District 0.28%. The Front Range Passenger Rail District's 0.333% moved to 2027-07-01."
+  },
+  {
+    "id": "ak-rate-service",
+    "name": "Alaska Remote Seller Sales Tax Commission: rate lookup service",
+    "places": [
+      "AK"
+    ],
+    "check": "https://alaska.atr.avalara.com/",
+    "everyDays": 14,
+    "edition": "rates announced through 2029",
+    "checked": "2026-12-24",
+    "loaded": "rates announced through 2029",
+    "code": "src/ingest/states/ttr.ts",
+    "note": "Announced changes are loaded, including 2027-01-01 (Homer 4.55%, Soldotna 3.5%, Haines 5.5%, Excursion Inlet 3.5%) and 2027-04-01 (Juneau 6%). The commission's monthly rate sheets are in watch.json."
+  },
+  {
+    "id": "mn-tax-areas",
+    "name": "Minnesota Department of Revenue: local sales tax area layers",
+    "places": [
+      "MN"
+    ],
+    "check": "https://services9.arcgis.com/LLh6i97mwBitl1k5/arcgis/rest/services?f=json",
+    "everyDays": 14,
+    "edition": "2027Q1",
+    "checked": "2026-12-24",
+    "loaded": "2027Q1",
+    "code": "src/ingest/supplemental.ts",
+    "note": "Services are named locgnrl_sales_usetax_areas_<YYYYQn>. The layer number is not always 0 (2025Q3)."
+  },
+  {
+    "id": "wa-boundaries",
+    "name": "Washington Department of Revenue: sales tax jurisdiction boundaries",
+    "places": [
+      "WA"
+    ],
+    "check": "https://dor.wa.gov/taxes-rates/sales-tax-jurisdiction-boundaries",
+    "everyDays": 14,
+    "edition": "2027Q1",
+    "checked": "2026-12-24",
+    "loaded": "2027Q1",
+    "code": "src/ingest/supplemental.ts",
+    "note": "Refuses plain requests; use the browser. ZIP families: LOCCODE_PUBLIC, Cities, PTBA, RTA."
+  },
+  {
+    "id": "wa-cez",
+    "name": "Washington Department of Revenue: Community Empowerment Zones layer",
+    "places": [
+      "WA"
+    ],
+    "check": "https://webgis.dor.wa.gov/ArcGIS/rest/services/Programs/WADOR_SalesTax/MapServer/0?f=json",
+    "everyDays": 90,
+    "edition": "undated",
+    "checked": "2026-12-24",
+    "loaded": "undated",
+    "code": "src/supplemental-sources.ts",
+    "note": "Validation only: a zone does not change the rate. Shows no edition date; the page opened, but its shapes were not compared with ours."
+  },
+  {
+    "id": "ca-tax-history",
+    "name": "California CDTFA: sales and use tax rates, 2017 to present",
+    "places": [
+      "CA"
+    ],
+    "check": "https://services6.arcgis.com/snwvZ3EmaoXJiugR/arcgis/rest/services/CA_SalesandUsetaxRates_2017toPresent/FeatureServer/0?f=json",
+    "everyDays": 14,
+    "edition": "2027-01-01",
+    "checked": "2026-12-24",
+    "loaded": "2027-01-01",
+    "code": "src/supplemental-sources.ts",
+    "note": "The edition is the newest DateStamp in the rows; query for it."
+  },
+  {
+    "id": "ca-tax-areas",
+    "name": "California CDTFA: current sales and use tax areas",
+    "places": [
+      "CA"
+    ],
+    "check": "https://services6.arcgis.com/snwvZ3EmaoXJiugR/arcgis/rest/services/California_Sales_and_Use_Tax_Rates/FeatureServer/1?f=json",
+    "everyDays": 14,
+    "edition": "2026-10-01",
+    "checked": "2026-12-24",
+    "loaded": "2026-10-01",
+    "code": "src/supplemental-sources.ts",
+    "note": "The edition is the DateStamp in the rows. The history layer gets a new quarter first."
+  },
+  {
+    "id": "az-rate-table",
+    "name": "Arizona Department of Revenue: transaction privilege tax rate table",
+    "places": [
+      "AZ"
+    ],
+    "check": "https://azdor.gov/business/transaction-privilege-tax/tax-rate-table",
+    "everyDays": 14,
+    "edition": "January 2027 (PDF)",
+    "checked": "2026-12-24",
+    "loaded": "December 2026",
+    "code": "src/ingest/states/arizona.ts",
+    "note": "The January PDF says no changes; the January CSV the loader reads answered 404. Class codes: general 017; restaurants 011 and 111; food at home 062; lodging 025 (county), 044 and 144 (city); rental 014 (county), 214 and 114 (city). Some files say TV where others say SZ."
+  },
+  {
+    "id": "az-county-regions",
+    "name": "Arizona Department of Revenue: county region codes layer",
+    "places": [
+      "AZ"
+    ],
+    "check": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/Arizona_County_Region_Codes/FeatureServer/0?f=json",
+    "everyDays": 90,
+    "edition": "edited 2023-08-17",
+    "checked": "2026-12-24",
+    "loaded": "edited 2023-08-17",
+    "code": "src/ingest/states/arizona.ts"
+  },
+  {
+    "id": "az-places",
+    "name": "Arizona Department of Revenue: incorporated places layer",
+    "places": [
+      "AZ"
+    ],
+    "check": "https://services6.arcgis.com/clPWQMwZfdWn4MQZ/ArcGIS/rest/services/Incorporated_Places_Boundaries/FeatureServer/0?f=json",
+    "everyDays": 14,
+    "edition": "edited 2026-10-13",
+    "checked": "2026-12-24",
+    "loaded": "edited 2026-10-13",
+    "code": "src/ingest/states/arizona.ts"
+  },
+  {
+    "id": "nm-grt-layer",
+    "name": "New Mexico Taxation and Revenue: gross receipts tax layer",
+    "places": [
+      "NM"
+    ],
+    "check": "https://services5.arcgis.com/f4lpEvI6fkgVYigk/arcgis/rest/services?f=json",
+    "everyDays": 14,
+    "edition": "July 2026 to June 2027",
+    "checked": "2026-12-24",
+    "loaded": "July 2026 to June 2027",
+    "code": "src/ingest/states/new-mexico.ts",
+    "note": "Named New_Mexico_gross_receipts_tax_July_<year>_June_<year>_pub_WM; the layer number varies (2, 66). A January change would show on https://www.tax.newmexico.gov/all-nm-taxes/current-historic-tax-rates-overview/."
+  },
+  {
+    "id": "il-rate-files",
+    "name": "Illinois Department of Revenue: machine-readable sales tax rate files",
+    "places": [
+      "IL"
+    ],
+    "check": "https://tax.illinois.gov/research/taxrates/sales-tax-rate-machine-readable-files.html",
+    "everyDays": 14,
+    "edition": "2027-01-01",
+    "checked": "2026-12-24",
+    "loaded": "2027-01-01",
+    "code": "src/ingest/states/illinois.ts",
+    "note": "ordmache (places) and ordmacha (addresses). Prior files are misnamed: ordmache-prior-010126 is the 07/01/2026 edition. Medicine is the Drug & Medical rate less the state's 1%."
+  },
+  {
+    "id": "il-grocery-rates",
+    "name": "Illinois Department of Revenue: machine-readable grocery tax files",
+    "places": [
+      "IL"
+    ],
+    "check": "https://tax.illinois.gov/research/taxrates/sales-tax-rate-machine-readable-files.html",
+    "everyDays": 14,
+    "edition": "2027-01-01",
+    "checked": "2026-12-24",
+    "loaded": "2027-01-01",
+    "code": "src/ingest/class-rates.ts",
+    "note": "Prior files are grocerymache-prior-070126 and -010126."
+  },
+  {
+    "id": "il-tax-areas",
+    "name": "Illinois Department of Revenue: tax area layer",
+    "places": [
+      "IL"
+    ],
+    "check": "https://aglomaps.revenue.illinois.gov/arcgis/rest/services/CityCountyTwpDD/MapServer/1?f=json",
+    "everyDays": 14,
+    "edition": "October 2026 (IRISCODES_2610_WGS)",
+    "checked": "2026-12-24",
+    "loaded": "October 2026 (IRISCODES_2610_WGS)",
+    "code": "src/ingest/states/illinois.ts",
+    "note": "The layer's name carries the year and month."
+  },
+  {
+    "id": "al-tax-rates",
+    "name": "Alabama Department of Revenue: local tax rates text file",
+    "places": [
+      "AL"
+    ],
+    "check": "https://www.revenue.alabama.gov/sales-use/local-cities-and-counties-tax-rates-text-file/",
+    "everyDays": 14,
+    "edition": "December 2026",
+    "checked": "2026-12-24",
+    "loaded": "December 2026",
+    "code": "src/ingest/states/alabama.ts",
+    "note": "taxrates.csv also holds history. Class types: ST GROC, ST VEND, ST AMUSE, LL GENER, RT AUTO. Check CLASS_COUNTY_RULES when a county is added."
+  },
+  {
+    "id": "al-census-populations",
+    "name": "US Census Bureau: city population estimates",
+    "places": [
+      "AL"
+    ],
+    "check": "https://www2.census.gov/programs-surveys/popest/datasets/",
+    "everyDays": 90,
+    "edition": "sub-est2025_1.csv (2026-05-14)",
+    "checked": "2026-12-24",
+    "loaded": "sub-est2024_1.csv",
+    "code": "src/ingest/states/alabama.ts",
+    "note": "Yearly, usually May; the loader also reads SUB-EST2020_1.csv. The 2020-2026 folder has no city file yet."
+  },
+  {
+    "id": "al-montgomery-pj",
+    "name": "City of Montgomery: police jurisdiction layer",
+    "places": [
+      "AL"
+    ],
+    "check": "https://gis.montgomeryal.gov/server/rest/services/OneView/Police_Jurisdiction/MapServer/4?f=json",
+    "everyDays": 90,
+    "edition": "undated; copy of 2026-12-21",
+    "checked": "2026-12-24",
+    "loaded": "undated; copy of 2026-12-21",
+    "code": "src/supplemental-sources.ts"
+  },
+  {
+    "id": "la-rate-lookup",
+    "name": "Louisiana Sales and Use Tax Commission for Remote Sellers: rate lookup",
+    "places": [
+      "LA"
+    ],
+    "check": "https://remotesellersfiling.louisiana.gov/lookup/lookup.aspx",
+    "everyDays": 14,
+    "edition": "January 2027",
+    "checked": "2026-12-24",
+    "loaded": "December 2026",
+    "code": "src/ingest/states/louisiana.ts",
+    "note": "All 64 parishes were read for both months: no differences. The page offers periods to June 2027. Washington Parish is 5906. The server omits its GoDaddy intermediate certificate. The next refresh brings the French Quarter correction (0.245%)."
+  },
+  {
+    "id": "la-ebr-domiciles",
+    "name": "East Baton Rouge Parish: sales tax domicile layer",
+    "places": [
+      "LA"
+    ],
+    "check": "https://maps.brla.gov/gis/rest/services/Governmental_Units/Sales_Tax_Domicile/MapServer/0?f=json",
+    "everyDays": 90,
+    "edition": "undated",
+    "checked": "2026-12-24",
+    "loaded": "undated",
+    "code": "src/ingest/states/louisiana.ts",
+    "note": "Shows no edition date; shapes were not compared with ours."
+  },
+  {
+    "id": "ut-rate-chart",
+    "name": "Utah State Tax Commission: quarterly rate chart",
+    "places": [
+      "UT"
+    ],
+    "check": "https://tax.utah.gov/business/sales-tax/sales/rates/",
+    "everyDays": 14,
+    "edition": "2027-01-01",
+    "checked": "2026-12-24",
+    "loaded": "2027-01-01",
+    "code": "src/ingest/states/utah.ts",
+    "note": "Refuses plain requests; use the browser. The file is https://files.tax.utah.gov/tax/salestax/rate/<yy>q<n>simple.xlsx."
+  },
+  {
+    "id": "ut-tax-areas",
+    "name": "Utah Geospatial Resource Center: sales tax areas layer",
+    "places": [
+      "UT"
+    ],
+    "check": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/SalesTaxAreas/FeatureServer/0?f=json",
+    "everyDays": 14,
+    "edition": "October 1, 2026 (edited 2026-10-26)",
+    "checked": "2026-12-24",
+    "loaded": "copy of 2026-02-26",
+    "code": "src/range-polygon-sources.ts",
+    "note": "RATEDATE says Oct1. Which areas changed was not compared."
+  },
+  {
+    "id": "ut-transit",
+    "name": "Utah Geospatial Resource Center: transit special tax areas layer",
+    "places": [
+      "UT"
+    ],
+    "check": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/TransitSpecialTaxAreas/FeatureServer/0?f=json",
+    "everyDays": 14,
+    "edition": "edited 2026-03-06",
+    "checked": "2026-12-24",
+    "loaded": "edited 2026-03-06",
+    "code": "src/supplemental-sources.ts"
+  },
+  {
+    "id": "ut-address-points",
+    "name": "Utah Geospatial Resource Center: address points",
+    "places": [
+      "UT"
+    ],
+    "check": "https://gis.utah.gov/products/sgid/location/address-points/",
+    "everyDays": 14,
+    "edition": "edited 2026-12-08",
+    "checked": "2026-12-24",
+    "loaded": "edited 2026-12-08",
+    "code": "src/ingest/point-range-overrides.json",
+    "note": "The date is on the UtahAddressPoints layer."
+  },
+  {
+    "id": "fl-dr15dss",
+    "name": "Florida Department of Revenue: DR-15DSS county surtax rates",
+    "places": [
+      "FL"
+    ],
+    "check": "https://floridarevenue.com/Forms_library/current/dr15dss_27.pdf",
+    "everyDays": 90,
+    "edition": "calendar 2027 (R. 11/26)",
+    "checked": "2026-12-24",
+    "loaded": "calendar 2027 (R. 11/26)",
+    "code": "src/ingest/states/florida.ts",
+    "note": "Yearly, in November; next year's file ends _28.pdf and answered 404. dr15dss.pdf without a year still shows 2025."
+  },
+  {
+    "id": "ny-pub-718",
+    "name": "New York Tax Department: Publication 718, rates by jurisdiction",
+    "places": [
+      "NY"
+    ],
+    "check": "https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf",
+    "everyDays": 14,
+    "edition": "effective 2025-03-01 (2/25)",
+    "checked": "2026-12-24",
+    "loaded": "effective 2025-03-01 (2/25)",
+    "code": "src/ingest/states/new-york.ts",
+    "note": "Index: https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/sales_tax_rate_publications.htm"
+  },
+  {
+    "id": "ny-pub-718a",
+    "name": "New York Tax Department: Publication 718-A, rate history and expirations",
+    "places": [
+      "NY"
+    ],
+    "check": "https://www.tax.ny.gov/pdf/publications/sales/pub718a.pdf",
+    "everyDays": 14,
+    "edition": "12/25",
+    "checked": "2026-12-24",
+    "loaded": "12/25",
+    "code": "src/ingest/states/new-york.ts",
+    "note": "Lists when local rates are due to expire. Index: https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/sales_tax_rate_publications.htm"
+  },
+  {
+    "id": "va-rates-by-locality",
+    "name": "Virginia Tax: sales and use tax rates by locality workbook",
+    "places": [
+      "VA"
+    ],
+    "check": "https://www.tax.virginia.gov/retail-sales-and-use-tax",
+    "everyDays": 14,
+    "edition": "January 1, 2026 to present",
+    "checked": "2026-12-24",
+    "loaded": "January 1, 2026 to present",
+    "code": "src/ingest/states/virginia.ts",
+    "note": "The edition is the newest sheet's name; sheet names have typos."
+  },
+  {
+    "id": "va-tax-crosscheck",
+    "name": "Virginia Tax: rate lookup layer",
+    "places": [
+      "VA"
+    ],
+    "check": "https://services7.arcgis.com/uqPgn4wEg9kvR2OC/arcgis/rest/services/DetailedCountyforLookupSearchPopup/FeatureServer/4?f=json",
+    "everyDays": 90,
+    "edition": "edited 2026-02-26",
+    "checked": "2026-12-24",
+    "loaded": "edited 2026-02-26",
+    "code": "src/supplemental-sources.ts",
+    "note": "Validation only."
+  },
+  {
+    "id": "hi-county-surcharge",
+    "name": "Hawaii Department of Taxation: county surcharge",
+    "places": [
+      "HI"
+    ],
+    "check": "https://tax.hawaii.gov/geninfo/countysurcharge/",
+    "everyDays": 90,
+    "edition": "0.5% in every county through 2030-12-31",
+    "checked": "2026-12-24",
+    "loaded": "0.5% in every county through 2030-12-31",
+    "code": "src/ingest/states/hawaii.ts"
+  },
+  {
+    "id": "ms-local-taxes",
+    "name": "Mississippi Department of Revenue: tourism and economic development taxes",
+    "places": [
+      "MS"
+    ],
+    "check": "https://www.dor.ms.gov/business/sales-and-use-tax/tourism-and-economic-development-taxes",
+    "everyDays": 14,
+    "edition": "undated",
+    "checked": "2026-12-24",
+    "loaded": "undated",
+    "code": "src/ingest/states/mississippi.ts",
+    "note": "Refuses plain requests; use the browser. Only Jackson's 1% and Tupelo's 0.25% are general sales taxes; the rest are on lodging, food and drink."
+  },
+  {
+    "id": "pa-sales-tax",
+    "name": "Pennsylvania Department of Revenue: sales, use and hotel occupancy tax",
+    "places": [
+      "PA"
+    ],
+    "check": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax",
+    "everyDays": 90,
+    "edition": "6%; Allegheny County +1%, Philadelphia +2%",
+    "checked": "2026-12-24",
+    "loaded": "6%; Allegheny County +1%, Philadelphia +2%",
+    "code": "src/ingest/states/pennsylvania.ts",
+    "note": "The old revenue.pa.gov address now goes to the home page."
+  },
+  {
+    "id": "sc-st500",
+    "name": "South Carolina Department of Revenue: Form ST-500, local tax rates",
+    "places": [
+      "SC"
+    ],
+    "check": "https://dor.sc.gov/sites/dor/files/forms/ST500.pdf",
+    "everyDays": 14,
+    "edition": "effective 2026-05-01",
+    "checked": "2026-12-24",
+    "loaded": "effective 2026-05-01",
+    "code": "src/ingest/states/south-carolina.ts",
+    "note": "Changes are announced at https://dor.sc.gov/sales-use-tax-index/local-sales-taxes."
+  },
+  {
+    "id": "sc-municipal-limits",
+    "name": "South Carolina: municipal boundaries layer",
+    "places": [
+      "SC"
+    ],
+    "check": "https://gis.state.sc.us/arcgis/rest/services/Boundaries_Districts/Municipalities/FeatureServer/0?f=json",
+    "everyDays": 90,
+    "edition": "undated",
+    "checked": "2026-12-24",
+    "loaded": "undated",
+    "code": "src/ingest/states/south-carolina.ts",
+    "note": "Shows no edition date; shapes were not compared with ours."
+  },
+  {
+    "id": "mt-resort-directory",
+    "name": "Montana Department of Revenue: local resort tax directory",
+    "places": [
+      "MT"
+    ],
+    "check": "https://revenue.mt.gov/taxes/miscellaneous/local-resort-tax",
+    "everyDays": 14,
+    "edition": "modified 2026-11-06",
+    "checked": "2026-12-24",
+    "loaded": "modified 2026-11-06",
+    "code": "src/ingest/states/montana.ts",
+    "note": "Lists the places; rates are on each place's own page."
+  },
+  {
+    "id": "mt-boundaries",
+    "name": "Montana State Library: administrative boundaries",
+    "places": [
+      "MT"
+    ],
+    "check": "https://services.arcgis.com/qnjIrwR8z5Izc0ij/arcgis/rest/services/Montana_Administrative_Boundaries_Framework/FeatureServer?f=json",
+    "everyDays": 14,
+    "edition": "edited 2026-10-20",
+    "checked": "2026-12-24",
+    "loaded": "edited 2026-10-20",
+    "code": "src/ingest/states/montana.ts",
+    "note": "Layers 7 and 51."
+  },
+  {
+    "id": "mt-west-yellowstone",
+    "name": "Town of West Yellowstone: resort tax",
+    "places": [
+      "MT"
+    ],
+    "check": "https://www.townofwestyellowstone.com/resort-tax-information/",
+    "everyDays": 90,
+    "edition": "3% + 1%",
+    "checked": "2026-12-24",
+    "loaded": "3% + 1%",
+    "code": "src/ingest/states/montana.ts",
+    "note": "The loader also cites the town code at https://ecode360.com/50312382, which was not opened."
+  },
+  {
+    "id": "mt-big-sky",
+    "name": "Big Sky Resort Area District: resort tax",
+    "places": [
+      "MT"
+    ],
+    "check": "https://resorttax.org/frequently-asked-questions/",
+    "everyDays": 90,
+    "edition": "4%",
+    "checked": "2026-12-24",
+    "loaded": "4%",
+    "code": "src/ingest/states/montana.ts",
+    "note": "The extra 1% lasts until its projects are paid for, or 2032."
+  },
+  {
+    "id": "mt-red-lodge",
+    "name": "City of Red Lodge: resort tax",
+    "places": [
+      "MT"
+    ],
+    "check": "https://www.cityofredlodge.gov/1311/Resort-Tax",
+    "everyDays": 90,
+    "edition": "4%",
+    "checked": "2026-12-24",
+    "loaded": "4%",
+    "code": "src/ingest/states/montana.ts",
+    "note": "Moved from cityofredlodge.net, the address the loader still has."
+  },
+  {
+    "id": "mt-whitefish",
+    "name": "City of Whitefish: resort tax",
+    "places": [
+      "MT"
+    ],
+    "check": "https://www.cityofwhitefish.gov/336/Resort-Tax",
+    "everyDays": 90,
+    "edition": "3% through 2045-01-31",
+    "checked": "2026-12-24",
+    "loaded": "3% through 2045-01-31",
+    "code": "src/ingest/states/montana.ts"
+  },
+  {
+    "id": "mt-gardiner",
+    "name": "Gardiner Resort Area District: resort tax",
+    "places": [
+      "MT"
+    ],
+    "check": "https://www.gardinerresorttax.com/about",
+    "everyDays": 90,
+    "edition": "3% + 1%, May to October from 2026",
+    "checked": "2026-12-24",
+    "loaded": "3% + 1%, May to October from 2026",
+    "code": "src/ingest/states/montana.ts"
+  },
+  {
+    "id": "id-city-list",
+    "name": "Idaho State Tax Commission: cities with a local sales tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://tax.idaho.gov/taxes/sales-use/sales-tax/local-sales-tax/city-sales-tax/",
+    "everyDays": 14,
+    "edition": "undated; lists Challis",
+    "checked": "2026-12-24",
+    "loaded": "undated; without Challis",
+    "code": "src/ingest/states/idaho.ts",
+    "note": "Lists cities, not rates. Challis is named nowhere in the loader; find what it taxes and from when."
+  },
+  {
+    "id": "id-ketchum",
+    "name": "City of Ketchum: local option tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://ketchumidaho.gov/207/Local-Option-Tax-LOT",
+    "everyDays": 14,
+    "edition": "2% retail through 2027-12-31",
+    "checked": "2026-12-24",
+    "loaded": "2% retail through 2027-12-31",
+    "code": "src/ingest/states/idaho.ts",
+    "note": "Ordinance 1282, on the November 2026 ballot, would add 0.5 points to retail from 2027-01-01. The result was not on the city's or county's pages."
+  },
+  {
+    "id": "id-sun-valley",
+    "name": "City of Sun Valley: local option tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://sunvalleyidaho.gov/optiontax",
+    "everyDays": 90,
+    "edition": "3% retail",
+    "checked": "2026-12-24",
+    "loaded": "3% retail",
+    "code": "src/ingest/states/idaho.ts"
+  },
+  {
+    "id": "id-stanley",
+    "name": "City of Stanley: option tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://www.cityofstanleyid.gov/option-tax",
+    "everyDays": 90,
+    "edition": "2.5%",
+    "checked": "2026-12-24",
+    "loaded": "2.5%",
+    "code": "src/ingest/states/idaho.ts"
+  },
+  {
+    "id": "id-mccall",
+    "name": "City of McCall: local option tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://www.mccall.id.us/197/Local-Option-Tax",
+    "everyDays": 90,
+    "edition": "1% to 2036",
+    "checked": "2026-12-24",
+    "loaded": "1% to 2036",
+    "code": "src/ingest/states/idaho.ts"
+  },
+  {
+    "id": "id-cascade",
+    "name": "City of Cascade: local option tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://cascadeid.us/localoptiontax/",
+    "everyDays": 90,
+    "edition": "1% retail to 2031; lodging 3% from 2027-01-01",
+    "checked": "2026-12-24",
+    "loaded": "1% retail to 2031; lodging 3% from 2027-01-01",
+    "code": "src/ingest/states/idaho.ts",
+    "note": "The renewal passed. Groceries are exempt. The lodging rate is in the taxability rules, not the loader."
+  },
+  {
+    "id": "id-donnelly",
+    "name": "City of Donnelly: local option tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://cityofdonnelly.org/government/local-option-tax/",
+    "everyDays": 90,
+    "edition": null,
+    "checked": "2026-12-24",
+    "loaded": "1%",
+    "code": "src/ingest/states/idaho.ts",
+    "note": "The page opened but gives no rate."
+  },
+  {
+    "id": "id-bonners-ferry",
+    "name": "City of Bonners Ferry: local option tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://www.bonnersferry.id.gov/193/Local-Option-Tax",
+    "everyDays": 90,
+    "edition": "1%",
+    "checked": "2026-12-24",
+    "loaded": "1%",
+    "code": "src/ingest/states/idaho.ts"
+  },
+  {
+    "id": "id-harrison",
+    "name": "City of Harrison: local option tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://cityofharrisonid.com/local-option-tax-1",
+    "everyDays": 90,
+    "edition": null,
+    "checked": "2026-12-24",
+    "loaded": "1%",
+    "code": "src/ingest/states/idaho.ts",
+    "note": "The page opened but no rate was found on it."
+  },
+  {
+    "id": "id-victor",
+    "name": "City of Victor: sales tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://victoridaho.gov/departments/city-treasurer-finance/sales-tax",
+    "everyDays": 90,
+    "edition": "1%",
+    "checked": "2026-12-24",
+    "loaded": "1%",
+    "code": "src/ingest/states/idaho.ts"
+  },
+  {
+    "id": "id-driggs",
+    "name": "City of Driggs: sales tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://driggsidaho.org/departments/city-clerk/sales-tax/",
+    "everyDays": 90,
+    "edition": "0.5%",
+    "checked": "2026-12-24",
+    "loaded": "0.5%",
+    "code": "src/ingest/states/idaho.ts"
+  },
+  {
+    "id": "id-tetonia",
+    "name": "City of Tetonia: local option tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://tetoniaidaho.com/non-property-local-option-tax",
+    "everyDays": 90,
+    "edition": "0.5%",
+    "checked": "2026-12-24",
+    "loaded": "0.5%",
+    "code": "src/ingest/states/idaho.ts"
+  },
+  {
+    "id": "id-ponderay",
+    "name": "City of Ponderay: local option tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://cityofponderay.org/",
+    "everyDays": 90,
+    "edition": null,
+    "checked": "2026-12-24",
+    "loaded": "1% from 2026-01-01 to 2035-12-31",
+    "code": "src/ingest/states/idaho.ts",
+    "note": "The home page opened, but no tax page was found on it."
+  },
+  {
+    "id": "id-swan-valley",
+    "name": "City of Swan Valley: local option tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://www.cityofswanvalley.com/",
+    "everyDays": 14,
+    "edition": "Ordinance 108: 1% for seven years from 2027-01-01",
+    "checked": "2026-12-24",
+    "loaded": "Ordinance 89: 1% through 2026-12-31",
+    "code": "src/ingest/states/idaho.ts",
+    "note": "The loaded general rate drops out on 2027-01-01. Ordinance 108 says the voters approved it; the vote was not confirmed elsewhere. Ordinances are scanned images."
+  },
+  {
+    "id": "id-lava-hot-springs",
+    "name": "City of Lava Hot Springs: city code",
+    "places": [
+      "ID"
+    ],
+    "check": "https://www.lavahotspringscity.com/city-code",
+    "everyDays": 90,
+    "edition": null,
+    "checked": null,
+    "loaded": "2% to 2032-12-31",
+    "code": "src/ingest/states/idaho.ts",
+    "note": "The page only links to the code on amlegal.com, which was not opened."
+  },
+  {
+    "id": "id-riggins",
+    "name": "City of Riggins: local option tax",
+    "places": [
+      "ID"
+    ],
+    "check": "https://tax.idaho.gov/taxes/sales-use/sales-tax/local-sales-tax/city-sales-tax/",
+    "everyDays": 14,
+    "edition": null,
+    "checked": null,
+    "loaded": "1% through 2027-01-31",
+    "code": "src/ingest/states/idaho.ts",
+    "note": "No official city site found (rigginsidaho.gov does not resolve; cityofriggins.org is parked). The address is the state's list, which gives no rates. The loaded rate ends 2027-01-31, so ask the city about a renewal."
+  },
+  {
+    "id": "dc-tax-changes",
+    "name": "DC Office of Tax and Revenue: notices of tax changes",
+    "places": [
+      "DC"
+    ],
+    "check": "https://otr.cfo.dc.gov/page/otr-tax-notices-and-guidance",
+    "everyDays": 14,
+    "edition": "6% through 2027-09-30, 7% from 2027-10-01",
+    "checked": "2026-12-24",
+    "loaded": "6% through 2027-09-30",
+    "code": "src/rates/statewide.ts",
+    "note": "The code refuses sales after 2027-09-30 as unsettled; this notice settles them: https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes"
+  },
+  {
+    "id": "ct-sales-tax",
+    "name": "Connecticut Department of Revenue Services: sales tax",
+    "places": [
+      "CT"
+    ],
+    "check": "https://portal.ct.gov/drs/sales-tax/tax-information",
+    "everyDays": 90,
+    "edition": "6.35%",
+    "checked": "2026-12-24",
+    "loaded": "6.35%",
+    "code": "src/rates/statewide.ts"
+  },
+  {
+    "id": "ma-sales-tax",
+    "name": "Massachusetts Department of Revenue: sales and use tax guide",
+    "places": [
+      "MA"
+    ],
+    "check": "https://www.mass.gov/guides/sales-and-use-tax",
+    "everyDays": 90,
+    "edition": "6.25%",
+    "checked": "2026-12-24",
+    "loaded": "6.25%",
+    "code": "src/rates/statewide.ts"
+  },
+  {
+    "id": "md-sales-tax",
+    "name": "Comptroller of Maryland: sales and use tax",
+    "places": [
+      "MD"
+    ],
+    "check": "https://services.marylandcomptroller.gov/taxes/en/sales-and-use-tax?id=kb_article_view&sysparm_article=KB0010107",
+    "everyDays": 90,
+    "edition": "6%",
+    "checked": "2026-12-24",
+    "loaded": "6%",
+    "code": "src/rates/statewide.ts",
+    "note": "Needs a browser."
+  },
+  {
+    "id": "me-sales-tax",
+    "name": "Maine Revenue Services: rates and due dates",
+    "places": [
+      "ME"
+    ],
+    "check": "https://www.maine.gov/revenue/taxes/sales-use-service-provider-tax/rates-due-dates",
+    "everyDays": 90,
+    "edition": "5.5% (table effective 2026-01-01)",
+    "checked": "2026-12-24",
+    "loaded": "5.5% (table effective 2026-01-01)",
+    "code": "src/rates/statewide.ts"
+  },
+  {
+    "id": "cra-gst-hst",
+    "name": "Canada Revenue Agency: GST/HST rates",
+    "places": [
+      "CA-ALL"
+    ],
+    "check": "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html",
+    "everyDays": 14,
+    "edition": "last change 2025-04-01 (Nova Scotia 14%)",
+    "checked": "2026-12-24",
+    "loaded": "last change 2025-04-01 (Nova Scotia 14%)",
+    "code": "src/rates/canada.ts"
+  },
+  {
+    "id": "bc-pst",
+    "name": "British Columbia: provincial sales tax",
+    "places": [
+      "CA-BC"
+    ],
+    "check": "https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/pst",
+    "everyDays": 14,
+    "edition": "7%",
+    "checked": "2026-12-24",
+    "loaded": "7%",
+    "code": "src/rates/canada.ts"
+  },
+  {
+    "id": "mb-rst",
+    "name": "Manitoba Finance: retail sales tax",
+    "places": [
+      "CA-MB"
+    ],
+    "check": "https://www.gov.mb.ca/finance/taxation/taxes/retail.html",
+    "everyDays": 14,
+    "edition": "7%",
+    "checked": "2026-12-24",
+    "loaded": "7%",
+    "code": "src/rates/canada.ts"
+  },
+  {
+    "id": "sk-pst",
+    "name": "Saskatchewan: provincial sales tax",
+    "places": [
+      "CA-SK"
+    ],
+    "check": "https://www.saskatchewan.ca/business/taxes-licensing-and-reporting/provincial-taxes-policies-and-bulletins/provincial-sales-tax",
+    "everyDays": 14,
+    "edition": "6%",
+    "checked": "2026-12-24",
+    "loaded": "6%",
+    "code": "src/rates/canada.ts"
+  },
+  {
+    "id": "qc-qst",
+    "name": "Revenu Québec: GST and QST rate tables",
+    "places": [
+      "CA-QC"
+    ],
+    "check": "https://www.revenuquebec.ca/en/businesses/consumption-taxes/gsthst-and-qst/basic-rules-for-applying-the-gsthst-and-qst/tables-of-gst-and-qst-rates/",
+    "everyDays": 14,
+    "edition": "9.975% since 2013-01-01",
+    "checked": "2026-12-24",
+    "loaded": "9.975% since 2013-01-01",
+    "code": "src/rates/canada.ts",
+    "note": "Refuses plain requests; use the browser."
+  },
+  {
+    "id": "census-tiger",
+    "name": "US Census Bureau: TIGER/Line",
+    "places": [
+      "US"
+    ],
+    "check": "https://www2.census.gov/geo/tiger/",
+    "everyDays": 90,
+    "edition": "TIGER2026",
+    "checked": "2026-12-24",
+    "loaded": "TIGER2026",
+    "code": "src/ingest/downloads.ts",
+    "note": "Yearly. Some ADDRFEAT files answer 200 with a page saying Request Rejected. ZIP areas (cb_2020_us_zcta520_500k) are redrawn once a decade."
+  },
+  {
+    "id": "ne-tax-areas",
+    "name": "Nebraska: sales tax area layer",
+    "places": [
+      "NE"
+    ],
+    "check": "https://gis.ne.gov/agency3/rest/services/SalesTaxWebLayerREV/FeatureServer/0?f=json",
+    "everyDays": 14,
+    "edition": "2027-01-01",
+    "checked": "2026-12-24",
+    "loaded": "2027-01-01",
+    "code": "src/supplemental-sources.ts",
+    "note": "The edition is the newest EffectiveBeginDate in the rows."
+  },
+  {
+    "id": "ia-local-option",
+    "name": "Iowa Department of Revenue: local option tax layer",
+    "places": [
+      "IA"
+    ],
+    "check": "https://geoservices.iowa.gov/arcgis/rest/services/revenue/SalesTaxRates/FeatureServer/1?f=json",
+    "everyDays": 14,
+    "edition": "undated; copy of 2026-12-21",
+    "checked": "2026-12-24",
+    "loaded": "undated; copy of 2026-12-21",
+    "code": "src/supplemental-sources.ts",
+    "note": "Some rows have no shape."
+  },
+  {
+    "id": "sd-cities",
+    "name": "South Dakota: city tax boundary layer",
+    "places": [
+      "SD"
+    ],
+    "check": "https://sdgis.sd.gov/host/rest/services/Hosted/citys_joined2/FeatureServer/0?f=json",
+    "everyDays": 14,
+    "edition": "edited 2026-10-02",
+    "checked": "2026-12-24",
+    "loaded": "edited 2026-10-02",
+    "code": "src/supplemental-sources.ts"
+  },
+  {
+    "id": "sd-special-districts",
+    "name": "South Dakota: special tax districts layer",
+    "places": [
+      "SD"
+    ],
+    "check": "https://sdgis.sd.gov/host/rest/services/Hosted/Special_Tax_Districts/FeatureServer/0?f=json",
+    "everyDays": 14,
+    "edition": "edited 2026-10-28",
+    "checked": "2026-12-24",
+    "loaded": "edited 2026-10-28",
+    "code": "src/supplemental-sources.ts"
+  },
+  {
+    "id": "vt-local-option",
+    "name": "Vermont: local option tax layer",
+    "places": [
+      "VT"
+    ],
+    "check": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/VT%20Data%20-%20Local%20Option%20Tax%20Rates%20-%20WM/FeatureServer/0?f=json",
+    "everyDays": 14,
+    "edition": "edited 2026-06-05",
+    "checked": "2026-12-24",
+    "loaded": "edited 2026-06-05",
+    "code": "src/supplemental-sources.ts"
+  },
+  {
+    "id": "vt-e911-roads",
+    "name": "Vermont Center for Geographic Information: E911 road centerlines",
+    "places": [
+      "VT"
+    ],
+    "check": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_OPENDATA_Emergency_RoadCenterLine_line_SP_v1_VIEW/FeatureServer/0?f=json",
+    "everyDays": 14,
+    "edition": "edited 2026-12-17",
+    "checked": "2026-12-24",
+    "loaded": "edited 2026-12-17",
+    "code": "src/ingest/road-range-sources.json"
+  },
+  {
+    "id": "tn-tax-areas",
+    "name": "Tennessee: sales tax map service",
+    "places": [
+      "TN"
+    ],
+    "check": "https://tnmap.tn.gov/arcgis/rest/services/COMMUNITY/SST/MapServer?f=json",
+    "everyDays": 14,
+    "edition": "CBID 2027",
+    "checked": "2026-12-24",
+    "loaded": "CBID 2027",
+    "code": "src/supplemental-sources.ts",
+    "note": "Layers: 2 cities, 3 counties, 5 business districts 2026, 6 business districts 2027. A new year is a new layer."
+  },
+  {
+    "id": "ar-municipalities",
+    "name": "Arkansas GIS Office: city limits",
+    "places": [
+      "AR"
+    ],
+    "check": "https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Boundaries/FeatureServer/41?f=json",
+    "everyDays": 14,
+    "edition": "undated; copy of 2026-12-21",
+    "checked": "2026-12-24",
+    "loaded": "undated; copy of 2026-12-21",
+    "code": "src/supplemental-sources.ts"
+  },
+  {
+    "id": "ar-municipal-changes",
+    "name": "Arkansas GIS Office: annexations and other city limit changes",
+    "places": [
+      "AR"
+    ],
+    "check": "https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Boundaries/FeatureServer/42?f=json",
+    "everyDays": 14,
+    "edition": "undated; copy of 2026-12-21",
+    "checked": "2026-12-24",
+    "loaded": "undated; copy of 2026-12-21",
+    "code": "src/supplemental-sources.ts"
+  },
+  {
+    "id": "wv-communities",
+    "name": "West Virginia GIS Technical Center: community boundaries",
+    "places": [
+      "WV"
+    ],
+    "check": "https://services.wvgis.wvu.edu/arcgis/rest/services/Boundaries/wv_political_boundary/MapServer/1?f=json",
+    "everyDays": 90,
+    "edition": "updated 2022-06-27",
+    "checked": "2026-12-24",
+    "loaded": "updated 2022-06-27",
+    "code": "src/supplemental-sources.ts",
+    "note": "Includes unincorporated communities."
+  },
+  {
+    "id": "stripe-codes",
+    "name": "Stripe: product tax codes",
+    "places": [
+      "US",
+      "CA-ALL"
+    ],
+    "check": "https://docs.stripe.com/tax/tax-codes",
+    "everyDays": 14,
+    "edition": "685 codes on 2026-12-24",
+    "checked": "2026-12-24",
+    "loaded": "read 2026-12-18",
+    "code": "src/taxability/code-mapping.json",
+    "note": "No edition is published. All 178 codes we map are still listed; codes added since our read could not be told apart."
+  },
+  {
+    "id": "taxjar-codes",
+    "name": "TaxJar: product categories",
+    "places": [
+      "US",
+      "CA-ALL"
+    ],
+    "check": "https://developers.taxjar.com/api/reference/#categories",
+    "everyDays": 14,
+    "edition": "modified 2026-04-14",
+    "checked": "2026-12-24",
+    "loaded": "modified 2026-04-14",
+    "code": "src/taxability/code-mapping.json",
+    "note": "All 113 codes we map are still listed."
+  },
+  {
+    "id": "avalara-codes",
+    "name": "Avalara: AvaTax tax codes",
+    "places": [
+      "US",
+      "CA-ALL"
+    ],
+    "check": "https://taxcode.avatax.avalara.com/",
+    "everyDays": 14,
+    "edition": "about 3,226 codes on 2026-12-24",
+    "checked": "2026-12-24",
+    "loaded": "read 2026-12-18",
+    "code": "src/taxability/code-mapping.json",
+    "note": "No edition is published; the page offers a spreadsheet. All 252 codes we map are still listed; codes added since our read could not be told apart."
+  }
+]
