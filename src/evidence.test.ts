@@ -4,7 +4,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { archiveResponse, downloadedBytes } from "./ingest/archive.js";
-import { buildCatalog } from "./evidence.js";
+import { buildCatalog, splitCatalog } from "./evidence.js";
 
 let root: string | undefined;
 afterEach(async () => {
@@ -25,6 +25,15 @@ const body = (date: string) => `${prefix}"y"],"date":"${date}"}`;
 const keyOf = (b: string) => `${url} (POST ${createHash("sha256").update(b).digest("hex").slice(0, 12)})`;
 
 describe("the evidence catalog", () => {
+  it("publishes the rules citing each URL apart from the index of captures", () => {
+    const captures = [{ at: "2026-10-01T00:00:00Z", sha256: "a".repeat(64), bytes: 1, type: "text/html" }];
+    const citedBy = [{ rule: "TX food from 2026-01-01", tax: "TX", code: "food", from: "2026-01-01", quote: "Food is exempt." }];
+    const { index, cited } = splitCatalog({ generatedAt: "", urls: { "https://a.example/": { captures, citedBy }, "https://b.example/": { captures, citedBy: [] } } });
+    const key = `cited/${createHash("sha256").update("https://a.example/").digest("hex")}.json`;
+    expect(index.urls).toEqual({ "https://a.example/": { captures, citedBy: [], citedIn: key }, "https://b.example/": { captures, citedBy: [] } });
+    expect([...cited].map(([k, body]) => [k, JSON.parse(body)])).toEqual([[key, citedBy]]);
+  });
+
   it("keys each POSTed answer by its whole body, though the manifest keeps 2,000 characters", async () => {
     const sources = await setup();
     await archiveResponse({ url, method: "POST", body: body("2024-01-01") }, '{"rate":0.03}', "rates.byPlace.json");

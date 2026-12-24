@@ -57,6 +57,39 @@ describe("the evidence Worker and known-bad captures", () => {
   });
 });
 
+describe("the evidence Worker's citation files", () => {
+  const cited = "a".repeat(64), plain = "b".repeat(64);
+  const capture = (sha256: string) => [{ at: "2026-10-01T00:00:00Z", sha256, bytes: 20, type: "application/json" }];
+  const catalog = {
+    generatedAt: "2026-11-01T00:00:00Z",
+    urls: {
+      "https://cited.example/page": { captures: capture(cited), citedBy: [], citedIn: "cited/one.json" },
+      "https://plain.example/page": { captures: capture(plain), citedBy: [] },
+    },
+  };
+  it("reads the rules citing a page only for that page, and still counts it as cited on the index", async () => {
+    const read: string[] = [];
+    const env = {
+      EVIDENCE: {
+        get: async (key: string) => {
+          read.push(key);
+          if (key === "catalog.json") return object(JSON.stringify(catalog));
+          if (key === "cited/one.json") return object(JSON.stringify([{ rule: "TX food from 2026-01-01", tax: "TX", code: "food", from: "2026-01-01", quote: "Food is exempt." }]));
+          return key.startsWith("sha256/") ? object("{}") : null;
+        },
+      },
+    };
+    vi.stubGlobal("caches", { default: { match: async () => null, put: async () => {} } });
+    const worker = (await import("./worker.js")).default as { fetch: (r: Request, e: unknown, c: unknown) => Promise<Response> };
+    const go = async (path: string) => (await worker.fetch(new Request(`https://evidence.test${path}`), env, { waitUntil() {} })).text();
+    expect(await go("/")).toContain("1 pages. Each shows the rules that cite it");
+    await go(`/sha256/${plain}`);
+    await go(`/sha256/${cited}/raw`);
+    expect(read).not.toContain("cited/one.json");
+    expect(await go(`/sha256/${cited}`)).toContain("Food is exempt.");
+  });
+});
+
 describe("the evidence Worker's marks", () => {
   const compressed = "e".repeat(64);
   const pdf = "a".repeat(64), web = "b".repeat(64), plain = "c".repeat(64), partly = "d".repeat(64);

@@ -110,6 +110,7 @@ pnpm exec tsx src/cli.ts evidence                                     # upload m
 pnpm exec tsx scripts/evidence/check-evidence.mts --public-citations  # verify live copies (13) and highlights (15)
 ```
 
+- **Catalog size:** a Worker has 128 MB of memory, so `catalog.json` holds only each URL's captures. The rules citing a URL are in `cited/<hash>.json`, read for one page at a time. Upload before deploying a Worker that needs new files.
 - **Text extraction:** stored in `artifacts/evidence/text/<sha256>.json`. Gzip responses highlight extracted text and serve raw bytes at `/raw`; `.xlsx` files extract one CSV line per row; PDFs check reading order first, then `pdftotext -layout` for table rows.
 - **Scans:** machine transcripts are never evidence. Quotes read from scans must be human-verified and listed in `artifacts/taxability/rules/read-off-scans.json`.
 - **Optional LLM helpers** (cached by SHA-256, require `OPENROUTER_API_KEY`, run automatically during `pnpm rates backup` when configured):

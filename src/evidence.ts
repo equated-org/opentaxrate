@@ -14,7 +14,11 @@
  *                    scan's machine transcription (.machine.json) and table
  *                    pages as Markdown (.formatted.json) beside it where
  *                    made: derived, never evidence
- *   catalog.json     { urls: { <url>: { captures: [{ at, sha256, bytes, type, bad? }], citedBy: [{ rule, quote }] } } }
+ *   catalog.json     { urls: { <url>: { captures: [{ at, sha256, bytes, type, bad? }], citedBy: [], citedIn? } } }:
+ *                    the Worker holds all of it in memory (128 MB at most), so
+ *                    the rules citing a page are in a file of their own
+ *   cited/<hash>.json  the rules citing one URL, [{ rule, quote }], named by
+ *                    the URL's SHA-256; the catalog's citedIn is its key
  *
  * A POSTed query's answer is filed under "<url> (POST <first 12 of the
  * body's sha256>)", hashed over the whole body (an empty body too; a
@@ -68,7 +72,7 @@ interface Capture {
 
 export interface Catalog {
   generatedAt: string;
-  urls: Record<string, { captures: Capture[]; citedBy: Array<{ rule: string; tax: string; code: string; from: string; to?: string; quote?: string }> }>;
+  urls: Record<string, { captures: Capture[]; citedBy: Array<{ rule: string; tax: string; code: string; from: string; to?: string; quote?: string }>; /** Where the rules citing it are, once published (splitCatalog). */ citedIn?: string }>;
 }
 
 const TYPES: Array<[RegExp, string]> = [
@@ -173,6 +177,21 @@ function knownBad(root: string): Map<string, string> {
   }
   for (const m of text.matchAll(/^\|\s*`([0-9a-f]{64})`\s*\|[^|\n]*\|\s*([^|\n]+?)\s*\|/gm)) bad.set(m[1], m[2]);
   return bad;
+}
+
+/** The catalog as published: each URL's captures, with the rules citing it
+ *  moved to a file per URL (`citedIn`), which the Worker reads for one page. */
+export function splitCatalog(catalog: Catalog): { index: Catalog; cited: Map<string, string> } {
+  const cited = new Map<string, string>();
+  const urls: Catalog["urls"] = {};
+  for (const [url, record] of Object.entries(catalog.urls)) {
+    urls[url] = { ...record, citedBy: [] };
+    if (!record.citedBy.length) continue;
+    const key = `cited/${createHash("sha256").update(url).digest("hex")}.json`;
+    cited.set(key, JSON.stringify(record.citedBy));
+    urls[url].citedIn = key;
+  }
+  return { index: { ...catalog, urls }, cited };
 }
 
 /** The catalog: each URL's captures (from the manifest, those whose bytes
@@ -368,9 +387,27 @@ export async function uploadEvidence(env: NodeJS.ProcessEnv = process.env): Prom
   };
   await Promise.all(Array.from({ length: 4 }, textWorker));
 
+  // Which rules cite each URL, before the catalog that points at them.
+  const { index, cited } = splitCatalog(catalog);
+  const haveCited = new Map<string, string>();
+  for await (const xml of listing("cited/")) for (const [key, etag] of listedKeys(xml)) haveCited.set(key, etag);
+  const citedQueue = [...cited].filter(([key, body]) => haveCited.get(key) !== createHash("md5").update(body).digest("hex"));
+  const citedWorker = async () => {
+    for (let next = citedQueue.shift(); next; next = citedQueue.shift()) {
+      const [key, body] = next;
+      for (let attempt = 0; ; attempt++) {
+        const response = await r2.fetch(`${base}/${key}`, { method: "PUT", body, headers: { "content-type": "application/json", "cache-control": "max-age=300" } });
+        if (response.ok) break;
+        if (attempt === 2) throw new Error(`Uploading ${key} answered ${response.status}`);
+        await new Promise((resolve) => setTimeout(resolve, 2_000 * (attempt + 1)));
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 8 }, citedWorker));
+
   const put = await r2.fetch(`${base}/catalog.json`, {
     method: "PUT",
-    body: JSON.stringify(catalog),
+    body: JSON.stringify(index),
     headers: { "content-type": "application/json", "cache-control": "max-age=300" },
   });
   if (!put.ok) throw new Error(`Uploading the catalog answered ${put.status}`);

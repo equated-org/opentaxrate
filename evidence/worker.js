@@ -68,6 +68,18 @@ async function catalog(env) {
 	return cached;
 }
 
+/** A copy's places, each with the rules that cite its URL: kept out of the
+ *  catalog, one file per URL, because together they outgrow a Worker's memory. */
+const withCitedBy = (env, places) =>
+	Promise.all(
+		places.map(async (place) => {
+			if (!place.record.citedIn) return place;
+			const object = await env.EVIDENCE.get(place.record.citedIn);
+			if (!object) throw new Error(`The archive has no ${place.record.citedIn}.`);
+			return { ...place, record: { ...place.record, citedBy: await object.json() } };
+		}),
+	);
+
 const escape = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const day = (iso) => iso.slice(0, 10);
 const size = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : n >= 1e3 ? `${Math.round(n / 1e3)} KB` : `${n} bytes`);
@@ -716,7 +728,7 @@ function index(data) {
 		return `<li><a href="/sha256/${last.sha256}">${escape(path)}</a>${r.captures.length > 1 ? `<span class="quiet">${r.captures.length} captures</span>` : ''}</li>`;
 	};
 	// The pages taxability rules cite, by site; then everything else.
-	const cited = entries.filter(([, r]) => r.citedBy.length);
+	const cited = entries.filter(([, r]) => r.citedIn || r.citedBy.length);
 	const group = (rows) => {
 		const byHost = new Map();
 		for (const row of rows) {
@@ -765,7 +777,7 @@ export default {
 			const found = byHash.get(m[1]);
 			const asked = /^\d{4}-\d{2}-\d{2}$/.test(url.searchParams.get('asked') ?? '') ? url.searchParams.get('asked') : null;
 			if (!found) response = page('Not found', '<p>That hash isn\'t in the archive.</p>', 404);
-			else response = m[2] ? await raw(env, m[1], found[0].capture) : await capturePage(env, m[1], found, asked, url.searchParams.get('view'), url.searchParams.get('full') === '1');
+			else response = m[2] ? await raw(env, m[1], found[0].capture) : await capturePage(env, m[1], await withCitedBy(env, found), asked, url.searchParams.get('view'), url.searchParams.get('full') === '1');
 		} else if (url.pathname === '/url') {
 			const target = url.searchParams.get('u') ?? '';
 			const record = data.urls[target];
