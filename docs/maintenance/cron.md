@@ -24,7 +24,7 @@ Logs go to `artifacts/maintenance/cron-YYYY-MM-DD.log`. Manual runs do not shift
 
 ## Guardrails
 
-- **Never touch production.** Never run `refresh`, `ingest`, `pull --prod`, or deploy against production without explicit human approval (see `.agent-skills/maintenance/SKILL.md` Workflow C for approved rollouts).
+- **Never touch production.** Never run `refresh`, `ingest`, `pull --prod`, or deploy against production without explicit human approval (see `.agent-skills/maintenance/roll-out-release/SKILL.md` for approved rollouts).
 - **Isolated workspace only.** Write only to `opentaxrate_maint_<run>` and `artifacts/maintenance/<run>/`, never to the main `opentaxrate` database.
 - **Official sources only.** Never take rates from commercial services. When evidence cannot settle a rate, refuse instead of guessing and record the gap.
 - **Archive everything read.** File every official download (`pnpm exec tsx src/cli.ts taxability file URL PATH`) or lookup response (`file-answer URL PATH --body-file FILE`). Keep scratch downloads in `artifacts/maintenance/<run>/research/`, not `/tmp`.
@@ -37,7 +37,7 @@ Follow [bench-refresh.md](bench-refresh.md): run the 14-day fresh address check 
 ## Step 1: Check for new rates and sources
 
 1. Check what the newest release holds via `pnpm rates status` and the previous run's `check.tsv`.
-2. Check every recurring publication on the [watch list](sources.md#watch-list) for newer editions, including code-kept tables (`src/rates/statewide.ts`, `src/rates/canada.ts`) and hand-kept state adapters (`src/ingest/states/`).
+2. Go through [`feeds.json`](sources.md#watch-list): open every entry that is due, update its `edition` and `checked`, and list the ones whose `loaded` edition is older.
 3. Search official agency notices for local rate changes taking effect in the next two quarters (future rows belong in data as soon as published).
 4. Record any new or dropped source in [sources.md](sources.md#adding-a-source).
 
@@ -57,7 +57,7 @@ pnpm rates maintain check                # run invariants and diff against basel
 Follow [taxability.md](taxability.md):
 
 1. Run `pnpm rates maintain taxability` to refetch all cited and watched pages (`artifacts/maintenance/<run>/taxability/sources.txt`).
-2. Review changed pages, missing quotes, blocked fetches, and `watch.json` updates; update affected rules and dated separate rates in `taxes.json`. For local coverage gaps or new districts, use `.agent-skills/jurisdiction-coverage/SKILL.md` on the affected slice.
+2. Review changed pages, missing quotes, blocked fetches, and `watch.json` updates; update affected rules and dated separate rates in `taxes.json`. Then run one `.agent-skills/maintenance/update-product-rules/SKILL.md` cycle on the affected states, places or products. An unattended run may propose new product codes or sale facts in its report but never add them.
 3. Run `pnpm rates maintain taxability-check` and verify `pnpm taxability:audit` and `pnpm bench regions`. If a gate fails, keep the draft in `artifacts/` and restore `policy-before`.
 4. On pass, rebuild the public index with `pnpm taxability:index`.
 
@@ -101,6 +101,6 @@ If the public site serves a stale cache, wait 5 minutes and retry. If gaps persi
 
 3. **Record and deploy site:** Prepend the release (tag, ISO date, URL, dump filename/size from `gh release view TAG --json url,publishedAt,assets`, and bullets) to `client/src/lib/data-releases.json`. Commit only the release log and verified public catalog changes (never `artifacts/` or `data/`). Run `pnpm typecheck`, relevant `pnpm test`, and `pnpm --dir client check`, push to `main`, and deploy the site with `scripts/deploy-site.sh`.
 4. **Live examples:** Run `pnpm --dir client showcase --check` and include any failure in the report (do not edit examples unattended).
-5. **Production rollout (human-approved only):** Follow Workflow C in `.agent-skills/maintenance/SKILL.md` (pre-flight private-table counts and API checks → `scripts/deploy.sh` if migrations changed → `pnpm rates pull data-<run> --prod` → post-flight checks → `pnpm rates maintain drop`).
+5. **Production rollout (human-approved only):** Follow `.agent-skills/maintenance/roll-out-release/SKILL.md` (pre-flight private-table counts and API checks → `scripts/deploy.sh` if migrations changed → `pnpm rates pull data-<run> --prod` → post-flight checks → `pnpm rates maintain drop`).
 
 End every run with a short summary: new editions found, checks and bench results, taxability updates, backup snapshots, release/site status, anything waiting for approval, and any failures.

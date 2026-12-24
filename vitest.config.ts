@@ -9,7 +9,7 @@ import { defineConfig } from "vitest/config";
 const data = process.env.OPENTAXRATE_TEST_DATA_DIR || path.resolve("artifacts");
 export default defineConfig({
   test: {
-    include: ["src/**/*.test.ts", "test/**/*.test.ts", "evidence/**/*.test.ts", "scripts/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "test/**/*.test.ts", "evidence/**/*.test.ts", "scripts/**/*.test.ts", ".agent-skills/**/*.test.ts"],
     env: {
       OPENTAXRATE_DOWNLOAD_DIR: path.join(tmpdir(), "opentaxrate-test-artifacts"),
       OPENTAXRATE_TEST_DATA_DIR: data,

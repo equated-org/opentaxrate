@@ -1,0 +1,3 @@
+interface:
+  display_name: "Roll out a release"
+  short_description: "Put an approved data release into production"

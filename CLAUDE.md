@@ -24,13 +24,17 @@ Read the relevant subsystem note or runbook before changing code.
 
 ## Skills
 
-Canonical skills live in `.agent-skills/<name>/SKILL.md` (see `.agent-skills/README.md`) and are symlinked into `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex and Antigravity). `AGENTS.md` symlinks to `CLAUDE.md`.
+Canonical skills live in `.agent-skills/` (see `.agent-skills/README.md`) and are symlinked into `.claude/skills/` (Claude Code) and `.agents/skills/` (Codex and Antigravity). `AGENTS.md` symlinks to `CLAUDE.md`.
 
 | Skill | Use it for |
 | --- | --- |
-| `maintenance` | Fortnightly data refresh, evidence audit/sync, and approved production rollouts |
-| `benchmark` | Measuring and comparing accuracy before/after engine, param, or data changes |
-| `jurisdiction-coverage` | Auditing and closing local jurisdiction/product/rate gaps with Aside and independent cases |
+| `maintenance` | Finding the right maintenance skill. It holds the five below |
+| ↳ `refresh-rates` | The fortnightly run: publications, rates, boundaries, release |
+| ↳ `update-product-rules` | One cycle of improving product rules: score, fill gaps in tests, facts and law, repair, check |
+| ↳ `autodiscover-product-rules` | Reading the law for taxes we miss, and writing independent test cases |
+| ↳ `refresh-evidence` | Auditing the source archive or publishing missing copies |
+| ↳ `roll-out-release` | Putting an approved release into production |
+| `benchmark` | Measuring accuracy before and after a change |
 | `explain` | Writing three-part HTML explainers using the shared HTML design |
 
 ## Development rules
@@ -42,5 +46,5 @@ Canonical skills live in `.agent-skills/<name>/SKILL.md` (see `.agent-skills/REA
 - Follow `.agent-skills/shared/html-design/STYLE.md` and `template.html` when writing HTML docs or plans.
 - Keep secrets in ignored env files and preserve the server's `deploy/.env` during deploys.
 - Follow `docs/data.md` for production data: refresh and benchmark locally, publish a GitHub Release, then `pull` into production (never refresh/ingest on production, and never use `install` on an existing production DB).
-- Record every published data release in `client/src/lib/data-releases.json` (newest first) and any new/dropped source in `docs/maintenance/sources.md`.
+- Record every published data release in `client/src/lib/data-releases.json` (newest first) and any new/dropped source in `docs/maintenance/feeds.json` or `watch.json`.
 - Do not add co-author trailers or generated-by credits to commits. Preserve human authorship.

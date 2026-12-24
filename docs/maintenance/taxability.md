@@ -112,7 +112,7 @@ Additional constraints:
 
 ### Check local coverage
 
-Use `.agent-skills/jurisdiction-coverage/SKILL.md` for local gap audits, Aside research, and independent case authoring. Useful commands against the run database:
+Use `.agent-skills/maintenance/update-product-rules/SKILL.md` for local gap audits, Aside research, and independent case authoring. Useful commands against the run database:
 
 ```bash
 pnpm exec tsx --env-file-if-exists=.env scripts/taxability/tax-gaps.mts [OUT.json] [--date YYYY-MM-DD]

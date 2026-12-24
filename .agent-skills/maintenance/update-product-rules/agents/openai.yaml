@@ -1,0 +1,4 @@
+interface:
+  display_name: "Update product rules"
+  short_description: "Run one cycle: test coverage, sale facts, new law, repairs, gate"
+  default_prompt: "Use $update-product-rules to run one cycle on the requested states or products, then report the scores and what is still open."

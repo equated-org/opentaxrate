@@ -30,6 +30,7 @@
 // or inherited, unless --report.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { requireDevPath } from "../tuning/city-inputs.mjs";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import { client, db } from "../../src/db/client.js";
@@ -41,6 +42,7 @@ import { SELF_COLLECTED } from "../../src/taxability/self-collected.js";
 import { ADDRESS_RATE_STATES } from "../../src/rates/index.js";
 import { STATEWIDE_STATES } from "../../src/rates/statewide.js";
 import { isProvince, provinceParts } from "../../src/rates/canada.js";
+import { conditionCoverage } from "../tuning/condition-coverage.mjs";
 import { STATE_REPORTING } from "../../src/rates/reporting.js";
 import type { RatePart } from "../../src/rates/types.js";
 import { STATE_FIPS } from "../../src/coverage.js";
@@ -62,7 +64,10 @@ const report = args.includes("--report");
 const casesDir = path.resolve(opt("--cases") ?? path.join(researchDir(), "city-eval", "cases-dev-relabel"));
 const populationFile = opt("--population") ?? path.join(out, "inputs", "sub-est2024.csv");
 // The held-out sets are the test: never read here.
-if (casesDir.split(path.sep).some((p) => p.startsWith("evals"))) throw new Error(`${casesDir} is a held-out folder; pass the dev cases`);
+requireDevPath(casesDir);
+const caseFiles = existsSync(casesDir) ? readdirSync(casesDir).filter(f => f.endsWith(".jsonl")).map(f => path.join(casesDir, f)) : [];
+for (const file of caseFiles) requireDevPath(file);
+if (opt("--cases") && !caseFiles.length) throw new Error(`No development JSONL files in ${casesDir}`);
 
 const rules: RuleSet = fileRules(dir);
 const rows = <T,>(q: ReturnType<typeof sql>) => db.execute(q).then((r) => r as unknown as T[]);
@@ -431,16 +436,22 @@ const separate = {
 };
 
 // --------------------------------------------------------------- dev cases
-interface DevCase { state: string; code: string; regions: Array<{ geoid: string; name: string }>; expected: { state?: string; stateRate?: number; local?: string; places?: Array<{ geoid: string; treatment: string; rate?: number }>; levies?: Array<{ geoid: string; levy: string; rate?: number }> } }
-const devCases: DevCase[] = existsSync(casesDir)
-  ? readdirSync(casesDir).filter((f) => f.endsWith(".jsonl")).flatMap((f) => readFileSync(path.join(casesDir, f), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as DevCase))
-  : [];
+interface DevCase { given?: Record<string, Record<string, unknown>>; sources?: { url?: string; quote?: string }[]; state: string; code: string; regions: Array<{ geoid: string; name: string }>; expected: { state?: string; stateRate?: number; local?: string; places?: Array<{ geoid: string; treatment: string; rate?: number }>; levies?: Array<{ geoid: string; levy: string; rate?: number }> } }
+const devCases = caseFiles.flatMap(file => readFileSync(file, "utf8").split("\n").filter(Boolean).map(line => {
+  const c = JSON.parse(line) as DevCase & { split?: string };
+  if (c.split && c.split !== "dev") throw new Error(`Non-development case in ${file}`);
+  return c;
+}));
 /** The state's own answer in a case: its general rate, or an override (exempt, a rate of its own, a state levy). */
 const stateOverride = (c: DevCase) => c.expected.state === "not_taxed" || c.expected.stateRate !== undefined || (c.expected.levies ?? []).some((l) => l.geoid.startsWith("state:"));
+const examplesByPair = new Map<string, DevCase[]>();
 const evalByPair = new Map<string, { cases: number; general: number; override: number }>();
 const evalByCity = new Map<string, { cases: number; general: number; override: number }>();
 for (const c of devCases) {
   if (c.expected.state !== undefined) {
+    const key = [c.state, c.code].join("|");
+    if (!examplesByPair.has(key)) examplesByPair.set(key, []);
+    examplesByPair.get(key)!.push(c);
     const e = evalByPair.get(`${c.state}|${c.code}`) ?? evalByPair.set(`${c.state}|${c.code}`, { cases: 0, general: 0, override: 0 }).get(`${c.state}|${c.code}`)!;
     e.cases++;
     e[stateOverride(c) ? "override" : "general"]++;
@@ -641,6 +652,11 @@ mkdirSync(path.join(out, "targets-cities"), { recursive: true });
 const json = (file: string, data: unknown) => writeFileSync(path.join(out, file), `${JSON.stringify(data, null, 1)}\n`);
 json("matrix.json", { summary, byCode, byPlace, pairs });
 json("backing.json", backing);
+json("conditions.json", { date, casesDir, pairs: pairs.map(({ place, code }) => {
+  const examples = examplesByPair.get([place, code].join("|")) ?? [];
+  const filed = stateParts(place).map(part => compiled.ruleFor(place, part, code, date)).filter((r): r is Rule => !!r);
+  return { place, code, ...conditionCoverage(examples, filed) };
+}) });
 json("separate.json", separate);
 json("evaluation.json", { casesDir, cases: devCases.length, researchedNoCase: researchedNoCase.length, caseNoResearch: caseNoResearch.length, researchedNoCaseList: researchedNoCase.map((p) => `${p.place} ${p.code}`), caseNoResearchList: caseNoResearch.map((p) => ({ pair: `${p.place} ${p.code}`, category: p.category, cases: p.cases, general: p.general, override: p.override })), pairs: evaluation.pairs });
 json("gaps.json", gaps);

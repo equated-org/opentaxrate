@@ -1,4 +1,0 @@
-interface:
-  display_name: "Jurisdiction and product coverage"
-  short_description: "Audit and close local tax coverage gaps with official sources and independent cases"
-  default_prompt: "Use $jurisdiction-coverage to close local gaps in the requested scope. Build independent cases, research and fix missing rules, rates and areas, then verify and report remaining blockers."

@@ -49,7 +49,7 @@ Add `LIST=1` to inspect individual misses. For cities and products, compare the 
 
 ### Step 5: Record settled result
 1. Update the setting's comment in `src/params.ts` with the measured numbers.
-2. Send unresolved taxes or missing coverage to `../jurisdiction-coverage/SKILL.md`.
+2. Send unresolved taxes or missing coverage to `.agent-skills/maintenance/update-product-rules/SKILL.md`.
 
 ## Rules
 
