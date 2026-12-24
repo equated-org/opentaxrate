@@ -52,4 +52,26 @@ describe("road range corrections", () => {
     const district = { ...original, area: { ...original.area, districts: "63:12345" } };
     expect(correctRoadRange(district, roads([feature]), rules)).toEqual([district]);
   });
+
+  it("moves a range out of a town the road data says it is not in, from the road's date", () => {
+    const taxed = { ...original, area: { ...original.area, place: "61675" } };
+    const untaxed = correctRoadRange(taxed, roads([feature]), new Map());
+    for (let house = 1; house <= 99; house++) {
+      const outside = (house >= 52 && house <= 72 && house % 2 === 0) || house === 71;
+      expect(at(untaxed, house, "2026-12-18").map((r) => r.area.place)).toEqual([outside ? null : "61675"]);
+    }
+    // The town it is in has its own tax from July 2026.
+    const own = correctRoadRange(taxed, roads([{ ...feature, DateUpdate: Date.parse("2025-03-01") }]), rules);
+    expect(["2025-02-28", "2025-03-01", "2026-06-30", "2026-07-01"].map((d) => at(own, 52, d).map((r) => r.area.place))).toEqual([["61675"], [null], [null], [rate.code]]);
+  });
+
+  it("keeps the boundary file's town where the road data agrees, conflicts, or is disputed", () => {
+    const same = { ...original, area: { ...original.area, place: "99999" } };
+    expect(correctRoadRange(same, roads([feature]), rules)).toEqual([same]);
+    const taxed = { ...original, area: { ...original.area, place: "61675" } };
+    expect(correctRoadRange(taxed, roads([{ ...feature, IncMuni_R: "Other", IncMuni_L: "Other" }]), rules)).toEqual([taxed]);
+    const cobble = { ...taxed, street: "COBBLE RD", streetKey: "COBBLE", suffix: "RD", zip5: "05753", houseLow: 601, houseHigh: 699 };
+    const segment = { ...feature, PRIMARYNAME: "COBBLE RD", PostCode_L: "05753", PostCode_R: "05753", FromAddr_L: 601, ToAddr_L: 699, FromAddr_R: 602, ToAddr_R: 698 };
+    expect(correctRoadRange(cobble, roads([segment]), rules)).toEqual([cobble]);
+  });
 });

@@ -9,6 +9,13 @@
     "town": "VCGI_TWNNM",
     "geoid": "VCGI_TGID",
     "updated": "DateUpdate",
+    "disputed": [
+      { "zip": "05478", "street": "UPPER WELDEN ST", "low": 92, "high": 102 },
+      { "zip": "05483", "street": "DORIAN DR", "low": 1, "high": 199 },
+      { "zip": "05483", "street": "SWEET HOLLOW RD", "low": 2301, "high": 2399 },
+      { "zip": "05701", "street": "MEADOW LAKE DR", "low": 1101, "high": 1299 },
+      { "zip": "05753", "street": "COBBLE RD", "low": 601, "high": 699 }
+    ],
     "sides": [
       { "low": "FromAddr_L", "high": "ToAddr_L", "parity": "Parity_L", "town": "IncMuni_L", "zip": "PostCode_L" },
       { "low": "FromAddr_R", "high": "ToAddr_R", "parity": "Parity_R", "town": "IncMuni_R", "zip": "PostCode_R" }

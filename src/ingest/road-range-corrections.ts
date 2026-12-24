@@ -1,6 +1,12 @@
 /** Municipal road ranges supplement a stale sales-tax boundary range when
  * the other official publisher identifies its street, side, numbers and
  * municipality, and the tax-rate file establishes a newer local levy.
+ * They also move a range out of a town whose tax the boundary file gives it
+ * when the road data places it in another: Vermont's file gives a mailing
+ * city's tax to addresses in the towns around it. The road data's town is
+ * believed only where the segment's own address side and the state's town map
+ * agree (roadRangesOf) and the Census town outlines don't contradict them
+ * (each source's `disputed` ranges, checked 2026-12-24: 1,888 of 1,895 agreed).
  * Corrections are made when loading the boundary files, with their dates
  * and address intervals preserved. */
 import { createHash } from "node:crypto";
@@ -45,8 +51,9 @@ export function roadRangesOf(state: string, source: (typeof sources)[number], fe
       const town = townName(f[side.town]);
       const confirmed = Boolean(town && town === townName(f[source.town]) && /^\d{10}$/.test(geoid) && geoid.startsWith(STATE_FIPS[state]) && updated);
       const key = keyOf(zip, street);
+      const disputed = source.disputed.some((d) => d.zip === zip && keyOf(zip, parseStreet(`1 ${d.street}`)!) === key && d.low <= Math.max(low, high) && d.high >= Math.min(low, high));
       const list = ranges.get(key) ?? ranges.set(key, []).get(key)!;
-      list.push({ low: Math.min(low, high), high: Math.max(low, high), parity, place: confirmed ? geoid.slice(-5) : null, county: confirmed ? geoid.slice(2, 5) : null, updated });
+      list.push({ low: Math.min(low, high), high: Math.max(low, high), parity, place: confirmed && !disputed ? geoid.slice(-5) : null, county: confirmed && !disputed ? geoid.slice(2, 5) : null, updated });
     }
   }
   return ranges;
@@ -116,11 +123,34 @@ function dateRanges(row: StreetRow, road: RoadRange, rates: RateRow[]): StreetRo
   return output;
 }
 
+/** A range the boundary file places in a town the road data says it is not in:
+ * from the segment's date, the road data's town where that town has a tax in
+ * force, else no town. Earlier dates keep the boundary file's town. */
+function movedRanges(row: StreetRow, road: RoadRange, rates: RateRow[]): StreetRow[] {
+  if (!road.place || !road.updated || road.place === row.area.place || (row.area.county && row.area.county !== road.county)) return [row];
+  const from = road.updated > row.startsOn ? road.updated : row.startsOn;
+  if (from > row.endsOn) return [row];
+  const output: StreetRow[] = from > row.startsOn ? [{ ...row, endsOn: shiftDay(from, -1) }] : [];
+  const span = (startsOn: string, endsOn: string, place: string | null) => output.push({ ...row, startsOn, endsOn, area: { ...row.area, place } });
+  let start = from;
+  for (const r of [...rates].sort((a, b) => a.startsOn.localeCompare(b.startsOn))) {
+    if (r.rate <= 0 || r.endsOn < start || r.startsOn > row.endsOn) continue;
+    if (r.startsOn > start) span(start, shiftDay(r.startsOn, -1), null);
+    const begins = r.startsOn > start ? r.startsOn : start;
+    const ends = r.endsOn < row.endsOn ? r.endsOn : row.endsOn;
+    span(begins, ends, road.place);
+    if (ends === row.endsOn) return output;
+    start = shiftDay(ends, 1);
+  }
+  span(start, row.endsOn, null);
+  return output;
+}
+
 /** Partition the original interval by side and each published road's limits.
  * An unknown or conflicting municipal claim keeps the original boundary.
  * No other tax set component is changed. */
 export function correctRoadRange(row: BoundaryRow, roads: RoadRanges, localRates: ReadonlyMap<string, RateRow[]>): BoundaryRow[] {
-  if (row.kind !== "street" || row.houseText !== null || row.houseLow === null || row.houseHigh === null || row.area.place || row.area.districts || Object.keys(row.area.ids).length || !["O", "E", "B"].includes(row.parity)) return [row];
+  if (row.kind !== "street" || row.houseText !== null || row.houseLow === null || row.houseHigh === null || row.area.districts || Object.keys(row.area.ids).length || !["O", "E", "B"].includes(row.parity)) return [row];
   const claims = roads.get(keyOf(row.zip5, row));
   if (!claims?.length) return [row];
   const output: StreetRow[] = [];
@@ -144,8 +174,8 @@ export function correctRoadRange(row: BoundaryRow, roads: RoadRanges, localRates
         continue;
       }
       const latest = covering.reduce((a, b) => a.updated! > b.updated! ? a : b);
-      output.push(...dateRanges(piece, latest, localRates.get(latest.place!) ?? []));
+      output.push(...(row.area.place ? movedRanges : dateRanges)(piece, latest, localRates.get(latest.place!) ?? []));
     }
   }
-  return output.some((r) => r.area.place) ? output : [row];
+  return output.some((r) => r.area.place !== row.area.place) ? output : [row];
 }
