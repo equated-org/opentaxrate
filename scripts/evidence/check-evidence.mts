@@ -25,7 +25,7 @@
  *      bodySha256 where both are there), and no two different bodies share
  *      a catalog key
  *   9. every PDF copy has its text extracted, page by page (or is a scan,
- *      which says so)
+ *      which says so), except copies listed in KNOWN-BAD.md
  *  10. every quote cited on a PDF is on one of its pages
  *  11. no quote rests on a scan unread by a person: a quote cited on a page
  *      whose copy is a scanned PDF and that no copy's text layer has must be
@@ -242,6 +242,7 @@ for (const [h, files] of hashes.filesOf) {
   if (!manifestHashes.has(h) && files.every((f) => path.basename(f) === "url.txt")) continue;
   const p = path.join(root, files[0]);
   if (!readFileSync(p).subarray(0, 1024).toString("latin1").includes("%PDF-")) continue;
+  if (badHashes.has(h)) continue; // a cut-short or wrong download, listed as one
   extracted.checked++;
   const t = pdfText(h, p);
   pdfTextOf.set(h, t);
