@@ -1,5 +1,27 @@
 [
   {
+    "tag": "data-2026-12-23",
+    "published": "2026-12-24",
+    "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-23",
+    "dump": {
+      "name": "opentaxrate-2026-12-24.dump",
+      "bytes": 1468619655
+    },
+    "changes": [
+      "Product taxability (beta) now has 51,821 dated rules for 139 product codes, up from 39,304 rules for 131 codes. Check the cited rules before collecting tax.",
+      "Eight new product codes: veterinary, surveying and real estate services (service.professional.*), gem cutting and engraving (service.goods.lapidary), heavy equipment rental (rental.heavy_equipment), cooking the customer's own food (food.catering.customer_food), new bicycles (goods.bicycle) and maternity clothing (clothing.maternity).",
+      "Broad codes return no single rate where the kind of product decides the tax. taxability[code].rate is then null, with the possible rates in outcomes where they can be priced; the general rate is still returned. Most affected: service.professional.advertising (19 states), service.professional (14), service.professional.it (7), software.custom (7), construction.real_property and construction.real_property.improvement (up to 6), and rental in Alabama, Iowa, South Carolina, Texas and wherever an equipment rental tax applies. Send the narrower code, such as service.professional.advertising.digital, to settle it.",
+      "About as many answers went the other way: 143 state and product pairs that asked a question now settle, including car washes, building cleaning, physicians and shoe repair.",
+      "Equipment and bicycle taxes added: heavy equipment rental taxes in Colorado, Connecticut, Indiana, Maryland, Michigan, Oregon, South Carolina, Texas and Washington, and in the North Carolina and Virginia localities found, plus Oregon's $15 bicycle tax. Other North Carolina and Virginia localities may charge one too.",
+      "Separate taxes: 1,604 hotel, meals, rental and similar tax rates added across the states, and 37 corrected, such as San Jose's hotel tax (now 12%), ten Georgia hotel-motel taxes and six South Carolina hospitality and accommodations taxes.",
+      "Alabama rentals now ask which rental tax class applies, instead of answering that no tax is due.",
+      "Ashland, Oregon's 5% food and beverage tax now covers takeout, deli and catered food.",
+      "On 293,274 development cases built from published statements, 847 answers were wrong (0.29%), 251,465 were right and 30,773 asked for more information. The rest lacked research, an address or a score. These cases were used while the rules were written, so expect more errors on other sales.",
+      "Known gaps: 1,188 of 6,843 separate taxes have no researched rate, and affected lookups can return \"not researched\". Local lodging taxes in Bethany Beach, Dagsboro and Newport, Delaware are among them. Some rules assume the ordinary case when a sale fact is missing, mainly North Carolina vending and Massachusetts. Kentucky's exemption for sellers of services under $12,000 a year isn't applied.",
+      "General rates are unchanged from data-2026-12-21. The corrected New Orleans French Quarter rate (0.245%) will arrive with the next Louisiana refresh."
+    ]
+  },
+  {
     "tag": "data-2026-12-21",
     "published": "2026-12-21",
     "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-21",
