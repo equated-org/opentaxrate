@@ -27,7 +27,8 @@ describe("dated state and local rates", () => {
     expect(statewideRate("DC", "2013-10-01")).toMatchObject({ rate: 0.0575 });
     expect(statewideRate("DC", "2018-09-30")).toMatchObject({ rate: 0.0575 });
     expect(statewideRate("DC", "2018-10-01")).toMatchObject({ rate: 0.06 });
-    expect(statewideRate("DC", "2027-10-01")).toHaveProperty("refused");
+    expect(statewideRate("DC", "2027-09-30")).toMatchObject({ rate: 0.06 });
+    expect(statewideRate("DC", "2027-10-01")).toMatchObject({ rate: 0.07 });
   });
 
   it("changes four Florida surtaxes at the start of 2027 and preserves both earlier forms", async () => {

@@ -10,8 +10,7 @@
  * Salmon, Sandpoint) are left out.
  *
  * Ponderay's tax lapsed for 2025 (its renewal failed) and a new one runs
- * from 2026; Tetonia's began in 2026. Swan Valley's ends with 2026
- * (renewal on the November 3, 2026 ballot), Riggins' on 2027-01-31
+ * from 2026; Tetonia's began in 2026. Riggins' ends on 2027-01-31
  * and Lava Hot Springs' with 2032; Ketchum's base rate is on the November
  * 2026 ballot, so those need the results read before 2027. Each city's
  * page or ordinance is a publication below, so the monthly refresh files
@@ -37,7 +36,10 @@ const RESORT_CITIES: Array<[string, number, string?, string?]> = [
   ["Bonners Ferry", 0.01],
   ["Harrison", 0.01],
   ["Victor", 0.01],
-  ["Swan Valley", 0.01, undefined, "2026-12-31"],
+  // Ordinance 108 renews it from 2027-01-01 (November 3, 2026 ballot, 122-44
+  // in Bonneville County's results). Its title says five years and its
+  // section 4 seven, so it is loaded for the five both support.
+  ["Swan Valley", 0.01, undefined, "2031-12-31"],
   ["Driggs", 0.005],
   ["Tetonia", 0.005, "2026-01-01"],
 ];
@@ -68,6 +70,7 @@ export const idaho = stateTable("ID", () => ({
       "https://www.bonnersferry.id.gov/193/Local-Option-Tax",
       "https://cityofharrisonid.com/local-option-tax-1",
       "https://www.cityofswanvalley.com/wp-content/uploads/2021/11/ORDINANCE-NO-89-SIGNED-AND-RECORDED.pdf",
+      "https://www.cityofswanvalley.com/wp-content/uploads/2026/11/ORDINANCE-NO-108-1.pdf",
       "https://victoridaho.gov/departments/city-treasurer-finance/sales-tax",
       "https://driggsidaho.org/departments/city-clerk/sales-tax/",
       "https://tetoniaidaho.com/documents/117/LOT_Ordinance_2025.05.pdf",

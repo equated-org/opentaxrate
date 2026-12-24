@@ -272,7 +272,7 @@
 <p>The <code>source</code> match phrases come from <code>MATCH_NAMES</code>.</p>
 
 <h2 id="statewide-src-rates-statewide-ts">Statewide (<code>src/rates/statewide.ts</code>)</h2>
-<p><code>RATES</code> holds a newest-first list of <code>{ rate, from }</code> per state: DE, NH, OR, MT at 0; CT 6.35%; ME 5.5%; MD 6%; MA 6.25%; DC 5.75% from October 1, 2013 and 6% from October 1, 2018 through September 30, 2027. <code>STATEWIDE_STATES = Object.keys(RATES)</code>.</p>
+<p><code>RATES</code> holds a newest-first list of <code>{ rate, from }</code> per state: DE, NH, OR, MT at 0; CT 6.35%; ME 5.5%; MD 6%; MA 6.25%; DC 5.75% from October 1, 2013 and 6% from October 1, 2018 and 7% from October 1, 2027. <code>STATEWIDE_STATES = Object.keys(RATES)</code>.</p>
 <p><code>statewideRate(state, date, city)</code> returns:</p>
 <ul>
 <li>null for a state not in <code>RATES</code>;</li>
