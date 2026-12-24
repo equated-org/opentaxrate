@@ -63,9 +63,10 @@ Each backed-up group under `artifacts/` has a restic tag in the private Cloudfla
 | `evidence/raw/` | Agency files, lookup responses, and cited pages | `sources` |
 | `taxability/rules/` | Reviewed rules, `areas.json`, `taxes.json`, custom GeoJSON, `watch.json` | `policy` |
 | `taxability/research/` | Examples, holdouts, coverage reports, analysis scripts | `research` |
-| `bench/`, `tuning/`, `sets/` | Benchmark inputs, replays, and organized splits (`pnpm bench organize`) | `bench` |
+| `bench/` | Address tests: inputs, `runs/` (replays and scores), `sets/` (the dev/test view from `pnpm bench organize`) | `bench` |
+| `maintenance/` | One folder per release run: checks, reports and notes | `records` |
+| `archive/` | Finished one-off work, kept for reference. Nothing reads it | `records` |
 | `evidence/text/`, `evidence/cache/` | Extracted text, highlight offsets, file hashes | Local only |
-| `maintenance/`, `design/` | Run logs and local design artifacts | Local only |
 
 <details>
 <summary>Older directory names</summary>
@@ -90,7 +91,7 @@ BACKUP_TAG=policy scripts/backup-sources.sh --restore "$(mktemp -d)"
 pnpm bench restore   # restores benchmarks and research without overwriting existing files
 ```
 
-**Full backup + public evidence upload:** `pnpm rates backup` (and `pnpm bench backup`) snapshots all four private restic tags, then publishes source documents to the public [evidence archive](#evidence). Benchmarks and research stay private. Release publication stops if backup fails.
+**Full backup + public evidence upload:** `pnpm rates backup` (and `pnpm bench backup`) snapshots all five private restic tags, then publishes source documents to the public [evidence archive](#evidence). Benchmarks and research stay private. Release publication stops if backup fails.
 
 <details>
 <summary>R2 credentials</summary>

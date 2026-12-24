@@ -64,7 +64,7 @@ for (const name of readdirSync(textDir()).sort()) {
   const read = images ? empty.filter((p) => images.has(p)) : empty;
   if (read.length) scans.push({ sha256: m[1], count: text.pages.length, read });
 }
-for (const sha of missing) console.log(`${sha.slice(0, 12)}: its PDF isn't in artifacts/raw-sources; skipped`);
+for (const sha of missing) console.log(`${sha.slice(0, 12)}: its PDF isn't in artifacts/evidence/raw; skipped`);
 console.log(`${scans.length} PDFs with scanned pages not yet transcribed, ${scans.reduce((s, x) => s + x.read.length, 0)} pages; budget $${budget}`);
 if (dryRun) process.exit(0);
 

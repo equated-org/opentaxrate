@@ -3,7 +3,7 @@
  * archive makes (docs/data.md#evidence); the script prints every check with
  * its count and each failure, and exits 1 if any check fails.
  *
- *   npx tsx scripts/evidence/check-evidence.mts            # local checks (artifacts/raw-sources)
+ *   npx tsx scripts/evidence/check-evidence.mts            # local checks (artifacts/evidence/raw)
  *   npx tsx scripts/evidence/check-evidence.mts --public-citations  # public cited copies and highlights
  *   npx tsx scripts/evidence/check-evidence.mts --public   # also: every copy is on evidence.opentaxrate.com
  *
@@ -14,10 +14,10 @@
  *   3. every watched page (artifacts/taxability/rules/watch.json) has a copy
  *   4. every benchmark case's source has a copy (<artifacts>/taxability/research/evals
  *      and evals-holdout, plus local product examples when present)
- *   5. no cited page's only copies are known-bad captures (artifacts/raw-sources/KNOWN-BAD.md)
+ *   5. no cited page's only copies are known-bad captures (artifacts/evidence/raw/KNOWN-BAD.md)
  *   6. every manifest entry's bytes are archived: a file with its SHA-256
  *      and its recorded size, at its path or moved aside to previous/
- *   7. every file in artifacts/raw-sources is in the manifest (sidecars and
+ *   7. every file in artifacts/evidence/raw is in the manifest (sidecars and
  *      files listed in UNINDEXED.md aside)
  *   8. every POSTed answer is keyed by its whole request: a body cut short
  *      in the manifest has its whole body (bodySha256, or a url.txt that is

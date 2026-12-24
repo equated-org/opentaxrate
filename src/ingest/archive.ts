@@ -358,11 +358,11 @@ export function waybackCapture(url: string): { original: string; at: string } | 
   return { original, at: `${m[1]}-${m[2]}-${m[3]}T${m[4] ?? "00"}:${m[5] ?? "00"}:${m[6] ?? "00"}Z` };
 }
 
-/** A file in artifacts/raw-sources that is a copy, not bookkeeping: the
+/** A file in artifacts/evidence/raw that is a copy, not bookkeeping: the
  *  manifest, a download still being written, a commit's lock. */
 const isCopyFile = (name: string) => name !== "manifest.jsonl" && !name.endsWith(".partial") && !name.endsWith(COMMIT_LOCK);
 
-/** The SHA-256 and size of every file under artifacts/raw-sources (relative
+/** The SHA-256 and size of every file under artifacts/evidence/raw (relative
  *  paths), and the files holding each hash: what each path really holds
  *  now, whatever the manifest says was put there. */
 interface SourceHashes {

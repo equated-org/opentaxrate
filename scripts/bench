@@ -24,7 +24,7 @@
 #   scripts/bench restore                      restore benchmarks and research, keeping files already here
 #
 # NAME names the run (default: run-<time>); its answers go under
-# artifacts/tuning/NAME (address sets) and artifacts/bench/boundary/*/runs
+# artifacts/bench/runs/NAME (address sets) and artifacts/bench/boundary/*/runs
 # (boundary). PARAMS is OTR_PARAMS JSON (src/params.ts) for the run.
 # Environment: KEYS_ENV (geocoder keys, for a split's first run),
 # DATABASE_URL (default: the local stack's database), MARGIN (boundary).
@@ -48,7 +48,7 @@ usage() { sed -n '6,20p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 1; }
 trial() {
   splits=$1 name=$2 params=$3
   SPLITS="$splits" PER_STATE=${PER_STATE:-999} scripts/tuning/trial.sh "$name" "$params" > /dev/null 2>&1 ||
-    echo "  (a split didn't finish: artifacts/tuning/$name/*.log)" >&2
+    echo "  (a split didn't finish: artifacts/bench/runs/$name/*.log)" >&2
   SPLITS="$splits" npx tsx scripts/tuning/score.ts "$name" 2>/dev/null | head -1
 }
 boundary() {
@@ -98,7 +98,7 @@ case "$command" in
   # "standardize" is Geocodio's ZIP+4 lookup), each answer counted once.
   cost)
     node -e '
-      const fs = require("fs"), dir = process.env.TUNE_DIR || "artifacts/tuning";
+      const fs = require("fs"), dir = process.env.TUNE_DIR || "artifacts/bench/runs";
       const price = { geocodio: 0.001, standardize: 0.001, smarty: 0.001, mapbox: 0.00075, here: 0.00083, esri: 0.0005, google: 0.005 };
       const keys = new Set();
       for (const f of fs.readdirSync(dir).filter((f) => /^replay-.*\.json$/.test(f)))
@@ -152,7 +152,11 @@ case "$command" in
     # Snapshots from before 2026-12-17 hold research as artifacts/taxability-research.
     old=$(find "$tmp" -type d -path "*/artifacts/taxability-research" -prune | head -1)
     [ -n "$old" ] && mkdir -p "$(dirname "$old")/taxability" && mv "$old" "$(dirname "$old")/taxability/research"
-    for dir in bench tuning sets taxability/research; do
+    # Snapshots from before 2026-12-24 hold the runs and the dev/test view beside bench.
+    tops=$(dirname "$(find "$tmp" -type d -path "*/artifacts/bench" -prune | head -1)")
+    [ -d "$tops/tuning" ] && mv "$tops/tuning" "$tops/bench/runs"
+    [ -d "$tops/sets" ] && mv "$tops/sets" "$tops/bench/sets"
+    for dir in bench taxability/research; do
       found=$(find "$tmp" -type d -path "*/artifacts/$dir" -prune | head -1)
       [ -n "$found" ] && mkdir -p "artifacts/$(dirname "$dir")" && cp -rn "$found" "artifacts/$(dirname "$dir")/"
     done

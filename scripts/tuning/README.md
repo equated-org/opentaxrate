@@ -32,7 +32,7 @@ All in `artifacts/` (git-ignored):
   answer for each.
 - `artifacts/bench/boundary/<STATE>/`: `points.csv`, `official.jsonl`, and
   `runs/NAME.jsonl`.
-- `artifacts/tuning/` (`$TUNE_DIR`): `replay-<split>.json` and
+- `artifacts/bench/runs/` (`$TUNE_DIR`): `replay-<split>.json` and
   `lookups-<split>.json` hold every geocoder and state-lookup answer, asked
   live once; `NAME/<split>/` holds a run's answers.
 

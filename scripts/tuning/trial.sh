@@ -10,7 +10,7 @@
 # OTR_PARAMS (src/params.ts). Environment:
 #   SPLITS     splits to run (default: the dev splits)
 #   PER_STATE  addresses asked per state and split (default 99)
-#   TUNE_DIR   working folder (default: artifacts/tuning, git-ignored)
+#   TUNE_DIR   working folder (default: artifacts/bench/runs, git-ignored)
 #   KEYS_ENV   an extra env file with geocoder keys, read after .env
 #   DROP       variables to unset, e.g. DROP=MAPBOX_ACCESS_TOKEN
 #   TRIAL_STATE_LOOKUPS  states whose own lookup is on (unset: MO, as production; empty: none)
@@ -19,7 +19,7 @@
 set -u
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 NAME=$1; PARAMS_JSON=${2:-}
-TUNE_DIR=${TUNE_DIR:-$ROOT/artifacts/tuning}
+TUNE_DIR=${TUNE_DIR:-$ROOT/artifacts/bench/runs}
 POOL=$ROOT/artifacts/bench/pool
 SPLITS=${SPLITS:-batch1 batch-dev batch2 batch3 batch4 batch5 round2}
 DB=${DATABASE_URL:-postgres://opentaxrate:opentaxrate@localhost:5433/opentaxrate}

@@ -100,10 +100,32 @@ def taxability(research, add):
             dest = add("test", "taxability", match[1].upper(), suite + "/" + path.name, path)
             shutil.copyfile(path, dest)
 
+    # The active suite has one copy per state. The CSV indexes point to JSONL lines.
+    for fold in ("dev", "test"):
+        suites = [("large-refresh/frozen/combined", "sales"), ("large-refresh/frozen/components", "sales-parts")]
+        if fold == "dev":
+            suites.append(("final-dev/wave/frozen", "sales-national"))
+        for folder, suite in suites:
+            source = research / folder / fold
+            for path in sorted(source.glob("[A-Z][A-Z].jsonl")):
+                for file in (path, path.with_suffix(".csv")):
+                    with file.open("rb") as stream:
+                        count = sum(bool(line.strip()) for line in stream) - int(file.suffix == ".csv")
+                    dest = add(fold, "taxability", path.stem, f"{suite}/{file.name}", file, count)
+                    shutil.copyfile(file, dest)
+
     cities = research / "city-eval"
+    source_cases = research / "source-round3"
     for fold, suite, folder in [
         ("dev", "cities", cities / "cases-dev-relabel"),
         ("test", "cities", cities / "evals-cities-relabel"),
+        ("dev", "final-rate", research / "autodiscover/frozen/dev"),
+        ("test", "final-rate", research / "autodiscover/frozen/test"),
+        ("dev", "caller", research / "caller-dev/dev"),
+        ("dev", "caller-replay", research / "caller-dev/replay"),
+        ("dev", "source-cases", source_cases / "frozen/dev"),
+        ("test", "source-cases", source_cases / "frozen/heldout"),
+        ("dev", "source-variants", source_cases / "tuned/dev"),
         ("dev", "pilot", research / "independent-in-pa/frozen/cases-dev"),
         *(("dev", f"edge-{k}", cities / "cases-edge" / k) for k in ("seller", "conflict", "levies")),
     ]:
@@ -150,6 +172,11 @@ def build(root, out):
              "General contains original addresses and official rates grouped by split. "
              "Supplemental splits stay outside the pinned benchmark. Taxability contains "
              "product and location cases. Run one suite at a time. Edge cases overlap cities.",
+             "", "Use sales for combined rates. Keep sales-parts and the dev-only sales-national checks separate. "
+             "Each state CSV maps products and jurisdictions to one-based JSONL lines. "
+             "A single request can occur in multiple jurisdictions. Reserve test for release scoring.",
+             "", "The older final-rate, cities and caller suites are independent baselines.",
+             "", "Source cases pair agency statements with sale facts. Source variants reuse development IDs to compare more specific inputs. Score separately.",
              "", "Rebuild with `pnpm bench organize`. Edit the sources listed in `manifest.json`.",
              "", "| State or province | Dev general | Dev taxability | Test general | Test taxability |",
              "|---|---|---|---|---|"]
@@ -165,11 +192,11 @@ def build(root, out):
 
 
 def main(root):
-    target = root / "artifacts/sets"
+    target = root / "artifacts/bench/sets"
     marker = ".generated-by-bench"
     if target.is_symlink() or (target.exists() and not (target / marker).is_file()):
         raise ValueError(f"Refusing to replace unmanaged directory {target}")
-    target.parent.mkdir(exist_ok=True)
+    target.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
         stage = Path(tmp) / "new"
         stage.mkdir(mode=0o700)

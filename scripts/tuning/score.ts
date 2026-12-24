@@ -24,7 +24,7 @@ import { csv as parseCsv, jsonl as readJsonl, upper } from "./stats.ts";
 
 // The benchmark sets and runs sit in the caller's data folder (src/paths.ts).
 const POOL = path.join(dataDir(), "bench", "pool");
-const TUNE = process.env.TUNE_DIR || path.join(dataDir(), "tuning");
+const TUNE = process.env.TUNE_DIR || path.join(dataDir(), "bench", "runs");
 const SPLITS = (process.env.SPLITS || "batch1 batch-dev batch2 batch3 batch4 batch5 round2").split(/\s+/).filter(Boolean);
 const disputed = new Set<string>(JSON.parse(fs.readFileSync(new URL("disputes.json", import.meta.url), "utf8")).disputes.map((d: { id: string }) => d.id));
 

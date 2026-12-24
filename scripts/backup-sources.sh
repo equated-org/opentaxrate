@@ -3,7 +3,8 @@
 # repository in R2; unchanged files are deduplicated.
 # Usage: scripts/backup-sources.sh [dir...]
 #        scripts/backup-sources.sh --restore DIR   the newest BACKUP_TAG snapshot into DIR
-# BACKUP_TAG selects sources (default), policy, research or bench.
+# BACKUP_TAG selects sources (default), policy, research, bench or records.
+# BACKUP_SKIP names patterns to leave out, separated by spaces.
 # Set R2_ACCOUNT_ID, OPENTAXRATE_R2_ACCESS_KEY_ID,
 # OPENTAXRATE_R2_SECRET_ACCESS_KEY and OPENTAXRATE_RESTIC_PASSWORD in your environment.
 # OPENTAXRATE_RESTIC_REPOSITORY overrides the default source-backup repository.
@@ -29,5 +30,6 @@ fi
 for dir in "$@"; do [ -d "$dir" ] || { echo "No folder at $dir" >&2; exit 1; }; done
 
 restic cat config > /dev/null 2>&1 || restic init
+set -f; for skip in ${BACKUP_SKIP:-}; do set -- "$@" --exclude "$skip"; done; set +f
 restic backup "$@" --tag "${BACKUP_TAG:-sources}" --host "${RESTIC_HOST:-$(hostname)}" --exclude '*.partial'
 restic snapshots --tag "${BACKUP_TAG:-sources}" --latest 1 --compact

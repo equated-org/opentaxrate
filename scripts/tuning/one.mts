@@ -3,7 +3,7 @@
 //
 //   npx tsx scripts/tuning/one.mts REPLAY_FILE ID STATE "STREET" CITY ZIP
 //
-// REPLAY_FILE is a trial's artifacts/tuning/replay-<split>.json and ID the
+// REPLAY_FILE is a trial's artifacts/bench/runs/replay-<split>.json and ID the
 // address's bench id. OTR_PARAMS and STATE_LOOKUPS apply, but the state
 // lookups, the Census's checks and Jev are asked live, not replayed, and a
 // geocoder missing from the file fails: an answer can differ from a trial's.

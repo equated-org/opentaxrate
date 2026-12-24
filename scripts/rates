@@ -184,9 +184,10 @@ snapshot() {
 }
 
 # Backs up everything a release is built from, so no release exists
-# without its inputs stored: artifacts/raw-sources (every download, the cited
+# without its inputs stored: artifacts/evidence/raw (every download, the cited
 # taxability pages included) as the restic tag "sources", and the
-# benchmark sets and runs as "bench". Rules and research have separate tags.
+# benchmark sets and runs as "bench". Rules ("policy"), research and run
+# reports with finished work ("records") have separate tags.
 # Snapshots are dated and never pruned. Settings (scripts/backup-sources.sh):
 # from the environment, else KEYS_ENV; failing both, OPENTAXRATE_SECRETS_RUN
 # is a command prefix that runs a command with them in its environment (a
@@ -206,10 +207,15 @@ backup() {
   BACKUP_TAG=policy scripts/backup-sources.sh artifacts/taxability/rules >&2 || die "Backing up reviewed taxability failed."
   scripts/backup-sources.sh artifacts/evidence/raw >&2 || die "Backing up artifacts/evidence/raw failed."
   BACKUP_TAG=research scripts/backup-sources.sh artifacts/taxability/research >&2 || die "Backing up taxability research failed."
+  if [ -d artifacts/bench ]; then
+    BACKUP_TAG=bench scripts/backup-sources.sh artifacts/bench >&2 || die "Backing up artifacts/bench failed."
+  fi
+  # Run reports, finished work and private notes, which git doesn't hold.
+  # Not the database dumps and tars beside them: a release or another tag has those.
   set --
-  for d in artifacts/bench artifacts/tuning artifacts/sets; do [ -d "$d" ] && set -- "$@" "$d"; done
+  for d in artifacts/maintenance artifacts/archive docs/plans docs/research; do [ -d "$d" ] && set -- "$@" "$d"; done
   if [ $# -gt 0 ]; then
-    BACKUP_TAG=bench scripts/backup-sources.sh "$@" >&2 || die "Backing up $* failed."
+    BACKUP_TAG=records BACKUP_SKIP="*.dump *.tar .venv node_modules __pycache__" scripts/backup-sources.sh "$@" >&2 || die "Backing up $* failed."
   fi
   # The machine-made views of new PDFs (docs/data.md#evidence): scanned
   # pages transcribed, table pages formatted. Cached by the PDF's hash, so

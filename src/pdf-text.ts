@@ -160,7 +160,7 @@ export function pdfText(sha256: string, file: string): PdfText | null {
   return text;
 }
 
-/** Every PDF in artifacts/raw-sources, older copies in previous/ included, by
+/** Every PDF in artifacts/evidence/raw, older copies in previous/ included, by
  *  its SHA-256: for the scripts that read a kept text's PDF again. */
 export function pdfFilesByHash(root = sourcesRoot()): Map<string, string> {
   const found = new Map<string, string>();
