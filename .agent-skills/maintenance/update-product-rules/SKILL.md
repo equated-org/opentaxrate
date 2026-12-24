@@ -13,7 +13,7 @@ Work in a new folder, `run=artifacts/taxability/research/runs/tune-<YYYYMMDD>` (
 
 ## 1. Score
 
-Score every dev case on a complete, current local database: `pnpm bench cities CASES "$run/base" --files --rates "$run/rates.json"`. If a large share of one state is refused for the same reason, check the database before the rules.
+Score every dev case (`CASES` is each folder in `artifacts/taxability/research/runs/tune-20261224/cases/`, or a newer run's) on a complete, current database named in `DATABASE_URL`, never the partial main one: `pnpm bench cities CASES "$run/base" --files --rates "$run/rates.json"`. If a large share of one state is refused for the same reason, check the database before the rules.
 
 Sort every miss by cause. The cause decides the step:
 
@@ -40,7 +40,7 @@ Count distinct sales and places, not rows. Every one of these needs a case:
 - **Each condition:** both sides, just below, at and above a threshold, and the deciding fact left out.
 - **Each dated change:** the day before and the day of.
 
-`scripts/taxability/check-code-coverage.mts --report --out "$run/coverage" --cases CASES` lists pairs with no case (`evaluation.json`), products with no rule (`gaps.json`) and separate taxes missing an area, rate or rule (`separate.json`).
+`pnpm exec tsx scripts/taxability/check-code-coverage.mts --report --out "$run/coverage" --cases CASES` lists pairs with no case (`evaluation.json`), products with no rule (`gaps.json`) and separate taxes missing an area, rate or rule (`separate.json`).
 
 New cases come from "Label" and "Freeze" in `.agent-skills/maintenance/autodiscover-product-rules/SKILL.md`, written by a context that has seen no rules or scores.
 
@@ -73,11 +73,11 @@ Wrong answers first, then the largest groups of refusals. Give each state file o
 
 ## 6. Check
 
-1. `check-tax-decisions.mts`, then `pnpm exec tsx src/cli.ts taxability verify --since "$run/policy-before"`.
-2. Move the rules into `artifacts/taxability/rules`, load them locally (separate taxes only score after a load), and run `pnpm bench taxability --gate`, `pnpm typecheck` and the tests in `src/taxability`.
+1. `pnpm exec tsx scripts/taxability/check-tax-decisions.mts`, then `pnpm exec tsx src/cli.ts taxability verify --since "$run/policy-before"`.
+2. Move the rules into `artifacts/taxability/rules`, load them into that database (separate taxes only score after a load), and run `pnpm rates maintain taxability-check` in a maintenance run, or `pnpm bench taxability --list` compared with the baseline otherwise (`--gate` only prints the wrong IDs), `pnpm typecheck` and the tests in `src/taxability`.
 3. Score the same dev cases and compare **case by case**. Undo any change that makes wrong answers rise or turns a right answer wrong.
 4. List the products that used to answer with no facts and now ask, for the release notes.
-5. At the end, run the held-out set once and report only totals. Never open its cases.
+5. At the end, run the held-out sets once with `pnpm bench eval` and `pnpm bench cities`, and report only totals. Never open their cases or per-case results.
 
 **Stop** when everything left is a fair question, waits on the owner, or needs many small places read for a few cases each.
 

@@ -62,7 +62,7 @@ Special fetch cases:
 4. Update `watch.json` for new recurring indexes or new legislative session URLs.
 5. **Streamlined matrix replay** (`#product-matrix-replay`): when an SST member publishes a new Taxability Matrix or Certificate of Compliance, archive both, check question 302010 before extending state rules to local parts, verify `src/taxability/matrix-2026.ts` with `pnpm exec tsx scripts/taxability/check-taxability-matrices.mts`, and score local cited examples with `pnpm bench taxability --files --cases artifacts/taxability/research/benchmarks/dev/examples-2026-12`.
 
-If nothing changed, note "no taxability changes" in the run report and stop.
+If nothing changed, note "no taxability changes" in the run report and go on to discovery ([cron.md](cron.md), Step 3).
 
 ## Step 3: Author and update rules
 
@@ -151,7 +151,7 @@ pnpm rates maintain taxability-check
 This runs all taxability gates in sequence against the run database:
 1. Loads rules (`pnpm ingest --kind taxability`) and archives newly cited pages.
 2. Runs `check-tax-decisions.mts --loaded`, `pnpm taxability:audit`, and `pnpm bench regions`.
-3. Runs `src/cli.ts taxability verify --since "$dir/policy-before"` (every changed rule's citation is archived and its quote matches; unapproved rule removals fail unless listed in `--approved FILE`).
+3. Runs `src/cli.ts taxability verify --since "$dir/policy-before"` (every changed rule's citation is archived and its quote matches; a removed rule fails unless `artifacts/maintenance/<run>/approved-removals.json` lists it with who approved it).
 4. Runs `vitest` regression tests (`index.test.ts`, `matrix.test.ts`, `test/dated-rates.test.ts`).
 5. Runs `pnpm bench taxability --gate` and rejects any rise in wrong count, any newly wrong case ID, or an unreviewed case-set fingerprint change.
 

@@ -15,7 +15,7 @@ Read first: [benchmarks.md](../benchmarks.md), `bench/benchmark.json`, `scripts/
 ## Fresh check (every 14 days)
 
 ### Step 1: Draw addresses
-Sample ~300 new random addresses (~6 per state), deduplicated against all existing sets in `artifacts/bench/pool/sets/`.
+Reuse the samplers in `artifacts/bench/refresh/r4` and `r5`. Sample ~300 new random addresses (~6 per state), deduplicated against all existing sets in `artifacts/bench/pool/sets/`.
 
 ### Step 2: Label with official services
 Label each address for today's date using official state services and save as `fresh-<run>` (`cases.csv`, `official.jsonl`) in `artifacts/bench/pool/sets/` and `answers/`.

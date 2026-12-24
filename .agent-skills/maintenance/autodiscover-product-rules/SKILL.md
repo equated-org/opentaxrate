@@ -26,15 +26,17 @@ Plan the work yourself. Write throwaway scripts in the run folder when they help
 A maintenance run reads one more unit of law even when nothing changed:
 
 1. Pick a state with no dated record (`date` is null in `artifacts/taxability/research/inventory/US/XX/manifest.json`); when every state has one, the oldest.
-2. Give a fresh finder that state's `next_unit`, or its list of governments and documents when there is no record. Do "Find" for it and set the new `next_unit`.
-3. Label and freeze cases for what it found, score them, and hand every miss to `.agent-skills/maintenance/update-product-rules/SKILL.md`.
+2. For a state with no record, run `rec.py seed XX` first. Give a fresh finder that state's `next_unit`, or its list of governments and documents when there is no record. Do "Find" for it and set the new `next_unit`.
+3. Label and freeze cases for what it found (a small unit may freeze with no dev cases: say so), score them, and hand every miss to `.agent-skills/maintenance/update-product-rules/SKILL.md`.
 4. Report the state, what was new and what is still open. Reading nothing new is a result; skipping the step is not.
 
 ## 1. Find
 
 Let `R=artifacts/taxability/research`. The coordinator looks up `$R/inventory/US/XX/manifest.json` for a state and assigns a neutral jurisdiction, scope and date. Give a fresh finder only the roster, official publications and neutral source pointers. Keep the generated provision, review, tuning and mapping views away from independent authors.
 
-Append US findings under `$R/discovery/us-xx/YYYY-MM-DD/` using a lowercase postal code. Record counties, cities and districts by stable ID within the state. Continue a dated record from its `next_unit` or start one when only regional material exists. Put experimental scripts and cases in `$R/runs/<name>-<date>/`. Files are append-only JSON lines; the newest row for an `id` wins.
+Append US findings under `$R/discovery/us-xx/YYYY-MM-DD/` using a lowercase postal code. Record counties, cities and districts by stable ID within the state. To continue a state, the new day's folder starts as a copy of its latest one and works from `next_unit`; the tool below does this. Put experimental scripts and cases in `$R/runs/<name>-<date>/`. Files are append-only JSON lines; the newest row for an `id` wins.
+
+Write rows only through `$R/discovery/_tools/rec.py` (`export DISCOVERY_DAY=<today>`). It downloads and files pages, checks quotes and required fields, paces shared code hosts, and builds `record.json`. The fields and the finder's full brief are in `$R/discovery/_tools/BRIEF.md`; give that file to the finder.
 
 | File | One row is |
 | --- | --- |
@@ -65,7 +67,7 @@ Cover every kind of case listed in step 2 of `.agent-skills/maintenance/update-p
 
 ```sh
 pnpm exec tsx .agent-skills/maintenance/autodiscover-product-rules/freeze.mts "$run"      # checks every case, then writes $run/frozen/{dev,heldout}
-pnpm bench cities "$run/frozen/dev" "$run/score"
+DATABASE_URL=<the run's or a full local database> pnpm bench cities "$run/frozen/dev" "$run/score"
 ```
 
 `freeze.mts` refuses the whole set if any case fails. Fix the case or go back to the source; never weaken the check. It also lists local taxes with no case outside their boundary or for a product they don't reach. Check by eye any rate it says isn't visible in the quotes.

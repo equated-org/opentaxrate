@@ -4,6 +4,8 @@
 
 This is the runbook for the fortnightly maintenance run (`pnpm rates maintain cron`, or run by hand via `maintenance` skill). It updates published rates, geography, and taxability rules in an isolated run database (`opentaxrate_maint_<run>`), verifies invariants and benchmarks, backs up all inputs, and publishes a release only past every gate. It never touches production.
 
+Set the variables in `.agent-skills/maintenance/SKILL.md` first: without `MAINT_RUN` a run that passes midnight UTC loses its database, and without `KEYS_ENV` the bench and the backup stop. Note `pnpm bench cost` before Step 0: the budget covers the fresh check too.
+
 Read first: `CLAUDE.md`, `docs/data.md`, `docs/maintenance/sources.md`, `docs/context/refresh.html`, and `artifacts/maintenance/accepted`.
 
 ## Schedule and environment
@@ -49,6 +51,7 @@ pnpm rates maintain update               # refresh rates, polygons, boundaries, 
 pnpm rates maintain check                # run invariants and diff against baseline (check.txt, check.tsv)
 ```
 
+- `update` takes up to two hours (Alaska and Colorado are asked one batch at a time). A quiet log isn't a hang: run it in the background.
 - `check` fails on any invariant (missing state rate, inverted dates, overlapping outline editions, invalid geometry, implausible rate). Fix the root cause.
 - Review `check.txt` (by state) and `check.tsv` (every general, class, separate, interstate, and announced rate change). Every changed rate in force today must trace to an official source from Step 1. Stop on unexplained shifts.
 
@@ -57,12 +60,13 @@ pnpm rates maintain check                # run invariants and diff against basel
 Follow [taxability.md](taxability.md):
 
 1. Run `pnpm rates maintain taxability` to refetch all cited and watched pages (`artifacts/maintenance/<run>/taxability/sources.txt`).
-2. Review changed pages, missing quotes, blocked fetches, and `watch.json` updates; update affected rules and dated separate rates in `taxes.json`. Then run one `.agent-skills/maintenance/update-product-rules/SKILL.md` cycle on the affected states, places or products. An unattended run may propose new product codes or sale facts in its report but never add them.
-3. Advance discovery by one unit, even when nothing changed: "Every run" in `.agent-skills/maintenance/autodiscover-product-rules/SKILL.md`. Findings go into the dated record and the report; a rule changes only through the update cycle above.
-4. Run `pnpm rates maintain taxability-check` and verify `pnpm taxability:audit` and `pnpm bench regions`. If a gate fails, keep the draft in `artifacts/` and restore `policy-before`.
-5. On pass, rebuild the public index with `pnpm taxability:index`.
+2. Review every changed page, missing quote and blocked fetch, and update `watch.json`. List any left unreviewed in the report.
+3. Advance discovery by one unit, even when nothing changed: "Every run" in `.agent-skills/maintenance/autodiscover-product-rules/SKILL.md`.
+4. Update affected rules and dated separate rates in `taxes.json`: run one `.agent-skills/maintenance/update-product-rules/SKILL.md` cycle on the states, places or products that changed and on what discovery found. An unattended run may propose new product codes or sale facts in its report but never add them.
+5. Run `pnpm rates maintain taxability-check` (it includes the audit and `pnpm bench regions`), then `pnpm rates maintain check` again, so separate-tax changes are compared too. If a gate fails, keep the draft in `artifacts/` and restore `policy-before`.
+6. On pass, rebuild the public index with `pnpm taxability:index`.
 
-If nothing changed across rates, geography, or taxability, report what was checked and what discovery read, then stop.
+If nothing changed across rates, geography, or taxability, skip the release: write the report, commit `docs/maintenance/feeds.json`, run `pnpm rates backup` so new discovery records leave this computer, and stop.
 
 ## Step 4: Verify gates or ask approval
 
@@ -70,13 +74,13 @@ Run the benchmark and local evidence check:
 
 ```bash
 KEYS_ENV=path/to/keys.env pnpm rates maintain bench
-NODE_OPTIONS=--max-old-space-size=16000 pnpm exec tsx scripts/evidence/check-evidence.mts
+pnpm rates maintain evidence
 ```
 
 An unattended run (`MAINT_AUTO_PUBLISH=yes`) publishes only if **every gate** holds; otherwise it stops and leaves a report for a human:
 
 - `maintain check` passed with zero failed invariants.
-- `check-evidence.mts` passed (every citation, watched page, and case source has a matching copy, quote, and highlight mark).
+- `maintain evidence` passed on the current rules (every citation, watched page, and case source has a matching copy, quote, and highlight mark).
 - `maintain bench` shows no `REGRESSION` against `artifacts/maintenance/accepted` and geocoder spend is under budget.
 - Every changed rate in force today traces to an official publication from Step 1.
 - No unreviewed code changes are included (policy data changes must pass `maintain taxability-check`).
@@ -87,7 +91,7 @@ Write `artifacts/maintenance/<run>/report.md` (new sources, invariants, rate dif
 
 ```bash
 MAINT_APPROVED=yes pnpm rates maintain publish data-<run>   # or MAINT_AUTO_PUBLISH=yes unattended
-pnpm exec tsx scripts/evidence/check-evidence.mts --public-citations
+pnpm rates maintain evidence --public-citations
 pnpm rates maintain accept                                   # only after public citations pass
 ```
 
@@ -100,7 +104,7 @@ Run `pnpm exec tsx scripts/evidence/check-evidence.mts --public-citations` after
 
 If the public site serves a stale cache, wait 5 minutes and retry. If gaps persist, inspect the upload log, fix the cause, re-sync with `pnpm exec tsx src/cli.ts evidence`, and recheck. Do not republish the release or run `maintain accept` until resolved.
 
-3. **Record and deploy site:** Prepend the release (tag, ISO date, URL, dump filename/size from `gh release view TAG --json url,publishedAt,assets`, and bullets) to `client/src/lib/data-releases.json`. Commit only the release log and verified public catalog changes (never `artifacts/` or `data/`). Run `pnpm typecheck`, relevant `pnpm test`, and `pnpm --dir client check`, push to `main`, and deploy the site with `scripts/deploy-site.sh`.
+3. **Record and deploy site:** Prepend the release (tag, ISO date, URL, dump filename/size from `gh release view TAG --json url,publishedAt,assets`, and bullets) to `client/src/lib/data-releases.json`. Commit only the release log, `docs/maintenance/feeds.json` and verified public catalog changes (never `artifacts/` or `data/`). Run `pnpm typecheck`, relevant `pnpm test`, and `pnpm --dir client check`, push to `main`, and deploy the site with `scripts/deploy-site.sh`.
 4. **Live examples:** Run `pnpm --dir client showcase --check` and include any failure in the report (do not edit examples unattended).
 5. **Production rollout (human-approved only):** Follow `.agent-skills/maintenance/roll-out-release/SKILL.md` (pre-flight private-table counts and API checks → `scripts/deploy.sh` if migrations changed → `pnpm rates pull data-<run> --prod` → post-flight checks → `pnpm rates maintain drop`).
 

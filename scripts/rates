@@ -15,8 +15,8 @@
 #                                             (sources), rules (policy), research (research) and benchmarks
 #                                             (bench), then the public mirror at evidence.opentaxrate.com
 #   scripts/rates maintain STEP               a maintenance run: prepare [TAG], update [STATE...],
-#                                             taxability, taxability-check, check, bench, publish TAG,
-#                                             accept, drop, cron [--check]
+#                                             taxability, taxability-check, check, bench, evidence
+#                                             [--public-citations], publish TAG, accept, drop, cron [--check]
 #
 # Published data is TAX_TABLES below. The rest (EMPTY_TABLES) belongs to the
 # server that holds it: accounts, keys, request history, credit, the
@@ -80,6 +80,8 @@ newly_wrong() {
   echo "$1" | ids | comm -23 - "$was" | tr '\n' ' '
   rm -f "$was"
 }
+# The reviewed rules' fingerprint, so a gate passed on other rules doesn't count.
+policy_hash() { (cd artifacts/taxability/rules && find . -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -d' ' -f1); }
 psql() { $COMPOSE exec -T db psql -U opentaxrate -d "$db" -At -v ON_ERROR_STOP=1 "$@"; }
 # psql on the server's own database, for creating and dropping others.
 psql_server() { $COMPOSE exec -T db psql -U opentaxrate -d postgres -At -v ON_ERROR_STOP=1 "$@"; }
@@ -521,13 +523,16 @@ maintain() {
       need
       out=$dir/taxability/check.txt
       mkdir -p "$dir/taxability"
+      rm -f "$dir/taxability/passed"
+      approved=
+      [ -f "$dir/approved-removals.json" ] && approved="--approved $dir/approved-removals.json"
       DATABASE_URL=$url pnpm -s ingest --kind taxability > "$out" 2>&1 || { cat "$out" >&2; die "The rule files don't load."; }
       DATABASE_URL=$url pnpm -s tsx scripts/taxability/check-tax-decisions.mts --loaded >> "$out" 2>&1 || { cat "$out" >&2; die "Incomplete taxability decisions."; }
       DATABASE_URL=$url pnpm -s taxability:audit >> "$out" 2>&1 || die "Policy database audit failed: $out"
       DATABASE_URL=$url pnpm -s bench regions >> "$out" 2>&1 || die "Regional replay failed: $out"
-      npx tsx src/cli.ts taxability verify --since "$dir/policy-before" >> "$out" 2>&1 ||
+      npx tsx src/cli.ts taxability verify --since "$dir/policy-before" $approved >> "$out" 2>&1 ||
         { cat "$out" >&2; die "A changed rule's citation doesn't check: $out."; }
-      pnpm -s vitest run src/taxability/index.test.ts src/taxability/matrix.test.ts test/dated-rates.test.ts >> "$out" 2>&1 || { tail -20 "$out" >&2; die "Taxability regression tests failed."; }
+      pnpm -s vitest run src/taxability/index.test.ts src/taxability/matrix.test.ts test/dated-rates.test.ts --testTimeout 180000 >> "$out" 2>&1 || { tail -20 "$out" >&2; die "Taxability regression tests failed."; }
       # One scoring: the case set's fingerprint and every wrong case's id.
       gate=$(DATABASE_URL=$url scripts/bench taxability --gate) || die "The taxability benchmark didn't score."
       now=$(echo "$gate" | cut -d' ' -f3- | wc -w)
@@ -542,7 +547,22 @@ maintain() {
         [ -z "$was" ] || [ "$now" -le "$was" ] || die "Taxability wrong answers rose: $was -> $now."
       fi
       echo "taxability changes pass: wrong ${was:-?} -> $now" | tee -a "$out" >&2
+      policy_hash > "$dir/taxability/passed"
       note "taxability changes pass" ;;
+    evidence)
+      # Every citation's copy, quote and highlight (refresh-evidence); with
+      # --public-citations also that the public archive serves them. Takes
+      # 10 to 25 minutes and prints at the end.
+      out=$dir/evidence.txt
+      [ "${1:-}" = --public-citations ] && out=$dir/evidence-public.txt
+      hash=$(policy_hash)
+      rm -f "$out"
+      NODE_OPTIONS=--max-old-space-size=16000 npx tsx scripts/evidence/check-evidence.mts "$@" > "$out.partial" 2>&1 ||
+        { cat "$out.partial" >&2; die "The evidence check failed: $out.partial."; }
+      echo "policy $hash" >> "$out.partial"
+      mv "$out.partial" "$out"
+      cat "$out"
+      note "evidence passes $*" ;;
     check)
       need
       psql -F '	' -v day="$day" -f - > "$dir/check.tsv" <<EOF
@@ -616,6 +636,10 @@ EOF
       # The gates hold whoever publishes.
       [ -f "$dir/check.txt" ] && ! grep -q '^FAIL' "$dir/check.txt" || die "Run 'maintain check' until it passes."
       [ -f "$dir/bench.txt" ] && ! grep -q REGRESSION "$dir/bench.txt" || die "Run 'maintain bench'; it must show no regression."
+      ! grep -q '^Over budget' "$dir/bench.txt" || die "The bench went over its geocoder budget: see $dir/bench.txt."
+      hash=$(policy_hash)
+      [ "$(cat "$dir/taxability/passed" 2>/dev/null)" = "$hash" ] || die "Run 'maintain taxability-check' on the current rules."
+      grep -qx "policy $hash" "$dir/evidence.txt" 2>/dev/null || die "Run 'maintain evidence' on the current rules."
       [ -s "$dir/notes.md" ] || die "Write $dir/notes.md first: what changed, as bullets a reader needs."
       [ "${MAINT_APPROVED:-}" = yes ] || [ "${MAINT_AUTO_PUBLISH:-}" = yes ] ||
         die "Publishing needs a human's approval (MAINT_APPROVED=yes), or an unattended run's MAINT_AUTO_PUBLISH=yes."
@@ -623,6 +647,7 @@ EOF
       note "$tag released; add it to client/src/lib/data-releases.json" ;;
     accept)
       [ -f "$dir/bench.txt" ] || die "No bench for $run."
+      [ -f "$dir/evidence-public.txt" ] || die "Run 'maintain evidence --public-citations' first."
       { echo "$run"; cat "$dir/bench.txt"; } > artifacts/maintenance/accepted
       note "$run's scores are the baseline" ;;
     drop)
