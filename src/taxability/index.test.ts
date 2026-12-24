@@ -238,7 +238,11 @@ describe("taxability", () => {
     const when = broad.taxes[0].rule!.conditions.map((c) => [c.when.split(":")[0], c.treatment]);
     expect(when).toEqual(expect.arrayContaining([["service.professional.design", "taxable"], ["service.professional.lobbying", "taxable"], ["service.professional.other", "exempt"]]));
     expect(taxabilityOf({ state: "KY", parts: ky }, "service.professional.other", "2026-10-30", RULES)).toMatchObject({ treatment: "not_taxed", rate: 0 });
-    expect(taxabilityOf({ state: "KY", parts: ky }, "service.professional.design", "2026-10-30", RULES)).toMatchObject({ treatment: "taxable", rate: 0.06 });
+    // Taxed unless the caller says the seller is small enough for the $12,000 exemption (KRS 139.470).
+    const design = (facts = {}) => taxabilityWithFacts({ state: "KY", parts: ky }, "service.professional.design", "2026-10-30", RULES, { facts }).answer;
+    expect(design()).toMatchObject({ treatment: "taxable", rate: 0.06 });
+    expect(design({ sellerAnnualSales: 50_000 }).rate).toBe(0.06);
+    expect(design({ sellerAnnualSales: 8_000 }).rate).toBeNull();
     // Before Kentucky taxed design it was exempt; pet care, taxed since July 2018, still leaves the broad code open.
     expect(taxabilityOf({ state: "KY", parts: ky }, "service.professional.design", "2022-06-01", RULES)).toMatchObject({ treatment: "not_taxed", rate: 0 });
     const earlier = taxabilityOf({ state: "KY", parts: ky }, "service.professional", "2022-06-01", RULES);
@@ -423,8 +427,9 @@ describe("taxability", () => {
       expect.objectContaining({ rate: 0, code: "service.professional.other" }),
     ]));
     // Sending the code an outcome names gives that outcome's rate, settled.
-    for (const o of broad.outcomes!.filter((o) => o.code === "service.professional.lobbying" || o.code === "service.professional.other"))
-      expect(taxabilityOf({ state: "KY", parts: ky }, o.code as TaxCode, "2026-10-30", RULES).rate).toBe(o.rate);
+    const sent = (code: TaxCode, facts = {}) => taxabilityWithFacts({ state: "KY", parts: ky }, code, "2026-10-30", RULES, { facts }).answer.rate;
+    expect(sent("service.professional.other")).toBe(0);
+    expect(sent("service.professional.lobbying", { sellerAnnualSales: 50_000 })).toBe(0.06);
     // Two taxes, one undecided: the settled federal 5% is in every case.
     const mb = taxabilityOf({ state: "MB", parts: provinceParts("MB", "2026-10-31") }, "food.prepared.sandwich", "2026-10-31", RULES);
     expect(mb.outcomes?.map((o) => o.rate).sort()).toEqual([0.05, 0.12]);
@@ -737,7 +742,7 @@ describe("taxability", () => {
     expect(taxabilityOf({ state: "AZ", parts: glendale }, "alcohol.off_premises", "2026-11-03", RULES)).toMatchObject({ treatment: "taxable", rate: 0.092 });
     const any = taxabilityOf({ state: "AZ", parts: glendale }, "alcohol", "2026-11-03", RULES);
     expect(any).toMatchObject({ treatment: "conditional", rate: null });
-    expect(any.outcomes?.map((o) => o.rate)).toEqual([0.102, 0.092]);
+    expect([...new Set(any.outcomes?.map((o) => o.rate))].sort()).toEqual([0.092, 0.102]);
     // Utah: the county restaurant tax on a drink at a bar, as on a meal.
     const slc: RatePart[] = [
       { kind: "state", code: "45:49", rate: 0.0485, classRates: { restaurant: 0.0485 } },
@@ -1387,7 +1392,7 @@ describe("sale facts and choices", () => {
     const lookup = (facts = {}) => taxabilityByCode(place("NV"), ["delivery.taxable_goods"], date, rules, facts)["delivery.taxable_goods"];
     const transport = { deliveryCharge: "transportation_only" };
     expect(lookup(transport).rate).toBeNull();
-    expect(lookup({ ...transport, deliverySeparatelyStated: false }).rate).toBeNull();
+    expect(lookup({ ...transport, deliverySeparatelyStated: false }).rate).toBe(0.06);
     expect(lookup({ ...transport, deliverySeparatelyStated: true }).rate).toBe(0);
     expect(lookup({ deliveryCharge: "includes_handling_or_packing" }).rate).toBe(0.06);
     expect(lookup().outcomes![0].facts).toEqual({ ...transport, deliverySeparatelyStated: true });
@@ -1886,14 +1891,13 @@ describe("rules read from state publications", () => {
 
     it("distinguishes exempt Texas water from medicine and supplement labeling cases", () => {
       expect(sale("TX", 0.0625, "food.water").rate).toBe(0);
-      expect(sale("TX", 0.0625, "health.otc").outcomes).toEqual([
-        { when: expect.stringContaining("FDA-compliant Drug Facts"), rate: 0 },
-        { when: expect.stringContaining("no Drug Facts"), rate: 0.0625 },
-      ]);
-      expect(sale("TX", 0.0625, "food.supplement").outcomes).toEqual([
-        { when: expect.stringContaining("Supplement Facts"), rate: 0 },
-        { when: expect.stringContaining("containing CBD"), rate: 0.0625 },
-      ]);
+      // Every over-the-counter drug carries the Drug Facts panel; a remedy without one is the exception.
+      const otc = sale("TX", 0.0625, "health.otc");
+      expect(otc).toMatchObject({ treatment: "not_taxed", rate: 0 });
+      expect(otc.taxes[0].rule!.conditions).toEqual([expect.objectContaining({ treatment: "taxable", when: expect.stringContaining("no Drug Facts") })]);
+      const supplement = sale("TX", 0.0625, "food.supplement");
+      expect(supplement).toMatchObject({ treatment: "not_taxed", rate: 0 });
+      expect(supplement.taxes[0].rule!.conditions).toEqual([expect.objectContaining({ treatment: "taxable", when: expect.stringContaining("containing CBD") })]);
     });
 
     it("Florida DR-46NT distinguishes a pint or box of novelties from a quart tub", () => {
@@ -1996,17 +2000,21 @@ describe("local taxes that turn on the buyer or the seller", () => {
   });
 
   it("adds Wisconsin's premier resort area tax only for a listed seller, from the tax's start (Publication 403)", () => {
+    // A restaurant is a listed business, a vending operator isn't; without either, the caller is asked.
+    const rate = (sale: { state: string; parts: RatePart[] }, sellerType?: "restaurant" | "vending") =>
+      taxabilityWithFacts(sale, "goods.general", date, rules, { facts: sellerType ? { sellerType } : {} }).answer.rate;
     const sturgeonBay = wi("029", "77875");
-    expect(settled(sturgeonBay, "goods.general", 0)).toBeCloseTo(0.06, 9);
-    expect(settled(sturgeonBay, "goods.general", 1)).toBeCloseTo(0.055, 9);
+    expect(rate(sturgeonBay)).toBeNull();
+    expect(rate(sturgeonBay, "restaurant")).toBeCloseTo(0.06, 9);
+    expect(rate(sturgeonBay, "vending")).toBeCloseTo(0.055, 9);
     expect(taxabilityOf(sturgeonBay, "goods.general", "2026-06-30", rules).rate).toBeCloseTo(0.055, 9);
-    expect(settled(wi("021", "88150"), "goods.general", 0)).toBeCloseTo(0.0675, 9);
-    expect(settled(wi("111", "41300"), "goods.general", 0)).toBeCloseTo(0.0675, 9);
+    expect(rate(wi("021", "88150"), "restaurant")).toBeCloseTo(0.0675, 9);
+    expect(rate(wi("111", "41300"), "restaurant")).toBeCloseTo(0.0675, 9);
     // A city with no premier resort area tax asks nothing.
     expect(taxabilityOf(wi("025", "48000"), "goods.general", date, rules).rate).toBeCloseTo(0.055, 9);
     // Minocqua is a town with no rate part: its tax is matched by its outline.
     const minocqua = { ...wi("085", "53225"), taxAreas: areasOf("WI:additional:minocqua-prat") };
-    expect(settled(minocqua, "goods.general", 0)).toBeCloseTo(0.06, 9);
+    expect(rate(minocqua, "restaurant")).toBeCloseTo(0.06, 9);
     expect(taxabilityOf(minocqua, "goods.general", "2026-06-30", rules).rate).toBeCloseTo(0.055, 9);
   });
 

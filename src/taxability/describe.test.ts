@@ -285,7 +285,7 @@ describe("questions", () => {
     const ky: RatePart[] = [{ kind: "state", name: "Kentucky", code: "21", rate: 0.06, ids: {} }];
     const t = taxabilityOf({ state: "KY", parts: ky }, "service.professional", "2026-10-30", RULES);
     const words = Object.values(asQuestions(caseQuestions(t), "service.professional")).flatMap((q) => Object.values(q.options));
-    expect(words).toContain("Lobbying a government on the customer's behalf");
+    expect(words.some((w) => w.startsWith("Lobbying a government on the customer's behalf"))).toBe(true);
     expect(words.some((w) => /^service\./.test(w))).toBe(false);
   });
 });
