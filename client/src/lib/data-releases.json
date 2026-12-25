@@ -1,5 +1,26 @@
 [
   {
+    "tag": "data-2026-12-25",
+    "published": "2026-12-25",
+    "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-25",
+    "dump": {
+      "name": "opentaxrate-2026-12-25.dump",
+      "bytes": 1470030513
+    },
+    "changes": [
+      "January 1 changes are loaded early. Sixteen Colorado rate changes, nine new Colorado districts, and new rates in Homer, Soldotna, Haines and Excursion Inlet, Alaska, take effect on 2027-01-01. In data-2026-12-23, a city whose rate changes that day lost its rate from January 1.",
+      "Colorado taxes downloaded and online software from 2027-01-01 (HB 26-1223), so state-collected Colorado places now do too. The 23 self-collecting cities we have rules for are unchanged.",
+      "Other rates: DC's general rate rises to 7% from 2027-10-01; Swan Valley, Idaho's 1% tax runs to 2031-12-31; the New Orleans French Quarter district is 0.245%.",
+      "Product taxability (beta) now has 56,120 dated rules for 139 product codes, up from 51,821. Most of the additions are in Missouri, Louisiana, Colorado, Iowa, Washington and Alabama. Check the cited rules before collecting tax.",
+      "Separate taxes: 115 added, 107 that had no rate now have one (mainly Texas, Washington, North Carolina and Minnesota), and seven current or announced rates corrected or updated: Alabama Mountain Lakes state lodgings (5%), South Padre Island hotels (8.5%), Urbanna, Virginia meals (6%), and from 2027-01-01 Monterey County hotels (12.5%) and lodging in Archuleta (6%), Clear Creek (6%) and San Juan (3%) counties, Colorado.",
+      "More state and product pairs return no single rate until a fact is given: 42 pairs in 13 states, most in Kentucky (12) and Florida (11). taxability[code].rate is then null and the general rate is still returned.",
+      "Vermont: a town's tax is left out when the road data and the map both place the address in another town.",
+      "On 485,793 development cases built from published statements, 384 answers were wrong (0.08%), 431,734 were right and 41,814 asked for more information; the released rules scored 951 wrong and 426,646 right on the same cases. These cases were used while the rules were written, so expect more errors on other sales. On 108,117 cases kept out of that work, 1,065 were wrong (1.0%), 80,887 were right and 17,738 asked for more information.",
+      "Ohio still uses the state's boundary file of 2026-09-17. The one published on 2026-12-22 drops the county transit tax from every ZIP and ZIP+4 row.",
+      "Known gaps: 1,105 of 6,958 separate taxes have no researched rate, and affected lookups can return \"not researched\"; Georgia's 13 car rental taxes and eight North Carolina and Kentucky taxes published only as scans are among them. Ohio's Kelleys Island and Put-in-Bay resort tax isn't included. Mt. Crested Butte's higher tax on short-term rentals of homes (9.9% from 2027-01-01) isn't covered; travel.lodging means hotels. Missouri's January rates aren't published yet."
+    ]
+  },
+  {
     "tag": "data-2026-12-23",
     "published": "2026-12-24",
     "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-23",
