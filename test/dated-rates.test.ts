@@ -4,7 +4,7 @@ import type { Table } from "../src/ingest/states/tables.js";
 import { florida } from "../src/ingest/states/florida.js";
 import { idaho } from "../src/ingest/states/idaho.js";
 import { resortRates } from "../src/ingest/states/montana.js";
-import { ensureStateRate, recordPlaceStates, sourceOwnerIsForeign } from "../src/ingest/states/ttr.js";
+import { ensureStateRate, nextHalfYear, recordPlaceStates, sourceOwnerIsForeign } from "../src/ingest/states/ttr.js";
 import { statewideRate } from "../src/rates/statewide.js";
 import { ruleSet, taxabilityOf, type Rule } from "../src/taxability/index.js";
 import { readRuleFiles } from "../src/taxability/rules/index.js";
@@ -119,5 +119,14 @@ describe("Montana resort taxes", () => {
     expect(resort("GARDINER", "2026-05-01")).toMatchObject([{ rate: 0.04 }]);
     expect(resort("GARDINER", "2026-10-31")).toMatchObject([{ rate: 0.04 }]);
     expect(resort("GARDINER", "2026-11-01")).toEqual([]);
+  });
+});
+
+describe("the rate service's next half-year", () => {
+  it("is the first January 1 or July 1 after the run day", () => {
+    expect(nextHalfYear("2026-12-25")).toBe("2027-01-01");
+    expect(nextHalfYear("2027-01-01")).toBe("2027-07-01");
+    expect(nextHalfYear("2027-06-30")).toBe("2027-07-01");
+    expect(nextHalfYear("2027-07-01")).toBe("2028-01-01");
   });
 });

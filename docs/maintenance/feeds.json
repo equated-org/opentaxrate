@@ -32,7 +32,7 @@
     "everyDays": 14,
     "edition": "ARR2027Q1DEC02 GAR2027Q1DEC16 IAR2025Q3MAY30 INR2008Q4MAY7 KSR2027Q1DEC18 KYR2012Q4Aug13 MIR2023Q1DEC22 MNR2027Q1NOV20 NCR2026Q3APR23 NDR2027Q1NOV09 NER2027Q1NOV20 NJR2018Q1OCT16 NVR2025Q4NOV05 OHR2027Q1NOV16 OKR2027Q1NOV20 RIR2019Q2MAR27 SDR2027Q1DEC7 TNR2027Q1DEC08 UTR2027Q1NOV13 VTR2027Q1NOV20 WAR2027Q1DEC1 WIR2027Q1NOV20 WVR2027Q1SEP11 WYR2027Q1NOV10",
     "checked": "2026-12-24",
-    "loaded": "ARR2027Q1DEC02 GAR2027Q1DEC16 IAR2025Q3MAY30 INR2008Q4MAY7 KSR2027Q1DEC18 KYR2012Q4Aug13 MIR2023Q1DEC22 MNR2027Q1NOV20 NCR2026Q3APR23 NDR2027Q1NOV09 NER2027Q1NOV20 NJR2018Q1OCT16 NVR2025Q4NOV05 OHR2026Q4SEP17 OKR2027Q1NOV20 RIR2019Q2MAR27 SDR2027Q1DEC7 TNR2027Q1DEC08 UTR2027Q1NOV13 VTR2027Q1NOV20 WAR2027Q1DEC1 WIR2027Q1NOV20 WVR2027Q1SEP11 WYR2027Q1NOV10",
+    "loaded": "ARR2027Q1DEC02 GAR2027Q1DEC16 IAR2025Q3MAY30 INR2008Q4MAY7 KSR2027Q1DEC18 KYR2012Q4Aug13 MIR2023Q1DEC22 MNR2027Q1NOV20 NCR2026Q3APR23 NDR2027Q1NOV09 NER2027Q1NOV20 NJR2018Q1OCT16 NVR2025Q4NOV05 OHR2027Q1NOV16 OKR2027Q1NOV20 RIR2019Q2MAR27 SDR2027Q1DEC7 TNR2027Q1DEC08 UTR2027Q1NOV13 VTR2027Q1NOV20 WAR2027Q1DEC1 WIR2027Q1NOV20 WVR2027Q1SEP11 WYR2027Q1NOV10",
     "code": "src/ingest/downloads.ts",
     "note": "Quarterly, up to two months ahead. The file name carries state, quarter and date; a state can replace a file within a quarter. Ohio's new file has the same 675 rows as the loaded one, so no rate changes."
   },
@@ -69,7 +69,7 @@
     "everyDays": 14,
     "edition": "ARB2027Q1DEC02 GAB2027Q1NOV20 IAB2026Q4AUG31 INB2005Q1JAN6 KSB2027Q1DEC18 KYB2013Q2MAR13 MIB2023Q1DEC15 MNB2027Q1NOV20 NCB2027Q1NOV17 NDB2027Q1NOV09 NEB2027Q1DEC18 NJB2019Q2MAR27 NVB2025Q4NOV05 OHB2026Q4DEC22 OKB2027Q1NOV20 RIB2019Q2MAR27 SDB2027Q1DEC3 TNB2027Q1NOV30 UTB2027Q1NOV13 VTB2027Q1NOV20 WAB2027Q1DEC1 WIB2027Q1NOV20 WVB2027Q1DEC17 WYB2027Q1NOV17",
     "checked": "2026-12-24",
-    "loaded": "ARB2027Q1DEC02 GAB2027Q1NOV20 IAB2026Q4AUG31 INB2005Q1JAN6 KSB2027Q1DEC18 KYB2013Q2MAR13 MIB2023Q1DEC15 MNB2027Q1NOV20 NCB2027Q1NOV17 NDB2027Q1NOV09 NEB2027Q1NOV20 NJB2019Q2MAR27 NVB2025Q4NOV05 OHB2026Q4SEP17 OKB2027Q1NOV20 RIB2019Q2MAR27 SDB2027Q1DEC3 TNB2027Q1NOV30 UTB2027Q1NOV13 VTB2027Q1NOV20 WAB2027Q1DEC1 WIB2027Q1NOV20 WVB2027Q1AUG31 WYB2027Q1NOV17",
+    "loaded": "ARB2027Q1DEC02 GAB2027Q1NOV20 IAB2026Q4AUG31 INB2005Q1JAN6 KSB2027Q1DEC18 KYB2013Q2MAR13 MIB2023Q1DEC15 MNB2027Q1NOV20 NCB2027Q1NOV17 NDB2027Q1NOV09 NEB2027Q1DEC18 NJB2019Q2MAR27 NVB2025Q4NOV05 OHB2026Q4DEC22 OKB2027Q1NOV20 RIB2019Q2MAR27 SDB2027Q1DEC3 TNB2027Q1NOV30 UTB2027Q1NOV13 VTB2027Q1NOV20 WAB2027Q1DEC1 WIB2027Q1NOV20 WVB2027Q1DEC17 WYB2027Q1NOV17",
     "code": "src/ingest/downloads.ts",
     "note": "New since the load: NE, OH, WV. West Virginia replaces 26 rows from 2027-01-01 (Farmington among them); Nebraska adds 177,104 rows and drops 81,757; Ohio was not compared."
   },
@@ -231,9 +231,9 @@
     "everyDays": 14,
     "edition": "rates from 2027-01-01",
     "checked": "2026-12-24",
-    "loaded": "rates in force 2026-12-21",
+    "loaded": "rates from 2027-01-01",
     "code": "src/ingest/states/ttr.ts",
-    "note": "The loader reads only rates in force on the day it runs, so rerun it on or after 2027-01-01. Changes that day: Sterling 3 to 4%, Sugar City 0 to 2%, Edgewater 3.5 to 4%, Mancos 4 to 4.4%, Cedaredge 2 to 3%, Fruita 3 to 3.2%, Palisade 2 to 3%, Oak Creek 3 to 5%, Basalt 3 to 3.5%, Pueblo 3.7 to 3.867%, Wheat Ridge 3.5 to 4.5%, Cortez 0 to 3.85% (0 only from 2026-10-18), Sedgwick County 3 to 4%, Larimer County 1.05 to 1.35%, Kiowa County 0 to 1.5%, Gunnison County 1 to 1.5%."
+    "note": "The loader reads rates in force on the run day and on the next January 1 or July 1. The service had 2027-01-01 on 2026-12-24."
   },
   {
     "id": "co-rate-changes",
@@ -245,9 +245,9 @@
     "everyDays": 14,
     "edition": "changes effective 2027-01-01 (updated 2026-12-22)",
     "checked": "2026-12-24",
-    "loaded": "changes effective 2026-07-01",
+    "loaded": "changes effective 2027-01-01 (updated 2026-12-22)",
     "code": "src/ingest/states/ttr.ts",
-    "note": "Refuses plain requests; use the browser. Read it with co-rate-service. New from 2027-01-01: Adams County Fire Protection District 1%, Basalt & Rural Fire Protection District 0.55%, East Grand Fire Protection District 0.28%. The Front Range Passenger Rail District's 0.333% moved to 2027-07-01."
+    "note": "Refuses plain requests; use the browser. Read it with co-rate-service. New from 2027-01-01: Adams County Fire Protection District 1%, Basalt & Rural Fire Protection District 0.55%, East Grand Fire Protection District 0.28%. The Front Range Passenger Rail District's 0.333% moved to 2027-07-01. Its lodging rows give one rate per place even where hotels and short-term rentals differ (Mt. Crested Butte: hotels stay at 4.9%, homes rise to 9.9%), so read the place's own page before loading one."
   },
   {
     "id": "ak-rate-service",
@@ -345,7 +345,7 @@
     "checked": "2026-12-24",
     "loaded": "December 2026",
     "code": "src/ingest/states/arizona.ts",
-    "note": "The January PDF says no changes; the January CSV the loader reads answered 404. Class codes: general 017; restaurants 011 and 111; food at home 062; lodging 025 (county), 044 and 144 (city); rental 014 (county), 214 and 114 (city). Some files say TV where others say SZ."
+    "note": "The January PDF says no changes; the January CSV the loader reads answered 404. Class codes: general 017; restaurants 011 and 111; food at home 062; lodging 025 (county), 044 and 144 (city); rental 014 (county), 214 and 114 (city). Some files say TV where others say SZ. Cave Creek rises from 3% to 3.25% on 2027-02-01 (Ordinance 2026-09); expect it in the February table."
   },
   {
     "id": "az-county-regions",
@@ -973,9 +973,9 @@
     "everyDays": 14,
     "edition": "Ordinance 108: 1% for seven years from 2027-01-01",
     "checked": "2026-12-24",
-    "loaded": "Ordinance 89: 1% through 2026-12-31",
+    "loaded": "Ordinance 108: 1% through 2031-12-31",
     "code": "src/ingest/states/idaho.ts",
-    "note": "The loaded general rate drops out on 2027-01-01. Ordinance 108 says the voters approved it; the vote was not confirmed elsewhere. Ordinances are scanned images."
+    "note": "Voters approved it 122 to 44 (Bonneville County results, 2026-11-03). Its title says five years and section 4 says seven, so only five are loaded. Ordinances are scanned images."
   },
   {
     "id": "id-lava-hot-springs",
@@ -1015,9 +1015,9 @@
     "everyDays": 14,
     "edition": "6% through 2027-09-30, 7% from 2027-10-01",
     "checked": "2026-12-24",
-    "loaded": "6% through 2027-09-30",
+    "loaded": "6% through 2027-09-30, 7% from 2027-10-01",
     "code": "src/rates/statewide.ts",
-    "note": "The code refuses sales after 2027-09-30 as unsettled; this notice settles them: https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes"
+    "note": "Notice: https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes"
   },
   {
     "id": "ct-sales-tax",

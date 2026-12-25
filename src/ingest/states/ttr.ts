@@ -11,8 +11,11 @@
  * place, where small districts sit, on top of the ids already loaded. The
  * service answers about one point a second, so four batches run at once.
  *
- * Rates are read as of each half-year since 2024 and today, so coverage
- * starts 2024-01-01. Outlines are read on the same days, and the day one
+ * Rates are read as of each half-year since 2024, today, and the next
+ * January 1 or July 1, when most changes start: the service publishes them
+ * weeks ahead, and ends the old rate the day before, so without them a city
+ * would lose its rate on that day. Coverage starts 2024-01-01. Outlines are
+ * read on the same days, and the day one
  * changed between two of them is found by halving the span, so each
  * outline is loaded with the days it was in force.
  *
@@ -119,6 +122,12 @@ export function ensureStateRate(state: string, rates: GeoRateRow[], today: strin
     throw new Error(`${state} rate service returned no valid statewide rate for ${today}`);
 }
 
+/** The first January 1 or July 1 after a day. */
+export function nextHalfYear(day: string): string {
+  const year = Number(day.slice(0, 4));
+  return day < `${year}-07-01` ? `${year}-07-01` : `${year + 1}-01-01`;
+}
+
 async function fetchState(service: Service, dir?: string): Promise<GeoStateData> {
     const post = (path: string, body: unknown) => request(service.host, path, body);
     const today = new Date().toISOString().slice(0, 10);
@@ -126,7 +135,10 @@ async function fetchState(service: Service, dir?: string): Promise<GeoStateData>
       .selectDistinct({ code: taxRates.code })
       .from(taxRates)
       .where(and(eq(taxRates.state, service.state), eq(taxRates.class, "general")));
-    const discovered = await discoverIds(service, today, dir);
+    const ahead = nextHalfYear(today);
+    // Found as of the coming half-year, so a district that starts then is too;
+    // one that ends before it is already among the stored ids.
+    const discovered = await discoverIds(service, ahead, dir);
     const placeIds = [
       ...new Set([
         ...service.knownIds,
@@ -134,7 +146,7 @@ async function fetchState(service: Service, dir?: string): Promise<GeoStateData>
         ...discovered.ids,
       ]),
     ];
-    const dates = [today];
+    const dates = [today, ahead];
     for (let d = new Date(`${FIRST}T00:00:00Z`); d.toISOString().slice(0, 10) < today; d.setUTCMonth(d.getUTCMonth() + 6))
       dates.push(d.toISOString().slice(0, 10));
 
@@ -172,7 +184,7 @@ async function fetchState(service: Service, dir?: string): Promise<GeoStateData>
       const gaps = new Set<string>();
       for (const r of found.values()) {
         const next = shiftDay(r.endsOn, 1);
-        if (next > today || next < FIRST || asked.has(next)) continue;
+        if (next > ahead || next < FIRST || asked.has(next)) continue;
         const id = r.code;
         if (![...found.values()].some((o) => o.code === id && o.startsOn === next)) gaps.add(next);
       }
