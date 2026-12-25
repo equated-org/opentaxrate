@@ -116,6 +116,16 @@ select 'fail', state, 'invalid outline: ' || kind || ':' || region from geo_area
 select 'fail', state, 'implausible rate ' || rate::text || ' for ' || type || ':' || code from tax_rates
 where class = 'general' and (rate > 0.2 or (rate < 0 and type in ('45', '00', '01', '01x', '99')));
 
+-- A rate that ends within 60 days with nothing after it: either a real expiry
+-- or a new rate the loader missed, after which the place's rate is left out
+-- without a word. One line a state, for the reviewer to settle.
+select 'note', state, 'ending  ' || state || ' ' || class || ': ' || count(*) || ' rates end by ' || max(ends_on) || ' with nothing after: '
+  || left(string_agg(code || ' ' || rate::float || ' to ' || ends_on, ', ' order by ends_on, code), 300)
+from tax_rates t where ends_on between :'day'::date and :'day'::date + 60 and class in ('general', 'additional') and rate > 0
+  and not exists (select 1 from tax_rates b where b.state = t.state and b.type = t.type and b.code = t.code and b.class = t.class
+    and b.starts_on > t.ends_on)
+group by state, class order by state, class;
+
 select 'release', coalesce(n.state, w.state), coalesce(n.kind, w.kind), coalesce(w.file, '(none)'), coalesce(n.file, '(none)')
 from sales_tax_data_releases n full join baseline.releases w using (state, kind) where n.file is distinct from w.file order by 2, 3;
 create temp table sizes_now as select * from (
