@@ -1,9 +1,9 @@
 {
   "asOf": "2026-12-25",
   "asked": 5317,
-  "right": 5302,
+  "right": 5303,
   "wrong": 2,
-  "refused": 13,
+  "refused": 12,
   "wrongByState": {
     "MO": 1,
     "WV": 1
