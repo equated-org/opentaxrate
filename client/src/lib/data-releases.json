@@ -1,5 +1,19 @@
 [
   {
+    "tag": "data-2026-12-25-california",
+    "published": "2026-12-25",
+    "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-25-california",
+    "dump": {
+      "name": "opentaxrate-2026-12-25.dump",
+      "bytes": 1471280219
+    },
+    "changes": [
+      "California's January 1 rates are loaded. All 558 tax areas for January through March 2027 are in, each confirmed by CDTFA's own rate list for the quarter. Two rates change: Bell (10.25% to 11.25%) and Lomita (11% to 11.25%). Before this release, a California address was refused for any date from 2027-01-01.",
+      "Annexations move 50 or so California outlines slightly from January 1, the largest by about 8 km² of unincorporated land.",
+      "Everything else is the same as data-2026-12-25."
+    ]
+  },
+  {
     "tag": "data-2026-12-25",
     "published": "2026-12-25",
     "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-25",
