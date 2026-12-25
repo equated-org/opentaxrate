@@ -426,6 +426,11 @@ export const AddressRateSchema = z
     locationIds: LocationIdsSchema,
     zip4: z.string().nullable().openapi({ description: "The address's ZIP+4, where a Streamlined state's files give it." }),
     source: z.string().openapi({ description: "The files or service the rate came from, and the date." }),
+    ratesAsOf: z.iso.date().nullable().optional().openapi({
+      description:
+        "Only when date is after today at the address: the day this state's rates were last loaded. A change the state published after it isn't in the answer, so ask again nearer the date. Null where the state's rate is a table we maintain by hand.",
+      example: "2026-12-25",
+    }),
     reporting: ReportingSchema.nullable(),
     taxability: z.record(z.string(), TaxabilitySchema).optional().openapi({
       description: `With code=: one entry per code asked, keyed by the code (${PUBLIC_CODES.join(", ")}, or a Streamlined sst.NNNNN code). With describe= and no code: one entry keyed by the text as sent.`,
@@ -457,6 +462,7 @@ export const RateSummarySchema = z.object({
   rate: AddressRateSchema.shape.rate,
   stateRate: AddressRateSchema.shape.stateRate,
   localRate: AddressRateSchema.shape.localRate,
+  ratesAsOf: AddressRateSchema.shape.ratesAsOf,
   taxability: z.record(z.string(), summaryItem).optional(),
   regions: AddressRateSchema.shape.regions,
   trace: AddressRateSchema.shape.trace,
@@ -491,7 +497,7 @@ export const RateQuerySchema = z.object({
     .string()
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .optional()
-    .openapi({ description: "YYYY-MM-DD; today when absent.", example: "2026-10-22" }),
+    .openapi({ description: "YYYY-MM-DD; today at the address when absent. A later date answers with the rates published so far and adds ratesAsOf.", example: "2026-10-22" }),
   code: z.string().max(300).optional().openapi({
     description: `What was sold, one or more codes separated by commas, from: ${PUBLIC_CODES.join(", ")}. A Streamlined sst.NNNNN code is accepted too. Adds taxability to the answer, one entry per code; an unknown code is a 400.`,
     example: "food.catering,nontaxable",

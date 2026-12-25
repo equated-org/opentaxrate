@@ -38,10 +38,10 @@ curl -fsS --max-time 30 -w '\n%{http_code}' 'https://api.opentaxrate.com/v1/rate
 Check `pnpm rates status`. If the release has newer migrations than production, run `scripts/deploy.sh` first.
 
 ## Step 3: Pull release
-Check free disk first: production holds the old and new tables until the load commits, so it needs about 7 GB (`df -h /`). Lookups wait for the few minutes the load takes.
-
-Run `pnpm rates pull <TAG> --prod`. Never use `install` on an existing production database, and never clear request history to refresh a cache.
+Run `pnpm rates pull <TAG> --prod`. It stops if the server has under 8 GB free, because the old and new tables both exist until the load commits. Lookups wait for the few minutes the load takes. Afterwards it removes older dumps whose exact bytes GitHub holds; delete nothing else on the server without the owner's yes. Never use `install` on an existing production database, and never clear request history to refresh a cache.
 
 ## Step 4: Post-flight checks and cleanup
 1. Re-run all three checks from Step 1. Investigate any missing table, changed fingerprint or unexplained drop in private-table counts before declaring success.
-2. Once production serves the release, drop the local run database with `pnpm rates maintain drop`.
+2. Check a few live answers against the release notes: one changed rate today, one on the next quarter's first day, and one California address in the next quarter.
+3. Confirm opentaxrate.com shows the release and its accuracy figures. If not, run `scripts/deploy-site.sh`.
+4. Once production serves the release, drop the local run database with `pnpm rates maintain drop`.

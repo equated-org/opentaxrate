@@ -17,9 +17,7 @@ import { fetchFile, fetchText } from "./states/sources.js";
 import { readDbf, readPolygons, type Shape } from "./tiger.js";
 import { MN_SERVICES, SUPPLEMENTAL_POLYGONS, type PolygonSource } from "../supplemental-sources.js";
 import { HISTORY_FROM } from "../coverage.js";
-
-/** "2020Q1" for the quarter holding a day. */
-const quarterOf = (day: string) => `${day.slice(0, 4)}Q${Math.ceil(Number(day.slice(5, 7)) / 3)}`;
+import { quarterOf } from "../today.js";
 
 export interface EvidenceFeature { id: string; attributes: Record<string, unknown>; rings: Shape["rings"]; }
 export const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");

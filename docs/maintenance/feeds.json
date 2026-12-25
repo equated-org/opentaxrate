@@ -320,6 +320,20 @@
     "note": "The edition is the newest DateStamp in the rows; query for it."
   },
   {
+    "id": "ca-rate-list",
+    "name": "California CDTFA: sales and use tax rates by city and county, next quarter",
+    "places": [
+      "CA"
+    ],
+    "check": "https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm",
+    "everyDays": 14,
+    "edition": "2027-01-01",
+    "checked": "2026-12-25",
+    "loaded": "2027-01-01",
+    "code": "src/ingest/verify-polygons.ts",
+    "note": "SalesTaxRates<M>-1-<YY>.xlsx, linked from the page before the quarter starts. It confirms the history layer's next quarter until the current layer reaches it."
+  },
+  {
     "id": "ca-tax-areas",
     "name": "California CDTFA: current sales and use tax areas",
     "places": [

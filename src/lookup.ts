@@ -25,8 +25,13 @@ import { cachedPicker, jevPicker, memoryStore, openRouterPicker, paidPicker as p
 import { RateError } from "./errors.js";
 import type { GeocodeTrace } from "./geocoding/locator.js";
 import { PARAMS } from "./params.js";
+import { sql } from "drizzle-orm";
+import { db } from "./db/client.js";
+import { todayIn } from "./today.js";
 
-export type LookupResult = AddressRate & { taxability?: Record<string, Taxability | Described>; regions?: Regions };
+export type LookupResult = AddressRate & {
+  /** Only on a date still to come (ratesAsOf below). */
+  ratesAsOf?: string | null; taxability?: Record<string, Taxability | Described>; regions?: Regions };
 
 export interface RateQuery {
   state: string;
@@ -64,10 +69,20 @@ export interface LookupOptions {
   budget?: AccountBudget;
 }
 
+/** The day the state's rates were last loaded, for a sale date still to come:
+ *  what the state publishes after it isn't in the answer. Null where the
+ *  rate comes from a table kept in code, which has no load date. */
+async function ratesAsOf(state: string): Promise<string | null> {
+  const [row] = await db.execute<{ day: string | null }>(state === "CA"
+    ? sql`select (max(observed_at) at time zone 'UTC')::date::text as day from source_snapshots where source = 'ca-tax-history'`
+    : sql`select (max(loaded_at) at time zone 'UTC')::date::text as day from sales_tax_data_releases where state = ${state} and kind = 'rates'`);
+  return row?.day ?? null;
+}
+
 export async function lookUpRate(q: RateQuery, options: LookupOptions = {}): Promise<LookupResult> {
   const { trace, policy = EVERY_PROVIDER, budget } = options;
   const state = q.state.toUpperCase();
-  const date = q.date ?? new Date().toISOString().slice(0, 10);
+  const date = q.date ?? todayIn(state);
   const locator = createLocator({ street: q.street, city: q.city, state, zip: q.zip }, { trace, providers: geocoderProviders(policy), budget });
   let lastPoint: LocatedPoint | null = null;
   const locate: Locate = async need => {
@@ -90,7 +105,8 @@ export async function lookUpRate(q: RateQuery, options: LookupOptions = {}): Pro
     date,
   );
   try {
-    const general = await found;
+    const placed = await found;
+    const general = date > todayIn(state) ? { ...placed, ratesAsOf: await ratesAsOf(state) } : placed;
     const placement: Locate = () => lastPoint ? Promise.resolve(lastPoint) : locate();
     const rules = q.describe || q.codes?.length ? await loadRules() : undefined;
     let areas: TaxAreas | undefined;

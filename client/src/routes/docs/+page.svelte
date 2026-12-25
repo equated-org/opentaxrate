@@ -531,7 +531,7 @@ GET /v1/products?from=stripe:txcd_10103001
 		<tr><td><code>city</code></td><td>City name.</td></tr>
 		<tr><td><code>zip</code></td><td>Five digits or ZIP+4. Recommended in either form: without it the address is geocoded, and a few more are refused.</td></tr>
 		<tr class="group"><td colspan="2">Either way</td></tr>
-		<tr><td><code>date</code></td><td><code>YYYY-MM-DD</code>; today when absent.</td></tr>
+		<tr><td><code>date</code></td><td><code>YYYY-MM-DD</code>; today at the address when absent. A future date uses the rates published so far.</td></tr>
 		<tr>
 			<td><code>code</code></td>
 			<td>
@@ -630,6 +630,7 @@ GET /v1/products?from=stripe:txcd_10103001
 		<tr><td><code>locationIds</code>, <code>parts[].ids</code></td><td>The state's own codes, as published. See <a class="link" href="/docs/codes">State codes and filing</a>.</td></tr>
 		<tr><td><code>zip4</code></td><td>The address's ZIP+4 where a Streamlined state's files give it; else <code>null</code>.</td></tr>
 		<tr><td><code>source</code></td><td>The files or service the rate came from, and the date. See <a class="link" href="#old-files">why some source files are old</a>.</td></tr>
+		<tr><td><code>ratesAsOf</code></td><td>Only for a future date: the day this state's rates were last loaded. A change published since isn't in the answer. <code>null</code> where we keep the rate table by hand.</td></tr>
 		<tr><td><code>reporting</code></td><td>The agency, return, and any local filing; <code>locationKey</code> names the <code>locationIds</code> key the return files under. See <a class="link" href="/docs/codes#reporting">Reporting</a>.</td></tr>
 		<tr><td><code>taxability</code></td><td>With <code>code</code>: how each code asked is taxed here, keyed by the code. With <code>describe</code> and no code: one entry keyed by the text as sent. See <a class="link" href="#taxability">Taxability</a>.</td></tr>
 		<tr><td><code>regions</code></td><td>With <code>include=regions</code>. See <a class="link" href="/docs/regions">Regional data</a>.</td></tr>

@@ -6,6 +6,7 @@
 // $SPLITS, and the one-sided 95% Clopper-Pearson upper bound on the wrong
 // rate among answered ones; with BASE, every address whose grade changed
 // from that run. LIST=1 lists every wrong rate, decline and dispute.
+// LANDING=FILE writes the site's figures, if every address was answered.
 //
 // Two rules sit beside the labels, which come from each state's lookup or map:
 //   - In a Streamlined state, the state's address database is official too:
@@ -106,3 +107,10 @@ if (process.env.LIST)
   for (const [id, want] of official)
     if (["wrong", "declined", "right*", "disputed"].includes(grades.get(id)!)) console.log(line(grades.get(id)!, id, want, answers.get(id)));
 if (count("missing")) process.exit(1);
+if (process.env.LANDING) {
+  const wrongByState: Record<string, number> = {};
+  for (const id of [...grades.keys()].sort((a, b) => cases.get(a)!.state.localeCompare(cases.get(b)!.state)))
+    if (grades.get(id) === "wrong") wrongByState[cases.get(id)!.state] = (wrongByState[cases.get(id)!.state] ?? 0) + 1;
+  fs.writeFileSync(process.env.LANDING, JSON.stringify({ asOf: new Date().toISOString().slice(0, 10), asked: n, right,
+    wrong: count("wrong"), refused: count("declined"), wrongByState }, null, 2) + "\n");
+}

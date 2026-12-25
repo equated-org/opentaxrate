@@ -1,4 +1,5 @@
 /** Supplemental geography, exposed as published evidence rather than tax calculations. */
+import { todayIn } from "./today.js";
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
 import { db } from "./db/client.js";
 import { sourceSnapshots } from "./db/schema.js";
@@ -98,7 +99,7 @@ export async function regionsAt(state: string, date: string, locate: Locate, now
   const definitions = REGION_SOURCES.filter(s => s.state === state.toUpperCase());
   const result: Regions = { matches: [], coverage: [] };
   if (!definitions.length) return result;
-  const today = now.toISOString().slice(0, 10);
+  const today = todayIn(state, now);
   let snapshots: Snapshot[];
   try {
     snapshots = await db.select().from(sourceSnapshots)

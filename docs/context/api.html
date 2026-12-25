@@ -231,7 +231,7 @@
 </tr>
 <tr>
 <td><code>date</code></td>
-<td>optional, <code>YYYY-MM-DD</code>; today (UTC) when absent</td>
+<td>optional, <code>YYYY-MM-DD</code>; today at the address when absent (<code>todayIn</code>, <code>src/today.ts</code>). A later date answers with the rates published so far and adds <code>ratesAsOf</code>, the day the state’s rates were last loaded (null for a table kept in code)</td>
 </tr>
 <tr>
 <td><code>code</code></td>
@@ -496,7 +496,7 @@
 <h2 id="the-shared-lookup-src-lookup-ts">The shared lookup (<code>src/lookup.ts</code>)</h2>
 <p><code>lookUpRate(q: RateQuery, options?: { trace?: Trace }): Promise&lt;AddressRate&gt;</code></p>
 <ul>
-<li>Upper-cases <code>state</code>, defaults <code>date</code> to today's UTC date.</li>
+<li>Upper-cases <code>state</code>, defaults <code>date</code> to today in that state (<code>todayIn</code>). For a later date it adds <code>ratesAsOf</code>.</li>
 <li>Builds a staged locator, <code>createLocator(address, { trace })</code>; Mapbox is one of its providers when <code>MAPBOX_ACCESS_TOKEN</code> is set.</li>
 <li>Passes a <code>locate</code> closure that calls <code>locateAddress({ street, city, state, zip }, primary, trace)</code>. The engine decides whether to call it, so the address is geocoded only when needed (see <a href="geocoding.html">geocoding.html</a>).</li>
 <li>Passes <code>trace</code> in the query; with one, adds outline geometry once the engine is done (<code>drawOutlines</code>). Without one, nothing extra runs.</li>

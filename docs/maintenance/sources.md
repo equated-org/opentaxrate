@@ -80,7 +80,7 @@ Past rates do not imply past outlines ([map-engine.html](../context/map-engine.h
 | MN, WA | Quarterly layers/ZIPs (from 2018) | Streamlined files |
 | MO | Current only | Archived quarterly files (from 2023Q3) |
 | TX | Current only | EDI files (from 2022Q3; non-city districts current only) |
-| CA | Latest quarter loaded (historical 2017+ available in CDTFA service) | Same |
+| CA | Each quarter loaded since 2026 Q4, the next one as soon as CDTFA posts its rate list (historical 2017+ available in CDTFA service) | Same |
 | Census | Latest TIGER year loaded | — |
 
 ## Adding a source

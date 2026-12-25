@@ -1,12 +1,11 @@
 {
-  "asOf": "2026-10-23",
+  "asOf": "2026-12-25",
   "asked": 5317,
-  "right": 5301,
-  "wrong": 4,
-  "refused": 12,
+  "right": 5302,
+  "wrong": 2,
+  "refused": 13,
   "wrongByState": {
-    "MO": 2,
-    "UT": 1,
+    "MO": 1,
     "WV": 1
   }
 }

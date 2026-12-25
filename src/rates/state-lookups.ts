@@ -15,6 +15,7 @@
  * one rate; otherwise the loaded data answers as usual.
  */
 import { marginOf, type LocatedPoint } from "../geocoding/types.js";
+import { quarterOf, todayIn } from "../today.js";
 
 interface StateLookup {
   /** Who runs the lookup, for the answer's source. */
@@ -92,14 +93,12 @@ const texas: StateLookup = {
     const secret = process.env.TX_CPA_CLIENT_SECRET;
     if (!id || !secret) return null;
     // The API answers by quarter; only today's is asked.
-    const quarterOf = (day: string) => String(Math.floor((Number(day.slice(5, 7)) - 1) / 3) + 1);
-    const today = new Date().toISOString().slice(0, 10);
-    if (date.slice(0, 4) !== today.slice(0, 4) || quarterOf(date) !== quarterOf(today)) return null;
+    if (quarterOf(date) !== quarterOf(todayIn("TX"))) return null;
     const url = new URL("https://mulesoft.cpa.texas.gov:8088/api/cpa/gis/v1/salestaxrate/latlongrate");
     url.search = new URLSearchParams({
       latitude: String(lat),
       longitude: String(lon),
-      quarter: quarterOf(date),
+      quarter: quarterOf(date).slice(5),
       year: date.slice(0, 4),
     }).toString();
     const body = (await json(url.toString(), { headers: { client_id: id, client_secret: secret } })) as { TOTALTAXRATE?: string | number } | null;

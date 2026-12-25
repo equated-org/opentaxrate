@@ -154,7 +154,7 @@ pnpm rates restore TAG|DUMP --db D     # restore into a separate database D
 1. **Snapshot:** `pnpm rates snapshot --check` verifies schema invariants and ensures private account, billing, request, and cache tables (`EMPTY_TABLES`) are empty in the dump.
 2. **Publish:** verify `/v1/coverage`, benchmarks, and `gh auth status`. `publish` backs up private restic tags and public evidence before uploading the dump and SHA-256 checksum.
 3. **Deploy before pulling:** production migrations must match the dump's migration count. If migrations changed, deploy code (`scripts/deploy.sh`) before `pnpm rates pull TAG --prod`.
-4. **Atomic load:** `pull` updates only published tax tables inside a transaction, refreshes statistics, updates `DATA_RELEASE`, and restarts the API.
+4. **Atomic load:** `pull` updates only published tax tables inside a transaction, refreshes statistics, updates `DATA_RELEASE`, and restarts the API. `pull --prod` first checks for 8 GB of free disk, and afterwards removes older dumps from the server that GitHub holds byte for byte.
 
 <details>
 <summary>Rebuilding from scratch or bringing a release forward</summary>

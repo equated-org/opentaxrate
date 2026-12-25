@@ -25,7 +25,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-it.each(["2026-12-30", "2027-01-01"])("declines %s before either undated CDTFA request", async (date) => {
+it.each(["2026-09-30", "2027-01-01"])("declines %s before either undated CDTFA request", async (date) => {
   await expect(addressRates.at(address, date)).rejects.toMatchObject({ status: 422, reason: "DATE_UNAVAILABLE" });
   const locate = vi.fn();
   await expect(addressRates.at({ ...address, zip: null, locate }, date)).rejects.toMatchObject({ status: 422 });
@@ -33,7 +33,14 @@ it.each(["2026-12-30", "2027-01-01"])("declines %s before either undated CDTFA r
   expect(fetch).not.toHaveBeenCalled();
 });
 
-it("allows the live rate for California's current day even when UTC has rolled over", async () => {
+it("answers any day of California's current quarter from the live rate", async () => {
+  expect(await addressRates.at(address, "2026-12-30")).toMatchObject({ match: "authority", rate: 0.0775 });
+  // 5 p.m. on December 24 in California: a caller's UTC "today" is the 25th.
+  vi.setSystemTime(new Date("2026-12-25T01:00:00Z"));
+  expect(await addressRates.at(address, "2026-12-25")).toMatchObject({ match: "authority", rate: 0.0775 });
+});
+
+it("allows the live rate on the quarter's last evening, when UTC has rolled over", async () => {
   const result = await addressRates.at(address, "2026-12-31");
   expect(result).toMatchObject({
     match: "authority",

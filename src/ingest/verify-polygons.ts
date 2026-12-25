@@ -23,7 +23,7 @@ interface VerifiedPeriod { from: string; to: string; areas?: number[]; rate?: nu
 interface Combination { county: string | null; place: string | null; districts: string }
 const approvedEntry = (e: VerifiedPeriod) => Boolean(e.areas?.length || e.rate !== undefined || e.construct);
 type FeatureChecks = Record<string, VerifiedPeriod[]>;
-import { isoDay, shiftDay } from "./states/sources.js";
+import { fetchFile, isoDay, readXlsx, shiftDay } from "./states/sources.js";
 import { latestSstFiles, sstFileLines } from "./downloads.js";
 import { loadSstState } from "./load.js";
 
@@ -137,27 +137,91 @@ async function ratePeriods(state: string, from: string, to: string) {
   return cuts.slice(0, -1).map((day, i) => ({ from: day, to: shiftDay(cuts[i + 1], -1) }));
 }
 
-/** Both independent CDTFA layers must date the same edition and agree over
- * the complete TAC geometry. A few metres allows the stored simplification;
- * runtime uncertainty buffers are larger and still checked in metres. */
-async function californiaBindings(s: Snapshot, dependency: Snapshot, window: { from: string; to: string }) {
-  const rows = await db.execute<{ feature_id: string; attributes: Attributes; agrees: boolean }>(sql`
+/** CDTFA's rate list for the quarter that starts on `from`, posted some weeks
+ * before it does: https://cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm */
+export const californiaListUrl = (from: string) =>
+  `https://cdtfa.ca.gov/taxes-and-fees/SalesTaxRates${Number(from.slice(5, 7))}-${Number(from.slice(8, 10))}-${from.slice(2, 4)}.xlsx`;
+
+const placeName = (s: unknown) => String(s ?? "").toUpperCase().replace(/^CITY OF /, "").replace(/\s+/g, " ").trim();
+
+/** Reads the list's total rate for one of the layers' places. The list names
+ * a county's unincorporated area apart only where a city's tax sets it
+ * apart; elsewhere the county's own row is that area's rate. */
+export function californiaListedRates(rows: string[][]): (a: Attributes) => number | null {
+  const header = rows.findIndex(r => r[0] === "Location" && r[1] === "Rate" && r[2] === "County");
+  if (header < 0) throw new Error("CA: the rate list's columns changed");
+  const listed = new Map<string, number | null>();
+  for (const [place, rate, county] of rows.slice(header + 1)) {
+    const amount = Number(rate);
+    if (!place || !rate || !Number.isFinite(amount)) continue;
+    const key = `${placeName(place)}|${placeName(county)}`;
+    // Two rates under one name settle neither.
+    listed.set(key, listed.has(key) && !close(listed.get(key) ?? NaN, amount) ? null : amount);
+  }
+  if (listed.size < 500) throw new Error(`CA: the rate list names only ${listed.size} places`);
+  return a => {
+    const county = placeName(a.County_name), name = placeName(a.JURIS_NAME);
+    const keys = name.startsWith("UNINCORPORATED AREA") ? [`${county} COUNTY UNINCORPORATED AREA`, `${county} COUNTY`] : [name];
+    for (const key of keys) {
+      const rate = listed.get(`${key}|${county}`);
+      if (rate !== undefined) return rate;
+    }
+    return null;
+  };
+}
+
+/** CDTFA's current layer that carries the quarter's own stamp, newest first;
+ * the layer turns to a quarter only once it starts. */
+async function californiaLayers() {
+  const rows = await db.execute<{ id: string; month: string }>(sql`
+    select s.id, to_char(to_timestamp(max((c.attributes->>'DateStamp')::double precision)/1000),'YYYY-MM') as month
+    from source_snapshots s join source_shapes c on c.snapshot_id=s.id
+    where s.source='ca-tax-areas' group by s.id,s.observed_at order by s.observed_at desc`);
+  return [...rows];
+}
+
+/** A second CDTFA publication must confirm every tax area's rate. In the
+ * quarter the current layer is stamped for, that is the layer, over the
+ * complete outline: a few metres allows the stored simplification; runtime
+ * uncertainty buffers are larger and still checked in metres. For a quarter
+ * it hasn't reached, it is CDTFA's rate list for that quarter, and the
+ * outline must be the same place's: nine tenths of it within the newest
+ * layer's outline of that name, which leaves room for annexations. */
+async function californiaBindings(s: Snapshot, window: { from: string; to: string }, log: (line: string) => void): Promise<FeatureChecks> {
+  const layers = await californiaLayers();
+  if (!layers.length) return {};
+  const current = layers.find(l => l.month === window.from.slice(0, 7));
+  let listed: ((a: Attributes) => number | null) | undefined;
+  if (!current) {
+    try {
+      listed = californiaListedRates([...readXlsx(await fetchFile(californiaListUrl(window.from))).values()][0] ?? []);
+    } catch (error) {
+      log(`CA: nothing confirms the quarter from ${window.from} yet: ${error instanceof Error ? error.message : error}`);
+      return {};
+    }
+  }
+  const rows = await db.execute<{ feature_id: string; attributes: Attributes; agrees: boolean }>(current ? sql`
     select h.feature_id,h.attributes,coalesce(st_covers(st_buffer(st_unaryunion(st_collect(c.geom)),0.00002),h.geom),false) as agrees
-    from source_shapes h left join source_shapes c on c.snapshot_id=${dependency.id}
+    from source_shapes h left join source_shapes c on c.snapshot_id=${current.id}
       and c.geom && h.geom and abs((c.attributes->>'RATE')::numeric-(h.attributes->>'RATE')::numeric)<0.0000005
-      and to_char(to_timestamp((c.attributes->>'DateStamp')::double precision/1000),'YYYY-MM')=${window.from.slice(0, 7)}
-    where h.snapshot_id=${s.id} group by h.feature_id,h.attributes,h.geom`);
+    where h.snapshot_id=${s.id} group by h.feature_id,h.attributes,h.geom` : sql`
+    with places as (select attributes->>'JURIS_NAME' as name, st_unaryunion(st_collect(geom)) as geom
+      from source_shapes where snapshot_id=${layers[0].id} group by 1)
+    select h.feature_id,h.attributes,coalesce(st_area(st_intersection(h.geom,c.geom))>=0.9*st_area(h.geom),false) as agrees
+    from source_shapes h left join places c on c.name=h.attributes->>'JURIS_NAME' where h.snapshot_id=${s.id}`);
   const features: FeatureChecks = {};
   for (const r of rows) {
     const a = r.attributes, rate = Number(a.RATE), code = field(a, "TAC_txt");
     const stamp = isoDay(a.DateStamp), start = isoDay(a.START_DATE);
-    const reason = !r.agrees ? "CDTFA current layer does not cover the complete TAC polygon at the same rate" :
+    const list = listed?.(a);
+    const reason = !r.agrees ? (listed ? "Outline is not the one CDTFA's current layer gives this place" : "CDTFA current layer does not cover the complete TAC polygon at the same rate") :
+      listed && (list === null || list === undefined || !close(list, rate)) ? "CDTFA's rate list for the quarter does not give this place the same rate" :
       (start && start > window.to) ? "Native rate starts after the geometry quarter" :
       !code || !Number.isFinite(rate) || rate < .0725 || rate >= .2 ? "Invalid TAC/rate" :
       stamp?.slice(0, 7) !== window.from.slice(0, 7) ? "Geometry edition differs from selected quarter" : null;
     features[r.feature_id] = [{ ...window, ...(reason ? { reason } : { rate, code, from: start && start > window.from ? start : window.from }) }];
   }
-  return { features };
+  return features;
 }
 
 export async function indexVerifiedPolygons({ states = [], log = console.log }:
@@ -178,7 +242,6 @@ export async function indexVerifiedPolygons({ states = [], log = console.log }:
   for (const s of editions.values()) {
     if (states.length && !states.includes(s.state)) continue;
     const eligible = CALCULATION_SOURCES[s.state] === s.source;
-    const dependency = s.source === "ca-tax-history" ? latest.get("ca-tax-areas") : undefined;
     const window = windowOf(s) ?? { from: s.observedAt.toISOString().slice(0, 10), to: s.observedAt.toISOString().slice(0, 10) };
     const releaseKey = eligible && s.state !== "CA" ? await releaseKeyOf(s.state) : null;
     let status: "active" | "held" | "validation_only" | "excluded" = "validation_only";
@@ -191,8 +254,8 @@ export async function indexVerifiedPolygons({ states = [], log = console.log }:
     } else if (eligible) {
       status = "held";
       if (s.state === "CA") {
-        if (!windowOf(s) || !dependency) reason = "Missing dated quarter or independent current CDTFA layer";
-        else { checks = (await californiaBindings(s, dependency, window)).features; }
+        reason = "No second CDTFA publication confirms this quarter";
+        if (windowOf(s)) checks = await californiaBindings(s, window, log);
       } else if (!releaseKey) reason = "No dated rate/boundary release loaded";
       else {
         const features = await db.select({ id: sourceShapes.featureId, a: sourceShapes.attributes }).from(sourceShapes).where(eq(sourceShapes.snapshotId, s.id));

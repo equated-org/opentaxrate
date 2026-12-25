@@ -11,7 +11,7 @@
  *     each state's own rate table (ingest/states) and the address's place
  *     on the map (map.ts, geocoding);
  *   - California, from verified dated CDTFA tax-area polygons, with
- *     the official live lookup as a fallback (today's rate only).
+ *     the official live lookup as a fallback (the current quarter only).
  * Canada's provinces and territories answer like a statewide state, from
  * their dated GST/HST and provincial rates (canada.ts). Any other state is
  * refused as unsupported. An address the data can't place
@@ -41,6 +41,7 @@ import { db } from "../db/client.js";
 import { taxRates } from "../db/schema.js";
 import { describeParts } from "./names.js";
 import { reportingFor, type Reporting } from "./reporting.js";
+import { quarterOf, todayIn } from "../today.js";
 import { isProvince, postalCode, provinceParts, PROVINCES } from "./canada.js";
 
 export type { LocatedPoint, RatePart, RatesByType, Reporting, Trace };
@@ -343,19 +344,20 @@ async function rangeRate(query: AddressRateQuery, state: string, date: string): 
   };
 }
 
-// CDTFA's address and point APIs accept no sale date. Check both ends of
-// the live lookup in California time in case it crosses local midnight.
-const californiaDay = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" });
-function requireCaliforniaToday(date: string, at: Date) {
-  if (date !== californiaDay.format(at))
+// CDTFA's address and point APIs accept no sale date and answer for today.
+// California's rates and tax areas change only on the first day of a
+// quarter, so today's answer holds for the quarter. Check both ends of the
+// live lookup, in California time, in case it crosses into the next one.
+function requireCaliforniaQuarter(date: string, at: Date) {
+  if (quarterOf(date) !== quarterOf(todayIn("CA", at)))
     throw RateError.address(
       "DATE_UNAVAILABLE",
-      `No verified California tax area settles this address on ${date}. CDTFA's live lookup only covers today in California.`,
+      `No verified California tax area settles this address on ${date}. CDTFA's live lookup only covers the current quarter.`,
     );
 }
 
 /** California uses a verified dated polygon first. Its official live
- *  fallback knows only today's rate in California. The lookup
+ *  fallback knows only the current quarter's rate. The lookup
  *  needs a ZIP; without one the address's map point is asked first, then
  *  the ZIP its standardized form gives. */
 async function california(query: AddressRateQuery, date: string): Promise<EngineRate> {
@@ -379,7 +381,7 @@ async function california(query: AddressRateQuery, date: string): Promise<Engine
       source: `CDTFA indexed tax area ${local.code}, ${local.file}, on ${date}` };
   }
 
-  requireCaliforniaToday(date, new Date());
+  requireCaliforniaQuarter(date, new Date());
   const byAddress = (zip: string) =>
     californiaSalesTaxService.lookup({ street: query.street, city: query.city, zip });
   // CDTFA's rate at the address's map point, and at the edges of that
@@ -417,7 +419,7 @@ async function california(query: AddressRateQuery, date: string): Promise<Engine
           );
         return byAddress(standard.zip5);
       })()));
-  requireCaliforniaToday(date, new Date(found.lookedUpAt));
+  requireCaliforniaQuarter(date, new Date(found.lookedUpAt));
   return {
     state: "CA",
     rate: found.rate,

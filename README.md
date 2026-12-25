@@ -37,7 +37,7 @@ GET /v1/rate?address=90+W+Broad+St+Columbus+OH+43215&date=2026-12-04
 { "rate": 0.08, "stateRate": 0.0575, "localRate": 0.0225 }
 ```
 
-The combined **8%** includes 5.75% state tax and 2.25% local tax. Omit `date` for today's rate.
+The combined **8%** includes 5.75% state tax and 2.25% local tax. Omit `date` for today's rate. A future date uses the rates published so far, and `ratesAsOf` says when we last loaded them.
 
 ### Taxability
 

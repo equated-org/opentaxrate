@@ -125,6 +125,14 @@ where y.n > 1000 and exists (select 1 from zip_ranges z where z.state = y.state 
   and not exists (select 1 from zip_ranges z join tax_sets t on t.id = z.area_id
     where z.state = y.state and z.kind = 'zip4' and t.districts <> '' and :'day'::date between z.starts_on and z.ends_on);
 
+-- California's tax areas are loaded a quarter at a time. Under 21 days before
+-- a quarter ends, the next one's must be in: without them every California
+-- address is refused from its first day.
+select 'fail', 'CA', 'only ' || later || ' of ' || today || ' tax areas have a rate 21 days from now: load the next quarter' from (
+  select count(*) filter (where :'day'::date between starts_on and ends_on) as today,
+    count(*) filter (where :'day'::date + 21 between starts_on and ends_on) as later
+  from tax_rates where state = 'CA' and type = 'tac') q where later < 0.98 * today;
+
 -- A rate that ends within 60 days with nothing after it: either a real expiry
 -- or a new rate the loader missed, after which the place's rate is left out
 -- without a word. One line a state, for the reviewer to settle.
@@ -402,6 +410,9 @@ pull() {
   on "test -x scripts/rates" || die "$HOST's revision has no scripts/rates: deploy first."
   jobs=$(on "docker ps --filter label=com.docker.compose.oneoff=True --format '{{.Names}}'")
   [ -z "$jobs" ] || die "Jobs running on $HOST: $jobs. Pull once they finish."
+  # The old and new tables sit side by side until the load commits.
+  free=$(on "df --output=avail -BG . | tail -n 1" | tr -dc 0-9)
+  [ "$free" -ge 8 ] || die "$HOST has $free GB free; a rollout needs 8. Clear space first."
   dump=$(download "$tag")
   remote="data/$tag-$(basename "$dump")"
   if [ "$(on "sha256sum $remote 2>/dev/null | cut -d' ' -f1")" != "$(cut -d' ' -f1 "$dump.sha256")" ]; then
@@ -416,6 +427,17 @@ pull() {
     sleep 2
   done
   echo "$HOST serves $tag"
+  # Every rollout leaves a 1.4 GB dump. An older one goes once GitHub is seen
+  # to hold the same bytes; anything else in data/ stays.
+  for old in $(on "ls data" | grep '^data-.*\.dump$' || true); do
+    [ "data/$old" != "$remote" ] || continue
+    sha=$(on "sha256sum data/$old" | cut -d' ' -f1)
+    if gh api --paginate "repos/$REPO/releases" --jq '.[] | select(.draft | not) | .assets[].digest' | grep -Fxq "sha256:$sha"; then
+      on "rm data/$old" && echo "Removed $HOST's data/$old: its release has the same file"
+    else
+      echo "Kept $HOST's data/$old: no release has that file"
+    fi
+  done
 }
 
 install() {
@@ -668,6 +690,8 @@ EOF
       [ -f "$dir/bench.txt" ] || die "No bench for $run."
       [ -f "$dir/evidence-public.txt" ] || die "Run 'maintain evidence --public-citations' first."
       { echo "$run"; cat "$dir/bench.txt"; } > artifacts/maintenance/accepted
+      # The landing page and /benchmarks show this run's score.
+      scripts/bench landing "maint-$run-dev"
       note "$run's scores are the baseline" ;;
     drop)
       need

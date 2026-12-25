@@ -42,6 +42,7 @@ import { sql } from "drizzle-orm";
 import { db } from "./db/client.js";
 import { salesTaxDataReleases } from "./db/schema.js";
 import { ADDRESS_RATE_STATES, addressRates, emptyTrace, type Trace } from "./rates/index.js";
+import { todayIn } from "./today.js";
 import { RateError } from "./errors.js";
 import { lookUpRate, type LookupResult } from "./lookup.js";
 import { limitFromEnv } from "./limits.js";
@@ -182,7 +183,7 @@ app.get(rateRoute.path, async (c) => {
   };
   const include = [...new Set((includeParam ?? "").split(",").map((s) => s.trim()).filter((s) => s === "trace" || s === "regions" || s === "facts"))];
   const trace = include.includes("trace") ? emptyTrace() : undefined;
-  const date = q.date ?? new Date().toISOString().slice(0, 10);
+  const date = q.date ?? todayIn(state);
   c.header("X-OpenTaxRate-Tier", c.var.access.tier);
   if (c.var.access.tier === "keyed") return keyedLookup(c, c.var.access, { ...q, date }, include, trace);
   // The in-memory cache holds public answers only, so a free caller never
@@ -418,15 +419,15 @@ app.openapi(coverageRoute, async (c) => {
     console.warn(`coverage: taxability rules unavailable: ${(error as Error).message}`);
     return null;
   });
-  const today = new Date().toISOString().slice(0, 10);
+  const now = new Date();
   // A nominal state and local part: a state's rules cover both unless it
   // has a local rule of its own, so this says whether both are researched.
   const partsOf = (state: string) =>
-    isProvince(state) ? provinceParts(state, today) : [{ kind: "state" as const, code: state, rate: 0 }, { kind: "city" as const, code: `${state}:local`, rate: 0 }];
+    isProvince(state) ? provinceParts(state, todayIn(state, now)) : [{ kind: "state" as const, code: state, rate: 0 }, { kind: "city" as const, code: `${state}:local`, rate: 0 }];
   return c.json(
     ADDRESS_RATE_STATES.map((state) => ({
       state,
-      taxabilityCodes: rules ? researchedCodes(state, partsOf(state), today, rules).filter(isPublicCode) : [],
+      taxabilityCodes: rules ? researchedCodes(state, partsOf(state), todayIn(state, now), rules).filter(isPublicCode) : [],
       method: addressRates.method(state),
       geocoders: geocoderCoverage(policyFor(c.var.access)),
       regionSources: regionSourcesFor(state),

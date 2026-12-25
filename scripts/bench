@@ -14,6 +14,7 @@
 #   scripts/bench taxability [--files] [--cases DIR] [--list | --gate]          the taxability rules against the agencies' own examples (artifacts/taxability/research/benchmarks/agency/evals)
 #   scripts/bench taxability --describe        the same with each case's facts as describe=, with and without its code
 #   scripts/bench compare NAME BASE [SET]      what changed between two runs (SET: dev, eval, history, boundary, or a split)
+#   scripts/bench landing NAME                put a finished dev run's score on the landing page and /benchmarks
 #   scripts/bench organize                    build private dev/test state folders (Python 3)
 #   scripts/bench cost                         geocoder dollars recorded so far
 #   scripts/bench competitors ARGS...          other services on the same addresses (scripts/bench.ts)
@@ -42,7 +43,7 @@ BOUNDARY_STATES=$(config ".boundary.join(' ')")
 VERSION=$(config .version)
 REPO=$(config .repo)
 die() { echo "$*" >&2; exit 1; }
-usage() { sed -n '6,20p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 1; }
+usage() { sed -n '6,21p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 1; }
 
 # A trial of SPLITS, then its one-line score.
 trial() {
@@ -77,6 +78,8 @@ case "$command" in
     trial "$split" "$name" "${3:-}" ;;
   boundary)
     boundary "$(name_or_default "${1:-}")" "${2:-}" ;;
+  landing)
+    LANDING=client/src/lib/development-benchmark.json SPLITS="$DEV" npx tsx scripts/tuning/score.ts "${1:?Usage: scripts/bench landing NAME}" ;;
   regions) pnpm exec tsx scripts/tuning/bench-regions.mts ;;
   cities) pnpm exec tsx scripts/bench-cities.mts "$@" ;;
   taxability)

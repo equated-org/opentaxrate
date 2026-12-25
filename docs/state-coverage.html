@@ -267,7 +267,7 @@
 <p class="source-links"><a href="../src/rates/canada.ts">Canada’s rate tables and their sources</a></p>
 <h2 id="california">California tax areas and live lookup</h2>
 <p id="ca" data-state="CA">California uses verified CDTFA tax areas and rates for the sale date. The answer’s <code>locationIds</code> carry the tax-area code and its first five digits, the county and city code CDTFA’s return schedules ask for.</p>
-<p>When the dated areas cannot settle the address, CDTFA’s live service can answer only for today in California. Other dates return 422. Supply the California sale date explicitly when it differs from the default UTC date.</p>
+<p>When the dated areas cannot settle the address, CDTFA’s live service can answer for any day in California’s current quarter, because rates and tax areas change only when a quarter starts. Dates in other quarters return 422.</p>
 <p class="source-links"><a href="../src/rates/california.ts">CDTFA client</a><a href="../src/rates/index.ts">State routing and response</a><a href="https://services.maps.cdtfa.ca.gov/api/taxrate/GetRateByAddress?address=450%20N%20St&amp;city=Sacramento&amp;zip=95814">CDTFA endpoint (an example lookup)</a></p>
 <h2 id="limits">Limits and maintenance</h2>
 <ul><li><em>Coverage means an implemented method.</em> It does not guarantee that every address or special district can be resolved. Alaska’s source covers Commission members; geographic discovery can miss small districts.</li>
