@@ -69,7 +69,7 @@ Follow [taxability.md](taxability.md):
 2. Review every changed page, missing quote and blocked fetch, and update `watch.json`. List any left unreviewed in the report.
 3. Advance discovery by one unit, even when nothing changed: "Every run" in `.agent-skills/maintenance/autodiscover-product-rules/SKILL.md`.
 4. Update affected rules and dated separate rates in `taxes.json`: run one `.agent-skills/maintenance/update-product-rules/SKILL.md` cycle on the states, places or products that changed and on what discovery found. An unattended run may propose new product codes or sale facts in its report but never add them.
-5. Run `pnpm rates maintain taxability-check` (it includes the audit and `pnpm bench regions`), then `pnpm rates maintain check` again, so separate-tax changes are compared too. If a gate fails, keep the draft in `artifacts/` and restore `policy-before`.
+5. Run `pnpm rates maintain taxability-check` (it compares the rules with `policy-before`, which step 1 saves, so a rates-only follow-up run needs step 1 or that copy too; it includes the audit and `pnpm bench regions`), then `pnpm rates maintain check` again, so separate-tax changes are compared too. If a gate fails, keep the draft in `artifacts/` and restore `policy-before`.
 6. On pass, rebuild the public index with `pnpm taxability:index`.
 
 If nothing changed across rates, geography, or taxability, skip the release: write the report, commit `docs/maintenance/feeds.json`, run `pnpm rates backup` so new discovery records leave this computer, and stop.
