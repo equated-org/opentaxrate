@@ -55,6 +55,7 @@ pnpm rates maintain check                # run invariants and diff against basel
 - `check` fails on any invariant (missing state rate, inverted dates, overlapping outline editions, invalid geometry, implausible rate). Fix the root cause.
 - Review `check.txt` (by state) and `check.tsv` (every general, class, separate, interstate, and announced rate change). Every changed rate in force today must trace to an official source from Step 1. Stop on unexplained shifts.
 - Settle every `ending` line in `check.txt`: a rate that stops within 60 days with nothing after it either truly expires, or the loader missed what comes next and the place's tax will vanish from the answer that day. Read the source.
+- `FAIL XX: no ZIP range names a special district` means the state's boundary file dropped them. Compare the file with the one before it, add the bad edition and its stand-in to `FAULTY_EDITIONS` (`src/ingest/downloads.ts`), refresh the state, and tell the state.
 - Rules quoting Colorado's product answers carry the state's own `endedAt`. Ask the service for the day after it, and compare, before that day comes.
 - A new city or district needs product rules as well as a rate: without them, groceries and other exempt products are refused there.
 

@@ -6,7 +6,11 @@
  * Setup: none. Includes 2027 Q1 rate rows and the earlier South Dakota
  * edition that first recorded South Shore's July change.
  */
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { latestSstFiles, usableEdition } from "./downloads.js";
 import { parseBoundaryLine, parseRateLine, parseRateRows } from "./sst-files.js";
 
 describe("rate lines", () => {
@@ -116,5 +120,25 @@ describe("boundary lines", () => {
       ["46002", 0, 9999],
       ["46003", 0, 4999],
     ]);
+  });
+});
+
+describe("editions", () => {
+  it("reads September's Ohio boundaries in place of the December file that dropped its transit districts", () => {
+    expect(usableEdition("OHB2026Q4DEC22.zip")).toBe("OHB2026Q4SEP17.zip");
+    expect(usableEdition("NEB2027Q1DEC18.zip")).toBe("NEB2027Q1DEC18.zip");
+  });
+
+  it("takes a later edition over a faulty one", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "sst-"));
+    try {
+      const names = async () => (await latestSstFiles(dir)).map((f) => [f.name, path.basename(f.location)]);
+      fs.writeFileSync(path.join(dir, "OHB2026Q4DEC22.zip"), "");
+      expect(await names()).toEqual([["OHB2026Q4SEP17", "OHB2026Q4SEP17.zip"]]);
+      fs.writeFileSync(path.join(dir, "OHB2027Q1JAN05.zip"), "");
+      expect(await names()).toEqual([["OHB2027Q1JAN05", "OHB2027Q1JAN05.zip"]]);
+    } finally {
+      fs.rmSync(dir, { recursive: true });
+    }
   });
 });

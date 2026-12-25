@@ -29,6 +29,21 @@ export interface SstFile {
 const FILE_NAME = /^([A-Z]{2})([RB])(\d{4})Q(\d)([A-Z]{3})?(\d{1,2})?\.(csv|zip)$/i;
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
+/** Editions a state published with a fault that would give wrong rates, and the
+ *  one read instead. The site lists only the newest, so the older one comes
+ *  from the archive's copy. A later edition replaces both without a change here;
+ *  `maintain check` compares ZIP rows with street rows for the same fault.
+ *  - OHB2026Q4DEC22: none of its 205,131 ZIP+4 rows names a transit district
+ *    (58,020 did in September; its street rows still do), so an address read
+ *    by ZIP+4 would lose the county's transit tax. */
+const FAULTY_EDITIONS: Record<string, string> = { OHB2026Q4DEC22: "OHB2026Q4SEP17" };
+
+/** The file to read for a listed one: itself, or its stand-in. */
+export const usableEdition = (name: string) => {
+  const [, edition, extension] = /^(.*?)(\.\w+)$/.exec(name) ?? [, name, ""];
+  return (FAULTY_EDITIONS[edition!] ?? edition) + extension!;
+};
+
 /** Each state's newest rate and boundary file, from the site or `dir`. */
 export async function latestSstFiles(dir?: string): Promise<SstFile[]> {
   const names = dir
@@ -38,7 +53,10 @@ export async function latestSstFiles(dir?: string): Promise<SstFile[]> {
         ...(await listSite("Boundary")),
       ];
   const newest = new Map<string, { file: SstFile; version: string }>();
-  for (const { name, location } of names) {
+  for (const listed of names) {
+    const name = usableEdition(listed.name);
+    const location = name === listed.name ? listed.location
+      : dir ? path.join(path.dirname(listed.location), name) : new URL(name, listed.location).toString();
     const m = FILE_NAME.exec(name);
     if (!m) continue;
     const state = m[1].toUpperCase();
