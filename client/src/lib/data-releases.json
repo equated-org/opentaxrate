@@ -1,5 +1,21 @@
 [
   {
+    "tag": "data-2026-12-27",
+    "published": "2026-12-27",
+    "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-27",
+    "dump": {
+      "name": "opentaxrate-2026-12-27.dump",
+      "bytes": 1471745352
+    },
+    "changes": [
+      "Missouri's January 1 rates are loaded, from the state's January to March rate table, because its usual quarterly file isn't out yet. 175 jurisdiction codes change: Columbia goes from 7.975% to 8.975%, Cass County from 5.85% to 6.1%. The state retires 7 codes on December 31, among them all of unincorporated Lawrence County; addresses on those are refused from January 1 until the state posts its new boundary file. Addresses moving to one of 13 new codes keep their old code until then.",
+      "More local taxes on products: 107 added and 80 that had no rate now have one, across Illinois, North Carolina, Minnesota, Georgia, New York, Louisiana, South Carolina, Virginia and Michigan: hotels, meals, drinks, parking and vehicle rental. Many sales there that returned no single rate now return one. On our development cases, 1,183 more answers are right and wrong answers are unchanged.",
+      "Correction: the local sales tax on hotel rooms in Jefferson Parish, Louisiana is 3.75%, not 4.75%.",
+      "A few sales now return no single rate until a fact is given, where the old total left out a local tax: for example bakery food in Pearisburg, Virginia (6% meals tax).",
+      "Everything else is the same as data-2026-12-25-california."
+    ]
+  },
+  {
     "tag": "data-2026-12-25-california",
     "published": "2026-12-25",
     "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-25-california",
