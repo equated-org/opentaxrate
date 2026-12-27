@@ -119,10 +119,10 @@
     "check": "https://dor.mo.gov/taxation/business/tax-types/sales-use/",
     "everyDays": 14,
     "edition": "Q4 2026",
-    "checked": "2026-12-24",
+    "checked": "2026-12-27",
     "loaded": "Q4 2026",
     "code": "src/ingest/missouri.ts",
-    "note": "The Q1 2027 file answered 404. Older files are under archived-reports/. The sales column was headed SalesTaxRate(0000) before 2025; 2023 and some 2024 names lack a hyphen (q32023, q12024)."
+    "note": "The Q1 2027 file answered 404; until it is out the loader takes the newest quarter from the rate table (mo-rate-tables). Older files are under archived-reports/. The sales column was headed SalesTaxRate(0000) before 2025; 2023 and some 2024 names lack a hyphen (q32023, q12024)."
   },
   {
     "id": "mo-boundaries",
@@ -133,10 +133,10 @@
     "check": "https://dor.mo.gov/taxation/business/tax-types/sales-use/",
     "everyDays": 14,
     "edition": "Q4 2026",
-    "checked": "2026-12-24",
+    "checked": "2026-12-27",
     "loaded": "Q4 2026",
     "code": "src/ingest/missouri.ts",
-    "note": "The Q1 2027 file answered 404. Q3 2025 was published as .xlsx, not .csv."
+    "note": "The Q1 2027 file answered 404. Until it is out, addresses on the 7 codes that end on 2026-12-31 (all of unincorporated Lawrence County among them) are refused from January 1, and addresses moving to one of the 13 new codes (Nixa and South Barry County fire districts, four new CIDs and others) keep the old code: load it as soon as it is posted. Q3 2025 was published as .xlsx, not .csv."
   },
   {
     "id": "mo-rate-tables",
@@ -147,10 +147,10 @@
     "check": "https://dor.mo.gov/taxation/business/tax-types/sales-use/rate-tables/2027/",
     "everyDays": 14,
     "edition": "January to March 2027 (updated 2026-12-09)",
-    "checked": "2026-12-24",
-    "loaded": "Q4 2026",
+    "checked": "2026-12-27",
+    "loaded": "January to March 2027",
     "code": "src/ingest/missouri.ts",
-    "note": "Published before the file the loader reads, so it shows changes first; no loader reads this table. From 2027-01-01, 175 codes change their sales rate, 13 are new and 7 are gone: Columbia 7.975 to 8.975%, Cass County 5.85 to 6.1%, Worth County 6.6 to 6.225%, Ash Grove 7.975 to 7.475%. The year is in the address."
+    "note": "Published before the file the loader reads, so the loader takes the newest quarter from it until that file is out. In 2026 the two agreed on all but at most 10 of about 2,550 rates a quarter; the file wins once loaded. From 2027-01-01, 175 codes change their sales rate, 13 are new and 7 are gone: Columbia 7.975 to 8.975%, Cass County 5.85 to 6.1%, Worth County 6.6 to 6.225%, Ash Grove 7.975 to 7.475%. The year is in the address."
   },
   {
     "id": "tx-city-rates",

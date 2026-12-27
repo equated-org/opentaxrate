@@ -11,7 +11,8 @@
  * Rates come from every quarter's file back to HISTORY_FROM, read from the
  * DOR's documents or, once moved, its archived reports (2023Q3 onward),
  * back to the first one missing; coverage starts with the oldest quarter
- * loaded. The street ranges are the newest boundary file's. Files before
+ * loaded. The next quarter's rates come from the DOR's rate table until its
+ * workbook is out. The street ranges are the newest boundary file's. Files before
  * 2025 head the sales column "SalesTaxRate(0000)", later ones "Sales Tax Rate".
  *
  * Each code keeps, as ids, its Jurisdiction Code and District Code 1 to 5
@@ -32,6 +33,12 @@ const STATE_RATE = 0.04225;
 export const missouriRateKind: RateKindOf = (type) => type === WHOLE_CODE_TYPE ? "combined" : undefined;
 /** Where the DOR moves a quarter's files once it is no longer current. */
 const ARCHIVE = "https://dor.mo.gov/taxation/business/tax-types/sales-use/archived-reports";
+
+/** The DOR's rate table for people. It comes out weeks before the quarter's
+ *  workbook, under the same jurisdiction codes. */
+const TABLES = "https://dor.mo.gov/pdf/rates";
+const TABLE_MONTHS = [["jan"], ["apr"], ["july"], ["october", "oct"]];
+const CODE_HEADER = /^\s*jurisdiction\s*code\s*$/i;
 
 const JURISDICTION = /\b(\d{5}-\d{3}-\d{3})\b/;
 
@@ -60,6 +67,17 @@ const CENSUS_PLACE: Record<string, string> = {
   "80908": "80767", // Wood Heights
 };
 
+/** The rate table of a quarter whose workbook isn't out yet. */
+async function quarterTable(q: { year: number; quarter: number }, dir?: string) {
+  for (const month of TABLE_MONTHS[q.quarter - 1])
+    try {
+      return await fetchFile(`${TABLES}/${q.year}/${month}${q.year}.xlsx`, dir);
+    } catch (error) {
+      if (!/answered 404/.test((error as Error).message)) throw error;
+    }
+  throw new Error(`Missouri rate table q${q.quarter}-${q.year} answered 404`);
+}
+
 /** A quarter's total-rate workbook: in the documents while current, in the
  *  archive after, named q3-2024 or, for 2023, q32023. */
 async function quarterFile(q: { year: number; quarter: number }, dir?: string) {
@@ -77,14 +95,22 @@ export async function missouriFiles(dir?: string): Promise<StateFiles> {
   const quarters = recentQuarters(new Date(), 4 * 30).filter((q) => q.end >= HISTORY_FROM);
   const rateLines: string[] = [];
   const jurisdictions = new Map<string, JurisdictionRow>();
+  /** Codes known so far only from the rate table, which names no districts. */
+  const unnamed = new Set<string>();
   let oldest: string | null = null;
   let newestBoundary: string | null = null;
   let boundaryFrom: string | null = null;
   const loaded: string[] = [];
   for (const q of quarters) {
     let bytes: Uint8Array;
+    let fromTable = false;
     try {
-      bytes = await quarterFile(q, dir);
+      bytes = await quarterFile(q, dir).catch((error: Error) => {
+        // Only the newest quarter can be waiting for its workbook.
+        if (loaded.length || !/answered 404/.test(error.message)) throw error;
+        fromTable = true;
+        return quarterTable(q, dir);
+      });
     } catch (error) {
       // The next quarter may not be out yet; past that, a missing quarter
       // ends the history rather than leaving a gap with no local rates.
@@ -92,13 +118,17 @@ export async function missouriFiles(dir?: string): Promise<StateFiles> {
       if (/answered 404/.test((error as Error).message)) break;
       throw error;
     }
-    newestBoundary ??= `dor-boundary-database-q${q.quarter}-${q.year}.csv`;
-    boundaryFrom ??= q.start;
-    loaded.push(`q${q.quarter}-${q.year}`);
+    // The boundary file comes out with the workbook, so a quarter known only
+    // from its table keeps the boundaries of the quarter before.
+    if (!fromTable) {
+      newestBoundary ??= `dor-boundary-database-q${q.quarter}-${q.year}.csv`;
+      boundaryFrom ??= q.start;
+    }
+    loaded.push(`q${q.quarter}-${q.year}${fromTable ? " (rate table)" : ""}`);
     oldest = q.start;
     const [rows] = [...readXlsx(bytes).values()];
-    const header = rows.findIndex((r) => r.some((c) => /jurisdiction code/i.test(c)));
-    const codeAt = header < 0 ? -1 : rows[header].findIndex((c) => /jurisdiction code/i.test(c));
+    const header = rows.findIndex((r) => r.some((c) => CODE_HEADER.test(c)));
+    const codeAt = header < 0 ? -1 : rows[header].findIndex((c) => CODE_HEADER.test(c));
     const salesAt = header < 0 ? -1 : rows[header].findIndex((c) => /^sales(\s*tax\s*rate)?\s*(\(\d+\))?$/i.test(c.trim()));
     if (header < 0 || codeAt < 0 || salesAt < 0)
       throw new Error(`Missouri rate file q${q.quarter}-${q.year} has no jurisdiction code or sales column`);
@@ -108,7 +138,8 @@ export async function missouriFiles(dir?: string): Promise<StateFiles> {
       const total = rate(row[salesAt]);
       if (!code || !JURISDICTION.test(code) || total === null) continue;
       // Quarters are read newest first.
-      if (!jurisdictions.has(code))
+      if (fromTable) unnamed.add(code);
+      if (!jurisdictions.has(code) || (!fromTable && unnamed.delete(code)))
         jurisdictions.set(code, {
           type: WHOLE_CODE_TYPE,
           code,
@@ -124,7 +155,7 @@ export async function missouriFiles(dir?: string): Promise<StateFiles> {
   if (!oldest || !newestBoundary) throw new Error("No Missouri rate file found");
   rateLines.push(`29,45,29,${STATE_RATE},,,,${oldest.replaceAll("-", "")},99991231`);
   // The newest quarter's rates run on until the next file says otherwise.
-  const newest = quarters.find((q) => `q${q.quarter}-${q.year}` === loaded[0])!;
+  const newest = quarters.find((q) => loaded[0].startsWith(`q${q.quarter}-${q.year}`))!;
   for (let i = 0; i < rateLines.length; i++)
     rateLines[i] = rateLines[i].replace(new RegExp(`,${newest.end.replaceAll("-", "")}$`), ",99991231");
 

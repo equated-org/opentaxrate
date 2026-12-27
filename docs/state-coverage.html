@@ -195,7 +195,7 @@
 </tbody></table></div>
 <details class="more"><summary>Refresh, history, and code</summary><div class="inner">
 <p>SST refresh discovers each state’s newest rate and boundary files and skips already loaded releases unless <code>--force</code> is used. Boundary data streams into Postgres; repeated jurisdiction combinations share one area record. History is filtered by <code>OPENTAXRATE_HISTORY_FROM</code>, defaulting to 2020-01-01, and depends on what the files contain.</p>
-<p>Missouri loads up to eight quarterly rate workbooks and its newest available boundary file. Its available history depends on those workbooks. Small special districts can remain ambiguous in map fallback.</p>
+<p>Missouri loads up to eight quarterly rate workbooks and its newest available boundary file. The next quarter’s rates come from the DOR’s rate table until its workbook is out. Its available history depends on those workbooks. Small special districts can remain ambiguous in map fallback.</p>
 <p class="source-links"><a href="../src/ingest/sst-files.ts">SST parser</a><a href="../src/rates/ranges.ts">Range lookup</a><a href="../src/ingest/load.ts">Database loader</a><a href="../src/ingest/missouri.ts">Missouri adapter</a><a href="https://www.streamlinedsalestax.org/ratesandboundry">SST downloads</a></p>
 </div></details>
 <h2 id="geographic">Geographic lookup: 16 states</h2>
