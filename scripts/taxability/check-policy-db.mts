@@ -123,12 +123,18 @@ try {
   assert.equal(saved.length, links.length);
   assert.deepEqual(new Set(saved), new Set(links));
   const day = process.argv[2] ?? new Date().toISOString().slice(0, 10);
-  const missing = await db.execute(sql`with shapes as (
+  // The taxes with a rule in force, found once: asking per area link took minutes.
+  const missing = await db.execute(sql`with shapes as materialized (
    select state,kind,region from geo_areas where ${day}::date between starts_on and ends_on and region not like 'held:%'
+ ), keys as materialized (
+   select key, tax from (select state||':additional:'||code as key, scopes from tax_definitions where type='additional') t,
+     unnest(array_append(t.scopes, t.key)) as tax
+ ), active as materialized (
+   select distinct key from keys join tax_rules r using(tax) where r.area_version=${version} and ${day}::date between r.starts_on and r.ends_on
  ) select l.tax,l.kind,l.region,count(s.region) as matches from tax_areas l
+ join active on active.key=l.tax
  left join shapes s using(state,kind,region)
- where version=${version} and exists(select 1 from tax_definitions t join tax_rules r on r.tax = l.tax or r.tax = any(t.scopes)
-   where t.type='additional' and l.tax = t.state||':additional:'||t.code and r.area_version=l.version and ${day}::date between r.starts_on and r.ends_on)
+ where version=${version}
  group by l.tax,l.kind,l.region having count(s.region)<>1`);
   console.log({
     files: files.length,

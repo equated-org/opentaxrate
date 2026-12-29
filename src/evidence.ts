@@ -258,6 +258,8 @@ export async function buildCatalog(policy = readRuleFiles()): Promise<{ catalog:
     if (!requestFinders.has(capture.sha256)) requestFinders.set(capture.sha256, quoteFinder(text));
     return requestFinders.get(capture.sha256)!(quote) !== null;
   };
+  // Thousands of local rules share a quote: its responses are found once.
+  const responsesTo = new Map<string, string[]>();
   for (const r of evidenceRows(policy))
     for (const c of r.citations) {
       const citedBy = { rule: `${r.tax} ${r.code} from ${r.from}${r.to ? ` to ${r.to}` : ""}`, tax: r.tax, code: r.code, from: r.from, ...(r.to ? { to: r.to } : {}), ...(c.quote ? { quote: c.quote } : {}) };
@@ -266,9 +268,14 @@ export async function buildCatalog(policy = readRuleFiles()): Promise<{ catalog:
       // Keep the request identities distinct, and associate it only with a
       // response containing that quote.
       if (c.quote) {
-        const keys = [...(requestKeys.get(c.url) ?? [])];
-        const exact = keys.filter((key) => urls[key].captures.some((capture) => requestText(capture)?.includes(c.quote!)));
-        const matches = exact.length ? exact : keys.filter((key) => urls[key].captures.some((capture) => contains(capture, c.quote!)));
+        const asked = `${c.url}\n${c.quote}`;
+        let matches = responsesTo.get(asked);
+        if (!matches) {
+          const keys = [...(requestKeys.get(c.url) ?? [])];
+          const exact = keys.filter((key) => urls[key].captures.some((capture) => requestText(capture)?.includes(c.quote!)));
+          matches = exact.length ? exact : keys.filter((key) => urls[key].captures.some((capture) => contains(capture, c.quote!)));
+          responsesTo.set(asked, matches);
+        }
         for (const key of matches) urls[key].citedBy.push(citedBy);
       }
     }

@@ -411,7 +411,9 @@ describe("taxability", () => {
   it("a separate tax on a code reaches its narrower codes, and a split kind's siblings' tax reaches it", () => {
     const parts: RatePart[] = [{ kind: "state", code: "45:37", rate: 0.0475 }, { kind: "county", code: "00:183", rate: 0.02 }];
     const here = { state: "NC", parts, taxAreas: areasOf("NC:additional:00:183:prepared-food") };
-    const result = taxabilityByCode(here, ["food.prepared.cold", "food.prepared.cold_restaurant", "food.prepared.salad"], "2026-12-17", RULES);
+    // Wake County has a salad rule of its own; without it a salad is one of its siblings' sales.
+    const unsplit = ruleSet((rows as Rule[]).filter((r) => r.tax.startsWith("NC") && (r.tax !== "NC:additional:00:183:prepared-food" || r.code !== "food.prepared.salad")), SEPARATE);
+    const result = taxabilityByCode(here, ["food.prepared.cold", "food.prepared.cold_restaurant", "food.prepared.salad"], "2026-12-17", unsplit);
     const extra = (code: string) => result[code].taxes.find((g) => g.tax === "NC:additional:00:183:prepared-food");
     expect(extra("food.prepared.cold_restaurant")).toMatchObject({ rate: 0.01 });
     // Wake County's tax treats store and restaurant cold food apart, so a salad's share of it is conditional on which.

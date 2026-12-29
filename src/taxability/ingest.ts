@@ -75,8 +75,12 @@ export async function loadTaxabilityRules(options: { dir?: string; fetch?: boole
   const { catalog, files: paths } = await buildCatalog(policy);
   const { texts } = updateEvidenceTexts(catalog, paths);
   const unresolved = new Set<string>();
+  // Thousands of local rules share a citation: each is looked up once.
+  const pinned = new Map<string, Citation>();
   const pin = (c: Citation) => {
-    const ref = pinCitation(c, catalog, texts);
+    const key = JSON.stringify(c);
+    const ref = pinned.get(key) ?? pinCitation(c, catalog, texts);
+    pinned.set(key, ref);
     if (!ref.archived) unresolved.add(`${c.url} — ${c.quote?.slice(0, 100) ?? "missing copy"}`);
     return ref;
   };
