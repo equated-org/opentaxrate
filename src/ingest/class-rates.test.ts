@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { CLASSES, classLocals } from "./states/alabama.js";
+import { assertComplete, CLASSES, classLocals, localsOf } from "./states/alabama.js";
 import { arizonaClasses } from "./states/arizona.js";
 import { illinoisClasses } from "./states/illinois.js";
 import { utahClasses } from "./states/utah.js";
@@ -166,6 +166,13 @@ describe("Alabama's class rates", () => {
   ].join("\r\n");
   const kind = (name: string) => CLASSES.find((c) => c.class === name)!;
   const brief = (rows: ReturnType<typeof classLocals>["rates"]) => rows.map((r) => [r.type, r.name, r.rate]).sort();
+
+  it("reads the file with every value quoted, as published since 2026-12-29, and stops at one it can't read", () => {
+    const quoted = csv.split("\r\n").map((line) => line.split(",").map((c) => (c ? `"${c}"` : c)).join(",")).join("\r\n");
+    expect(localsOf(quoted)).toEqual(localsOf(csv));
+    for (const c of CLASSES) expect(classLocals(quoted, c)).toEqual(classLocals(csv, c));
+    expect(() => assertComplete(localsOf(csv.replaceAll(",", ";")))).toThrow("has its layout changed?");
+  });
 
   it("keeps a 0 difference inside a city where its county's class rows agree", () => {
     expect(brief(classLocals(csv, kind("vending")).rates)).toEqual([

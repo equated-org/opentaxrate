@@ -232,6 +232,14 @@ const idsOf = (code: string, countyNo: string, administered: string) => ({
   Administered: administered,
 });
 
+/** Stops a file whose layout changed (as when ALDOR began quoting every
+ *  value on 2026-12-29) from loading as a state with hardly a local tax. */
+export function assertComplete(locals: LocalRate[]) {
+  const names = (type: string) => new Set(locals.filter((r) => r.type === type).map((r) => r.name)).size;
+  const [counties, cities] = [names("00"), names("01")];
+  if (counties < 60 || cities < 300) throw new Error(`AL: taxrates.csv gives rates for only ${counties} counties and ${cities} cities; has its layout changed?`);
+}
+
 /** The rate file's text and its edition, the first 12 hex digits of its
  *  SHA-256 (the file carries no date of its own). */
 async function rateFile(dir?: string): Promise<{ csv: string; edition: string }> {
@@ -241,10 +249,12 @@ async function rateFile(dir?: string): Promise<{ csv: string; edition: string }>
 
 export const alabama = stateTable("AL", async (dir) => {
   const { csv, edition } = await rateFile(dir);
+  const locals = localsOf(csv);
+  assertComplete(locals);
   return {
     stateRates: [{ rate: 0.04, from: FROM }],
     locals: [
-      ...localsOf(csv),
+      ...locals,
       ...pjNear(
         await fetchText(POP_2010, dir, "SUB-EST2020_1.csv"),
         await fetchText(POP_2020, dir, "sub-est2024_1.csv"),
@@ -468,7 +478,7 @@ const GENERAL: RateKind = { taxType: "ST", rateType: "GENER" };
  *  campsites or RV sites" (the explanations), beside its rooms' code. */
 function* rowsOf(csv: string) {
   for (const line of csv.replace(/^\uFEFF/, "").split(/\r?\n/).slice(1)) {
-    const [code, name, countyNo, taxType, type, administered, active, inactive, rate, , pj, , pjRate] = line.split(",").map((c) => c.trim());
+    const [code, name, countyNo, taxType, type, administered, active, inactive, rate, , pj, , pjRate] = csvCells(line).map((c) => c.trim());
     if (!code || !name || /^UNABA/.test(name) || / LODG - OTHER$/.test(name)) continue;
     const from = isoDay(active);
     if (!from) continue;

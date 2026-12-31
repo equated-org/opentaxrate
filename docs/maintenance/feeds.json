@@ -119,7 +119,7 @@
     "check": "https://dor.mo.gov/taxation/business/tax-types/sales-use/",
     "everyDays": 14,
     "edition": "Q4 2026",
-    "checked": "2026-12-27",
+    "checked": "2026-12-31",
     "loaded": "Q4 2026",
     "code": "src/ingest/missouri.ts",
     "note": "The Q1 2027 file answered 404; until it is out the loader takes the newest quarter from the rate table (mo-rate-tables). Older files are under archived-reports/. The sales column was headed SalesTaxRate(0000) before 2025; 2023 and some 2024 names lack a hyphen (q32023, q12024)."
@@ -451,11 +451,11 @@
     ],
     "check": "https://www.revenue.alabama.gov/sales-use/local-cities-and-counties-tax-rates-text-file/",
     "everyDays": 14,
-    "edition": "December 2026",
-    "checked": "2026-12-24",
-    "loaded": "December 2026",
+    "edition": "January 2027 (new layout on 2026-12-29: every value quoted)",
+    "checked": "2026-12-31",
+    "loaded": "January 2027",
     "code": "src/ingest/states/alabama.ts",
-    "note": "taxrates.csv also holds history. Class types: ST GROC, ST VEND, ST AMUSE, LL GENER, RT AUTO. Check CLASS_COUNTY_RULES when a county is added."
+    "note": "taxrates.csv also holds history. Class types: ST GROC, ST VEND, ST AMUSE, LL GENER, RT AUTO, RT GENER, RT LINEN. Check CLASS_COUNTY_RULES when a county is added."
   },
   {
     "id": "al-census-populations",
