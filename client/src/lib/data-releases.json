@@ -1,5 +1,26 @@
 [
   {
+    "tag": "data-2026-12-31",
+    "published": "2026-12-31",
+    "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-31",
+    "dump": {
+      "name": "opentaxrate-2026-12-31.dump",
+      "bytes": 1471036496
+    },
+    "changes": [
+      "Five optional sale facts: what is being worked on (workedOn), portion size (portion), the rental fleet's size (sellerFleetSize), use in production (usedInProduction) and the seller's alcohol license (sellerAlcoholLicense). Each applies to a few products only, so a call for anything else is never asked for it. A call without them still gets a 200, with the possible rates listed when the law depends on the fact.",
+      "Three product codes: service.goods.printing (printing on the customer's own goods), service.goods.embroidery and service.professional.it.consulting. The codes they come from still work.",
+      "Fewer refusals on product sales. About 950 product rules are added and 4,250 revised, each from the law or agency page it cites. On the development cases whose inputs didn't change (478,086), 4,915 more are answered right and 40 fewer are answered wrong than with data-2026-12-27. The largest gains are printing in Arizona, vehicle rental and protective clothing in Pennsylvania, party platters in Illinois, drinks in Texas, bakery food in South Dakota and repairs in Arkansas and Texas.",
+      "Corrections: New Jersey no longer treats every sweetened snack as tax-free food: kettle corn is taxable, so the kind of snack is asked. Virginia planting billed as one lump sum is asked about, because a nursery that also sells the plants owes tax on the whole charge. A Connecticut hotel stay sent as permanent with no number of nights is asked for its length.",
+      "Alabama: the state's published general and linen rental tax rates for each county and city are loaded.",
+      "Local taxes: 31 added, among them parking taxes in eight towns of Dauphin County, Pennsylvania, hotel taxes in seven North Carolina places, meals taxes in Dayton, Onancock and Quantico, Virginia, and restaurant taxes in Berea, Cadiz, Fulton and Munfordville, Kentucky.",
+      "A few sales that returned a rate now return none until a fact is given, or because a city's restaurant tax was missing from the old total.",
+      "Alabama's January 1 changes are loaded from the state's newest file: Sumter County's general rate goes from 4% to 2%, Columbia's from 3% to 4% and Waterloo's from 2.5% to 3%, and hotel rates in Fort Payne from 7% to 11% and Attalla from 5% to 10%.",
+      "Iowa's January 1 address boundaries are loaded from the state's new file.",
+      "Every other state's general rates, and address lookups, are the same as data-2026-12-27."
+    ]
+  },
+  {
     "tag": "data-2026-12-27",
     "published": "2026-12-27",
     "url": "https://github.com/equated-org/opentaxrate/releases/tag/data-2026-12-27",
