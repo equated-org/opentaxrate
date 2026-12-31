@@ -6,5 +6,7 @@
   "vending": "Sales through vending machines.",
   "amusement": "Amusements and entertainment.",
   "vehicle_rental": "Rental of motor vehicles.",
+  "goods_rental": "Rental of goods other than vehicles and linens.",
+  "linen_rental": "Rental of linens and garments.",
   "lodging": "Short-term lodging."
 }

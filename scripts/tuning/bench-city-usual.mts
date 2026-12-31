@@ -137,7 +137,7 @@ interface Exposure {
   highest: Taxability | null;
 }
 
-function exposure(sale: Sale, initialCode: TaxCode, date: string, rules: RuleSet, initial: Evaluation, given: SaleFacts): Exposure {
+function exposure(sale: Sale, initialCode: TaxCode, date: string, rules: RuleSet, initial: Evaluation, given: SaleFacts, each?: (t: Taxability) => void): Exposure {
   let min: number | null = null, max: number | null = null, highest: Taxability | null = null;
   let complete = true;
   let visits = 0;
@@ -145,6 +145,7 @@ function exposure(sale: Sale, initialCode: TaxCode, date: string, rules: RuleSet
   const limit = 4096;
   const record = (t: Taxability) => {
     if (t.rate === null) { complete = false; return; }
+    each?.(t);
     min = min === null ? t.rate : Math.min(min, t.rate);
     if (max === null || t.rate > max) { max = t.rate; highest = t; }
   };
@@ -215,8 +216,9 @@ function exposure(sale: Sale, initialCode: TaxCode, date: string, rules: RuleSet
   return { min, max, complete: complete && max !== null, highest };
 }
 
-export function measureUsual(sale: Sale, code: TaxCode, date: string, rules: RuleSet, facts: SaleFacts, asked: Evaluation, named: Annotations) {
+export function measureUsual(sale: Sale, code: TaxCode, date: string, rules: RuleSet, facts: SaleFacts, asked: Evaluation, named: Annotations,
+  /** Called with every answer the open sale can still settle to. */ each?: (t: Taxability) => void) {
   const usual = ordinary(sale, code, date, rules, asked, facts, named);
-  const { highest, min, max, complete } = exposure(sale, code, date, rules, asked, facts);
+  const { highest, min, max, complete } = exposure(sale, code, date, rules, asked, facts, each);
   return { usual, highest: usual ? null : highest, range: { min, max, complete } };
 }

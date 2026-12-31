@@ -124,7 +124,7 @@ For every `conditional` rule, add a `resolve` object to **every** condition bran
 
 Additional constraints:
 - Use one method per rule, except `facts` branches may end with a single fallback method (`choice`, `research`, `calculation`, or `jurisdiction`) for unmatched inputs. Put `facts` branches first.
-- Never infer a negative fact from an omitted field. Facts must be general sale attributes, never named jurisdictions or laws.
+- Never infer a negative fact from an omitted field. Facts must be general sale attributes, never named jurisdictions or laws. A fact declared for certain products (`productFact` in `facts.ts`) may only be used in rules on those codes and the ones under them; the loader rejects it elsewhere.
 - Price-band taxes (taxing only the portion above/up to a threshold) use `"bands": [{ "above": 175 }]` (exclusive `above`, inclusive `upTo`) on a `facts` case requiring `item.unitPrice`.
 - An exception on a settled rule may carry `resolve` (`kind: "facts"`) to override the default treatment when all fields match.
 - When adding a new fact or topic, update `src/taxability/outcomes.ts`, `src/taxability/decisions.ts`, and `src/taxability/index.test.ts`.

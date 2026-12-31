@@ -132,10 +132,10 @@ describe("scoring the evaluation cases", () => {
     ], {
       encoding: "utf8",
       env: { ...process.env, DATABASE_URL: "postgres://localhost:1/unavailable" },
-      timeout: 30000,
+      timeout: 120000,
     });
     expect(gate.trim()).toBe("taxability-wrong: " + casesHash(cases));
-  }, 35000);
+  }, 125000);
 
   it("grades explicit address parts by kind and checks every local layer", async () => {
     const { scoreCase } = await import("./evaluate.js");

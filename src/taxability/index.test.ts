@@ -152,7 +152,7 @@ describe("taxability", () => {
     expect(parentOf("clothing.other")).toBe("clothing");
     expect(parentOf("alcohol.on_premises")).toBe("alcohol");
     expect(parentOf("clothing")).toBeNull();
-    expect(subcodesOf("service.goods")).toEqual(["service.goods.repair", "service.goods.cleaning", "service.goods.lapidary", "service.goods.other"]);
+    expect(subcodesOf("service.goods")).toEqual(["service.goods.repair", "service.goods.cleaning", "service.goods.lapidary", "service.goods.printing", "service.goods.embroidery", "service.goods.other"]);
     expect(subcodesOf("rental")).toEqual(["rental.recreational", "rental.household", "rental.heavy_equipment", "rental.other"]);
     expect(parentOf("service.goods.repair")).toBe("service.goods");
     expect(parentOf("service.goods")).toBeNull();
@@ -243,11 +243,11 @@ describe("taxability", () => {
     expect(design()).toMatchObject({ treatment: "taxable", rate: 0.06 });
     expect(design({ sellerAnnualSales: 50_000 }).rate).toBe(0.06);
     expect(design({ sellerAnnualSales: 8_000 }).rate).toBeNull();
-    // Before Kentucky taxed design it was exempt; pet care, taxed since July 2018, still leaves the broad code open.
+    // Before Kentucky taxed design it was exempt; pet care, taxed since July 2018, still leaves the broad code open. So does IT consulting needed to complete a taxable sale.
     expect(taxabilityOf({ state: "KY", parts: ky }, "service.professional.design", "2022-06-01", RULES)).toMatchObject({ treatment: "not_taxed", rate: 0 });
     const earlier = taxabilityOf({ state: "KY", parts: ky }, "service.professional", "2022-06-01", RULES);
     expect(earlier).toMatchObject({ treatment: "conditional", rate: null });
-    expect(earlier.taxes[0].rule!.conditions.filter((c) => c.treatment === "taxable").every((c) => c.when.startsWith("service.professional.veterinary"))).toBe(true);
+    expect(earlier.taxes[0].rule!.conditions.filter((c) => c.treatment === "taxable").every((c) => /^service\.professional\.(veterinary|other: .*, except service\.professional\.it\.consulting)/.test(c.when))).toBe(true);
   });
 
   it("refuses rule files that can't be right: an impossible day, a zero rate, overlaps, a special rate whose local parts go uncovered", () => {
@@ -360,6 +360,9 @@ describe("taxability", () => {
       ["service.professional.real_estate", "service.professional.other", "service.professional"],
       ["service.goods.lapidary", "service.goods.other", "service.goods"],
       ["rental.heavy_equipment", "rental.other", "rental"],
+      ["service.goods.printing", "service.goods.other", "service.goods"],
+      ["service.goods.embroidery", "service.goods.other", "service.goods"],
+      ["service.professional.it.consulting", "service.professional.it.other", "service.professional.it"],
       ["food.catering.customer_food", "food.catering.other", "food.catering"],
     ] as const)
       expect(at(code, ruleSet([r(parent, "taxable"), r(source, "exempt")])), code).toMatchObject({ treatment: "not_taxed", rate: 0 });

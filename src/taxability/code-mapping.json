@@ -1640,6 +1640,34 @@
     {"fit": "unverified", "note": "Not yet looked up in this catalog."}
    ]
   },
+  "service.goods.printing": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "taxjar": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "avalara": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ]
+  },
+  "service.goods.embroidery": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "taxjar": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "avalara": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ]
+  },
   "service.goods.other": {
    "streamlined": [
     {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
@@ -1796,6 +1824,20 @@
     {"code": "SC080101", "name": "Computer software implementation - not associated with the sale of software-prewritten…", "fit": "narrower", "safe": true},
     {"code": "SC080102", "name": "Computer software implementation - not associated with the sale of software-prewritten…", "fit": "narrower", "safe": true},
     {"code": "SC080103", "name": "Computer software implementation - not associated with the sale of software-prewritten…", "fit": "narrower", "safe": true}
+   ]
+  },
+  "service.professional.it.consulting": {
+   "streamlined": [
+    {"fit": "none", "note": "The Library of Definitions defines no services; it has no reference for this."}
+   ],
+   "stripe": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "taxjar": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
+   ],
+   "avalara": [
+    {"fit": "unverified", "note": "Not yet looked up in this catalog."}
    ]
   },
   "service.professional.it.other": {

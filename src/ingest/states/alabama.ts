@@ -268,7 +268,9 @@ export const alabama = stateTable("AL", async (dir) => {
  *     rooms and lodgings rented to transients (its general rate, GENER;
  *     a fee per room night, RMFEE, is not a rate and isn't read);
  *   - vehicle_rental: the rental tax (RT), a tax apart from the sales tax,
- *     on leasing or renting automotive vehicles (the state's 1.5%).
+ *     on leasing or renting automotive vehicles (the state's 1.5%);
+ *   - goods_rental: the rental tax on other goods (the state's 4%);
+ *   - linen_rental: the rental tax on linens and garments (the state's 2%).
  *  The lodgings and rental codes are placed by their own county rules
  *  (CLASS_COUNTY_RULES), else as countywide where every code of the county
  *  is (CLASS_COUNTYWIDE), else by the general rule.
@@ -286,6 +288,8 @@ export const CLASSES: Array<{ class: RateClass; taxType: RateKind["taxType"]; ra
   { class: "amusement", taxType: "ST", rateType: "AMUSE", from: FROM },
   { class: "lodging", taxType: "LL", rateType: "GENER", from: FROM },
   { class: "vehicle_rental", taxType: "RT", rateType: "AUTO", from: FROM, refusedWith: ["TRANV"] },
+  { class: "goods_rental", taxType: "RT", rateType: "GENER", from: FROM },
+  { class: "linen_rental", taxType: "RT", rateType: "LINEN", from: FROM },
 ];
 
 /** Alabama's local class rates (CLASSES), from the same file as the

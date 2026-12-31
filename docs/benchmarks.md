@@ -120,6 +120,7 @@ Scoring semantics:
 - **Complete answer required:** a case is **right** only when every statement check passes *and* the API returns a final rate. Part-level checks without a final rate are reported separately on `parts (checks only)`.
 - **Checks covered:** state/local/named-place taxability, state product rates, separate taxes (rate or fixed `amount`/`per`), completeness ("no further separate tax"), and full combined rate where established.
 - **Decline reasons (`declinedAs`):** `rules_open` (unresolved rule/blocker), `no_attribute` (fact not yet in API schema), or `case_could_settle` (narrower code/fact/choice available).
+- **Vague sales (`vague: true` on a case):** two independent readers, shown only the sale's words, the codes and the facts, found nothing in them that names a narrower code or a further fact. A question is then the right reply. The report counts these beside the declines, split by whether the published answer was among those offered (`listed`). They are never added to **right**.
 - **Diagnostic comparisons:** `summary.txt` also reports what the plain general rate would have scored on open cases (`default`), and optional `--usual-annotations` / `--catalog-defaults` flags evaluate proposed defaults without changing the primary score or API behavior.
 
 Limits: Census outlines stand in for city limits; sub-city taxes are omitted unless mapped; combined rates are expected only when the place ledger confirms complete coverage.

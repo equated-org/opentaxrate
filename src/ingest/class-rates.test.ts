@@ -188,6 +188,16 @@ describe("Alabama's class rates", () => {
     expect(none.map((r) => r.name).sort()).toEqual(["AUBURN", "AUTAUGA", "Auburn", "CLANTON", "COFFEE", "KINSTON", "LEE", "MORGAN", "Opelika", "PRICEVILLE", "Phenix City", "Priceville", "SCOTTSBORO"]);
   });
 
+  it("reads goods and linen rentals from their own rows, and gives no rate where a rental tax has no such row", () => {
+    const goods = classLocals(csv, kind("goods_rental"));
+    expect(brief(goods.rates)).toEqual([["00", "GREENE", 0.02]]);
+    // Elba, Montgomery, Calhoun and Greene charge a rental tax, so none is 0.
+    for (const c of ["goods_rental", "linen_rental"])
+      expect(classLocals(csv, kind(c)).none.map((r) => r.name)).not.toEqual(expect.arrayContaining(["ELBA"]));
+    expect(brief(classLocals(csv, kind("linen_rental")).rates)).toEqual([]);
+    expect(goods.none).toEqual(classLocals(csv, kind("vehicle_rental")).none);
+  });
+
   it("reads lodgings rates: a countywide code with 0 inside a ruled county's cities, a city's rooms code, no fee, and no county split where the general rate has no part", () => {
     const { rates, none } = classLocals(csv, kind("lodging"));
     expect(brief(rates)).toEqual([

@@ -48,6 +48,8 @@ interface Case {
   regions?: { geoid: string }[];
   /** Deciding facts the statements name that no sale attribute carries (their missingAttribute). */
   missingFacts?: string[];
+  /** Two readers found that the words name no narrower product and no further fact. */
+  vague?: true;
   expected: { state?: Want; stateRate?: number; local?: Want; rate?: number; leviesComplete?: boolean;
     places?: { geoid: string; name: string; treatment: Want; rate?: number }[]; levies?: SeparateTax[] };
 }
@@ -89,6 +91,10 @@ interface CityResult {
   usual?: DefaultOutcome; usualRate?: number | null;
   highest?: DefaultOutcome; highestRate?: number | null;
   usualRange?: ReturnType<typeof measureUsual>["range"];
+  /** Declined: whether one of the answers the question leads to is the published one. */
+  listed?: boolean;
+  /** The sale's own words leave the product or a fact open (Case.vague), so asking is the right answer. */
+  vague?: true;
 }
 const EPS = 5e-6;
 const near = (a: number, b: number) => Math.abs(a - b) < EPS;
@@ -382,13 +388,15 @@ try {
     // The original default columns still count only cases the engine left open.
     const general = score(c, b.parts, generalAnswer(b.parts), stable).outcome;
     const fallback = s.outcome === "not_researched" || s.outcome === "declined" ? general : undefined;
-    const defaults = s.outcome === "declined" ? measureUsual(sale, code, c.date, rules, facts, asked, namedUsual) : undefined;
+    let listed = false;
+    const defaults = s.outcome === "declined" ? measureUsual(sale, code, c.date, rules, facts, asked, namedUsual,
+      t => { listed ||= score(c, b.parts, t, stable).outcome === "right"; }) : undefined;
     const measured = (answer: Taxability | null): DefaultOutcome => {
       if (!answer) return "none";
       const outcome = score(c, b.parts, answer, stable).outcome;
       return outcome === "right" || outcome === "wrong" ? outcome : "none";
     };
-    return [{ ...row, ...s, bare, open, unsupported, general, ...(s.outcome === "declined" ? { declinedAs: declinedAs(open, c.missingFacts) } : {}), ...(fallback ? { default: fallback } : {}),
+    return [{ ...row, ...s, bare, open, unsupported, general, ...(c.vague ? { vague: true as const } : {}), ...(defaults ? { listed } : {}), ...(s.outcome === "declined" ? { declinedAs: declinedAs(open, c.missingFacts) } : {}), ...(fallback ? { default: fallback } : {}),
       ...(defaults ? { usual: measured(defaults.usual), usualRate: defaults.usual?.rate ?? null,
         highest: defaults.usual ? undefined : measured(defaults.highest), highestRate: defaults.highest?.rate ?? null, usualRange: defaults.range } : {}) }];
   });
@@ -440,6 +448,9 @@ try {
     const n = counts(rows.flatMap(r => (r.declinedAs ? [r.declinedAs] : [])));
     return `declined by why: ${n.map(([k, v]) => `${k} ${v}`).join(", ") || "none"}`;
   })();
+  // A vague sale has no one right rate: the right answer is a question whose answers include the published tax.
+  const vague = rows.filter(r => r.vague);
+  const vagueLine = `vague sales ${vague.length}: asked with the published answer listed ${vague.filter(r => r.listed).length}, asked without it ${vague.filter(r => r.outcome === "declined" && !r.listed).length}, answered ${vague.filter(r => r.outcome === "right" || r.outcome === "wrong").length}`;
   const usualRows = rows.filter(r => r.usual !== undefined);
   const usualCounts = (items: typeof usualRows) => {
     const n = (field: "usual" | "highest", result: DefaultOutcome) => items.filter(r => r[field] === result).length;
@@ -473,7 +484,7 @@ try {
   });
   const moved = counts(rows.filter(r => r.bare !== "no_address").map(r => `${r.bare.padEnd(15)} -> ${r.outcome.padEnd(15)}`))
     .sort((a, b) => WORST.findIndex(o => a[0].startsWith(o)) - WORST.findIndex(o => b[0].startsWith(o)));
-  const report = [...top, declinedLine, `usual-case measurement: ${JSON.stringify(usualSummary.total)}`, "", defaultHead + usualHead, ...stateRows, "", ...table(r => r.code), "",
+  const report = [...top, declinedLine, vagueLine, `usual-case measurement: ${JSON.stringify(usualSummary.total)}`, "", defaultHead + usualHead, ...stateRows, "", ...table(r => r.code), "",
     "by code alone -> with the case's facts", ...moved.map(([k, n]) => `  ${k} ${String(n).padStart(7)}`), "",
     "still declined with facts, by what stands open", ...counts(rows.flatMap(r => r.open)).slice(0, 40).map(([k, n]) => `  ${String(n).padStart(7)} ${k}`), "",
     `places ${new Set(rows.map(r => r.primary)).size}, addresses ${new Set(cases.map(c => c.address.id)).size}, dated lookups ${jobs.length}`,

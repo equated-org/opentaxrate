@@ -46,7 +46,7 @@
  *   "BC:PST"       a provincial tax, by its part code.
  */
 import { resolution, validDecisions, type Resolution } from "../decisions.js";
-import { isAbsent } from "../facts.js";
+import { factOutOfPlace, isAbsent, type FactField } from "../facts.js";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -560,6 +560,8 @@ export function readRuleFiles(dir = RULES_DIR): { rules: RuleRow[]; files: Array
       if (end(sorted[i - 1]) >= sorted[i].from) problems.push(`${key}: ${sorted[i - 1].from} (${sorted[i - 1].file}) overlaps ${sorted[i].from} (${sorted[i].file})`);
   }
   for (const r of rules) {
+    const stray = new Set(r.conditions.flatMap((c) => (c.resolve?.kind === "facts" ? c.resolve.match.flatMap((m) => Object.keys(m) as FactField[]) : [])).filter((f) => factOutOfPlace(f, r.code)));
+    for (const field of stray) problems.push(`${r.file}: ${r.tax} ${r.code} asks ${field}, a fact of other products (facts.ts)`);
     if (r.follows && !(byKey.get(`${r.follows}|${r.code}`) ?? []).some((t) => t.from <= end(r) && end(t) >= r.from))
       problems.push(`${r.file}: ${r.tax} ${r.code} follows ${r.follows}, which has no rule for ${r.code} in ${r.from}..${end(r)}`);
     // A US state's special rate is the state part's; its local parts need a

@@ -13,6 +13,13 @@ function fact<T extends FieldSchema>(group: Group, schema: T, question: string, 
   return { group, schema, question, prompt };
 }
 
+/** A fact that only means something for some products. Its rules may only be
+ *  on those codes and the ones under them (factOutOfPlace), so a caller
+ *  selling anything else is never asked it. */
+function productFact<T extends FieldSchema>(codes: readonly TaxCode[], group: Group, schema: T, question: string) {
+  return { ...fact(group, schema, question), codes };
+}
+
 // A number says how much; the rule holds the threshold. A percent is 0 to
 // 100 (80 means 80%), never a fraction; money and counts are never negative.
 const BOUNDS: Record<Unit, { min: number; max?: number; integer?: true }> = {
@@ -106,6 +113,17 @@ const registry = {
   lessorPaidPurchaseTax: fact("sale", z.boolean(), "Did the lessor pay tax when buying the goods?"),
   programmingSeparatelyStated: fact("order", z.boolean(), "Is the charge for programming listed separately from the software charge?"),
   softwareDelivery: fact("item", z.enum(["physical", "download_only", "load_and_leave"]), "Was the software delivered on physical media, downloaded electronically, or installed by the seller without leaving physical media with the customer (load and leave)?"),
+  workedOn: productFact(["service.goods"], "item",
+    z.enum(["clothing", "other_textile", "motor_vehicle", "aircraft", "boat", "bicycle", "appliance", "electronics", "jewelry_or_watch", "furniture", "machinery", "other"]),
+    "What kind of thing is being repaired, cleaned or worked on? Motor vehicle is one made for public roads (a car, truck or motorcycle); an off-road vehicle or a trailer is other. Other textile is curtains, bedding and the like; appliance is a household appliance; electronics includes computers and televisions; machinery is business or industrial equipment."),
+  portion: productFact(["food.prepared.bakery", "food.prepared.salad", "food.candy", "food.snack", "food.soft_drink"], "item",
+    z.enum(["single", "several_singles", "whole_loaf_pie_or_cake", "other_larger_item"]),
+    "Is the item one portion for one person (a cookie, a slice, a small bag), several such portions sold together (six bagels, a box or bouquet of cookies), a whole loaf, pie or cake, or another larger item to share (a torte, a family-size bag, a quart of salad)?"),
+  sellerFleetSize: productFact(["travel.vehicle"], "sale", amount("count"), "How many vehicles of its own, or that it leases, does the seller have available to rent out? Cars other owners list through the seller (car sharing) don't count."),
+  usedInProduction: productFact(["clothing.work_safety", "rental"], "buyer", z.boolean(),
+    "Will the buyer use it directly in making or processing goods for sale, or in mining, farming or running a utility (worn by production workers, or equipment on the production line)?"),
+  sellerAlcoholLicense: productFact(["alcohol", "food.prepared"], "sale", z.enum(["none", "beer", "beer_and_wine", "full"]),
+    "What may the seller serve under its alcohol license: nothing (no license), beer only, beer and wine, or all drinks including spirits?"),
 };
 
 export type FactField = keyof typeof registry;
@@ -238,6 +256,14 @@ function factDefinition(field: FactField) {
     return { type: "number" as const, unit, min, ...(max !== undefined ? { max } : {}), ...(integer ? { integer } : {}), question };
   }
   return { type: "boolean" as const, question };
+}
+
+/** Whether a rule on `code` may not test `field`: the field belongs to other products. */
+export function factOutOfPlace(field: FactField, code: TaxCode): boolean {
+  const entry = registry[field] as { codes?: readonly TaxCode[] };
+  if (!entry.codes) return false;
+  for (let c: TaxCode | null = code; c; c = parentOf(c)) if (entry.codes.includes(c)) return false;
+  return true;
 }
 
 export type FactDefinitions = Record<string, ReturnType<typeof factDefinition>>;

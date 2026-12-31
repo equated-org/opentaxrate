@@ -3,7 +3,7 @@ import { AddressRateSchema, ProductDetailSchema, TaxabilitySchema } from "../api
 import { app } from "../server.js";
 import { isPublicCode, TAX_CODES } from "./codes.js";
 import { taxabilityWithFacts } from "./index.js";
-import { definitionsFor, parseFacts, saleFacts, type FactField } from "./facts.js";
+import { factOutOfPlace, definitionsFor, parseFacts, saleFacts, type FactField } from "./facts.js";
 import { PRODUCTS } from "./matrix-products.js";
 import { loadRules, ruleSet, type Rule } from "./rules/index.js";
 
@@ -251,4 +251,12 @@ describe("the whole sale's totals where several taxes are open (combined)", () =
       expect(words.combined).toBeUndefined();
     }
   });
+});
+
+it("keeps a product's fact on that product's codes", () => {
+  expect(factOutOfPlace("workedOn", "service.goods.repair.other")).toBe(false);
+  expect(factOutOfPlace("workedOn", "service.goods")).toBe(false);
+  expect(factOutOfPlace("workedOn", "food.candy")).toBe(true);
+  expect(factOutOfPlace("sellerFleetSize", "rental.other")).toBe(true);
+  expect(factOutOfPlace("heated", "food.candy")).toBe(false);
 });
